@@ -7,7 +7,7 @@
 - 27 Dec 2026: niche = fraud and collapse stories plus the powerful companies people already pay. Video 1: "Four firms check the world's books. Who checks them?"
 - 27 Dec 2026: narrator = "Jett" (ZONOS3-Mini preset, from the Shorts repo), acting every line: excited, afraid, dramatic, sad.
 - 27 Dec 2026: cut-paper look with light effects, **bright and saturated** (LIFT / GRADE / EDGE in `engine/stage.js`), and one lead character, Tally, in every video.
-- 27 Dec 2026: sample version 2 approved (look and Jett's voice). Next gate: the full script of `episodes/001-big-four`.
+- 27 Dec 2026: sample version 2 approved (look and Jett's voice). Script draft 3 of `episodes/001-big-four` approved. Next gate: the finished video.
 
 Evidence and ratings: `NICHE_VALIDATION.md`. Design and order of work: `ARCHITECTURE.md`. Build only the step we're on.
 
@@ -25,12 +25,14 @@ Evidence and ratings: `NICHE_VALIDATION.md`. Design and order of work: `ARCHITEC
 0. `python3 tools/lines.py episodes/<id>`: script.md -> script.json, numbers and initials spelled out. Names Jett gets wrong: `episodes/<id>/say.json`, `{"written": "spoken"}`.
 1. `episodes/<id>/script.json`: one line = text, mood, speed (`rate`), loudness (`gain`), pause, which take to prefer (`pick`: wide = lively, flat = restrained), source. `say` = how to read it aloud when that differs.
 2. `python engine/voice.py episodes/<id>` records what is missing (add line numbers to redo those). It rejects takes that are cut off or misheard and keeps the most natural ones; scores are in `voice/report.txt`. No pitch effects (owner heard them as unnatural, 27 Dec). Rates above 15 often cut the last word.
-   - One recording process at a time: two run out of memory. About 40 s per line on 4 cores.
+   - Two recorders fit in 16 GB only if the second starts after the first prints `take 0` (loading peaks at 11 GB); don't open a browser while one loads. Set `HF_HUB_OFFLINE=1` once the model is downloaded, or repeated starts get rate limited. About 40 s per line on 4 cores.
    - Main Python: torch 2.16.0, torchaudio 2.11.1 (`--no-deps`), transformers at commit 4e8ef13, accelerate 1.16.0, zyphra-textnorm 0.4.3, faster-whisper 1.2.1, praat-parselmouth 0.4.7, librosa, soundfile.
    - `SCORER_PY` = a second Python with torch 2.6.0, librosa, soundfile (for `engine/voice_score.py`).
 3. `episodes/<id>/scenes.js`: shots hang on the spoken words (`T(line)`, `said(line, 'word')`), so a new voice take never breaks the timing.
 4. `node engine/render.js episodes/<id> --stills 3,12,40` (needs `NODE_PATH=$(npm root -g)`), tile the stills into ONE sheet, look, fix, then render with `--shots`: it redraws only the shots whose code changed. That works when every shot starts at the left margin with `shot(` and its own lines are indented; helpers shared by shots start at the left margin too. Changing a helper, `library/pieces.js` or the voice redraws everything. The sample took about 4 minutes per minute of film on 4 cores.
    - Build shots from `library/pieces.js` (list its names with `grep -nE '^(const|function)' library/pieces.js | cut -c1-120`) and add a piece there once two shots need it. Don't repeat the same place and framing within 60 seconds.
+   - `python3 tools/check_scenes.py episodes/<id>`: every cue word in `scenes.js` is really in the script.
+   - `node tools/cues.js episodes/<id>` lists when things land on screen; `"auto"` in `sound.json` puts sounds on those moments. Run it again after changing scenes or voice.
 5. `python3 engine/mix.py episodes/<id>`: music and effects from `sound.json`, -14 LUFS, writes `credits.txt` for the description.
 6. `python3 tools/qc.py episodes/<id>`: size, length, black or frozen picture, silence, loudness, contact sheets. It can't judge whether the film is good or the facts are right.
 

@@ -1,0 +1,27 @@
+Blackstone | blackstone
+BlackRock | blackrock
+Visa Mastercard | visa,mastercard
+Luxottica glasses monopoly | luxottica,glasses,eyewear
+Cargill | cargill
+Ticketmaster Live Nation | ticketmaster,live nation
+Jane Street trading firm | jane street
+Big Four accounting Deloitte | big four,big 4,deloitte,pwc,kpmg
+private equity ruined | private equity
+Nestle | nestl
+Costco | costco
+TurboTax Intuit | turbotax,intuit
+De Beers | de beers,diamond
+Enron | enron
+Wirecard | wirecard
+Theranos | theranos,holmes
+WeWork | wework
+Madoff | madoff
+Purdue Sackler | sackler,purdue
+Luckin Coffee fraud | luckin
+Archegos Bill Hwang | archegos,hwang
+LTCM Long Term Capital | ltcm,long-term capital,long term capital
+Blockbuster Netflix | blockbuster
+Boeing | boeing
+Kodak | kodak
+Red Lobster | red lobster
+First Brands Tricolor fraud | first brands,tricolor

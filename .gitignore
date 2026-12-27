@@ -1,0 +1,10 @@
+# media goes to Google Drive, not git
+*.mp4
+*.wav
+node_modules/
+__pycache__/
+.env
+*.key
+credentials*.json
+client_secret*.json
+token*.json

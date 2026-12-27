@@ -37,3 +37,9 @@ Evidence and ratings: `NICHE_VALIDATION.md`. Design and order of work: `ARCHITEC
 6. `python3 tools/qc.py episodes/<id>`: size, length, black or frozen picture, silence, loudness, contact sheets. It can't judge whether the film is good or the facts are right.
 
 Tally's moods: `library/tally/scenes.js`. Don't restyle Tally between videos.
+
+## Installed skills (`.claude/settings.json`, asked for by the owner 28 Dec 2026)
+- claude-video-vision: watch our own film or a reference video. Local Whisper unless a free Gemini key is set (`GEMINI_API_KEY`); never a paid backend.
+- gsap-skills, motion-skills, kinetic-typography, map-animation, data-animation, youtube-video: ideas for easing, charts, maps and titles. Our engine is Canvas, so port the idea to `library/pieces.js`; don't add GSAP or Remotion to it.
+- impeccable: web pages and thumbnails' layout, not the film's own look (that is fixed above).
+- More packs: `claude plugin install <pack>@motion-skills --scope project`. Each one adds text to every session, so only when a film needs it.

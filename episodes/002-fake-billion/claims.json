@@ -1,0 +1,177 @@
+[
+ {
+  "id": "c1",
+  "kind": "press",
+  "claim": "Novateur International Group Ltd's UK accounts showed net assets of GBP 100 trillion, 'thirty times more valuable than Apple' (Jan 2025). Someone claiming to represent it told Tax Policy Associates in July 2026 it was a clerical error; TPA found that implausible and says it never alleged fraud. DON'T name the company or call it a fraud.",
+  "quote": "It claims to have £49 trillion cash, and net assets of £100 trillion. That makes it thirty times more valuable than Apple.",
+  "url": "https://taxpolicy.org.uk/2025/01/31/the-trillion-pound-fake-missed-by-companies-house"
+ },
+ {
+  "id": "c2",
+  "kind": "press",
+  "claim": "Avis Capital Ltd (no link to the car hire firm): claimed to be a bank with GBP 58bn net assets; its website says 150,000 employees; registered office is an estate agent in Brixton, London; 2021, 2022 and 2023 accounts identical to the pound. Tax Policy Associates calls the accounts a work of fiction. Unnamed in the script. The stapler is a joke.",
+  "quote": "the accounts are identical, to the pound, for each year",
+  "url": "https://taxpolicy.org.uk/2025/01/25/the-58bn-company-that-doesnt-exist/"
+ },
+ {
+  "id": "c3",
+  "kind": "primary",
+  "claim": "Frank: the director of engineering raised concerns about the legality of making a synthetic data set, was told 'in substance and in part' the orange jumpsuits line, and declined (US Attorney SDNY, reposted by FDIC OIG). 'Head of engineering' = director of engineering; the source gives no gender.",
+  "quote": "The director of engineering raised concerns about the legality of the request, to which JAVICE responded, in substance and in part, “We don’t want to end up in orange jumpsuits.”  The director of engineering declined the request.",
+  "url": "https://fdicoig.gov/news/investigations-press-releases/startup-ceo-charlie-javice-sentenced-85-months-prison-175"
+ },
+ {
+  "id": "c4",
+  "kind": "primary",
+  "claim": "Frank claimed 4.25m users, had about 300,000; a hired data scientist made the data; JPMorgan paid $175m; jury conviction March 2025, 85 months in Sept 2025. A judge refused in March 2026 to overturn it; she was reported in June 2026 to be seeking a pardon. CHECK both before release. Same release: 'JPMC agreed to purchase Frank for $175 million', 'sentenced today to 85 months in prison'.",
+  "quote": "In fact, Frank had approximately 300,000 users.",
+  "url": "https://fdicoig.gov/news/investigations-press-releases/startup-ceo-charlie-javice-sentenced-85-months-prison-175"
+ },
+ {
+  "id": "c5",
+  "kind": "primary",
+  "claim": "JPMorgan's complaint: test emails to 400,000 supposed Frank customers, 28% delivered against a usual 99%. It is the bank's allegation in a civil suit, hence 'the bank says'.",
+  "quote": "Of the individuals contacted, only 28% of emails were delivered, compared to a 99% delivery rate JPMC usually sees with similar campaigns.",
+  "url": "https://storage.courtlistener.com/recap/gov.uscourts.ded.81082/gov.uscourts.ded.81082.10.0_1.pdf"
+ },
+ {
+  "id": "c6",
+  "kind": "press",
+  "claim": "Enron Energy Services, 1998: staff told Dow Jones/WSJ (7 Feb 2002) about 75 people were sent to an empty trading floor to look busy, brought pictures, about ten minutes. The spokeswoman denied misleading anyone and said it was a handful of people. The BBC reports an ex-director confirming the fake trading room.",
+  "quote": "We brought some of our personal stuff, like pictures, to make it look like the area was lived in.",
+  "url": "https://www.slate.com/id/2061836"
+ },
+ {
+  "id": "c7",
+  "kind": "press",
+  "claim": "ZZZZ Best: insurance restoration was most of claimed revenue (86%) and was fictitious.",
+  "quote": "The company’s offering documents stated that 86% of revenue came from insurance restoration jobs, its fictitious revenue sources.",
+  "url": "https://thehustle.co/the-secretary-who-helped-uncover-one-of-americas-strangest-ponzi-schemes"
+ },
+ {
+  "id": "c8",
+  "kind": "press",
+  "claim": "ZZZZ Best site visits (Knapp, Contemporary Auditing, from congressional testimony and the auditor's memo): keys to a Sacramento building for a weekend, placards, the tour memo; another visit made it lease a partially completed building and hire subcontractors. Asked in Congress whether he was duped, the auditor said 'Absolutely.'",
+  "quote": "In total, ZZZZ Best spent several million dollars for the sole purpose of deceiving its auditors.",
+  "url": "https://www.rohanchambers.com/Courses/Auditing/ZZZZ%20Best%20Company.htm"
+ },
+ {
+  "id": "c9",
+  "kind": "primary",
+  "claim": "MiniScribe (10th Circuit opinion, US v. Wiles, reprinted in the Solicitor General's filing): inventory hole; Saturday 18 Dec 1987; 26,000 bricks; weight matched; booked at about $4m; cleared the audit. The 'meeting' is a joke marked 'probably'. The opinion says employees rented an empty warehouse in Boulder, bought 26,000 bricks, and that named officers 'and others' loaded, wrapped and boxed them 'from early morning to late afternoon'; the bricks were booked as in-transit inventory.",
+  "quote": "The weight of each brick pallet approximated the weight of a pallet of disk drives.",
+  "url": "https://www.justice.gov/osg/media/214756/dl?inline="
+ },
+ {
+  "id": "c10",
+  "kind": "press",
+  "claim": "Parmalat: Bank of America told the auditor of its unit Bonlat on 17 Dec 2003 that there was no account; a document had certified nearly $4.9bn. The bank's letter followed a request the same day. 'Italy's largest food company' is from the same article. The same article says Parmalat already had payment problems.",
+  "quote": "it does not have an account in the name of Bonlat",
+  "url": "https://www.cfo.com/news/parmalat-mystery-got-5-billion/680538/"
+ },
+ {
+  "id": "c11",
+  "kind": "press",
+  "claim": "Parmalat filed for bankruptcy protection on 24 Dec 2003, seven days after 17 Dec.",
+  "quote": "Deeply troubled Parmalat filed for bankruptcy on Christmas Eve",
+  "url": "https://www.csmonitor.com/layout/set/amphtml/2003/1226/p16s01-nbgn.html"
+ },
+ {
+  "id": "c12",
+  "kind": "press",
+  "claim": "Equity Funding: officials planned to pose as salesmen 'around the U.S.' in their own offices and confirm policies by speakerphone; Fortune (1973) could not establish whether it was done.",
+  "quote": "It is not clear whether the plan was finally implemented.",
+  "url": "https://fortune.com/article/those-daring-young-con-men-of-equity-funding"
+ },
+ {
+  "id": "c13",
+  "kind": "press",
+  "claim": "Equity Funding's life company claimed $3bn of insurance in force; about $2bn was phony.",
+  "quote": "E.F.L.I.C. was claiming only $3 billion of insurance in force last year; about $2 billion of that was phony.",
+  "url": "https://fortune.com/article/those-daring-young-con-men-of-equity-funding"
+ },
+ {
+  "id": "c14",
+  "kind": "press",
+  "claim": "Equity Funding: files 'temporarily unavailable', forged that night by a half-dozen to a dozen employees; the blood pressure quote.",
+  "quote": "But I had fun being the doctor and giving the guy’s blood pressure and all that.",
+  "url": "https://davehancox.com/equity-funding/"
+ },
+ {
+  "id": "c15",
+  "kind": "press",
+  "claim": "Equity Funding: the separate office with a few young women who 'seem not to have grasped its real mission'; no bills were ever mailed on the business, which some staff knew and wondered about.",
+  "quote": "But no bills were ever mailed on this business, a fact that some data-processing employees knew and wondered about.",
+  "url": "https://fortune.com/article/those-daring-young-con-men-of-equity-funding"
+ },
+ {
+  "id": "c16",
+  "kind": "primary",
+  "claim": "ACFE Report to the Nations 2026: 43% of frauds in the study were detected by a tip, 55% of tips came from employees. It covers occupational fraud of all kinds, not only fake companies.",
+  "quote": "43% of frauds in this year’s study were detected after a tip was reported.",
+  "url": "https://www.acfe.com/-/media/files/acfe/pdfs/rttn/2026/2026-report-to-the-nations.pdf"
+ },
+ {
+  "id": "c17",
+  "kind": "press",
+  "claim": "Ronald Secrist had worked at Equity Funding's life company, was fired in February 1973, and on 7 March told the New York insurance department and analyst Raymond Dirks.",
+  "quote": "he was fired by Jim Smith last February. On March 7, Secrist told his story",
+  "url": "https://fortune.com/article/those-daring-young-con-men-of-equity-funding"
+ },
+ {
+  "id": "c18",
+  "kind": "primary",
+  "claim": "Dirks v. SEC, 463 U.S. 646 (1983): Secrist said agencies had failed to act on similar charges by employees; staff corroborated; the WSJ bureau chief did not believe such a massive fraud could go undetected and declined to write.",
+  "quote": "Blundell did not believe, however, that such a massive fraud could go undetected and declined to write the story.",
+  "url": "https://www.law.cornell.edu/supremecourt/text/463/646"
+ },
+ {
+  "id": "c19",
+  "kind": "press",
+  "claim": "No auditor had confirmed a policy directly with a policyholder until rumours began; then the auditors reached 35 'policyholders' by phone and six confirmed. The auditors were acting on tips from employees. (Tips received Thursday night, per Fortune.)",
+  "quote": "Of thirty-five “policyholders” they were able to reach by telephone, only six confirmed that they had the policies they were supposed to have.",
+  "url": "https://fortune.com/article/those-daring-young-con-men-of-equity-funding"
+ },
+ {
+  "id": "c20",
+  "kind": "press",
+  "claim": "Equity Funding filed under Chapter X on 5 April 1973 (29 days after 7 March); shares had passed $80 in 1969 and were now worthless. Fortune: 'now discovered that it was worthless'.",
+  "quote": "some of whom had paid over $80 a share",
+  "url": "https://fortune.com/article/those-daring-young-con-men-of-equity-funding"
+ },
+ {
+  "id": "c21",
+  "kind": "press",
+  "claim": "A federal grand jury indicted 22 executives and employees on 1 Nov 1973. (Wikipedia adds that all 22 pleaded guilty or were convicted.)",
+  "quote": "a Federal grand jury in California indicted 22 executives and employees of Equity Funding",
+  "url": "https://davehancox.com/equity-funding/"
+ },
+ {
+  "id": "c22",
+  "kind": "press",
+  "claim": "Fake policies were sold on to other insurers ('coinsured'), who were owed 90% of each later year's premiums, so more had to be invented. An accountant's estimate for Fortune: a start of $1m of premiums means $250m of phony insurance by year five and over $3.7bn in year ten alone. 'If the business was phony, there were, of course, no renewal premiums' (same article).",
+  "quote": "In the tenth year alone, it would have to concoct over $3.7 billion of phony insurance",
+  "url": "https://fortune.com/article/those-daring-young-con-men-of-equity-funding"
+ },
+ {
+  "id": "c24",
+  "kind": "press",
+  "claim": "An executive of a subsidiary insisted he was leaving 'and explained why'; Fred Levin, the no. 2, offered a big raise. He remembers Levin then saying this, and adding: 'But now we're trapped.' (Fortune, 1973.)",
+  "quote": "If I had met you before we started this, maybe I wouldn’t have done it",
+  "url": "https://fortune.com/article/those-daring-young-con-men-of-equity-funding"
+ },
+ {
+  "id": "c25",
+  "kind": "press",
+  "claim": "Parmalat: 'for well over a decade, it seems' it borrowed on fictitious or double invoices.",
+  "quote": "For well over a decade, it seems, Parmalat borrowed money on the basis of fictitious or double invoices",
+  "url": "https://time.com/archive/6670536/how-it-went-sour"
+ },
+ {
+  "id": "c26",
+  "kind": "press",
+  "claim": "Equity Funding's phony insurance policies began around 1970 and came out in spring 1973, about three years. (Its phony loans may go back to 1964-65.)",
+  "quote": "The evidence suggests that this second element came into play in 1970.",
+  "url": "https://fortune.com/article/those-daring-young-con-men-of-equity-funding"
+ }
+]

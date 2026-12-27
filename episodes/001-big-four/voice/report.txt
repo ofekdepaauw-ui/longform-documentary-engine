@@ -1,0 +1,186 @@
+00 hushed    natural 4.43  ending -109 dB  October 31st, 2001. A meeting, inside one of the biggest accounting firms on earth.
+01 tense     natural 4.42  ending -71 dB  A man picks up a piece of paper. Two words are written on it.
+02 dramatic  natural 4.15  ending -31 dB  Smoking gun.
+03 cold      natural 4.19  ending -71 dB  He says: we don't need this. And he starts to destroy it.
+04 excited   natural 4.11  ending -86 dB  This isn't a movie! It's in a Supreme Court opinion, in a footnote, citing the government's account!
+05 curious   natural 4.17  ending -41 dB  His firm was Arthur Andersen. Its job? Checking the books of a company called Enron.
+06 shock     natural 4.41  ending -84 dB  Enron was the seventh largest public company in America. Thirty-two days later, it was bankrupt.
+07 sad       natural 4.41  ending -78 dB  Thousands of people lost their jobs. Workers' retirement plans lost a billion dollars.
+08 grim      natural 4.32  ending -112 dB  And Arthur Andersen went down with it. The five giants of accounting became four.
+09 curious   natural 4.25  ending -84 dB  Deloitte. PwC. EY. KPMG. Today, those four check companies worth about eighty percent of the American stock market. Quite possibly your bank. Your phone.
+10 curious   natural 3.65  ending -77 dB  Your coffee.
+11 fear      natural 4.50  ending -90 dB  Then, in 2020, a company called Wirecard admitted that 1.9 billion euros was missing.
+12 fear      natural 3.81  ending -87 dB  Its auditor? One of the four.
+13 sly       natural 4.21  ending -62 dB  So here's my case. Four firms check the giants.
+14 dramatic  natural 4.17  ending -56 dB  Who checks them?
+15 warm      natural 4.29  ending -81 dB  I'm Tally. I used to count other people's money. Now I count the people who count it.
+16 curious   natural 4.39  ending -109 dB  Say a company tells you it has a billion dollars in the bank. You can't walk into the vault and look.
+17 curious   natural 4.38  ending -98 dB  So a stranger goes in for you. He opens the drawers, checks the numbers, and signs a page that says: this looks right.
+18 curious   natural 4.38  ending -60 dB  That's an audit. Your pension may be riding on that signature.
+19 sly       natural 4.23  ending -108 dB  So who pays the stranger?
+20 dramatic  natural 4.11  ending -66 dB  The company he's checking.
+21 curious   natural 3.98  ending -45 dB  It's designed that way.
+22 curious   natural 4.40  ending -50 dB  Today, American law says a committee of the company's own board picks the auditor, sets the pay, and watches the work.
+23 curious   natural 4.44  ending -42 dB  Imagine a restaurant that chooses its own health inspector. Pays him every year. And can replace him with a friendlier one.
+24 calm      natural 4.30  ending -43 dB  Most inspectors would still do the job. Most auditors do.
+25 calm      natural 4.18  ending -46 dB  But you'd want to know what happens on the day the kitchen is on fire and the bill is very, very large.
+26 tense     natural 4.33  ending -42 dB  In Houston, we found out.
+27 curious   natural 4.25  ending -40 dB  The year is 2000. Enron pays Arthur Andersen about 52 million dollars. That's a million dollars a week.
+28 curious   natural 4.39  ending -76 dB  Only 25 million of it was for checking the books. The other 27 million was for consulting.
+29 sly       natural 4.25  ending -48 dB  The inspector was also selling the restaurant its ovens.
+30 calm      natural 4.37  ending -52 dB  After Enron, Congress banned auditors from selling many of those extras to the companies they audit.
+31 tense     natural 4.10  ending -78 dB  So what was cooking? Let me show you one recipe. They called it the Raptors.
+32 tense     natural 4.26  ending -53 dB  Enron owned investments that could fall in value. It wanted protection, like insurance on a house.
+33 tense     natural 4.18  ending -50 dB  So it set up special companies to cover the losses.
+34 curious   natural 4.10  ending -80 dB  But what was behind those companies? Largely, Enron's own shares.
+35 dramatic  natural 4.30  ending -76 dB  You insure your house. And if it burns down, the insurance company pays you... with bricks from your house.
+36 calm      natural 4.38  ending -107 dB  While Enron's shares were high, it worked beautifully on paper. When they fell, the protection fell with them.
+37 calm      natural 4.30  ending -75 dB  An investigation called it a construct that was destined to collapse.
+38 tense     natural 4.09  ending -87 dB  Did the auditors ever worry about Enron's accounting? Go back before the Raptors. We have the lead auditor's own handwriting.
+39 hushed    natural 4.34  ending -33 dB  February 1999. More than two and a half years before the shredding.
+40 hushed    natural 4.38  ending -85 dB  The lead auditor, David Duncan, prepares to brief the audit committee of Enron's board. On his notes, he writes this about Enron's accounting practices:
+41 cold      natural 4.21  ending -90 dB  "Obviously, we are on board with all of these, but many push limits..."
+42 shock     natural 4.33  ending -29 dB  He wrote it down! And the committee was told, too. Nobody on it objected.
+43 shock     natural 4.18  ending -85 dB  And according to a Senate investigation, Andersen didn't push for any change.
+44 tense     natural 4.40  ending -110 dB  Two years later, fourteen senior Andersen partners hold a meeting. One question on the table. Do we keep Enron as a client?
+45 tense     natural 4.39  ending -109 dB  They talk about the finance chief, who is running private funds that do business with his own company.
+46 tense     natural 4.36  ending -108 dB  They talk about profits that one email describes as "intelligent gambling."
+47 fear      natural 4.25  ending -73 dB  Fourteen experts. Every warning light is on.
+48 cold      natural 4.31  ending -111 dB  They decide to keep the client. It "appeared," the email says, that they had "the appropriate people and processes in place."
+49 grim      natural 4.33  ending -107 dB  Ten months later, the client was bankrupt.
+50 tense     natural 4.39  ending -90 dB  Autumn, 2001. Enron is cracking. On October 16th, it reveals a one billion dollar charge.
+51 tense     natural 4.33  ending -59 dB  The next day, the SEC, which polices Wall Street, writes to say it's investigating.
+52 cold      natural 4.36  ending -60 dB  Andersen had a policy on old documents. One partner had already explained the beauty of it at a training session.
+53 cold      natural 4.45  ending -108 dB  If something is destroyed under the normal policy, and a lawsuit arrives the next day, he said, "that's great."
+54 cold      natural 4.34  ending -98 dB  Whatever somebody might have wanted is "gone and irretrievable."
+55 tense     natural 4.42  ending -109 dB  On October 23rd, Duncan tells his team to follow the policy. And the shredding begins.
+56 nervous   natural 4.39  ending -51 dB  One colleague sees him at the machine, and gives the most polite warning I've ever read.
+57 nervous   natural 4.34  ending -109 dB  This, he says, "wouldn't be the best time in the world for you guys to be shredding a bunch of stuff."
+58 cold      natural 3.59  ending -63 dB  They kept shredding.
+59 cold      natural 4.39  ending -109 dB  Then, November 9th. Duncan's secretary sends an email. "No more shredding." They've been officially served.
+60 dramatic  natural 4.45  ending -112 dB  Seventeen days after that meeting.
+61 grim      natural 4.42  ending -106 dB  In 2002, a jury convicted Arthur Andersen. The firm had 85,000 people around the world.
+62 grim      natural 4.19  ending -46 dB  By the end of August, it had given up its licenses.
+63 shock     natural 4.20  ending -56 dB  Then, in 2005, the Supreme Court threw that conviction out! Every justice agreed.
+64 shock     natural 4.36  ending -82 dB  The jury had been given the wrong instructions about what counts as a crime.
+65 shock     natural 4.03  ending -88 dB  Duncan had pleaded guilty. He took that plea back, too.
+66 calm      natural 4.19  ending -37 dB  But you can't un-collapse a firm.
+67 sad       natural 4.26  ending -81 dB  And you can't un-collapse a pension.
+68 sad       natural 4.38  ending -86 dB  Jan Fleetham started at the company that became Enron as a secretary, and worked there for almost twenty years.
+69 sad       natural 4.34  ending -111 dB  Her retirement account held a hundred thousand dollars, all of it in Enron shares. It fell to about six hundred. Then it fell further.
+70 hushed    natural 4.19  ending -69 dB  She had done her homework. She'd read the annual reports.
+71 hushed    natural 4.41  ending -100 dB  As far as she knew, she told the senators, there was never a hint of a problem. Not from Enron. Not from the auditors.
+72 hopeful   natural 4.38  ending -107 dB  So America built something new. An inspector for the auditors. The Public Company Accounting Oversight Board. Terrible name. I'll call it the watchdog.
+73 curious   natural 4.27  ending -47 dB  It opens their files and asks: did you really have the evidence before you signed?
+74 warm      natural 4.17  ending -60 dB  It's a good idea. But hold on to one question.
+75 tense     natural 4.17  ending -109 dB  If one of the four behaved badly enough, could anyone afford to shut it down? The last time a giant fell, five became four.
+76 sly       natural 4.38  ending -48 dB  And then one of the four got hold of the watchdog's secret inspection plans.
+77 calm      natural 4.18  ending -67 dB  I have a file on each of the four. One thing first: these firms are networks. Same name, separate businesses.
+78 calm      natural 3.77  ending -58 dB  So I'll tell you which office did what.
+79 tense     natural 4.22  ending -39 dB  File one. KPMG, in the United States.
+80 tense     natural 4.43  ending -83 dB  In 2013, the watchdog looked at fifty of its audits. Twenty-three had serious gaps.
+81 tense     natural 4.11  ending -41 dB  The watchdog goes looking for risky ones, so that doesn't mean half of everything KPMG did was bad. But it was embarrassing.
+82 curious   natural 4.37  ending -51 dB  So KPMG had to improve.
+83 sly       natural 4.36  ending -66 dB  It hired someone from the watchdog. And he brought confidential inspection plans with him: which audits would be checked next.
+84 shock     natural 4.37  ending -72 dB  They had the exam before the exam!
+85 shock     natural 4.31  ending -57 dB  With that list, people inside the firm went back and fixed up old files, after the audits were already signed.
+86 shock     natural 4.42  ending -47 dB  The SEC also found staff cheating on the firm's own training tests. Some had found a way to lower the pass mark.
+87 shock     natural 4.29  ending -108 dB  Some people were passing with fewer than one answer in four correct!
+88 calm      natural 4.23  ending -108 dB  KPMG admitted the facts and paid fifty million dollars. Several people were convicted or pleaded guilty.
+89 calm      natural 4.32  ending -78 dB  Later, those criminal cases were thrown out, because a court decided in another case that this kind of secret information isn't legally "property."
+90 tense     natural 4.25  ending -43 dB  File two. EY, in the United States.
+91 tense     natural 4.43  ending -86 dB  For years, some of its auditors cheated on the exams for their accounting license.
+92 sly       natural 4.20  ending -56 dB  Want to guess which part?
+93 dramatic  natural 3.80  ending -52 dB  Ethics.
+94 shock     natural 4.23  ending -88 dB  They cheated on the ethics exam! And when the SEC came asking, the firm had reports of cheating, and didn't say so.
+95 shock     natural 4.42  ending -82 dB  In 2022 it paid a hundred million dollars, the biggest fine the SEC had ever given an audit firm.
+96 shock     natural 4.28  ending -39 dB  EY called the behavior unacceptable, and said its response had been thorough.
+97 tense     natural 4.27  ending -44 dB  File three. Deloitte, in China.
+98 curious   natural 4.34  ending -109 dB  An auditor picks a few transactions and checks them. The whole point is that the auditor picks.
+99 curious   natural 4.33  ending -48 dB  On work for twelve audits, staff asked the clients to pick.
+100 curious   natural 4.32  ending -82 dB  And to prepare paperwork that made it look as if the testing had been done.
+101 calm      natural 4.37  ending -59 dB  Deloitte China reported the problem itself, and paid twenty million dollars.
+102 tense     natural 4.19  ending -53 dB  File four. PwC, in China.
+103 tense     natural 4.41  ending -98 dB  Its client was the main business of Evergrande, one of the biggest property developers on the planet.
+104 tense     natural 4.48  ending -40 dB  China's regulator accused it of a 78 billion dollar fraud. In two years.
+105 grim      natural 4.16  ending -69 dB  And the auditors? The regulator said PwC there had, to a certain extent, "covered up and even condoned" the fraud.
+106 grim      natural 4.35  ending -108 dB  The fine was about 62 million dollars, and the firm was shut out of business for six months.
+107 grim      natural 4.22  ending -59 dB  PwC's own global network said the work fell "unacceptably below" its standards.
+108 curious   natural 4.29  ending -108 dB  Those files were about cheating and bad checking. The next one is about 1.9 billion euros that nobody could find.
+109 excited   natural 4.43  ending -67 dB  Germany. A company called Wirecard. It moves money when people pay online, a tech star, at its peak worth 24 billion euros!
+110 curious   natural 4.31  ending -112 dB  A big piece of its business is far away, in Asia, run through partners.
+111 curious   natural 4.33  ending -33 dB  The profits from those partners supposedly pile up in special bank accounts, looked after by a trustee in Singapore.
+112 curious   natural 4.31  ending -57 dB  EY in Germany checks the books. Every year, for about a decade, it signs.
+113 sly       natural 4.48  ending -101 dB  In December 2018, EY's team decides to test whether those Asian customers are real. So they go shopping.
+114 amused    natural 4.10  ending -32 dB  They buy a one-week pass to a porn site. Nine euros ninety-five. They buy coins for a football video game. They buy a breathalyser.
+115 amused    natural 4.12  ending -82 dB  I would love to have seen that expense report.
+116 calm      natural 4.37  ending -71 dB  Everything works. The payments go through.
+117 dramatic  natural 4.20  ending -56 dB  But according to a Financial Times investigation, the shops weren't real. They had been set up by Wirecard executives to fool the auditors.
+118 dramatic  natural 4.21  ending -43 dB  And the cards EY used to pay? Supplied by Wirecard.
+119 tense     natural 4.42  ending -92 dB  Weeks later, the same newspaper starts publishing. Something is wrong in Wirecard's Asian business.
+120 curious   natural 4.31  ending -90 dB  So Germany's financial regulator jumps into action. It files a criminal complaint...
+121 shock     natural 4.37  ending -73 dB  ...and the people under investigation are the journalists! The regulator said it was looking at possible collusion with investors betting against Wirecard.
+122 shock     natural 4.32  ending -30 dB  It even banned investors from making new bets against Wirecard shares. No single German stock had ever been protected like that.
+123 tense     natural 4.46  ending -91 dB  Which leaves the money. And there was one very simple way to find it.
+124 hushed    natural 3.78  ending -47 dB  Ask the bank.
+125 cold      natural 4.40  ending -110 dB  You write to the bank yourself. You ask: is it there? One rival auditor called that "day-one training."
+126 cold      natural 4.32  ending -48 dB  But people with first-hand knowledge told the Financial Times that for three years, EY didn't check directly with the Singapore bank.
+127 cold      natural 4.43  ending -112 dB  It relied on papers and screenshots, from the trustee and from Wirecard. EY later argued that confidentiality laws stood in the way.
+128 grim      natural 4.33  ending -113 dB  The trustee's letters said he was holding more than a billion euros. A Singapore court has since found that they were false.
+129 grim      natural 4.48  ending -108 dB  In January 2026, he was sentenced to ten years in prison. He said he would appeal.
+130 tense     natural 4.20  ending -75 dB  In April 2020, KPMG, brought in for a special report, can't conclusively confirm that the Asian business exists.
+131 tense     natural 4.38  ending -28 dB  Now EY asks for something you can't fake. Move 110 million euros from each of four accounts. To Germany. Now.
+132 sly       natural 4.38  ending -48 dB  One hundred and ten. In Germany, one-one-zero is the number you dial for the police. Some people inside EY say that was no coincidence.
+133 hushed    natural 4.29  ending -82 dB  June 2020. The banks answer. The accounts don't exist.
+134 dramatic  natural 4.42  ending -56 dB  1.9 billion euros. Prosecutors believe it never existed. Wirecard's old boss says it was taken behind his back.
+135 dramatic  natural 3.82  ending -39 dB  EY refuses to sign the final accounts.
+136 sad       natural 4.24  ending -44 dB  Investors lost billions.
+137 calm      natural 4.36  ending -80 dB  In fairness, EY says it was the victim of an elaborate fraud, with fake documents and fake shops, and that even a strong audit might miss that.
+138 calm      natural 4.27  ending -99 dB  The rules agree that no audit can promise to catch everything.
+139 curious   natural 4.45  ending -79 dB  So what did it cost? Germany's audit watchdog found that EY had breached its professional duties.
+140 curious   natural 4.33  ending -110 dB  It banned the firm for two years from taking on new clients of public importance. And it fined it...
+141 cold      natural 4.24  ending -50 dB  Five hundred thousand euros.
+142 cold      natural 4.49  ending -108 dB  Wirecard had paid EY nearly ten million for its audits. EY accepted the penalties, but not every finding.
+143 calm      natural 4.37  ending -42 dB  Investors can still sue, though not in one giant case. Wirecard's old boss denies everything. His verdict is due in January.
+144 sly       natural 4.27  ending -113 dB  And the journalists? Case dropped. Prosecutors said their reporting had been fundamentally correct.
+145 curious   natural 4.44  ending -97 dB  Now, in a normal business, this is where customers walk away. A restaurant poisons you, you eat somewhere else.
+146 curious   natural 4.37  ending -60 dB  So let's see where they went. In Britain, in 2024, twenty-nine of the 350 biggest companies changed their auditor.
+147 tense     natural 4.08  ending -33 dB  Every single one left a Big Four firm.
+148 dramatic  natural 4.35  ending -56 dB  And every single one hired a different Big Four firm.
+149 cold      natural 4.23  ending -85 dB  Out of every hundred pounds Britain's 350 biggest companies paid for audits, ninety-eight went to the same four names.
+150 curious   natural 4.31  ending -110 dB  British lawmakers once questioned KPMG's auditor of a company called Carillion. It was a giant that cleaned hospitals and served school meals.
+151 curious   natural 4.46  ending -80 dB  It collapsed with 29 million pounds in cash, and seven billion in debts and other liabilities.
+152 curious   natural 3.99  ending -107 dB  One of them looked at the auditor and said:
+153 sly       natural 4.14  ending -104 dB  "I wouldn't hire you to audit the contents of my fridge."
+154 calm      natural 4.26  ending -50 dB  KPMG got the biggest fine Britain's audit regulator had ever handed out at the time. Twenty-one million pounds.
+155 curious   natural 4.33  ending -62 dB  And it is still one of the four. Of course it is. Think about what a regulator sees when it looks at that list.
+156 tense     natural 4.28  ending -80 dB  Punish them too softly, and nothing changes. Punish them too hard, and you get Arthur Andersen again.
+157 dramatic  natural 3.85  ending -86 dB  And then there are three.
+158 grim      natural 4.32  ending -55 dB  That's my reading, not a court's. But it's the trap at the bottom of this case.
+159 grim      natural 4.34  ending -72 dB  We made the checkers so big, and so few, that nobody can afford to lose one.
+160 calm      natural 4.12  ending -89 dB  So I promised you an answer. Who checks them?
+161 hopeful   natural 4.32  ending -70 dB  The watchdog does. And there's good news.
+162 hopeful   natural 4.44  ending -112 dB  In 2023, when America's watchdog opened a Big Four audit file, it found a serious gap about one time in four.
+163 hopeful   natural 4.46  ending -82 dB  In 2024, one in five. In 2025, about one in twelve.
+164 excited   natural 3.92  ending -81 dB  That's a big improvement! Something is working.
+165 curious   natural 4.36  ending -68 dB  But there are three things you should know about the watchdog.
+166 curious   natural 4.21  ending -70 dB  One. It doesn't check everything. In 2025 it looked at parts of 780 audits, and it chooses many of them because they look risky.
+167 curious   natural 4.40  ending -42 dB  Two. It has secrets. If it finds a problem in how a firm runs itself, the public isn't told right away.
+168 curious   natural 4.18  ending -109 dB  The firm gets twelve months to fix it. If it does, that criticism is never published. It's written in the law.
+169 tense     natural 4.45  ending -80 dB  Three. In 2026, its budget was cut by more than nine percent. And it got a new chairman.
+170 tense     natural 4.24  ending -59 dB  An experienced accountant, who spent four decades...
+171 sly       natural 4.34  ending -111 dB  ...at EY. He retired from there in 2019.
+172 calm      natural 4.27  ending -51 dB  That doesn't make him the wrong person. He knows where the drawers are. And those better results came from inspections before he arrived.
+173 calm      natural 4.09  ending -113 dB  But you asked who checks the four. And part of the answer is: someone who used to be one of them.
+174 hushed    natural 4.39  ending -108 dB  I want to go back to that room in 2001. The man, and the piece of paper.
+175 curious   natural 4.33  ending -60 dB  When I opened this case, I expected geniuses. Frauds so clever that nobody could have seen them.
+176 sad       natural 4.41  ending -106 dB  But at Enron, a warning was in the auditor's own handwriting.
+177 sad       natural 4.46  ending -77 dB  At Wirecard, it was in a newspaper, more than a year before the end.
+178 dramatic  natural 4.38  ending -83 dB  The warnings were there. What was missing was someone who acted in time.
+179 hushed    natural 4.23  ending -109 dB  And Jan Fleetham was reading the annual reports, and seeing no hint of a problem.
+180 calm      natural 4.44  ending -70 dB  So the next time you see an auditor's signature, you'll know what it is. It isn't a guarantee.
+181 calm      natural 4.38  ending -77 dB  It's an opinion, from a stranger, paid by the company you're reading about.
+182 sly       natural 3.98  ending -31 dB  Four firms check the giants.
+183 curious   natural 4.05  ending -76 dB  Who checks them?
+184 curious   natural 4.39  ending -51 dB  A watchdog, on a smaller budget. A few stubborn reporters. And anyone who still asks the bank.
+185 warm      natural 4.34  ending -29 dB  I'm Tally. This file stays open.

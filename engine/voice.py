@@ -91,7 +91,7 @@ def main(ep, only=None):
         if only and i not in only or not only and os.path.exists(f'{out}/{i:02}.wav'): continue
         clean = []
         for seed in range(10):
-            short = len(L['text'].split()) < 5; raw = take({**L, 'say': L.get('say', L['text']) + CARRY} if short else L, 100 * i + seed + 50 * bool(only)); raw = first_part(raw) if short else raw; end = tail(raw); x = trim(raw); h = hear(x)
+            short = len(L['text'].split()) < 7; raw = take({**L, 'say': L.get('say', L['text']) + CARRY} if short else L, 100 * i + seed + 50 * bool(only)); raw = first_part(raw) if short else raw; end = tail(raw); x = trim(raw); h = hear(x)
             match = max(difflib.SequenceMatcher(None, plain([w[0] for w in h]), plain(v), False).ratio() for v in (L['text'].split(), L.get('say', L['text']).split()))
             f = f0(x); width = float(np.std(np.log2(f)) * 12) if len(f) > 5 else 0; ok = match > .93 and end < -25
             print(f'line {i} take {seed}: match {match:.2f}, ending {end:.0f} dB, melody {width:.1f}, {len(x) / SR:.1f}s', '' if ok else 'REJECTED', flush=True)

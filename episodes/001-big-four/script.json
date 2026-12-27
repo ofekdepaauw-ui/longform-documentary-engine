@@ -27,7 +27,7 @@
   "mood": "dramatic",
   "rate": 12,
   "gain": 0,
-  "pause": 0.6,
+  "pause": 0.9,
   "pick": "wide",
   "section": 1,
   "source": [
@@ -172,7 +172,7 @@
   "mood": "dramatic",
   "rate": 12,
   "gain": 0,
-  "pause": 1.1,
+  "pause": 1.6,
   "pick": "wide",
   "section": 1,
   "source": []
@@ -232,7 +232,7 @@
   "mood": "dramatic",
   "rate": 12,
   "gain": 0,
-  "pause": 0.6,
+  "pause": 0.8,
   "pick": "wide",
   "section": 2,
   "source": []
@@ -699,7 +699,7 @@
   "mood": "dramatic",
   "rate": 12,
   "gain": 0,
-  "pause": 0.6,
+  "pause": 1.0,
   "pick": "wide",
   "section": 4,
   "source": [
@@ -1091,7 +1091,7 @@
   "mood": "dramatic",
   "rate": 12,
   "gain": 0,
-  "pause": 0.6,
+  "pause": 0.9,
   "pick": "wide",
   "section": 6,
   "source": [
@@ -1470,7 +1470,7 @@
   "mood": "hushed",
   "rate": 12,
   "gain": -3,
-  "pause": 0.4,
+  "pause": 0.8,
   "pick": "flat",
   "section": 7,
   "source": []
@@ -1586,7 +1586,7 @@
   "mood": "hushed",
   "rate": 12,
   "gain": -3,
-  "pause": 0.4,
+  "pause": 1.0,
   "pick": "flat",
   "section": 7,
   "source": [
@@ -1879,7 +1879,7 @@
   "mood": "dramatic",
   "rate": 12,
   "gain": 0,
-  "pause": 0.6,
+  "pause": 1.0,
   "pick": "wide",
   "section": 8,
   "source": []
@@ -2178,7 +2178,7 @@
   "mood": "curious",
   "rate": 14,
   "gain": 0,
-  "pause": 0.35,
+  "pause": 0.9,
   "pick": "wide",
   "section": 10,
   "source": []

@@ -535,7 +535,7 @@ shot(() => T(156) - .15, { bg: ['#d04a3a', '#ffc870'], amb: '#b49a8c', z: [1.0, 
 });
 shot(() => T(158) - .15, { bg: ['#1a2a6a', '#8a4a9a'], amb: '#8088b4', z: [1.12, 1.0] }, (S, t, a, b) => {   // the trap: the world on four pillars
   const s = said(159, 'so') - .1; S.layer(.2, x => { const r = rng(4); for (let i = 0; i < 80; i++) oval(x, r() * 1920, r() * 800, 3, 3, 'rgba(255,250,220,.8)'); }); S.layer(.75, x => { globe(x, 960, 300, 360, t); rr(x, 500, 610, 920, 44, 8, '#c98a24'); }); S.layer(.8, x => { ground(x, 1010, '#141c48'); [0, 1, 2, 3].forEach(i => lay(x, pillar(i), 590 + i * 247, 1020, { ax: .5, ay: 1, s: .42, shadow: 24, rot: wob(twos(t), .9, i) * .012 })); });
-  tl(S, t, 260, 1060, { s: .72, mood: 'grim', look: [.7, -.6], armR: [1.9, .3] }); S.light(960, 300, 900, '#bfe0ff', .5, { d: .75, glow: .1 }); big(t, 'My reading, not a court’s', said(158, 'reading,') - .1, 1640, 620, 40, PAL.paper, { font: TYPED, end: s }); big(t, 'So big.', s, 1640, 760, 110, '#ffe08a'); big(t, 'So few.', s + .7, 1640, 900, 110, '#ffe08a');
+  tl(S, t, 260, 1060, { s: .72, mood: 'grim', look: [.7, -.6], armR: [1.9, .3] }); S.light(960, 300, 900, '#bfe0ff', .5, { d: .75, glow: .1 }); big(t, 'My reading, not a court’s', said(158, 'reading,') - .1, 1640, 480, 40, PAL.paper, { font: TYPED, end: s }); big(t, 'So big.', s, 1640, 760, 110, '#ffe08a'); big(t, 'So few.', s + .7, 1640, 900, 110, '#ffe08a');
 });
 
 // ================= 9. Who checks them? =================

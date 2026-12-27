@@ -9,3 +9,4 @@ credentials*.json
 client_secret*.json
 token*.json
 preview/
+brand/out/

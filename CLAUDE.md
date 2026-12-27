@@ -9,6 +9,8 @@
 - 27 Dec 2026: cut-paper look with light effects, **bright and saturated** (LIFT / GRADE / EDGE in `engine/stage.js`), and one lead character, Tally, in every video.
 - 27 Dec 2026: sample version 2 approved (look and Jett's voice). Script draft 3 of `episodes/001-big-four` approved. Next gate: the finished video.
 
+**Before choosing a topic, or writing or grading a script: read `docs/STORY_RULES.md`** (what made the owner's target channel, @endsanimations, break out, and the hook method). `python3 tools/story.py episodes/<id>` measures a script against it.
+
 Evidence and ratings: `NICHE_VALIDATION.md`. Design and order of work: `ARCHITECTURE.md`. Build only the step we're on.
 
 ## Always

@@ -53,10 +53,17 @@ Here "novelty" must be real: a finding, document or angle that is in `claims.jso
 
 ## Title and thumbnail
 
-- Settle both **before** the script. If neither makes the question obvious, change the topic.
-- One big face with a strong feeling, one object that is the conflict, 0 to 2 words (or one number) that don't repeat the title. Two strong colours, plain burst background. Check it at 168 pixels wide.
-- Tally's face fills about half the height or more. Make two real alternatives; the owner picks.
-- `thumbs/<id>/scenes.js`, drawn with `node engine/render.js thumbs/<id> --stills 0,1`.
+**The owner's rules (28 Dec 2026):** the picture carries the hook, not the words. Three words at most. No word from the title. Not character-led. A little clickbait is fine, as long as the video delivers it.
+
+What we saw on 28 Dec 2026 in 25 business channels (their 3 biggest videos against their own median, and their weakest) and 39 videos about auditors and Enron. **[M]** for views, **[E]** for the pattern:
+- **A verdict in 1 to 3 words** that makes you ask why: "GAME OVER", "THE END", "IT'S OVER", "NEVER FREE", "IT NEVER LOSES".
+- **The thing itself, recognizable and in trouble:** a building with its name, a burning car, a product. On our subject the best small-channel hits show the firms' names: "GAME OVER" with two of the four (3.6M views, 17 times the channel's median) and "THE END" with staff carrying boxes (1.6M, 7.5 times).
+- **Weak ones name the topic** ("The Deep Space Network", "Marijuana Laws") or need explaining.
+- **Shredded paper didn't work:** two Arthur Andersen videos with it have 3,497 and 434 views.
+- In a [test with 378,230 creator votes](https://www.collabpals.com/research/youtube-thumbnail-tests), a money figure won 75 of 100 match-ups and big words 66. Those are creators' picks, not viewers' clicks.
+
+How to: settle title and thumbnail **before** the script. One subject, one contradiction, two strong colours. Make three different ideas and check them at 232 pixels wide beside real rivals. Never show a living firm doing something it wasn't found to have done.
+`thumbs/<id>/scenes3d.py` renders the picture in Blender (free: `python3 -m venv /opt/bl && /opt/bl/bin/pip install bpy`), `words.py` adds the words.
 
 ## For the grader
 

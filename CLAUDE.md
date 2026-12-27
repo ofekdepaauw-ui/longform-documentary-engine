@@ -18,8 +18,11 @@ Evidence and ratings: `NICHE_VALIDATION.md`. Design and order of work: `ARCHITEC
 - Keep verified facts, estimates and guesses apart.
 
 ## Making the picture and sound
-1. `episodes/<id>/script.json`: one line = text, mood, speed, pitch, melody, loudness, pause, source.
-2. `python engine/voice.py episodes/<id>` (add line numbers to re-record only those). Versions: torch 2.16.0, transformers at commit 4e8ef13, accelerate 1.16.0, zyphra-textnorm 0.4.3, faster-whisper 1.2.1, praat-parselmouth 0.4.7, librosa, soundfile. Jett has no emotion setting: we direct each line and keep the best of 4 takes.
+1. `episodes/<id>/script.json`: one line = text, mood, speed (`rate`), loudness (`gain`), pause, which take to prefer (`pick`: wide = lively, flat = restrained), source. `say` = how to read it aloud when that differs.
+2. `python engine/voice.py episodes/<id>` records what is missing (add line numbers to redo those). It rejects takes that are cut off or misheard and keeps the most natural ones; scores are in `voice/report.txt`. No pitch effects (owner heard them as unnatural, 27 Dec). Rates above 15 often cut the last word.
+   - One recording process at a time: two run out of memory. About 40 s per line on 4 cores.
+   - Main Python: torch 2.16.0, transformers at commit 4e8ef13, accelerate 1.16.0, zyphra-textnorm 0.4.3, faster-whisper 1.2.1, praat-parselmouth 0.4.7, librosa, soundfile.
+   - `SCORER_PY` = a second Python with torch 2.6.0, librosa, soundfile (for `engine/voice_score.py`).
 3. `episodes/<id>/scenes.js`: shots hang on the spoken words (`T(line)`, `said(line, 'word')`), so a new voice take never breaks the timing.
 4. `node engine/render.js episodes/<id> --stills 3,12,40` (needs `NODE_PATH=$(npm root -g)`), tile the stills into ONE sheet, look, fix, then render without `--stills`.
 5. `python3 engine/mix.py episodes/<id>`: music and effects from `sound.json`, -14 LUFS, writes `credits.txt` for the description.

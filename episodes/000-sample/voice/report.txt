@@ -1,0 +1,19 @@
+00 hushed    natural 4.20  ending -70 dB  October 31st, 2001.
+01 hushed    natural 4.43  ending -31 dB  A meeting, inside one of the biggest accounting firms on earth.
+02 tense     natural 4.42  ending -100 dB  A man picks up a piece of paper. Two words are written on it.
+03 dramatic  natural 3.99  ending -108 dB  Smoking gun.
+04 cold      natural 4.31  ending -70 dB  He says: we don't need this.
+05 dramatic  natural 3.86  ending -102 dB  And he starts to destroy it.
+06 excited   natural 4.01  ending -42 dB  This isn't a movie! It's written in a Supreme Court opinion!
+07 curious   natural 4.22  ending -70 dB  His firm was Arthur Andersen. Its job? Checking the books, of a company called Enron.
+08 excited   natural 4.33  ending -98 dB  At the end of 2000, Enron was worth more than sixty billion dollars!
+09 shock     natural 4.31  ending -45 dB  Eleven months later, it was bankrupt.
+10 sad       natural 4.26  ending -80 dB  Thousands of people lost their jobs. Many lost their savings.
+11 grim      natural 4.07  ending -51 dB  And Arthur Andersen went down with it.
+12 dramatic  natural 4.18  ending -70 dB  The five giants of accounting, became four.
+13 curious   natural 4.19  ending -83 dB  Today, those four check most of the big companies you pay. Probably your bank. Your phone. Your coffee.
+14 fear      natural 4.40  ending -87 dB  Then, in 2020, a company called Wirecard admitted that 1.9 billion euros was missing.
+15 fear      natural 4.16  ending -60 dB  Its auditor? One of the four.
+16 sly       natural 4.37  ending -50 dB  So here's my case.
+17 sly       natural 3.95  ending -114 dB  Four firms check everyone.
+18 dramatic  natural 4.01  ending -101 dB  Who checks them?

@@ -20,13 +20,18 @@ Evidence and ratings: `NICHE_VALIDATION.md`. Design and order of work: `ARCHITEC
 - Keep verified facts, estimates and guesses apart.
 
 ## Making the picture and sound
+**One command: `python3 tools/run.py episodes/<id>`** (`VOICE_PY` = the Python with the voice model). It goes from script.md to a checked film, only redoes what is out of date, and stops when Claude has to write `scenes.js` or `sound.json`. Run it in the background and read only its last lines; logs (`voice.log`, `picture.log`, `mix.log`) only when a step fails. Look at `review/sheet-N.jpg`, not at single frames. The steps, for debugging:
+
+0. `python3 tools/lines.py episodes/<id>`: script.md -> script.json, numbers and initials spelled out. Names Jett gets wrong: `episodes/<id>/say.json`, `{"written": "spoken"}`.
 1. `episodes/<id>/script.json`: one line = text, mood, speed (`rate`), loudness (`gain`), pause, which take to prefer (`pick`: wide = lively, flat = restrained), source. `say` = how to read it aloud when that differs.
 2. `python engine/voice.py episodes/<id>` records what is missing (add line numbers to redo those). It rejects takes that are cut off or misheard and keeps the most natural ones; scores are in `voice/report.txt`. No pitch effects (owner heard them as unnatural, 27 Dec). Rates above 15 often cut the last word.
    - One recording process at a time: two run out of memory. About 40 s per line on 4 cores.
    - Main Python: torch 2.16.0, torchaudio 2.11.1 (`--no-deps`), transformers at commit 4e8ef13, accelerate 1.16.0, zyphra-textnorm 0.4.3, faster-whisper 1.2.1, praat-parselmouth 0.4.7, librosa, soundfile.
    - `SCORER_PY` = a second Python with torch 2.6.0, librosa, soundfile (for `engine/voice_score.py`).
 3. `episodes/<id>/scenes.js`: shots hang on the spoken words (`T(line)`, `said(line, 'word')`), so a new voice take never breaks the timing.
-4. `node engine/render.js episodes/<id> --stills 3,12,40` (needs `NODE_PATH=$(npm root -g)`), tile the stills into ONE sheet, look, fix, then render without `--stills`.
+4. `node engine/render.js episodes/<id> --stills 3,12,40` (needs `NODE_PATH=$(npm root -g)`), tile the stills into ONE sheet, look, fix, then render with `--shots`: it redraws only the shots whose code changed. That works when every shot starts at the left margin with `shot(` and its own lines are indented; helpers shared by shots start at the left margin too. Changing a helper, `library/pieces.js` or the voice redraws everything. The sample took about 4 minutes per minute of film on 4 cores.
+   - Build shots from `library/pieces.js` (list its names with `grep -nE '^(const|function)' library/pieces.js | cut -c1-120`) and add a piece there once two shots need it. Don't repeat the same place and framing within 60 seconds.
 5. `python3 engine/mix.py episodes/<id>`: music and effects from `sound.json`, -14 LUFS, writes `credits.txt` for the description.
+6. `python3 tools/qc.py episodes/<id>`: size, length, black or frozen picture, silence, loudness, contact sheets. It can't judge whether the film is good or the facts are right.
 
 Tally's moods: `library/tally/scenes.js`. Don't restyle Tally between videos.

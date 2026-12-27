@@ -1,5 +1,6 @@
 """python tools/lines.py episodes/<id>: approved script.md -> script.json, the directed lines Jett reads.
-One line = up to 24 words; mood carries over from the last *(mood)* tag. Numbers and names he needs help with go in SAY."""
+One line = up to 24 words; mood carries over from the last *(mood)* tag. Numbers, years, money and initials are written out in `say`; names he gets wrong go in episodes/<id>/say.json.
+Run it again after a script change: a line whose words and mood are the same keeps its hand-tuned speed, loudness, pause and pick."""
 import json, re, sys
 from pathlib import Path
 
@@ -8,25 +9,50 @@ MOOD = {"hushed": (12, -3, .4, "flat"), "tense": (13, -1, .35, "flat"), "dramati
         "excited": (15, 1, .35, "wide"), "curious": (14, 0, .35, "wide"), "shock": (14, 0, .45, "wide"), "sad": (11, -3, .55, "flat"),
         "grim": (13, -1, .5, "flat"), "fear": (13, -1, .4, "wide"), "sly": (13, 0, .45, "wide"), "warm": (14, 0, .35, "wide"),
         "calm": (14, -1, .35, "flat"), "hopeful": (14, 0, .35, "wide"), "nervous": (14, -1, .35, "wide"), "amused": (14, 0, .35, "wide")}
-SAY = [(r"October 31st, 2001", "October thirty-first, two thousand and one"), (r"October 16th", "October sixteenth"), (r"October 23rd", "October twenty-third"),
-       (r"November 9th", "November ninth"), (r"In 2013", "In twenty thirteen"), (r"\b(20)(1\d|2\d)\b", None), (r"\b2000\b", "two thousand"), (r"\b2001\b", "two thousand and one"),
-       (r"\b2002\b", "two thousand and two"), (r"\b2005\b", "two thousand and five"), (r"February 1999", "February nineteen ninety-nine"), (r"85,000", "eighty-five thousand"),
-       (r"1\.9 billion", "one point nine billion"), (r"\b52\b", "fifty-two"), (r"\b25\b", "twenty-five"), (r"\b27\b", "twenty-seven"), (r"\b78\b", "seventy-eight"),
-       (r"\b62\b", "sixty-two"), (r"\b24\b", "twenty-four"), (r"\b110\b", "one hundred and ten"), (r"\b350\b", "three hundred and fifty"), (r"\b29\b", "twenty-nine"),
-       (r"\b780\b", "seven hundred and eighty"), (r"\bPwC\b", "P W C"), (r"\bEY\b", "E Y"), (r"\bKPMG\b", "K P M G"), (r"\bSEC\b", "S E C")]
-TEENS = "ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
-ONES = " one two three four five six seven eight nine".split(" ")
+NAMES = {"PwC": "P W C"}   # said letter by letter; capitals like EY or KPMG are found by themselves. More per episode: say.json {"written": "spoken"}
+WORDS = {"NASA", "NATO", "UNICEF", "FIFA", "OPEC"}   # capitals that are read as a word
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+ORDINAL = {"one": "first", "two": "second", "three": "third", "five": "fifth", "eight": "eighth", "nine": "ninth", "twelve": "twelfth"}
+MONTH = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
 
-def year(m):
-    n = int(m[2])
-    return "twenty " + (TEENS[n - 10] if n < 20 else ("twenty " + ONES[n - 20]).strip())
+def number(n):
+    if n < 20: return ONES[n]
+    if n < 100: return TENS[n // 10] + ("-" + ONES[n % 10] if n % 10 else "")
+    if n < 1000: return ONES[n // 100] + " hundred" + (" and " + number(n % 100) if n % 100 else "")
+    for size, name in ((10 ** 9, "billion"), (10 ** 6, "million"), (1000, "thousand")):
+        if n >= size: r = n % size; return number(n // size) + " " + name + ((" and " if r < 100 else " ") + number(r) if r else "")
 
-def spoken(t):
-    for a, b in SAY: t = re.sub(a, b or year, t)
+def year(n):
+    a, b = divmod(n, 100)
+    if 2000 <= n < 2010 or b == 0 and a % 10 == 0: return number(n)
+    return number(a) + " " + ("hundred" if not b else "oh " + ONES[b] if b < 10 else number(b).replace("-", " ") if a == 20 else number(b))
+
+def ordinal(n):
+    head, last = re.match(r"(.*?)(\w+)$", number(n)).groups()
+    return head + ORDINAL.get(last, last[:-1] + "ieth" if last.endswith("y") else last + "th")
+
+def amount(s):
+    whole, _, part = s.replace(",", "").partition(".")
+    return number(int(whole)) + (" point " + " ".join(ONES[int(d)] for d in part) if part else "")
+
+def spoken(t, names={}):
+    for a, b in {**NAMES, **names}.items(): t = re.sub(rf"(?<!\w){re.escape(a)}(?!\w)", b, t)
+    N = r"(\d+(?:,\d{3})*(?:\.\d+)?)"
+    for sign, unit in (("$", "dollars"), ("€", "euros"), ("£", "pounds")): t = re.sub(re.escape(sign) + N + r"((?: (?:thousand|million|billion|trillion))?)", lambda m: m[1] + m[2] + (" " + unit[:-1] if m[1] == "1" and not m[2] else " " + unit), t)
+    t = re.sub(N + "%", r"\1 percent", t)
+    t = re.sub(rf"({MONTH} )(\d{{1,2}})\b(?!,\d| \w*illion)", lambda m: m[1] + ordinal(int(m[2])), t)
+    t = re.sub(r"\b(\d+)(?:st|nd|rd|th)\b", lambda m: ordinal(int(m[1])), t)
+    t = re.sub(r"\b(1[1-9]|20)(\d\d)s\b", lambda m: re.sub("y$", "ies", year(int(m[1] + m[2]))) if m[2] != "00" else year(int(m[1] + m[2])) + "s", t)
+    t = re.sub(r"(?<![\d,.])(1[1-9]\d\d|20\d\d)(?![\d%]|[,.]\d| (?:million|billion))", lambda m: year(int(m[1])), t)
+    t = re.sub(N, lambda m: amount(m[1]), t)
+    t = re.sub(r"\b[A-Z]{2,5}\b", lambda m: m[0] if m[0] in WORDS else " ".join(m[0]), t)
     t = t[:1].upper() + t[1:]
     assert not re.search(r"\d", t), t
     return t
-assert spoken("In 2020, 2018 and 2026") == "In twenty twenty, twenty eighteen and twenty twenty six"
+for a, b in {"In 2020, 2018 and 2026": "In twenty twenty, twenty eighteen and twenty twenty six", "October 31st, 2001": "October thirty-first, two thousand and one", "May 4, 1999, 85,000 people": "May fourth, nineteen ninety-nine, eighty-five thousand people",
+             "$60 billion, 1.9%, £1 in 1907": "Sixty billion dollars, one point nine percent, one pound in nineteen oh seven", "EY paid 1,250 on the 20th": "E Y paid one thousand two hundred and fifty on the twentieth", "The 1990s, NASA, 2,000": "The nineteen nineties, NASA, two thousand",
+             "350 of 780": "Three hundred and fifty of seven hundred and eighty"}.items(): assert spoken(a) == b, spoken(a)
 
 def split(p):
     out = [""]
@@ -38,7 +64,8 @@ def split(p):
 assert split('He said, "That is great." Then he left the room, and nobody at all in the whole building ever saw him or his papers again. Never.')[0].count('"') == 2
 
 if __name__ == "__main__":
-    ep = Path(sys.argv[1]); mood, lines, sect = "calm", [], 0
+    ep = Path(sys.argv[1]); mood, lines, sect = "calm", [], 0; old, names = ep / "script.json", ep / "say.json"
+    was = {(L["text"], L["mood"]): L for L in json.loads(old.read_text())} if old.exists() else {}; names = json.loads(names.read_text()) if names.exists() else {}
     for p in ("## " + (ep / "script.md").read_text().split("\n## ", 1)[1]).split("\n\n"):
         p = p.strip()
         if p.startswith("## "): sect = int(re.match(r"## (\d+)", p)[1]); first = True; continue
@@ -48,8 +75,10 @@ if __name__ == "__main__":
             r, g, pause, pick = MOOD[mood]; L = {"text": t, "mood": mood, "rate": r, "gain": g, "pause": pause, "pick": pick, "section": sect, "source": claims}
             if first and lines: lines[-1]["pause"] = 1.1
             first = False
-            if spoken(t) != t: L["say"] = spoken(t)
+            if spoken(t, names) != t: L["say"] = spoken(t, names)
             lines.append(L)
     lines[-1]["pause"] = 1.6
+    tuned = lambda L: {k: v for k, v in was.get((L["text"], L["mood"]), {}).items() if k in ("rate", "gain", "pause", "pick")}
+    lines = [{**L, **tuned(L)} for L in lines]
     (ep / "script.json").write_text(json.dumps(lines, ensure_ascii=False, indent=1))
     n = sum(len(L["text"].split()) for L in lines); print(len(lines), "lines,", n, "words, longest", max(len(L["text"].split()) for L in lines))

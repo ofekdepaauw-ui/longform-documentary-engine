@@ -1,17 +1,18 @@
-// Profile picture and banner, drawn with the film's own paper, light and Tally: NODE_PATH=$(npm root -g) node brand/make.js
+// Profile picture and banner, drawn with the film's own paper, light and Tally: NODE_PATH=$(npm root -g) node brand/make.js [NAME]
 // Writes brand/out/: the two upload files, plus check.jpg (the avatar and banner at the sizes YouTube really shows).
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), assert = require('assert');
 const ROOT = path.resolve(__dirname, '..'), OUT = path.join(__dirname, 'out'), read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const swap = (s, a, b) => { assert(s.includes(a), `engine/stage.js no longer contains: ${a}`); return s.replace(a, b); };
-const font = `@font-face{font-family:"Alfa Slab One";src:url(data:font/woff2;base64,${fs.readFileSync(path.join(ROOT, 'engine/fonts/alfa-slab-one.woff2')).toString('base64')})}@font-face{font-family:"Special Elite";src:url(data:font/woff2;base64,${fs.readFileSync(path.join(ROOT, 'engine/fonts/special-elite.woff2')).toString('base64')})}`;
+const NAME = (process.argv[2] || 'UNACCOUNTED').toUpperCase();
+const font = [['Anton', 'anton'], ['Archivo', 'archivo-600'], ['Special Elite', '../../engine/fonts/special-elite']].map(([n, f]) => `@font-face{font-family:"${n}";src:url(data:font/woff2;base64,${fs.readFileSync(path.join(__dirname, 'fonts', f + '.woff2')).toString('base64')})}`).join('');
 (async () => {
   fs.mkdirSync(OUT, { recursive: true }); const b = await chromium.launch(), done = {};
-  for (const [name, w, h, ts] of [['avatar', 1024, 1024, 5], ['banner', 2560, 1440, 2.4]]) {
+  for (const [name, w, h, ts] of [['avatar', 1024, 1024, 1.6], ['banner', 2560, 1440, 1.6]]) {
     const p = await b.newPage(); p.on('pageerror', e => { throw e; });
     const stage = swap(swap(read('engine/stage.js'), 'const W = 1920, H = 1080', `const W = ${w}, H = ${h}`), 'TS = 1.6', `TS = ${ts}`);
     await p.setContent(`<style>${font}</style><canvas id="c" width="${w}" height="${h}"></canvas>`);
-    await p.evaluate(() => Promise.all(['Alfa Slab One', 'Special Elite'].map(f => document.fonts.load(`40px "${f}"`))));
-    await p.addScriptTag({ content: stage + read('brand/scenes.js') + `;${name}(new Stage(document.getElementById('c').getContext('2d', { alpha: false })));` });
+    await p.evaluate(() => Promise.all(['Anton', 'Archivo', 'Special Elite'].map(f => document.fonts.load(`40px "${f}"`))));
+    await p.addScriptTag({ content: stage + read('brand/scenes.js') + `;${name}(new Stage(document.getElementById('c').getContext('2d', { alpha: false })), ${JSON.stringify(NAME)});` });
     const url = await p.evaluate(n => document.getElementById('c').toDataURL(n === 'avatar' ? 'image/png' : 'image/jpeg', .94), name), buf = Buffer.from(url.split(',')[1], 'base64');
     fs.writeFileSync(path.join(OUT, name + (name === 'avatar' ? '.png' : '.jpg')), buf); done[name] = url;
     assert(buf.length < (name === 'banner' ? 6e6 : 15e6), name + ' is over YouTube\'s upload limit');

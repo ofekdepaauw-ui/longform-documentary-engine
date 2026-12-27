@@ -1,6 +1,8 @@
 # Channel look
 
-`node brand/make.js` draws the profile picture and banner into `brand/out/` (not in git), with `check.jpg` showing them at YouTube's real sizes. The name and tagline are at the top of `scenes.js`; `description.txt` is the channel description. The owner has not yet approved the name "Tally the Damage" (27 Dec 2026).
+`node brand/make.js [NAME]` draws the profile picture and banner into `brand/out/` (not in git), with `check.jpg` showing them at YouTube's real sizes. The tagline is at the top of `scenes.js`; `description.txt` is the channel description. Fonts: Anton and Archivo (SIL Open Font License).
+
+28 Dec 2026: the owner rejected the first version (Tally's face, "Tally the Damage") as too childish and asked for another name. This version is a torn letter and a night city with no cartoon face. Name still to be approved: Unaccounted (suggested), Insolvent or Overstated.
 
 ## Why it looks like this
 Measured 27 Dec 2026 on the public pages of 24 channels in or near our niche:
@@ -11,4 +13,4 @@ Measured 27 Dec 2026 on the public pages of 24 channels in or near our niche:
 These are habits of channels that work, not proof that the look caused it: ends has 11 characters of description and no banner.
 
 - Sizes: [YouTube's banner rules](https://support.google.com/youtube/answer/10456525?hl=en) (2560x1440, under 6 MB; text safe in the middle 1235x338 of 2048x1152, which is 1546x423 at our size). Profile pictures show at 98x98 and smaller.
-- Yellow behind Tally, not the thumbnails' blue: side by side at 24 to 48 pixels, yellow stood out more on YouTube's dark page.
+- An amber disc, because it stands out at 24 to 48 pixels on both the light and dark page.

@@ -1,32 +1,40 @@
-// The channel's name lives here, once. YouTube cuts the banner to its middle 1546x423 on a phone and 2560x423 on a computer; a TV shows all of it.
-const NAME = ['TALLY', 'THE DAMAGE'], LINE = 'How giants get rich. How they fall.';
-const burst = (S, cx, cy, a, b, n = 18) => S.layer(0, x => { x.fillStyle = a; x.fillRect(0, 0, W, H); for (let i = 0; i < n; i++) poly(x, [[cx, cy], ...[0, 1].map(k => [cx + Math.cos((i + k * .5) / n * TAU) * 2600, cy + Math.sin((i + k * .5) / n * TAU) * 2600])], b); x.globalAlpha = .5; x.drawImage(TEX, 0, 0, W, W); });
+// The second look (28 Dec 2026): the owner found the cartoon face too childish. A torn wordmark, a night city, one small figure with a lamp.
+// YouTube cuts the banner to its middle 1546x423 on a phone and 2560x423 on a computer; a TV shows all of it.
+const LINE = 'HOW GIANTS GET RICH.  HOW THEY FALL.', INK = '#08161d', CREAM = '#f3ead6', AMBER = '#f7a81b';
 
-function avatar(S) {
-  S.begin(.6, PAL.petrol); S.ambient = '#ffffff'; burst(S, 512, 560, '#f5b63a', '#ffc95c', 14);
-  tally(S, 500, 2090, { s: 2.85, mood: 'sly', look: [.75, .1], lantern: 0, blink: false, wind: 0, armL: [-.1, 0], armR: [.1, 0] });
-  S.finish({ vignette: 0, grain: .05 });
+/** Text on a sheet of paper torn straight across: the lower half has slipped, and light comes through the gap. */
+function torn(x, cx, cy, w, h, draw, { gap, slip, tilt, at, rough, glow, inset = 0 }) {
+  const r = rng(9), edge = [...Array(61)].map((_, i) => [w * i / 60, h * at - (i / 60 - .5) * tilt + (r() - .5) * rough]);
+  const half = up => { const c = canvas(w, h), y = c.getContext('2d'); poly(y, up ? [[0, 0], [w, 0], ...[...edge].reverse().map(([a, b]) => [a, b - gap / 2])] : [...edge.map(([a, b]) => [a, b + gap / 2]), [w, h], [0, h]]); y.clip(); draw(y); grainOn(y, w, h, 0, 0, .7); return c; };
+  if (glow) { x.save(); x.globalCompositeOperation = 'lighter'; x.filter = `blur(${gap * 1.4}px)`; x.strokeStyle = glow; x.lineWidth = gap * 1.6; x.beginPath(); edge.filter(([a]) => a > inset && a < w - inset).forEach(([a, b], i) => x[i ? 'lineTo' : 'moveTo'](cx - w / 2 + a, cy - h / 2 + b)); x.globalAlpha = .55; x.stroke(); x.restore(); }
+  for (const up of [false, true]) lay(x, half(up), cx - w / 2 + (up ? 0 : slip), cy - h / 2, { shadow: gap, dx: gap * .2, dy: gap * .4 });
+}
+const finish = x => { x.globalCompositeOperation = 'overlay'; x.globalAlpha = .1; x.fillStyle = x.createPattern(GRAIN, 'repeat'); x.fillRect(0, 0, W, H); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; };
+
+/** The name's first letter, torn. */
+function avatar(S, name, { bg = AMBER, fg = INK, glow = null } = {}) {
+  const x = S.x; x.fillStyle = bg; x.fillRect(0, 0, W, H); x.globalAlpha = .5; x.drawImage(TEX, 0, 0); x.globalAlpha = 1;
+  torn(x, 512, 512, 1024, 1024, y => { y.font = '100px Anton'; const m = y.measureText(name[0]), k = 640 / m.actualBoundingBoxAscent * 100; y.translate(512, 0); y.scale(1.22, 1); type(y, name[0], 0, 832, k, 'Anton', fg); }, { gap: 40, slip: 40, tilt: 330, at: .53, rough: 5, glow });
+  finish(x);
 }
 
-/** A tower cut from ledger paper; its windows are account lines, some lit. */
-function tower(x, px, top, w, base, col, seed, { rot = 0, lit = .3 } = {}) {
-  const h = base - top, c = sheet(`tower${seed}`, w, h, (y, r) => { y.fillStyle = col; y.fillRect(0, 0, w, h); y.fillStyle = 'rgba(255,255,255,.16)'; y.fillRect(0, 0, 10, h); y.fillStyle = 'rgba(0,0,0,.16)'; y.fillRect(w * .72, 0, w * .28, h);
-    const n = Math.max(2, Math.floor(w / 46)), g = w / (n + .35); for (let j = 0; j < h / 58; j++) for (let i = 0; i < n; i++) { y.fillStyle = r() < lit ? '#ffd873' : 'rgba(9,32,44,.5)'; y.fillRect(g * .35 + i * g, 34 + j * 58, g * .62, 30); } });
-  lay(x, c, px, base, { rot, ax: 0, ay: 1, shadow: 26, dx: 10, dy: 8 });
-}
-
-function banner(S) {
-  S.begin(1.2, PAL.night); S.ambient = '#dce9ee'; burst(S, 1290, 760, '#16566b', '#1c6a80', 22);
-  S.layer(1, x => {
-    [[-30, 610, 190, 1], [140, 540, 150, 2], [300, 690, 170, 3], [2110, 700, 180, 4], [2270, 560, 160, 5], [2410, 640, 190, 6]].forEach(([a, b, w, s]) => tower(x, a, b, w, 1250, s % 2 ? '#2f8494' : '#3b97a3', s));
-    // the empire that falls: cream ledger tower, snapped, its top sliding off
-    tower(x, 1800, 770, 200, 1250, PAL.paper, 7, { lit: .1 }); poly(x, [[1790, 800], [1835, 745], [1870, 790], [1915, 735], [1955, 785], [2010, 750], [2010, 830], [1790, 830]], PAL.paper);
-    x.save(); x.translate(1850, 770); x.rotate(.3); tower(x, 0, -225, 190, 0, PAL.paper, 8, { lit: .1 }); poly(x, [[-14, 6], [95, -262], [204, 6]].map(([a, b]) => [a, b === 6 ? -222 : b - 40]), PAL.plum); x.restore();
-    const r = rng(5); for (let i = 0; i < 16; i++) { const px = 1760 + r() * 620, py = 440 + r() * 560; x.save(); x.translate(px, py); x.rotate(r() * TAU); x.shadowColor = 'rgba(3,10,16,.5)'; x.shadowBlur = 10; x.shadowOffsetY = 6; rr(x, -17, -22, 34, 44, 2, '#f7f0dd'); x.shadowColor = 'transparent'; x.fillStyle = '#9b9c88'; for (let k = 0; k < 4; k++) x.fillRect(-11, -14 + k * 8, 22, 3); x.restore(); }
-    const ground = sheet('ground', 1000, 156, y => { y.scale(1 / 2.7, 1 / 2.7); y.fillStyle = '#0f3645'; y.beginPath(); y.moveTo(0, 50); y.quadraticCurveTo(1300, -30, 2700, 60); y.lineTo(2700, 420); y.lineTo(0, 420); y.fill(); }); lay(x, ground, -70, 1070, { s: 2.7, dy: -8 });
-  });
-  tally(S, 672, 1098, { s: .8, mood: 'sly', look: [.8, 0], armL: [-.35, -.2], armR: [.75, .95], wind: .55, blink: false });
-  S.layer(1, x => { x.save(); x.shadowColor = 'rgba(3,10,16,.6)'; x.shadowBlur = 14; x.shadowOffsetX = 6; x.shadowOffsetY = 9; type(x, NAME[0], 930, 690, 190, SLAB, '#fffaf0', 'left');
-    x.font = `100px ${SLAB}`; type(x, NAME[1], 930, 816, 100 * 830 / x.measureText(NAME[1]).width, SLAB, '#ffc23d', 'left'); type(x, LINE, 933, 886, 44, TYPED, '#fffaf0', 'left'); x.restore(); });
-  S.finish({ vignette: .25 });
+function banner(S, name) {
+  S.begin(1.2, INK); const x = S.x, r = rng(21), g = x.createLinearGradient(0, 0, 0, 1000); g.addColorStop(0, '#050f15'); g.addColorStop(.55, '#0c2a37'); g.addColorStop(1, '#2a5561'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const haze = (a, b, R, c) => { const q = x.createRadialGradient(a, b, 0, a, b, R); q.addColorStop(0, c); q.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = q; x.fillRect(a - R, b - R, 2 * R, 2 * R); };
+  haze(1280, 1010, 1150, 'rgba(236,150,48,.34)');
+  const block = (a, top, w, col, lit, seed) => { const h = 1200 - top, c = sheet(`b${seed}`, w, h, (y, q) => { y.fillStyle = col; y.fillRect(0, 0, w, h); y.fillStyle = 'rgba(0,0,0,.22)'; y.fillRect(w * .66, 0, w, h); for (let j = 22; j < h; j += 26) for (let i = 14; i < w - 14; i += 20) if (q() < lit) { y.fillStyle = q() < .8 ? 'rgba(255,190,84,.9)' : 'rgba(255,226,170,.9)'; y.fillRect(i, j, 9, 13); } }); lay(x, c, a, top, { shadow: 20, dx: 6, dy: 0 }); };
+  for (let a = -30, i = 0; a < W; i++) { const w = 90 + r() * 90, far = Math.abs(a + w / 2 - 1280) / 1280; block(a, 905 - far * 250 - r() * 70, w, '#16404f', .05, 100 + i); a += w + 4; }   // far row, low behind the name
+  for (const [a, top, w, i] of [[-40, 470, 210, 1], [185, 590, 150, 2], [350, 700, 120, 3], [2085, 690, 120, 4], [2215, 560, 160, 5], [2385, 440, 220, 6]]) block(a, top, w, '#0b2530', .13, i);
+  x.fillStyle = '#06131a'; x.fillRect(0, 924, W, H); haze(1985, 905, 300, 'rgba(255,176,64,.45)');
+  // one small figure, seen only as a shape, holding the one lamp
+  x.save(); x.translate(1948, 924); x.fillStyle = '#040b10'; x.strokeStyle = '#040b10'; x.lineCap = 'round';
+  poly(x, [[-15, 0], [-12, -62], [1, -62], [-3, 0]]); x.fill(); poly(x, [[4, 0], [0, -62], [13, -62], [17, 0]]); x.fill();   // legs
+  x.beginPath(); x.moveTo(-15, -132); x.quadraticCurveTo(-24, -90, -25, -38); x.lineTo(23, -38); x.quadraticCurveTo(22, -90, 15, -132); x.quadraticCurveTo(0, -143, -15, -132); x.fill();   // long coat
+  x.lineWidth = 11; x.beginPath(); x.moveTo(-14, -126); x.lineTo(-23, -72); x.stroke(); x.beginPath(); x.moveTo(12, -125); x.lineTo(29, -98); x.lineTo(47, -104); x.stroke();
+  oval(x, 1, -151, 10.5, 13); x.fill(); oval(x, 2, -158, 21, 4.5, null, -.05); x.fill(); x.beginPath(); x.moveTo(-12, -159); x.lineTo(-9, -177); x.quadraticCurveTo(1, -172, 11, -177); x.lineTo(14, -159); x.fill();   // head, hat
+  x.lineWidth = 2.5; x.beginPath(); x.moveTo(48, -104); x.lineTo(48, -92); x.stroke(); rr(x, 40, -92, 16, 24, 3); x.fill(); x.restore();
+  haze(1996, 844, 90, 'rgba(255,196,96,.85)'); haze(1996, 844, 22, 'rgba(255,248,222,1)');
+  x.font = '100px Anton'; const m = x.measureText(name), k = Math.min(1230 / m.width, 230 / m.actualBoundingBoxAscent) * 100;
+  torn(x, 1235, 690, 1400, 360, y => type(y, name, 700, 290, k, 'Anton', CREAM), { gap: 8, slip: 9, tilt: 74, at: .5, rough: 4, glow: '#ff9d1e', inset: 90 });
+  x.letterSpacing = '7px'; type(x, LINE, 1235, 882, 37, 'Archivo', '#f3ead6'); x.letterSpacing = '0px'; finish(x);
 }

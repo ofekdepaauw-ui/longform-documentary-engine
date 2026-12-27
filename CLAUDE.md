@@ -7,6 +7,7 @@
 - 27 Dec 2026: niche = fraud and collapse stories plus the powerful companies people already pay. Video 1: "Four firms check the world's books. Who checks them?"
 - 27 Dec 2026: narrator = "Jett" (ZONOS3-Mini preset, from the Shorts repo), acting every line: excited, afraid, dramatic, sad.
 - 27 Dec 2026: cut-paper look with light effects, **bright and saturated** (LIFT / GRADE / EDGE in `engine/stage.js`), and one lead character, Tally, in every video.
+- 27 Dec 2026: sample version 2 approved (look and Jett's voice). Next gate: the full script of `episodes/001-big-four`.
 
 Evidence and ratings: `NICHE_VALIDATION.md`. Design and order of work: `ARCHITECTURE.md`. Build only the step we're on.
 
@@ -14,6 +15,7 @@ Evidence and ratings: `NICHE_VALIDATION.md`. Design and order of work: `ARCHITEC
 - The owner approves the topic, the script, the 60-second sample, the final video and every upload.
 - Every fact in a script points to a source. Living companies: court findings, regulator decisions, filings or attributed claims only.
 - The investigator is a cartoon who tells stories and never gives financial advice.
+- `python3 tools/claims.py episodes/<id>` checks that every number in `script.md` has a source in `claims.json`.
 - Run `python3 tools/gate.py` before a push (it looks for keys).
 - Keep verified facts, estimates and guesses apart.
 

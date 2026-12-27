@@ -38,7 +38,7 @@ I'm Tally, and I'm keeping it on the wall, in chalk. It's the number of people w
 
 *(calm)* And that's the trouble with a number on a form. You can't spend it. You need somebody to believe it, and pay you for it.
 
-So you find a buyer. She reads the form twice. Then she asks the one thing the form didn't.
+So you find a buyer. She asks the one thing the form didn't.
 
 *(tense)* Who are your customers?
 
@@ -90,7 +90,7 @@ You look at the brick.
 
 So to fake a building job, they did a building job.
 
-*(calm)* But now he wants to see the next job, and the one after that. And you can't build them all. You need something he can count, and that's cheap. So you point at a wall of boxes, and tell him that these days, you make things.
+*(calm)* But now he wants to see the next job, and the one after that. You need something he can count, and that's cheap. So you point at a wall of boxes, and tell him that these days, you make things.
 
 *(tense)* So he picks one up. It's empty. He'll be back on Monday, and he'd like to see them full.
 
@@ -100,7 +100,7 @@ So to fake a building job, they did a building job.
 
 *(curious)* In 1987, a company in Colorado called MiniScribe made hard drives. But its books said it had millions of dollars more in stock than it really had. [c9]
 
-*(sly)* One Saturday in December, a group of its people went to a rented warehouse, and packed bricks. 26,000 of them. It took them from early morning until late afternoon. [c9]
+*(sly)* One Saturday in December, a group of its people went to a rented warehouse, and packed bricks. 26,000 of them. [c9]
 
 *(amused)* A pallet of bricks weighed about as much as a pallet of hard drives. [c9] Which means that somewhere, there was probably a meeting about it.
 
@@ -116,7 +116,7 @@ So to fake a building job, they did a building job.
 
 ## 6. Attempt five: money
 
-*(sly)* But money is easier to fake than bricks. It weighs nothing. Nobody can walk around in it. It's one line, in a letter from a bank.
+*(sly)* But money is easier to fake than bricks. It weighs nothing. It's one line, in a letter from a bank.
 
 *(curious)* A company owned by the Italian milk giant Parmalat had a document like that. It said about 4.9 billion dollars was sitting at Bank of America. [c10]
 
@@ -150,11 +150,11 @@ So to fake a building job, they did a building job.
 
 *(curious)* It looks wonderful from the street. You get a desk, a mug, and a pile of empty customer files. And your job is to fill them in. Name. Age. Blood pressure.
 
-*(calm)* People really did this. Equity Funding said it had sold three billion dollars' worth of life insurance. About two billion of that was made up. [c13] So when an auditor asked to see a customer's file, it was "temporarily unavailable". And that night, up to a dozen people stayed late, and wrote one. [c14]
+*(calm)* Equity Funding said it had sold three billion dollars' worth of life insurance. About two billion of that was made up. [c13] So when an auditor asked to see a customer's file, it was "temporarily unavailable". And that night, up to a dozen people stayed late, and wrote one. [c14]
 
 *(amused)* One of them said: "I had fun being the doctor and giving the guy's blood pressure." [c14]
 
-So you sit there, and you write. But after a while you notice something. Nobody ever sends these customers a bill. [c15] And nobody ever complains. You have thousands of customers, and not one of them is angry.
+But after a while you notice something. Nobody ever sends these customers a bill. [c15] And nobody ever complains. You have thousands of customers, and not one of them is angry.
 
 *(hushed)* That's when you know.
 
@@ -168,7 +168,7 @@ So you sit there, and you write. But after a while you notice something. Nobody 
 
 ## 8. The way out
 
-*(tense)* So go back to the boss's chair. Thirty-one marks. One is you. The other thirty are witnesses. And now you'd like to stop.
+*(tense)* So go back to the boss's chair. One of those marks is you. The other thirty are witnesses. And now you'd like to stop.
 
 *(curious)* But you can't. Equity Funding sold its fake customers to other insurance companies, for cash. So those companies expected a payment from every customer, every year. But fake customers don't pay. So Equity Funding had to pay for them. And to get that money, it invented more customers. [c22]
 
@@ -218,7 +218,7 @@ So you sit there, and you write. But after a while you notice something. Nobody 
 
 *(tense)* The phone is still ringing.
 
-It's the same call. It's been ringing since the beginning. So go on. Pick it up.
+It's been ringing since the beginning. So go on. Pick it up.
 
 *(hushed)* It isn't the bank. It isn't the auditor. It's a woman who's building a garden wall. And she just wanted to check something.
 

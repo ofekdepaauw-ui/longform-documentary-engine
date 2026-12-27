@@ -73,11 +73,11 @@ def main(ep, only=None):
             print(f'line {i} take {seed}: match {match:.2f}, ending {end:.0f} dB, melody {width:.1f}, {len(x) / SR:.1f}s', '' if ok else 'REJECTED', flush=True)
             if ok: clean.append((width, x, h, end)); soundfile.write(f'{out}/try{i:02}_{len(clean) - 1}.wav', x, SR, subtype='FLOAT')
             if len(clean) == 4: break
-        if not clean: sys.exit(f'line {i}: ten takes and none clean. Slow it down or reword it.')
+        if not clean: print(f'line {i}: FAILED, ten takes and none clean. Slow it down or reword it.', flush=True); continue
         tries = [f'{out}/try{i:02}_{k}.wav' for k in range(len(clean))]; marks = natural(tries); [os.remove(p) for p in tries]
         near = [k for k in range(len(clean)) if marks[k] >= max(marks) - .15]; k = (max if L['pick'] == 'wide' else min)(near, key=lambda k: clean[k][0]); _, x, h, end = clean[k]
         soundfile.write(f'{out}/{i:02}.wav', (x / max(1e-6, np.sqrt((x ** 2).mean())) * .07).astype(np.float32), SR, subtype='FLOAT'); json.dump({'words': h, 'natural': marks[k], 'ending': round(end)}, open(f'{out}/{i:02}.json', 'w')); print(f'line {i}: naturalness {marks}, kept {marks[k]}', flush=True)
-    if not all(os.path.exists(f'{out}/{i:02}.json') for i in range(len(script))): return print('other lines still to record')
+    if not all(os.path.exists(f'{out}/{i:02}.json') for i in range(len(script))): return print('still to record:', *[i for i in range(len(script)) if not os.path.exists(f'{out}/{i:02}.json')])
     t, track, lines, report = .4, [np.zeros(int(.4 * SR))], [], []
     for i, L in enumerate(script):
         x, _ = soundfile.read(f'{out}/{i:02}.wav'); d = len(x) / SR; info = json.load(open(f'{out}/{i:02}.json')); h = info['words']; report.append(f"{i:02} {L['mood']:9} natural {info['natural']:.2f}  ending {info['ending']} dB  {L['text']}"); hop = SR // 30

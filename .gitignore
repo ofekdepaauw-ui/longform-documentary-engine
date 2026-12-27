@@ -8,3 +8,4 @@ __pycache__/
 credentials*.json
 client_secret*.json
 token*.json
+preview/

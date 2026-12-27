@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:"Alfa Slab One";src:url(fonts/alfa-slab-one.woff2)}@font-face{font-family:"Special Elite";src:url(fonts/special-elite.woff2)}@font-face{font-family:"Rock Salt";src:url(fonts/rock-salt.woff2)}
+body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><canvas id="c" width="1920" height="1080"></canvas>
+<script src="stage.js"></script><script>
+const go = async () => { const ep = '/' + new URLSearchParams(location.search).get('ep') + '/';
+  await Promise.all([SLAB, TYPED, HAND].map(f => document.fonts.load('40px ' + f)));
+  window.WORDS = await fetch(ep + 'voice/lines.json').then(r => r.json());
+  await new Promise((ok, no) => { const s = document.createElement('script'); s.src = ep + 'scenes.js'; s.onload = ok; s.onerror = no; document.body.append(s); });
+  window.stage = new Stage(document.getElementById('c').getContext('2d', { alpha: false })); window.ready = true; };
+go().catch(e => { console.error(String(e)); window.failed = String(e); });
+const frame = t => drawFrame(stage, t);
+</script>

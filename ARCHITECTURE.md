@@ -74,7 +74,7 @@ Text files in git are the truth: versioned, readable, safe if this machine disap
 
 | Need | Free tool | Limit |
 |---|---|---|
-| Narrator | Kokoro (Apache 2.0) or Chatterbox (MIT), both run locally | Less natural than the best paid voices |
+| Narrator | Jett: ZONOS3-Mini preset (Apache 2.0), runs locally (owner's choice, 27 Dec) | Less natural than the best paid voices |
 | Pictures | Code-drawn vector art; public-domain photos and documents | More design work |
 | Render, edit | Chromium + ffmpeg | About 13 minutes at best for an 18-minute video |
 | Music, SFX | Kevin MacLeod (CC BY, credited), CC0 effects | Music heard on other channels |

@@ -1,0 +1,252 @@
+{
+ "theme": null,
+ "format": "ogg",
+ "formats": [
+  "ogg"
+ ],
+ "sounds": [
+  {
+   "name": "paper_pick",
+   "file": "paper_pick.ogg",
+   "files": [
+    "paper_pick.ogg"
+   ],
+   "sound": "paper/ball",
+   "dur_s": 1.89,
+   "lufs_max": -16.0,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 1,
+    "recording": "recording 1 of 1"
+   }
+  },
+  {
+   "name": "paper_tear",
+   "file": "paper_tear.ogg",
+   "files": [
+    "paper_tear.ogg"
+   ],
+   "sound": "paper/rip",
+   "dur_s": 1.089,
+   "lufs_max": -14.0,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 3,
+    "recording": "recording 2 of 3"
+   }
+  },
+  {
+   "name": "lamp_click",
+   "file": "lamp_click.ogg",
+   "files": [
+    "lamp_click.ogg"
+   ],
+   "sound": "switch/lamp",
+   "dur_s": 0.592,
+   "lufs_max": -16.1,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 3,
+    "recording": "recording 2 of 3"
+   }
+  },
+  {
+   "name": "footsteps",
+   "file": "footsteps.ogg",
+   "files": [
+    "footsteps.ogg"
+   ],
+   "sound": "step/floorboard",
+   "dur_s": 2.425,
+   "lufs_max": -21.9,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 5,
+    "of": 7,
+    "recording": "recording 5 of 7"
+   }
+  },
+  {
+   "name": "rain",
+   "file": "rain.ogg",
+   "files": [
+    "rain.ogg"
+   ],
+   "sound": "rain/leaves",
+   "dur_s": 12.0,
+   "lufs_max": -30.0,
+   "loop": true,
+   "ok": true
+  },
+  {
+   "name": "room",
+   "file": "room.ogg",
+   "files": [
+    "room.ogg"
+   ],
+   "sound": "room_tone/quiet",
+   "dur_s": 12.0,
+   "lufs_max": -30.0,
+   "loop": true,
+   "ok": true
+  },
+  {
+   "name": "hit_deep",
+   "file": "hit_deep.ogg",
+   "files": [
+    "hit_deep.ogg"
+   ],
+   "sound": "slam/title",
+   "dur_s": 0.535,
+   "lufs_max": -21.8,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 2,
+    "recording": "recording 1 of 2"
+   }
+  },
+  {
+   "name": "hit_dry",
+   "file": "hit_dry.ogg",
+   "files": [
+    "hit_dry.ogg"
+   ],
+   "sound": "thump/appear",
+   "dur_s": 0.047,
+   "lufs_max": -24.7,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 3,
+    "of": 8,
+    "recording": "recording 3 of 8"
+   }
+  },
+  {
+   "name": "whoosh",
+   "file": "whoosh.ogg",
+   "files": [
+    "whoosh.ogg"
+   ],
+   "sound": "whoosh/fast",
+   "dur_s": 0.305,
+   "lufs_max": -23.1,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 3,
+    "recording": "recording 1 of 3"
+   }
+  },
+  {
+   "name": "riser",
+   "file": "riser.ogg",
+   "files": [
+    "riser.ogg"
+   ],
+   "sound": "rise/tension",
+   "dur_s": 3.806,
+   "lufs_max": -17.7,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 2,
+    "recording": "recording 1 of 2"
+   }
+  },
+  {
+   "name": "rubble",
+   "file": "rubble.ogg",
+   "files": [
+    "rubble.ogg"
+   ],
+   "sound": "close/drawer",
+   "dur_s": 0.735,
+   "lufs_max": -18.4,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "vault",
+   "file": "vault.ogg",
+   "files": [
+    "vault.ogg"
+   ],
+   "sound": "door/opening",
+   "dur_s": 2.768,
+   "lufs_max": -22.3,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 3,
+    "recording": "recording 2 of 3"
+   }
+  },
+  {
+   "name": "coin",
+   "file": "coin.ogg",
+   "files": [
+    "coin.ogg"
+   ],
+   "sound": "coin/drop",
+   "dur_s": 0.963,
+   "lufs_max": -14.1,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "stamp",
+   "file": "stamp.ogg",
+   "files": [
+    "stamp.ogg"
+   ],
+   "sound": "stamp/press",
+   "dur_s": 0.358,
+   "lufs_max": -22.9,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "motor",
+   "file": "motor.ogg",
+   "files": [
+    "motor.ogg"
+   ],
+   "sound": "shredder/paper",
+   "dur_s": 4.159,
+   "lufs_max": -16.1,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 2,
+    "recording": "recording 1 of 2"
+   }
+  },
+  {
+   "name": "drone",
+   "file": "drone.ogg",
+   "files": [
+    "drone.ogg"
+   ],
+   "sound": "drone/dark",
+   "dur_s": 12.817,
+   "lufs_max": -26.0,
+   "loop": false,
+   "ok": true,
+   "pitch": "D2"
+  }
+ ]
+}

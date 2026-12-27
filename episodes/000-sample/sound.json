@@ -1,0 +1,26 @@
+{"_": "Times are [line, word or null, offset in seconds]. Null = the start of the line; a word = the moment it is said.",
+ "music": [
+  ["long-note-two", [0, null, -0.4], [6, null, -0.2], -17],
+  ["hidden-agenda", [6, null, -0.16], [9, null, -0.1], -15],
+  ["gymnopedie-no-1", [10, null, -0.5], [11, null, 0.3], -13],
+  ["long-note-two", [11, null, 0.2], [13, null, -0.3], -16],
+  ["hidden-agenda", [13, null, -0.25], [14, null, -0.3], -15],
+  ["long-note-two", [14, null, -0.3], [16, null, -0.2], -14],
+  ["hidden-agenda", [16, null, -0.3], [18, null, -0.15], -17]],
+ "loops": [
+  ["rain", [0, null, -0.4], [2, null, -0.2], -24], ["amb-city", [0, null, -0.4], [2, null, -0.2], -28], ["room", [2, null, -0.2], [6, null, -0.2], -28],
+  ["motor", [5, null, -0.15], [6, null, -0.2], -21], ["rain", [10, null, -0.35], [11, null, -0.2], -24],
+  ["amb-city", [13, null, -0.25], [14, null, -0.3], -24], ["drone", [14, null, -0.3], [16, null, -0.3], -20], ["drone", [16, null, -0.3], [18, null, 0], -26]],
+ "hits": [
+  ["thunder", [0, null, -0.3], -16], ["paper_pick", [2, null, 0.35], -12],
+  ["riser", [3, null, -3.8], -20], ["cinematic-boom-01", [3, null, -0.02], -7], ["heartbeat", [3, null, 1.0], -12],
+  ["paper_tear", [5, null, -0.1], -13],
+  ["reveal-impact-01", [6, null, -0.16], -13], ["whoosh", [6, "it's", 0.0], -13], ["stamp", [6, "it's", 0.35], -10],
+  ["footsteps", [7, null, -0.2], -17], ["paper_pick", [7, "checking", 0.0], -13], ["stamp", [7, "enron", 0.05], -10],
+  ["footsteps", [8, null, -0.2], -18], ["coin", [8, "sixty", 0.0], -11],
+  ["whoosh", [9, null, -0.12], -12], ["hit_deep", [9, "bankrupt", 0.1], -4], ["cinematic-boom-01", [9, "bankrupt", 0.12], -10],
+  ["riser", [11, null, -2.0], -24], ["rubble", [11, null, 0.7], -12], ["thunder", [11, null, 1.75], -9], ["cinematic-boom-01", [11, null, 1.95], -8], ["rubble", [11, null, 2.05], -8],
+  ["whoosh", [12, "became", -0.1], -14],
+  ["footsteps", [13, null, 0.0], -19], ["lamp_click", [13, "bank", -0.1], -9], ["lamp_click", [13, "phone", -0.1], -9], ["lamp_click", [13, "coffee", -0.1], -9],
+  ["vault", [14, null, 0.0], -11], ["coin", [14, "1.9", -0.1], -13], ["hit_deep", [14, "missing", -0.05], -7], ["whoosh", [14, "missing", 0.05], -13], ["heartbeat", [15, null, -0.2], -11], ["stamp", [15, "one", 0.1], -8],
+  ["cinematic-boom-01", [17, null, 0.0], -13], ["reveal-impact-01", [18, null, -0.1], -12], ["lamp_click", [18, "!end", 0.5], -5], ["hit_dry", [18, "!end", 0.52], -10]]}

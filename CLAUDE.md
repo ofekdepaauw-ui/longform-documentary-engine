@@ -8,6 +8,7 @@
 - 27 Dec 2026: narrator = "Jett" (ZONOS3-Mini preset, from the Shorts repo), acting every line: excited, afraid, dramatic, sad.
 - 27 Dec 2026: cut-paper look with light effects, **bright and saturated** (LIFT / GRADE / EDGE in `engine/stage.js`), and one lead character, Tally, in every video.
 - 27 Dec 2026: sample version 2 approved (look and Jett's voice). Script draft 3 of `episodes/001-big-four` approved. Next gate: the finished video.
+- 28 Dec 2026: video 2 = "Could you fake a billion-dollar company?", 9 to 14 minutes, made with `docs/STORY_RULES.md`. Next gate: its script.
 
 **Before choosing a topic, or writing or grading a script: read `docs/STORY_RULES.md`** (what made the owner's target channel, @endsanimations, break out, and the hook method). `python3 tools/story.py episodes/<id>` measures a script against it.
 

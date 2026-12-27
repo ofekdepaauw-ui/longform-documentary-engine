@@ -43,7 +43,7 @@ Our lane stays: fraud, collapse, and companies people already pay, with Tally, a
 5. **Pick the score** (money left, days survived, people fooled) and show it on screen each time it changes.
 6. **Flip the view once**, between 50% and 65%.
 7. **Answer the title clearly**, then close the loop with a small object from the start. End there.
-8. **Length follows the story: 9 to 14 minutes** for the next videos (owner's brief says 15 to 25: ask before treating this as settled).
+8. **Length follows the story: 9 to 14 minutes** (owner chose this for video 2; the brief's 15 to 25 stands for others until the owner says so).
 9. **Invented scenes are allowed only for "you"** and are named as invented in the description. Never invent anything about a real person or company, and never write a usable how-to for a crime: the story is why it fails.
 
 ### The hook: Kallaway's "illusion of novelty" (asked for by the owner)

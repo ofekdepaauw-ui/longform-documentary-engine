@@ -9,12 +9,30 @@ import numpy as np
 SR, ROOT = 44100, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 norm = lambda w: re.sub(r'[^a-z0-9.]', '', w.lower()).strip('.')
 
-SAME = {'twothousand': '2000', 'twentytwenty': '2020', 'thirtyfirst': '31st', 'onepointnine': '19', 'sixty': '60', 'eleven': '11'}   # Whisper writes digits
+UNITS = {w: i for i, w in enumerate('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split())}
+TENS = {w: 10 * i for i, w in enumerate('- - twenty thirty forty fifty sixty seventy eighty ninety'.split())}; ORD = {'first': 'one', 'second': 'two', 'third': 'three', 'fifth': 'five', 'ninth': 'nine', 'twelfth': 'twelve'}
 def plain(words):
-    s = norm(''.join(words)).replace('.', '')
-    for a, b in SAME.items(): s = s.replace(a, b)
-    return s
-assert plain(['Eleven', 'months']) == plain(['11', 'months.'])
+    """One spelling for both sides: Whisper writes $100 million where Jett says a hundred million dollars."""
+    out, n, last = [], None, 0          # n = number being built, last = size of its last part
+    def flush():
+        nonlocal n, last
+        if n is not None: out.append(str(n))
+        n, last = None, 0
+    for w in re.sub(r'(?<=\d),(?=\d)', '', ' '.join(words).lower()).replace('-', ' ').replace('.', ' ').split():
+        w = re.sub(r'[^a-z0-9]', '', w); w = re.sub(r'(?<=\d)(st|nd|rd|th)$', '', w); o = ORD.get(w) or (w[:-2] if w.endswith('th') and w[:-2] in UNITS else w)
+        v = UNITS.get(o, TENS.get(o))
+        if v is not None:
+            if n is not None and last > v and (last >= 100 or last >= 20 and v < 10): n += v
+            else: flush(); n = v
+            last = v or 1
+        elif w == 'hundred': n, last = (n or 1) * 100, 100
+        elif w == 'thousand': n, last = (n or 1) * 1000, 1000
+        elif w == 'and' and last >= 100: continue
+        elif w in ('dollars', 'dollar', 'euros', 'pounds', 'percent', 'a', 'point'): flush()
+        elif w: flush(); out.append(w)
+    flush(); return ''.join(out)
+for _a, _b in (('Eleven months', '11 months.'), ('a hundred million dollars', '$100 million'), ('In twenty twenty two it', 'In 2022, it'), ('October thirty-first, two thousand and one', 'October 31st, 2001'), ('one hundred and ten million euros', '€110 million'),
+               ('three hundred and fifty', '350'), ('nineteen ninety-nine', '1999'), ('one point nine billion euros', '€1.9 billion'), ('eighty-five thousand people', '85,000 people'), ('about eighty percent', 'about 80%')): assert plain(_a.split()) == plain(_b.split()), (_a, plain(_a.split()), plain(_b.split()))
 
 def align(words, heard, dur):
     """Times for the script's words from what Whisper heard; words it wrote differently share the gap between their neighbours."""
@@ -63,21 +81,27 @@ def main(ep, only=None):
     def hear(x):
         segs, _ = ears.transcribe(librosa.resample(x, orig_sr=SR, target_sr=16000), word_timestamps=True, beam_size=5)
         return [[w.word.strip(), w.start, w.end] for s in segs for w in s.words]
+    CARRY = ' And after that, everything was quiet.'
+    def first_part(raw):
+        """Two-word lines get clipped by the model, so they are said with a second sentence; this cuts it off in the silence between."""
+        h = hear(raw); j = next((k for k in range(1, len(h)) if norm(h[k][0]) == 'and'), None)
+        if j is None: return raw
+        lo, hi = int(max(0, h[j - 1][2] - .15) * SR), int((h[j][1] + .1) * SR); e = np.convolve(raw[lo:hi] ** 2, np.ones(1764) / 1764, 'same'); return raw[:lo + int(e.argmin())]
     for i, L in enumerate(script):
         if only and i not in only or not only and os.path.exists(f'{out}/{i:02}.wav'): continue
         clean = []
         for seed in range(10):
-            raw = take(L, 100 * i + seed + 50 * bool(only)); end = tail(raw); x = trim(raw); h = hear(x)
+            short = len(L['text'].split()) < 7; raw = take({**L, 'say': L.get('say', L['text']) + CARRY} if short else L, 100 * i + seed + 50 * bool(only)); raw = first_part(raw) if short else raw; end = tail(raw); x = trim(raw); h = hear(x)
             match = max(difflib.SequenceMatcher(None, plain([w[0] for w in h]), plain(v), False).ratio() for v in (L['text'].split(), L.get('say', L['text']).split()))
             f = f0(x); width = float(np.std(np.log2(f)) * 12) if len(f) > 5 else 0; ok = match > .93 and end < -25
             print(f'line {i} take {seed}: match {match:.2f}, ending {end:.0f} dB, melody {width:.1f}, {len(x) / SR:.1f}s', '' if ok else 'REJECTED', flush=True)
             if ok: clean.append((width, x, h, end)); soundfile.write(f'{out}/try{i:02}_{len(clean) - 1}.wav', x, SR, subtype='FLOAT')
             if len(clean) == 4: break
-        if not clean: sys.exit(f'line {i}: ten takes and none clean. Slow it down or reword it.')
+        if not clean: print(f'line {i}: FAILED, ten takes and none clean. Slow it down or reword it.', flush=True); continue
         tries = [f'{out}/try{i:02}_{k}.wav' for k in range(len(clean))]; marks = natural(tries); [os.remove(p) for p in tries]
         near = [k for k in range(len(clean)) if marks[k] >= max(marks) - .15]; k = (max if L['pick'] == 'wide' else min)(near, key=lambda k: clean[k][0]); _, x, h, end = clean[k]
         soundfile.write(f'{out}/{i:02}.wav', (x / max(1e-6, np.sqrt((x ** 2).mean())) * .07).astype(np.float32), SR, subtype='FLOAT'); json.dump({'words': h, 'natural': marks[k], 'ending': round(end)}, open(f'{out}/{i:02}.json', 'w')); print(f'line {i}: naturalness {marks}, kept {marks[k]}', flush=True)
-    if not all(os.path.exists(f'{out}/{i:02}.json') for i in range(len(script))): return print('other lines still to record')
+    if not all(os.path.exists(f'{out}/{i:02}.json') for i in range(len(script))): return print('still to record:', *[i for i in range(len(script)) if not os.path.exists(f'{out}/{i:02}.json')])
     t, track, lines, report = .4, [np.zeros(int(.4 * SR))], [], []
     for i, L in enumerate(script):
         x, _ = soundfile.read(f'{out}/{i:02}.wav'); d = len(x) / SR; info = json.load(open(f'{out}/{i:02}.json')); h = info['words']; report.append(f"{i:02} {L['mood']:9} natural {info['natural']:.2f}  ending {info['ending']} dB  {L['text']}"); hop = SR // 30

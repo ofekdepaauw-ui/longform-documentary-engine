@@ -3,7 +3,7 @@ Music and beds dip while Jett talks. The result is set to YouTube's level (-14 L
 import json, os, re, subprocess, sys
 import numpy as np
 SR, ROOT = 44100, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-def load(p, ch=2): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', str(ch), '-ar', str(SR), '-'], capture_output=True, check=True).stdout, '<f4').reshape(-1, ch).astype(np.float64)
+def load(p, ch=2): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', str(ch), '-ar', str(SR), '-'], capture_output=True, check=True).stdout, '<f4').reshape(-1, ch)
 db = lambda v: 10 ** (v / 20)
 
 def when(lines, spec):
@@ -19,10 +19,10 @@ def main(ep):
     lines, S = json.load(open(f'{ep}/voice/lines.json')), json.load(open(f'{ep}/sound.json'))
     pic = f'{ep}/picture.mp4'; N = int(float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', pic], capture_output=True, text=True, check=True).stdout) * SR)
     voice = load(f'{ep}/voice/voice.wav')[:N]; voice = np.pad(voice, ((0, N - len(voice)), (0, 0)))
-    talk = np.zeros(N)
+    talk = np.zeros(N, 'f4')
     for L in lines: talk[int(max(0, L['start'] - .12) * SR):int((L['end'] + .15) * SR)] = 1
-    k = int(.18 * SR); talk = np.convolve(talk, np.hanning(k) / np.hanning(k).sum(), 'same')
-    bed, fx = np.zeros((N, 2)), np.zeros((N, 2))
+    k = np.hanning(18); talk = np.interp(np.arange(N) / 441, np.arange(N // 441 + 1), np.convolve(talk[::441][:N // 441 + 1], k / k.sum(), 'same')).astype('f4')   # smoothed at 100 steps a second: fast enough for a long film
+    bed, fx = np.zeros((N, 2), 'f4'), np.zeros((N, 2), 'f4')
     def put(bus, name, x, a, g, b=None, fade=.35):
         i = int(a * SR)
         if b is not None:
@@ -32,7 +32,14 @@ def main(ep):
         bus[i:i + len(x)] += x
     for name, a, b, g in S['music']: put(bed, name, load(f'{ROOT}/library/music/{name}.ogg'), when(lines, a), g - 3, when(lines, b))
     for name, a, b, g in S['loops']: put(bed, name, load(f'{ROOT}/library/sfx/{name}.ogg'), when(lines, a), g - 3, when(lines, b))
-    for name, a, g in S['hits']: put(fx, name, load(f'{ROOT}/library/sfx/{name}.ogg'), when(lines, a), g)
+    hits = [(name, when(lines, a), g) for name, a, g in S['hits']]
+    if S.get('auto'):          # {"kind": [["sound", gain], ...]} on the moments tools/cues.js found; a hand-placed hit within 0.35 s wins
+        hand, turn = [t for _, t, _ in hits], {}
+        for i, off, kind in json.load(open(f'{ep}/cues.json')):
+            t = lines[i]['start'] + off; pool = S['auto'].get(kind)
+            if pool and all(abs(t - h) > .35 for h in hand): turn[kind] = turn.get(kind, -1) + 1; name, g = pool[turn[kind] % len(pool)]; hits.append((name, max(0, t), g))
+    sounds = {name: load(f'{ROOT}/library/sfx/{name}.ogg') for name in {h[0] for h in hits}}
+    for name, a, g in hits: put(fx, name, sounds[name], a, g)
     v = voice / np.sqrt((voice[talk > .9] ** 2).mean()) * db(-17)
     mix = v + bed * (1 - .74 * talk)[:, None] + fx * (1 - .25 * talk)[:, None]
     gap = 20 * np.log10(np.sqrt((v[talk > .9] ** 2).mean()) / np.sqrt(((mix - v)[talk > .9] ** 2).mean())); print(f'voice is {gap:.1f} dB above everything else while he talks'); assert gap > 6, 'the voice would be drowned'

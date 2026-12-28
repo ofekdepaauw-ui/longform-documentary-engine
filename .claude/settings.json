@@ -1,0 +1,48 @@
+{
+  "env": {
+    "DO_NOT_TRACK": "1"
+  },
+  "enabledPlugins": {
+    "claude-video-vision@claude-video-vision": true,
+    "gsap-skills@gsap-skills": true,
+    "motion-skills@motion-skills": true,
+    "map-animation-skills@motion-skills": true,
+    "kinetic-typography-skills@motion-skills": true,
+    "youtube-video-skills@motion-skills": true,
+    "data-animation-skills@motion-skills": true,
+    "impeccable@impeccable": true,
+    "bang-motion@bang-motion": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-video-vision": {
+      "source": {
+        "source": "github",
+        "repo": "jordanrendric/claude-video-vision"
+      }
+    },
+    "gsap-skills": {
+      "source": {
+        "source": "github",
+        "repo": "greensock/gsap-skills"
+      }
+    },
+    "motion-skills": {
+      "source": {
+        "source": "github",
+        "repo": "iart-ai/motion-skills"
+      }
+    },
+    "impeccable": {
+      "source": {
+        "source": "github",
+        "repo": "pbakaus/impeccable"
+      }
+    },
+    "bang-motion": {
+      "source": {
+        "source": "github",
+        "repo": "bangtutorial/bang-motion"
+      }
+    }
+  }
+}

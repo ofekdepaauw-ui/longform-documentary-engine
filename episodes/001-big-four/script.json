@@ -1,0 +1,2206 @@
+[
+ {
+  "text": "October 31st, 2001. A meeting, inside one of the biggest accounting firms on earth.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 1,
+  "source": [
+   "c1"
+  ],
+  "say": "October thirty-first, two thousand and one. A meeting, inside one of the biggest accounting firms on earth."
+ },
+ {
+  "text": "A man picks up a piece of paper. Two words are written on it.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "Smoking gun.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.9,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c1"
+  ]
+ },
+ {
+  "text": "He says: we don't need this. And he starts to destroy it.",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 1,
+  "source": [
+   "c1"
+  ]
+ },
+ {
+  "text": "This isn't a movie! It's in a Supreme Court opinion, in a footnote, citing the government's account!",
+  "mood": "excited",
+  "rate": 15,
+  "gain": 1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c1"
+  ]
+ },
+ {
+  "text": "His firm was Arthur Andersen. Its job? Checking the books of a company called Enron.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c2"
+  ]
+ },
+ {
+  "text": "Enron was the seventh largest public company in America. Thirty-two days later, it was bankrupt.",
+  "mood": "shock",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c3"
+  ]
+ },
+ {
+  "text": "Thousands of people lost their jobs. Workers' retirement plans lost a billion dollars.",
+  "mood": "sad",
+  "rate": 11,
+  "gain": -3,
+  "pause": 0.55,
+  "pick": "flat",
+  "section": 1,
+  "source": [
+   "c3",
+   "c4"
+  ]
+ },
+ {
+  "text": "And Arthur Andersen went down with it. The five giants of accounting became four.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 1,
+  "source": [
+   "c5"
+  ]
+ },
+ {
+  "text": "Deloitte. PwC. EY. KPMG. Today, those four check companies worth about eighty percent of the American stock market. Quite possibly your bank. Your phone.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c6"
+  ],
+  "say": "Deloitte. P W C. E Y. K P M G. Today, those four check companies worth about eighty percent of the American stock market. Quite possibly your bank. Your phone."
+ },
+ {
+  "text": "Your coffee.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c6"
+  ]
+ },
+ {
+  "text": "Then, in 2020, a company called Wirecard admitted that 1.9 billion euros was missing.",
+  "mood": "fear",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c7"
+  ],
+  "say": "Then, in twenty twenty, a company called Wirecard admitted that one point nine billion euros was missing."
+ },
+ {
+  "text": "Its auditor? One of the four.",
+  "mood": "fear",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c8"
+  ]
+ },
+ {
+  "text": "So here's my case. Four firms check the giants.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "Who checks them?",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 1.6,
+  "pick": "wide",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "I'm Tally. I used to count other people's money. Now I count the people who count it.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "Say a company tells you it has a billion dollars in the bank. You can't walk into the vault and look.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "So a stranger goes in for you. He opens the drawers, checks the numbers, and signs a page that says: this looks right.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "That's an audit. Your pension may be riding on that signature.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "So who pays the stranger?",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "The company he's checking.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.8,
+  "pick": "wide",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "It's designed that way.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": [
+   "c9"
+  ]
+ },
+ {
+  "text": "Today, American law says a committee of the company's own board picks the auditor, sets the pay, and watches the work.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": [
+   "c9"
+  ]
+ },
+ {
+  "text": "Imagine a restaurant that chooses its own health inspector. Pays him every year. And can replace him with a friendlier one.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "Most inspectors would still do the job. Most auditors do.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "But you'd want to know what happens on the day the kitchen is on fire and the bill is very, very large.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "In Houston, we found out.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "The year is 2000. Enron pays Arthur Andersen about 52 million dollars. That's a million dollars a week.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": [
+   "c10"
+  ],
+  "say": "The year is two thousand. Enron pays Arthur Andersen about fifty-two million dollars. That's a million dollars a week."
+ },
+ {
+  "text": "Only 25 million of it was for checking the books. The other 27 million was for consulting.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": [
+   "c10"
+  ],
+  "say": "Only twenty-five million of it was for checking the books. The other twenty-seven million was for consulting."
+ },
+ {
+  "text": "The inspector was also selling the restaurant its ovens.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "After Enron, Congress banned auditors from selling many of those extras to the companies they audit.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c23"
+  ]
+ },
+ {
+  "text": "So what was cooking? Let me show you one recipe. They called it the Raptors.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "Enron owned investments that could fall in value. It wanted protection, like insurance on a house.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c11"
+  ]
+ },
+ {
+  "text": "So it set up special companies to cover the losses.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c11"
+  ]
+ },
+ {
+  "text": "But what was behind those companies? Largely, Enron's own shares.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": [
+   "c11"
+  ]
+ },
+ {
+  "text": "You insure your house. And if it burns down, the insurance company pays you... with bricks from your house.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.6,
+  "pick": "wide",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "While Enron's shares were high, it worked beautifully on paper. When they fell, the protection fell with them.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c11"
+  ]
+ },
+ {
+  "text": "An investigation called it a construct that was destined to collapse.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c11"
+  ]
+ },
+ {
+  "text": "Did the auditors ever worry about Enron's accounting? Go back before the Raptors. We have the lead auditor's own handwriting.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "February 1999. More than two and a half years before the shredding.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c12"
+  ],
+  "say": "February nineteen ninety-nine. More than two and a half years before the shredding."
+ },
+ {
+  "text": "The lead auditor, David Duncan, prepares to brief the audit committee of Enron's board. On his notes, he writes this about Enron's accounting practices:",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c12"
+  ]
+ },
+ {
+  "text": "\"Obviously, we are on board with all of these, but many push limits...\"",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c12"
+  ]
+ },
+ {
+  "text": "He wrote it down! And the committee was told, too. Nobody on it objected.",
+  "mood": "shock",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 3,
+  "source": [
+   "c13"
+  ]
+ },
+ {
+  "text": "And according to a Senate investigation, Andersen didn't push for any change.",
+  "mood": "shock",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 3,
+  "source": [
+   "c13"
+  ]
+ },
+ {
+  "text": "Two years later, fourteen senior Andersen partners hold a meeting. One question on the table. Do we keep Enron as a client?",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c14"
+  ]
+ },
+ {
+  "text": "They talk about the finance chief, who is running private funds that do business with his own company.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c14"
+  ]
+ },
+ {
+  "text": "They talk about profits that one email describes as \"intelligent gambling.\"",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c14"
+  ]
+ },
+ {
+  "text": "Fourteen experts. Every warning light is on.",
+  "mood": "fear",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "wide",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "They decide to keep the client. It \"appeared,\" the email says, that they had \"the appropriate people and processes in place.\"",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c14"
+  ]
+ },
+ {
+  "text": "Ten months later, the client was bankrupt.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c3"
+  ]
+ },
+ {
+  "text": "Autumn, 2001. Enron is cracking. On October 16th, it reveals a one billion dollar charge.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c15"
+  ],
+  "say": "Autumn, two thousand and one. Enron is cracking. On October sixteenth, it reveals a one billion dollar charge."
+ },
+ {
+  "text": "The next day, the SEC, which polices Wall Street, writes to say it's investigating.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c15"
+  ],
+  "say": "The next day, the S E C, which polices Wall Street, writes to say it's investigating."
+ },
+ {
+  "text": "Andersen had a policy on old documents. One partner had already explained the beauty of it at a training session.",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c16"
+  ]
+ },
+ {
+  "text": "If something is destroyed under the normal policy, and a lawsuit arrives the next day, he said, \"that's great.\"",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c16"
+  ]
+ },
+ {
+  "text": "Whatever somebody might have wanted is \"gone and irretrievable.\"",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c16"
+  ]
+ },
+ {
+  "text": "On October 23rd, Duncan tells his team to follow the policy. And the shredding begins.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c17"
+  ],
+  "say": "On October twenty-third, Duncan tells his team to follow the policy. And the shredding begins."
+ },
+ {
+  "text": "One colleague sees him at the machine, and gives the most polite warning I've ever read.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c18"
+  ]
+ },
+ {
+  "text": "This, he says, \"wouldn't be the best time in the world for you guys to be shredding a bunch of stuff.\"",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c18"
+  ]
+ },
+ {
+  "text": "They kept shredding.",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c17"
+  ]
+ },
+ {
+  "text": "Then, November 9th. Duncan's secretary sends an email. \"No more shredding.\" They've been officially served.",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c19"
+  ],
+  "say": "Then, November ninth. Duncan's secretary sends an email. \"No more shredding.\" They've been officially served."
+ },
+ {
+  "text": "Seventeen days after that meeting.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 1.0,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c17",
+   "c19"
+  ]
+ },
+ {
+  "text": "In 2002, a jury convicted Arthur Andersen. The firm had 85,000 people around the world.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c5",
+   "c20"
+  ],
+  "say": "In two thousand and two, a jury convicted Arthur Andersen. The firm had eighty-five thousand people around the world."
+ },
+ {
+  "text": "By the end of August, it had given up its licenses.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c5",
+   "c20"
+  ]
+ },
+ {
+  "text": "Then, in 2005, the Supreme Court threw that conviction out! Every justice agreed.",
+  "mood": "shock",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c21"
+  ],
+  "say": "Then, in two thousand and five, the Supreme Court threw that conviction out! Every justice agreed."
+ },
+ {
+  "text": "The jury had been given the wrong instructions about what counts as a crime.",
+  "mood": "shock",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c21"
+  ]
+ },
+ {
+  "text": "Duncan had pleaded guilty. He took that plea back, too.",
+  "mood": "shock",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c22"
+  ]
+ },
+ {
+  "text": "But you can't un-collapse a firm.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 4,
+  "source": []
+ },
+ {
+  "text": "And you can't un-collapse a pension.",
+  "mood": "sad",
+  "rate": 11,
+  "gain": -3,
+  "pause": 0.55,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c63"
+  ]
+ },
+ {
+  "text": "Jan Fleetham started at the company that became Enron as a secretary, and worked there for almost twenty years.",
+  "mood": "sad",
+  "rate": 11,
+  "gain": -3,
+  "pause": 0.55,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c63"
+  ]
+ },
+ {
+  "text": "Her retirement account held a hundred thousand dollars, all of it in Enron shares. It fell to about six hundred. Then it fell further.",
+  "mood": "sad",
+  "rate": 11,
+  "gain": -3,
+  "pause": 0.55,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c63"
+  ]
+ },
+ {
+  "text": "She had done her homework. She'd read the annual reports.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c63"
+  ]
+ },
+ {
+  "text": "As far as she knew, she told the senators, there was never a hint of a problem. Not from Enron. Not from the auditors.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c63"
+  ]
+ },
+ {
+  "text": "So America built something new. An inspector for the auditors. The Public Company Accounting Oversight Board. Terrible name. I'll call it the watchdog.",
+  "mood": "hopeful",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c24"
+  ]
+ },
+ {
+  "text": "It opens their files and asks: did you really have the evidence before you signed?",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c24"
+  ]
+ },
+ {
+  "text": "It's a good idea. But hold on to one question.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": []
+ },
+ {
+  "text": "If one of the four behaved badly enough, could anyone afford to shut it down? The last time a giant fell, five became four.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 5,
+  "source": []
+ },
+ {
+  "text": "And then one of the four got hold of the watchdog's secret inspection plans.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 1.1,
+  "pick": "wide",
+  "section": 5,
+  "source": []
+ },
+ {
+  "text": "I have a file on each of the four. One thing first: these firms are networks. Same name, separate businesses.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "So I'll tell you which office did what.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "File one. KPMG, in the United States.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 6,
+  "source": [],
+  "say": "File one. K P M G, in the United States."
+ },
+ {
+  "text": "In 2013, the watchdog looked at fifty of its audits. Twenty-three had serious gaps.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 6,
+  "source": [
+   "c25",
+   "c58"
+  ],
+  "say": "In twenty thirteen, the watchdog looked at fifty of its audits. Twenty-three had serious gaps."
+ },
+ {
+  "text": "The watchdog goes looking for risky ones, so that doesn't mean half of everything KPMG did was bad. But it was embarrassing.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 6,
+  "source": [
+   "c25",
+   "c58"
+  ],
+  "say": "The watchdog goes looking for risky ones, so that doesn't mean half of everything K P M G did was bad. But it was embarrassing."
+ },
+ {
+  "text": "So KPMG had to improve.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [],
+  "say": "So K P M G had to improve."
+ },
+ {
+  "text": "It hired someone from the watchdog. And he brought confidential inspection plans with him: which audits would be checked next.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c25"
+  ]
+ },
+ {
+  "text": "They had the exam before the exam!",
+  "mood": "shock",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c26"
+  ]
+ },
+ {
+  "text": "With that list, people inside the firm went back and fixed up old files, after the audits were already signed.",
+  "mood": "shock",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c26"
+  ]
+ },
+ {
+  "text": "The SEC also found staff cheating on the firm's own training tests. Some had found a way to lower the pass mark.",
+  "mood": "shock",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c27"
+  ],
+  "say": "The S E C also found staff cheating on the firm's own training tests. Some had found a way to lower the pass mark."
+ },
+ {
+  "text": "Some people were passing with fewer than one answer in four correct!",
+  "mood": "shock",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c27"
+  ]
+ },
+ {
+  "text": "KPMG admitted the facts and paid fifty million dollars. Several people were convicted or pleaded guilty.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 6,
+  "source": [
+   "c26",
+   "c28"
+  ],
+  "say": "K P M G admitted the facts and paid fifty million dollars. Several people were convicted or pleaded guilty."
+ },
+ {
+  "text": "Later, those criminal cases were thrown out, because a court decided in another case that this kind of secret information isn't legally \"property.\"",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 6,
+  "source": [
+   "c26",
+   "c28"
+  ]
+ },
+ {
+  "text": "File two. EY, in the United States.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 6,
+  "source": [],
+  "say": "File two. E Y, in the United States."
+ },
+ {
+  "text": "For years, some of its auditors cheated on the exams for their accounting license.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 6,
+  "source": [
+   "c29"
+  ]
+ },
+ {
+  "text": "Want to guess which part?",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "Ethics.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.9,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c29"
+  ]
+ },
+ {
+  "text": "They cheated on the ethics exam! And when the SEC came asking, the firm had reports of cheating, and didn't say so.",
+  "mood": "shock",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c29",
+   "c29"
+  ],
+  "say": "They cheated on the ethics exam! And when the S E C came asking, the firm had reports of cheating, and didn't say so."
+ },
+ {
+  "text": "In 2022 it paid a hundred million dollars, the biggest fine the SEC had ever given an audit firm.",
+  "mood": "shock",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c29",
+   "c29"
+  ],
+  "say": "In twenty twenty two it paid a hundred million dollars, the biggest fine the S E C had ever given an audit firm."
+ },
+ {
+  "text": "EY called the behavior unacceptable, and said its response had been thorough.",
+  "mood": "shock",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c29",
+   "c29"
+  ],
+  "say": "E Y called the behavior unacceptable, and said its response had been thorough."
+ },
+ {
+  "text": "File three. Deloitte, in China.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "An auditor picks a few transactions and checks them. The whole point is that the auditor picks.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c30"
+  ]
+ },
+ {
+  "text": "On work for twelve audits, staff asked the clients to pick.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c30"
+  ]
+ },
+ {
+  "text": "And to prepare paperwork that made it look as if the testing had been done.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c30"
+  ]
+ },
+ {
+  "text": "Deloitte China reported the problem itself, and paid twenty million dollars.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 6,
+  "source": [
+   "c30"
+  ]
+ },
+ {
+  "text": "File four. PwC, in China.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 6,
+  "source": [],
+  "say": "File four. P W C, in China."
+ },
+ {
+  "text": "Its client was the main business of Evergrande, one of the biggest property developers on the planet.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 6,
+  "source": [
+   "c31"
+  ]
+ },
+ {
+  "text": "China's regulator accused it of a 78 billion dollar fraud. In two years.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 6,
+  "source": [
+   "c31"
+  ],
+  "say": "China's regulator accused it of a seventy-eight billion dollar fraud. In two years."
+ },
+ {
+  "text": "And the auditors? The regulator said PwC there had, to a certain extent, \"covered up and even condoned\" the fraud.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 6,
+  "source": [
+   "c32",
+   "c32"
+  ],
+  "say": "And the auditors? The regulator said P W C there had, to a certain extent, \"covered up and even condoned\" the fraud."
+ },
+ {
+  "text": "The fine was about 62 million dollars, and the firm was shut out of business for six months.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 6,
+  "source": [
+   "c32",
+   "c32"
+  ],
+  "say": "The fine was about sixty-two million dollars, and the firm was shut out of business for six months."
+ },
+ {
+  "text": "PwC's own global network said the work fell \"unacceptably below\" its standards.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 6,
+  "source": [
+   "c32",
+   "c32"
+  ],
+  "say": "P W C's own global network said the work fell \"unacceptably below\" its standards."
+ },
+ {
+  "text": "Those files were about cheating and bad checking. The next one is about 1.9 billion euros that nobody could find.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 1.1,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c7"
+  ],
+  "say": "Those files were about cheating and bad checking. The next one is about one point nine billion euros that nobody could find."
+ },
+ {
+  "text": "Germany. A company called Wirecard. It moves money when people pay online, a tech star, at its peak worth 24 billion euros!",
+  "mood": "excited",
+  "rate": 15,
+  "gain": 1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c33"
+  ],
+  "say": "Germany. A company called Wirecard. It moves money when people pay online, a tech star, at its peak worth twenty-four billion euros!"
+ },
+ {
+  "text": "A big piece of its business is far away, in Asia, run through partners.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c34"
+  ]
+ },
+ {
+  "text": "The profits from those partners supposedly pile up in special bank accounts, looked after by a trustee in Singapore.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c34"
+  ]
+ },
+ {
+  "text": "EY in Germany checks the books. Every year, for about a decade, it signs.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c8"
+  ],
+  "say": "E Y in Germany checks the books. Every year, for about a decade, it signs."
+ },
+ {
+  "text": "In December 2018, EY's team decides to test whether those Asian customers are real. So they go shopping.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c35"
+  ],
+  "say": "In December twenty eighteen, E Y's team decides to test whether those Asian customers are real. So they go shopping."
+ },
+ {
+  "text": "They buy a one-week pass to a porn site. Nine euros ninety-five. They buy coins for a football video game. They buy a breathalyser.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c35"
+  ]
+ },
+ {
+  "text": "I would love to have seen that expense report.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "Everything works. The payments go through.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "But according to a Financial Times investigation, the shops weren't real. They had been set up by Wirecard executives to fool the auditors.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.6,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c35"
+  ]
+ },
+ {
+  "text": "And the cards EY used to pay? Supplied by Wirecard.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.6,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c35"
+  ],
+  "say": "And the cards E Y used to pay? Supplied by Wirecard."
+ },
+ {
+  "text": "Weeks later, the same newspaper starts publishing. Something is wrong in Wirecard's Asian business.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c36"
+  ]
+ },
+ {
+  "text": "So Germany's financial regulator jumps into action. It files a criminal complaint...",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "...and the people under investigation are the journalists! The regulator said it was looking at possible collusion with investors betting against Wirecard.",
+  "mood": "shock",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c37"
+  ]
+ },
+ {
+  "text": "It even banned investors from making new bets against Wirecard shares. No single German stock had ever been protected like that.",
+  "mood": "shock",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c38"
+  ]
+ },
+ {
+  "text": "Which leaves the money. And there was one very simple way to find it.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "Ask the bank.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.8,
+  "pick": "flat",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "You write to the bank yourself. You ask: is it there? One rival auditor called that \"day-one training.\"",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c39"
+  ]
+ },
+ {
+  "text": "But people with first-hand knowledge told the Financial Times that for three years, EY didn't check directly with the Singapore bank.",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c39",
+   "c64"
+  ],
+  "say": "But people with first-hand knowledge told the Financial Times that for three years, E Y didn't check directly with the Singapore bank."
+ },
+ {
+  "text": "It relied on papers and screenshots, from the trustee and from Wirecard. EY later argued that confidentiality laws stood in the way.",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c39",
+   "c64"
+  ],
+  "say": "It relied on papers and screenshots, from the trustee and from Wirecard. E Y later argued that confidentiality laws stood in the way."
+ },
+ {
+  "text": "The trustee's letters said he was holding more than a billion euros. A Singapore court has since found that they were false.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c40"
+  ]
+ },
+ {
+  "text": "In January 2026, he was sentenced to ten years in prison. He said he would appeal.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c40"
+  ],
+  "say": "In January twenty twenty six, he was sentenced to ten years in prison. He said he would appeal."
+ },
+ {
+  "text": "In April 2020, KPMG, brought in for a special report, can't conclusively confirm that the Asian business exists.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c64",
+   "c41"
+  ],
+  "say": "In April twenty twenty, K P M G, brought in for a special report, can't conclusively confirm that the Asian business exists."
+ },
+ {
+  "text": "Now EY asks for something you can't fake. Move 110 million euros from each of four accounts. To Germany. Now.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c64",
+   "c41"
+  ],
+  "say": "Now E Y asks for something you can't fake. Move one hundred and ten million euros from each of four accounts. To Germany. Now."
+ },
+ {
+  "text": "One hundred and ten. In Germany, one-one-zero is the number you dial for the police. Some people inside EY say that was no coincidence.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c41"
+  ],
+  "say": "One hundred and ten. In Germany, one-one-zero is the number you dial for the police. Some people inside E Y say that was no coincidence."
+ },
+ {
+  "text": "June 2020. The banks answer. The accounts don't exist.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 1.0,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c42"
+  ],
+  "say": "June twenty twenty. The banks answer. The accounts don't exist."
+ },
+ {
+  "text": "1.9 billion euros. Prosecutors believe it never existed. Wirecard's old boss says it was taken behind his back.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.6,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c43"
+  ],
+  "say": "One point nine billion euros. Prosecutors believe it never existed. Wirecard's old boss says it was taken behind his back."
+ },
+ {
+  "text": "EY refuses to sign the final accounts.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.6,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c8"
+  ],
+  "say": "E Y refuses to sign the final accounts."
+ },
+ {
+  "text": "Investors lost billions.",
+  "mood": "sad",
+  "rate": 11,
+  "gain": -3,
+  "pause": 0.55,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c44"
+  ]
+ },
+ {
+  "text": "In fairness, EY says it was the victim of an elaborate fraud, with fake documents and fake shops, and that even a strong audit might miss that.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c45",
+   "c46"
+  ],
+  "say": "In fairness, E Y says it was the victim of an elaborate fraud, with fake documents and fake shops, and that even a strong audit might miss that."
+ },
+ {
+  "text": "The rules agree that no audit can promise to catch everything.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c45",
+   "c46"
+  ]
+ },
+ {
+  "text": "So what did it cost? Germany's audit watchdog found that EY had breached its professional duties.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c47"
+  ],
+  "say": "So what did it cost? Germany's audit watchdog found that E Y had breached its professional duties."
+ },
+ {
+  "text": "It banned the firm for two years from taking on new clients of public importance. And it fined it...",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c47"
+  ]
+ },
+ {
+  "text": "Five hundred thousand euros.",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c47"
+  ]
+ },
+ {
+  "text": "Wirecard had paid EY nearly ten million for its audits. EY accepted the penalties, but not every finding.",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c48",
+   "c49"
+  ],
+  "say": "Wirecard had paid E Y nearly ten million for its audits. E Y accepted the penalties, but not every finding."
+ },
+ {
+  "text": "Investors can still sue, though not in one giant case. Wirecard's old boss denies everything. His verdict is due in January.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c50",
+   "c51"
+  ]
+ },
+ {
+  "text": "And the journalists? Case dropped. Prosecutors said their reporting had been fundamentally correct.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 1.1,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c37"
+  ]
+ },
+ {
+  "text": "Now, in a normal business, this is where customers walk away. A restaurant poisons you, you eat somewhere else.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": []
+ },
+ {
+  "text": "So let's see where they went. In Britain, in 2024, twenty-nine of the 350 biggest companies changed their auditor.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c52"
+  ],
+  "say": "So let's see where they went. In Britain, in twenty twenty four, twenty-nine of the three hundred and fifty biggest companies changed their auditor."
+ },
+ {
+  "text": "Every single one left a Big Four firm.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 8,
+  "source": []
+ },
+ {
+  "text": "And every single one hired a different Big Four firm.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.6,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c52"
+  ]
+ },
+ {
+  "text": "Out of every hundred pounds Britain's 350 biggest companies paid for audits, ninety-eight went to the same four names.",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 8,
+  "source": [
+   "c53"
+  ],
+  "say": "Out of every hundred pounds Britain's three hundred and fifty biggest companies paid for audits, ninety-eight went to the same four names."
+ },
+ {
+  "text": "British lawmakers once questioned KPMG's auditor of a company called Carillion. It was a giant that cleaned hospitals and served school meals.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c54"
+  ],
+  "say": "British lawmakers once questioned K P M G's auditor of a company called Carillion. It was a giant that cleaned hospitals and served school meals."
+ },
+ {
+  "text": "It collapsed with 29 million pounds in cash, and seven billion in debts and other liabilities.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c54"
+  ],
+  "say": "It collapsed with twenty-nine million pounds in cash, and seven billion in debts and other liabilities."
+ },
+ {
+  "text": "One of them looked at the auditor and said:",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": []
+ },
+ {
+  "text": "\"I wouldn't hire you to audit the contents of my fridge.\"",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c54"
+  ]
+ },
+ {
+  "text": "KPMG got the biggest fine Britain's audit regulator had ever handed out at the time. Twenty-one million pounds.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 8,
+  "source": [
+   "c55"
+  ],
+  "say": "K P M G got the biggest fine Britain's audit regulator had ever handed out at the time. Twenty-one million pounds."
+ },
+ {
+  "text": "And it is still one of the four. Of course it is. Think about what a regulator sees when it looks at that list.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": []
+ },
+ {
+  "text": "Punish them too softly, and nothing changes. Punish them too hard, and you get Arthur Andersen again.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 8,
+  "source": []
+ },
+ {
+  "text": "And then there are three.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 1.0,
+  "pick": "wide",
+  "section": 8,
+  "source": []
+ },
+ {
+  "text": "That's my reading, not a court's. But it's the trap at the bottom of this case.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 8,
+  "source": []
+ },
+ {
+  "text": "We made the checkers so big, and so few, that nobody can afford to lose one.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 8,
+  "source": []
+ },
+ {
+  "text": "So I promised you an answer. Who checks them?",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "The watchdog does. And there's good news.",
+  "mood": "hopeful",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "In 2023, when America's watchdog opened a Big Four audit file, it found a serious gap about one time in four.",
+  "mood": "hopeful",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": [
+   "c56"
+  ],
+  "say": "In twenty twenty three, when America's watchdog opened a Big Four audit file, it found a serious gap about one time in four."
+ },
+ {
+  "text": "In 2024, one in five. In 2025, about one in twelve.",
+  "mood": "hopeful",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": [
+   "c56"
+  ],
+  "say": "In twenty twenty four, one in five. In twenty twenty five, about one in twelve."
+ },
+ {
+  "text": "That's a big improvement! Something is working.",
+  "mood": "excited",
+  "rate": 15,
+  "gain": 1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "But there are three things you should know about the watchdog.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "One. It doesn't check everything. In 2025 it looked at parts of 780 audits, and it chooses many of them because they look risky.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": [
+   "c57",
+   "c58"
+  ],
+  "say": "One. It doesn't check everything. In twenty twenty five it looked at parts of seven hundred and eighty audits, and it chooses many of them because they look risky."
+ },
+ {
+  "text": "Two. It has secrets. If it finds a problem in how a firm runs itself, the public isn't told right away.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": [
+   "c59"
+  ]
+ },
+ {
+  "text": "The firm gets twelve months to fix it. If it does, that criticism is never published. It's written in the law.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": [
+   "c59"
+  ]
+ },
+ {
+  "text": "Three. In 2026, its budget was cut by more than nine percent. And it got a new chairman.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 9,
+  "source": [
+   "c60"
+  ],
+  "say": "Three. In twenty twenty six, its budget was cut by more than nine percent. And it got a new chairman."
+ },
+ {
+  "text": "An experienced accountant, who spent four decades...",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 9,
+  "source": [
+   "c60"
+  ]
+ },
+ {
+  "text": "...at EY. He retired from there in 2019.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 9,
+  "source": [
+   "c61"
+  ],
+  "say": "...at E Y. He retired from there in twenty nineteen."
+ },
+ {
+  "text": "That doesn't make him the wrong person. He knows where the drawers are. And those better results came from inspections before he arrived.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 9,
+  "source": [
+   "c56",
+   "c62"
+  ]
+ },
+ {
+  "text": "But you asked who checks the four. And part of the answer is: someone who used to be one of them.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 9,
+  "source": [
+   "c56",
+   "c62"
+  ]
+ },
+ {
+  "text": "I want to go back to that room in 2001. The man, and the piece of paper.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 10,
+  "source": [
+   "c1"
+  ],
+  "say": "I want to go back to that room in two thousand and one. The man, and the piece of paper."
+ },
+ {
+  "text": "When I opened this case, I expected geniuses. Frauds so clever that nobody could have seen them.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 10,
+  "source": []
+ },
+ {
+  "text": "But at Enron, a warning was in the auditor's own handwriting.",
+  "mood": "sad",
+  "rate": 11,
+  "gain": -3,
+  "pause": 0.55,
+  "pick": "flat",
+  "section": 10,
+  "source": [
+   "c12",
+   "c36"
+  ]
+ },
+ {
+  "text": "At Wirecard, it was in a newspaper, more than a year before the end.",
+  "mood": "sad",
+  "rate": 11,
+  "gain": -3,
+  "pause": 0.55,
+  "pick": "flat",
+  "section": 10,
+  "source": [
+   "c12",
+   "c36"
+  ]
+ },
+ {
+  "text": "The warnings were there. What was missing was someone who acted in time.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.6,
+  "pick": "wide",
+  "section": 10,
+  "source": []
+ },
+ {
+  "text": "And Jan Fleetham was reading the annual reports, and seeing no hint of a problem.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 10,
+  "source": [
+   "c63"
+  ]
+ },
+ {
+  "text": "So the next time you see an auditor's signature, you'll know what it is. It isn't a guarantee.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 10,
+  "source": []
+ },
+ {
+  "text": "It's an opinion, from a stranger, paid by the company you're reading about.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 10,
+  "source": []
+ },
+ {
+  "text": "Four firms check the giants.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 10,
+  "source": []
+ },
+ {
+  "text": "Who checks them?",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.9,
+  "pick": "wide",
+  "section": 10,
+  "source": []
+ },
+ {
+  "text": "A watchdog, on a smaller budget. A few stubborn reporters. And anyone who still asks the bank.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 10,
+  "source": []
+ },
+ {
+  "text": "I'm Tally. This file stays open.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 1.6,
+  "pick": "wide",
+  "section": 10,
+  "source": []
+ }
+]

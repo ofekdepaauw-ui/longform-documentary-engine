@@ -1,28 +1,5 @@
 // The 60-second sample: the cold open of "Who checks the four firms that check everyone?"
-const T = i => WORDS[i].start, E = i => WORDS[i].end, said = (i, w) => (WORDS[i].words.find(x => x[0].toLowerCase().startsWith(w)) || [0, T(i)])[1];
-const mouth = t => { for (const l of WORDS) if (t >= l.start - .02 && t <= l.end + .05) { if (l.env) return l.env[Math.floor((t - l.start) * 30)] || 0; return l.words.some(w => t >= w[1] && t < w[2] - .05) ? .35 + .4 * Math.abs(Math.sin(t * 17)) : 0; } return 0; };
 const DURATION = E(18) + 2.2;
-
-// ---------- pieces ----------
-function towers(key, n, col, base, hi, lit, seed) {   // one row of buildings cut from a single sheet
-  return sheet(key, 2900, 1100, (x) => { const r = rng(seed); let a = 0; while (a < 2900) { const w = 90 + r() * 170, h = hi * (.45 + r() * .55), y = base - h; x.fillStyle = col; x.fillRect(a, y, w + 2, 1100 - y); if (r() < .3) x.fillRect(a + w * .45, y - 60 - r() * 50, 6, 120); if (r() < .3) poly(x, [[a, y], [a + w / 2, y - 45], [a + w, y]], col);
-    for (let b = y + 26; b < base - 20; b += 34) for (let c = a + 16; c < a + w - 20; c += 28) if (r() < lit) { x.fillStyle = r() < .75 ? 'rgba(245,190,95,.85)' : 'rgba(150,205,205,.6)'; x.fillRect(c, b, 13, 18); } a += w; } });
-}
-function rain(S, t, k = 1, n = 130) { const x = S.x; x.save(); x.strokeStyle = `rgba(190,220,228,${.3 * k})`; x.lineWidth = 2.2; x.beginPath(); const r = rng(5); for (let i = 0; i < n; i++) { const sp = 1500 + r() * 900, l = 26 + r() * 36, a = (r() * 2300 - t * 260 + 23000) % 2300 - 150, b = (r() * 1300 + t * sp) % 1300 - 110; x.moveTo(a, b); x.lineTo(a - l * .17, b + l); } x.stroke(); x.restore(); }
-const label = (key, lines, { w = 560, size = 40, font = TYPED, col = '#22333a', bg = PAL.paper } = {}) => sheet(key, w, 50 + lines.length * size * 1.35, (x) => { const h = 50 + lines.length * size * 1.35; poly(x, [[4, 8], [w - 9, 2], [w - 3, h - 9], [9, h - 3]], bg); lines.forEach((l, i) => type(x, l, w / 2, 32 + size * (.72 + i * 1.35), size, font, col)); });
-function man(x, px, py, s, { col = '#132a36', arm = 0, tie = PAL.plum, flip = 1, box = false, walk = 0, bow = 0, hair = 0 } = {}) {   // the others have no face: only Tally does
-  x.save(); x.translate(px, py); x.scale(flip * s, s); x.shadowColor = 'rgba(3,10,16,.45)'; x.shadowBlur = 16; x.shadowOffsetX = 8; x.shadowOffsetY = 10; const st = Math.sin(walk * TAU) * 40;
-  x.lineCap = 'round'; x.strokeStyle = '#0d1f29'; x.lineWidth = 40; for (const d of [-1, 1]) { x.beginPath(); x.moveTo(d * 24, -200); x.lineTo(d * 26 + d * st, -14); x.stroke(); }
-  x.fillStyle = col; x.beginPath(); x.moveTo(-96, -470); x.quadraticCurveTo(-112, -300, -86, -170); x.lineTo(86, -170); x.quadraticCurveTo(112, -300, 96, -470); x.quadraticCurveTo(0, -520, -96, -470); x.fill(); poly(x, [[-26, -496], [26, -496], [0, -380]], '#cfc7b2'); poly(x, [[-9, -486], [9, -486], [6, -390], [-6, -390]], tie);
-  x.save(); x.translate(bow * 40, -520); x.rotate(bow); oval(x, 0, -40, 56, 68, '#a9785a'); x.fillStyle = ['#16252d', '#5b4636', '#8b8a83', '#40302a'][hair % 4]; x.beginPath(); x.moveTo(-60, -34); x.bezierCurveTo(-74, -132, 74, -134, 60, -34); x.quadraticCurveTo(30, -86, -20, -78); x.quadraticCurveTo(-48, -72, -60, -34); x.fill(); if (hair % 2) { oval(x, -46, -20, 20, 46, x.fillStyle); } x.restore();
-  if (box) { x.strokeStyle = col; x.lineWidth = 44; x.beginPath(); x.moveTo(-80, -440); x.lineTo(-40, -310); x.lineTo(60, -300); x.stroke(); poly(x, [[-30, -400], [150, -400], [142, -262], [-22, -262]], '#a87b4a'); poly(x, [[-30, -400], [150, -400], [148, -380], [-28, -380]], '#c39461'); poly(x, [[10, -400], [30, -452], [62, -440], [52, -400]], PAL.green); rr(x, 84, -440, 40, 42, 3, PAL.paper); }
-  if (arm) { x.strokeStyle = col; x.lineWidth = 48; x.beginPath(); x.moveTo(84, -440); const ex = 84 + 105 * Math.sin(arm * 1.1), ey = -440 + 105 * Math.cos(arm * 1.1), hx = ex + 100 * Math.sin(arm * 1.75), hy = ey + 100 * Math.cos(arm * 1.75); x.lineTo(ex, ey); x.lineTo(hx, hy); x.stroke(); oval(x, hx, hy, 24, 22, '#a9785a'); }
-  x.restore();
-}
-const memo = () => sheet('memo', 900, 1160, (x, r) => { poly(x, [[8, 6], [892, 12], [886, 1152], [14, 1148]], '#efe6cd'); type(x, 'Memorandum', 90, 130, 54, TYPED, '#2a3a40', 'left'); x.fillStyle = 'rgba(42,58,64,.62)'; for (let i = 0; i < 19; i++) if (i < 6 || i > 11) { let a = 90; while (a < 740) { const w = 24 + r() * 90; x.fillRect(a, 210 + i * 46, w, 11); a += w + 14; } } });
-const redWords = k => { const c = canvas(900, 1160), x = c.getContext('2d'); x.drawImage(memo(), 0, 0); if (k > 0) { x.save(); x.beginPath(); x.rect(60, 420, 780 * k, 340); x.clip(); x.save(); x.translate(450, 590); x.rotate(-.07); type(x, 'smoking gun', 0, 30, 96, HAND, '#b3202c'); x.strokeStyle = '#b3202c'; x.lineWidth = 9; x.lineCap = 'round'; x.beginPath(); x.moveTo(-330, 86); x.quadraticCurveTo(0, 62, 335, 82); x.stroke(); x.restore(); x.restore(); } return c; };
-const marked = () => cache.get('marked') || (cache.set('marked', redWords(1)), cache.get('marked'));
-const column = (key, name, col, ny = 450, size = 0) => sheet(key, 300, 900, (x) => { rr(x, 10, 0, 280, 52, 6, col); rr(x, 34, 48, 232, 30, 4, col); x.fillStyle = col; x.fillRect(52, 76, 196, 760); for (let i = 0; i < 6; i++) { x.fillStyle = i % 2 ? 'rgba(0,0,0,.13)' : 'rgba(255,255,255,.12)'; x.fillRect(60 + i * 31, 84, 15, 744); } rr(x, 30, 832, 240, 30, 4, col); rr(x, 8, 858, 284, 42, 6, col); if (name) { x.save(); x.translate(150, ny); x.rotate(-Math.PI / 2); type(x, name, 0, 22, size || (name.length > 10 ? 62 : 74), SLAB, '#1b333e'); x.restore(); } });
 
 // ---------- scenes: each starts just before its line ----------
 const SCENES = [

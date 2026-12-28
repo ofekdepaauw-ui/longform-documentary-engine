@@ -9,3 +9,12 @@ credentials*.json
 client_secret*.json
 token*.json
 preview/
+shots/
+review/
+segs.txt
+*.log
+run.json
+voice/old/
+keys.json
+episodes/*/cues.json
+brand/out/

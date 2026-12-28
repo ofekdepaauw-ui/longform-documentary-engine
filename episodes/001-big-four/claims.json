@@ -1,0 +1,450 @@
+[
+ {
+  "id": "c1",
+  "kind": "primary",
+  "claim": "On 31 Oct 2001 David Duncan picked up a document with the words 'smoking gun' on it and began to destroy it, saying 'we don't need this' (US Supreme Court, 544 U.S. 696, note 6, citing the government's brief).",
+  "quote": "Duncan picked up a document with the words \"smoking gun\" written on it and began to destroy it, adding \"we don't need this.\"",
+  "url": "https://www.law.cornell.edu/supct/html/04-368.ZO.html"
+ },
+ {
+  "id": "c2",
+  "kind": "primary",
+  "claim": "Arthur Andersen audited Enron's public financial statements.",
+  "quote": "Petitioner audited Enron's publicly filed financial statements and provided internal audit and consulting services to it.",
+  "url": "https://www.law.cornell.edu/supct/html/04-368.ZO.html"
+ },
+ {
+  "id": "c3",
+  "kind": "primary",
+  "claim": "Enron, then the seventh largest US public company, declared bankruptcy on 2 Dec 2001 (32 days after 31 Oct; ten months after 5 Feb). Thousands lost their jobs.",
+  "quote": "On December 2, 2001, Enron Corporation, then the seventh largest publicly traded corporation in the United States, declared bankruptcy.",
+  "url": "https://www.govinfo.gov/content/pkg/CPRT-107SPRT80393/html/CPRT-107SPRT80393.htm"
+ },
+ {
+  "id": "c4",
+  "kind": "primary",
+  "claim": "Enron's retirement plans lost about $1 billion (statements at a Senate hearing, 2002).",
+  "quote": "The plan sustained $1 billion in losses.",
+  "url": "https://www.govinfo.gov/content/pkg/CHRG-107shrg77706/html/CHRG-107shrg77706.htm"
+ },
+ {
+  "id": "c5",
+  "kind": "primary",
+  "claim": "Congressional Research Service, 3 Sept 2002: Andersen gave up its licence in all states as of 31 Aug 2002. Five to four is the count of the remaining global firms.",
+  "quote": "surrendered its license to practice in all states as of August 31, 2002",
+  "url": "https://www2.law.umaryland.edu/marshall/crsreports/crsdocuments/RS21120_09032002.pdf"
+ },
+ {
+  "id": "c6",
+  "kind": "primary",
+  "claim": "The Big Four US firms audited about 80% of the market value of companies listed on US exchanges (31 Dec 2025). The bank/phone/coffee line is illustration.",
+  "quote": "collectively audited approximately 80% of the market capitalization of public companies listed on U.S. exchanges",
+  "url": "https://pcaobus.org/news-events/news-releases/news-release-detail/pcaob-staff-update-on-2025-inspections-of-public-company-audits-shows-continued-audit-quality-improvement"
+ },
+ {
+  "id": "c7",
+  "kind": "press",
+  "claim": "In June 2020 Wirecard filed for insolvency, saying EUR 1.9bn in cash probably did not exist.",
+  "quote": "revealing that €1.9 billion in cash probably did \"not exist\"",
+  "url": "https://www.irishtimes.com/business/financial-services/ey-failed-to-ask-for-wirecard-bank-statements-for-three-years-1.4289546"
+ },
+ {
+  "id": "c8",
+  "kind": "press",
+  "claim": "EY audited Wirecard for about a decade with clean opinions, and only refused to sign the 2019 accounts.",
+  "quote": "one of many that EY provided to Wirecard during a decade of working for it",
+  "url": "https://www.irishtimes.com/business/financial-services/wirecard-and-ey-germany-the-anatomy-of-a-flawed-audit-1.4710898"
+ },
+ {
+  "id": "c9",
+  "kind": "primary",
+  "claim": "US law (Sarbanes-Oxley s.301): the board's audit committee appoints, pays and oversees the auditor.",
+  "quote": "shall be directly responsible for the appointment, compensation, and oversight of the work of any registered public accounting firm employed by that issuer",
+  "url": "https://www.govinfo.gov/content/pkg/PLAW-107publ204/html/PLAW-107publ204.htm"
+ },
+ {
+  "id": "c10",
+  "kind": "primary",
+  "claim": "In 2000 Enron paid Andersen about $52m, $1m a week: about $27m consulting, $25m audit.",
+  "quote": "paid Andersen about $52 million or $1 million per week for its work ... about $27 million compared to auditing fees of about $25 million",
+  "url": "https://www.govinfo.gov/content/pkg/CPRT-107SPRT80393/html/CPRT-107SPRT80393.htm"
+ },
+ {
+  "id": "c11",
+  "kind": "primary",
+  "claim": "The Raptors used the value of Enron's own stock to offset losses on its investments; the Powers Report called them 'destined to collapse'. The house-insurance comparison is ours.",
+  "quote": "an improper attempt by Enron to use the value of its own stock to offset losses in its investment portfolio, and \"a highly complex accounting construct that was destined to collapse.\"",
+  "url": "https://www.govinfo.gov/content/pkg/CPRT-107SPRT80393/html/CPRT-107SPRT80393.htm"
+ },
+ {
+  "id": "c12",
+  "kind": "primary",
+  "claim": "Duncan's handwritten note on his talking points for the 7 Feb 1999 audit committee meeting. The committee did not get this copy.",
+  "quote": "Obviously, we are on board with all of these, but many push limits and have a high 'others could have a different view' risk profile.",
+  "url": "https://www.govinfo.gov/content/pkg/CPRT-107SPRT80393/html/CPRT-107SPRT80393.htm"
+ },
+ {
+  "id": "c13",
+  "kind": "primary",
+  "claim": "At the Feb 1999 meeting the audit committee was told the practices 'push limits'; Andersen did not advocate any change and no Board member objected. (One former member said he did not recall 'push limits'.)",
+  "quote": "Andersen did not advocate any change in company practice, and no Board member objected to Enron's actions",
+  "url": "https://www.govinfo.gov/content/pkg/CPRT-107SPRT80393/html/CPRT-107SPRT80393.htm"
+ },
+ {
+  "id": "c14",
+  "kind": "primary",
+  "claim": "5 Feb 2001: 14 senior Andersen partners met on whether to keep Enron, discussed the CFO's conflicts and 'intelligent gambling', and kept it.",
+  "quote": "the conclusion was reached to retain Enron as a client citing that it appeared that we had the appropriate people and processes in place to serve Enron",
+  "url": "https://www.govinfo.gov/content/pkg/CPRT-107SPRT80393/html/CPRT-107SPRT80393.htm"
+ },
+ {
+  "id": "c15",
+  "kind": "primary",
+  "claim": "16 Oct 2001: $1.01bn charge disclosed. Next day the SEC notified Enron by letter that it had opened an investigation.",
+  "quote": "That release disclosed a $1.01 billion charge to earnings. The following day, the SEC notified Enron by letter that it had opened an investigation in August",
+  "url": "https://www.law.cornell.edu/supct/html/04-368.ZO.html"
+ },
+ {
+  "id": "c16",
+  "kind": "primary",
+  "claim": "10 Oct 2001: partner Michael Odom at a training meeting for 89 employees.",
+  "quote": "[I]f it's destroyed in the course of [the] normal policy and litigation is filed the next day, that's great ... whatever there was that might have been of interest to somebody is gone and irretrievable.",
+  "url": "https://www.law.cornell.edu/supct/html/04-368.ZO.html"
+ },
+ {
+  "id": "c17",
+  "kind": "primary",
+  "claim": "23 Oct 2001: Duncan told the team to comply with the policy; substantial destruction followed and continued despite some managers' reservations.",
+  "quote": "These, and other smaller meetings, were followed by substantial destruction of paper and electronic documents.",
+  "url": "https://www.law.cornell.edu/supct/html/04-368.ZO.html"
+ },
+ {
+  "id": "c18",
+  "kind": "primary",
+  "claim": "26 Oct 2001: partner John Riley saw Duncan shredding and warned him.",
+  "quote": "this wouldn't be the best time in the world for you guys to be shredding a bunch of stuff",
+  "url": "https://www.law.cornell.edu/supct/html/04-368.ZO.html"
+ },
+ {
+  "id": "c19",
+  "kind": "primary",
+  "claim": "9 Nov 2001: Duncan's secretary's email. 23 Oct to 9 Nov is 17 days.",
+  "quote": "Per Dave-No more shredding. ... We have been officially served for our documents.",
+  "url": "https://www.law.cornell.edu/supct/html/04-368.ZO.html"
+ },
+ {
+  "id": "c20",
+  "kind": "press",
+  "claim": "Andersen employed 85,000 people worldwide (March 2002). It was indicted in March 2002 and convicted by a jury (see c1's opinion).",
+  "quote": "Andersen currently employs 25,000 in the U.S. and a total 85,000 people worldwide.",
+  "url": "https://www.pbs.org/newshour/politics/law-jan-june02-andersen_03-21"
+ },
+ {
+  "id": "c21",
+  "kind": "primary",
+  "claim": "31 May 2005: the Supreme Court reversed because the jury instructions were wrong. Unanimous: see Wikipedia/Justia; the opinion shows no dissent.",
+  "quote": "the jury instructions failed to convey properly the elements of a \"corrup[t] persuas[ion]\" conviction under s.1512(b), and therefore reverse",
+  "url": "https://www.law.cornell.edu/supct/html/04-368.ZO.html"
+ },
+ {
+  "id": "c22",
+  "kind": "press",
+  "claim": "Duncan withdrew his guilty plea in 2005.",
+  "quote": "has withdrawn his guilty plea",
+  "url": "https://www.cfo.com/news/enron-auditor-withdraws-guilty-plea/677594/"
+ },
+ {
+  "id": "c23",
+  "kind": "primary",
+  "claim": "Sarbanes-Oxley (30 July 2002), s.201: services outside the scope of practice of auditors.",
+  "quote": "to provide to that issuer, contemporaneously with the audit, any non-audit service, including-- (1) bookkeeping ... (2) financial information systems design and implementation ... (5) internal audit outsourcing services",
+  "url": "https://www.govinfo.gov/content/pkg/PLAW-107publ204/html/PLAW-107publ204.htm"
+ },
+ {
+  "id": "c24",
+  "kind": "primary",
+  "claim": "The law created the PCAOB, which runs a continuing programme of inspections; firms with over 100 public clients every year (see also the PCAOB release).",
+  "quote": "The Board shall conduct a continuing program of inspections to assess the degree of compliance of each registered public accounting firm",
+  "url": "https://www.govinfo.gov/content/pkg/PLAW-107publ204/html/PLAW-107publ204.htm"
+ },
+ {
+  "id": "c25",
+  "kind": "press",
+  "claim": "KPMG's 2013 deficiency rate was 46% (23 of 50 audits). It hired Brian Sweet from the PCAOB, who brought inspection planning material (from the SEC order).",
+  "quote": "23 of 50 audits inspected had missing elements ... KPMG hired Brian Sweet, an associate director at PCAOB",
+  "url": "https://www.institutionalinvestor.com/article/2bswbuhqtfn6dwh1a2tj4/culture/sec-kpmg-employees-used-stolen-data-cheated-on-exams"
+ },
+ {
+  "id": "c26",
+  "kind": "press",
+  "claim": "KPMG LLP admitted the SEC's findings and paid $50m; staff revised work papers after the reports were issued (2019).",
+  "quote": "oversaw a program to review and revise certain audit work papers after the audit reports had been issued",
+  "url": "https://news.yahoo.com/kpmg-pay-50-million-using-140704138.html"
+ },
+ {
+  "id": "c27",
+  "kind": "press",
+  "claim": "Some KPMG staff lowered the score needed to pass internal tests; some passed with under 25% correct.",
+  "quote": "providing correct answers for less than 25 percent of exam questions",
+  "url": "https://www.institutionalinvestor.com/article/2bswbuhqtfn6dwh1a2tj4/culture/sec-kpmg-employees-used-stolen-data-cheated-on-exams"
+ },
+ {
+  "id": "c28",
+  "kind": "law-firm",
+  "claim": "The criminal cases were dismissed after US v. Blaszczak on what counts as property. Bloomberg Law: 'Six criminal convictions tossed out'.",
+  "quote": "the government conceded that the evidence at trial was insufficient to establish that the confidential information from the PCAOB constituted \"property\"",
+  "url": "https://www.kslaw.com/insights/blogs/auditor-liability-bulletin/second-circuit-remands-appeals-of-former-pcaob-inspection-leader-and-former-kpmg-partner-for-dismissal"
+ },
+ {
+  "id": "c29",
+  "kind": "press",
+  "claim": "EY (US) paid $100m in June 2022: staff cheated on the ethics part of CPA exams, and the firm did not disclose internal reports. Largest SEC penalty on an audit firm at the time.",
+  "quote": "The fine is the largest penalty ever imposed by the SEC on an audit firm. ... Our response to this unacceptable past behavior has been thorough, extensive, and effective. (EY spokesperson)",
+  "url": "https://www.opb.org/article/2022/06/28/accounting-giant-ernst-young-admits-its-employees-cheated-on-ethics-exams/"
+ },
+ {
+  "id": "c30",
+  "kind": "press",
+  "claim": "Deloitte China paid $20m (Sept 2022) over 12 audits, self-reported.",
+  "quote": "asked clients to select their own samples for testing and to prepare audit documentation purporting to show that Deloitte-China had obtained and assessed the supporting evidence",
+  "url": "https://www.cfodive.com/news/deloitte-china-pay-20m-sec-penalty/633102/"
+ },
+ {
+  "id": "c31",
+  "kind": "press",
+  "claim": "China's regulator accused Hengda, Evergrande's main unit, of a $78bn fraud over two years through 2020.",
+  "quote": "accused the developer in March of a $78-billion fraud over a period of two years through 2020",
+  "url": "https://amp.cnn.com/cnn/2024/09/13/business/china-fines-pwc-evergrande-collapse"
+ },
+ {
+  "id": "c32",
+  "kind": "press",
+  "claim": "Sept 2024: PwC Zhong Tian fined about $62m (441m yuan) and suspended for six months.",
+  "quote": "PwC has, to a certain extent, covered up and even condoned Evergrande's financial fraud ... fell unacceptably below the standards we expect of member firms of the PwC network (PwC network statement)",
+  "url": "https://amp.cnn.com/cnn/2024/09/13/business/china-fines-pwc-evergrande-collapse"
+ },
+ {
+  "id": "c33",
+  "kind": "press",
+  "claim": "Wirecard was worth EUR 24bn at its 2018 peak.",
+  "quote": "at its peak in 2018 was worth €24 billion",
+  "url": "https://www.mcmillanwoods.com/2024/04/16/german-watchdog-finds-eys-wirecard-audits-grossly-negligent/"
+ },
+ {
+  "id": "c34",
+  "kind": "press",
+  "claim": "Wirecard's Asian third-party business and the escrow accounts held through a Singapore trustee.",
+  "quote": "the auditors relied on documents provided by a Singapore-based trustee",
+  "url": "https://www.irishtimes.com/business/financial-services/wirecard-and-ey-germany-the-anatomy-of-a-flawed-audit-1.4710898"
+ },
+ {
+  "id": "c35",
+  "kind": "press",
+  "claim": "Dec 2018: EY staff bought a EUR 9.95 porn-site pass, FIFA coins ($23.08) and a breathalyser (EUR 33.45) with prepaid cards supplied by Wirecard; executives had set up the merchants.",
+  "quote": "the merchants did not exist. All had been set up by Wirecard executives to dupe the auditors",
+  "url": "https://www.irishtimes.com/business/financial-services/wirecard-and-ey-germany-the-anatomy-of-a-flawed-audit-1.4710898"
+ },
+ {
+  "id": "c36",
+  "kind": "press",
+  "claim": "The FT's first story of the series ran on 30 Jan 2019.",
+  "quote": "the first story we published January 30, 2019",
+  "url": "https://cpj.org/2020/10/qa-financial-times-reporters-dan-mccrum-and-stefania-palma-on-wirecard-and-pressures-on-business-journalists/"
+ },
+ {
+  "id": "c37",
+  "kind": "press",
+  "claim": "BaFin's complaint led to an investigation of FT journalists; dropped in Sept 2020. BaFin says it was looking at possible collusion with short sellers.",
+  "quote": "the newspaper's reporting had been fundamentally correct",
+  "url": "https://au.news.yahoo.com/german-prosecutors-drop-probe-ft-185715145.html"
+ },
+ {
+  "id": "c38",
+  "kind": "press",
+  "claim": "18 Feb 2019: BaFin's short-selling ban, the first on a single German stock.",
+  "quote": "the first short-selling ban on a single stock in German history",
+  "url": "https://news.yahoo.com/ex-convicts-tale-germanys-role-051313137.html"
+ },
+ {
+  "id": "c39",
+  "kind": "press",
+  "claim": "2016 to 2018: EY did not check directly with OCBC Bank (FT, people with first-hand knowledge). EY declined to comment on details at the time; it later argued confidentiality laws blocked it.",
+  "quote": "relied on documents and screenshots provided by a third-party trustee and Wirecard itself ... obtaining independent confirmation of bank balances was \"equivalent to day-one training at audit school\" (senior auditor at another firm)",
+  "url": "https://www.irishtimes.com/business/financial-services/ey-failed-to-ask-for-wirecard-bank-statements-for-three-years-1.4289546"
+ },
+ {
+  "id": "c40",
+  "kind": "press",
+  "claim": "R. Shanmugaratnam: 13 false letters, over EUR 1.1bn, ten years on 6 Jan 2026; intends to appeal. CHECK the appeal before release.",
+  "quote": "Shanmugaratnam, 59, received 10 years' jail time",
+  "url": "https://www.asiaone.com/singapore/singaporean-and-briton-get-jail-time-16b-wirecard-fraud"
+ },
+ {
+  "id": "c41",
+  "kind": "press",
+  "claim": "After KPMG's special report in April 2020, EY demanded EUR 110m from each of four accounts. 110 is the German police number; some inside EY call it a disguised call for help.",
+  "quote": "EY demanded that Wirecard transfer €110 million from each of the four separate Asian escrow accounts to Germany",
+  "url": "https://www.irishtimes.com/business/financial-services/wirecard-and-ey-germany-the-anatomy-of-a-flawed-audit-1.4710898"
+ },
+ {
+  "id": "c42",
+  "kind": "press",
+  "claim": "June 2020: the Philippine banks told EY the paperwork was 'spurious' and the accounts did not exist.",
+  "quote": "paperwork it had previously seen on the Philippine accounts was \"spurious\" and they did not exist",
+  "url": "https://www.irishtimes.com/business/financial-services/ey-failed-to-ask-for-wirecard-bank-statements-for-three-years-1.4289546"
+ },
+ {
+  "id": "c43",
+  "kind": "press",
+  "claim": "Prosecutors and the insolvency administrator believe the money never existed. The former CEO says it was taken behind his back.",
+  "quote": "Sowohl Staatsanwaltschaft als auch Insolvenzverwalter gehen davon aus, dass das Geld nie existierte.",
+  "url": "https://ariva.de/news/wirecard-zweiter-freispruch-fuer-chefbuchhalter-gefordert-12248460"
+ },
+ {
+  "id": "c44",
+  "kind": "press",
+  "claim": "Shareholders lost billions in total.",
+  "quote": "Wirecard shareholders who in total lost billions on their investments",
+  "url": "https://www.irishtimes.com/business/financial-services/wirecard-and-ey-germany-the-anatomy-of-a-flawed-audit-1.4710898"
+ },
+ {
+  "id": "c45",
+  "kind": "press",
+  "claim": "EY's defence.",
+  "quote": "even the most robust audit procedures may not uncover this kind of fraud",
+  "url": "https://www.irishtimes.com/business/financial-services/ey-failed-to-ask-for-wirecard-bank-statements-for-three-years-1.4289546"
+ },
+ {
+  "id": "c46",
+  "kind": "primary",
+  "claim": "US auditing standard AS 2401: absolute assurance is not attainable.",
+  "quote": "even a properly planned and performed audit may not detect a material misstatement resulting from fraud",
+  "url": "https://pcaobus.org/oversight/standards/auditing-standards/details/AS2401"
+ },
+ {
+  "id": "c47",
+  "kind": "primary",
+  "claim": "31 March 2023: the German audit watchdog found breaches of professional duties in the 2016-2018 audits; EUR 500,000 fine and two-year ban on new public-interest audits. It does not name the firm; the press does.",
+  "quote": "500,000 € against the audit firm ... banned from performing audits of PIE entities (limited to newly contracted audits) for a period of two years",
+  "url": "https://www.bafa.de/SharedDocs/Pressemitteilungen/EN/2023_wirecard_apas.html"
+ },
+ {
+  "id": "c48",
+  "kind": "press",
+  "claim": "EY earned nearly EUR 10m from Wirecard audits over the decade.",
+  "quote": "EY earned nearly €10 million for its audits of Wirecard over the past decade.",
+  "url": "https://www.irishtimes.com/business/financial-services/ey-failed-to-ask-for-wirecard-bank-statements-for-three-years-1.4289546"
+ },
+ {
+  "id": "c49",
+  "kind": "press",
+  "claim": "EY dropped its appeal in March 2024.",
+  "quote": "it did not agree with all of the regulator's findings but was accepting the sanctions",
+  "url": "https://www.mcmillanwoods.com/2024/04/16/german-watchdog-finds-eys-wirecard-audits-grossly-negligent/"
+ },
+ {
+  "id": "c50",
+  "kind": "press",
+  "claim": "Federal Court of Justice, 23 Sept 2026, III ZB 7/25: claims against EY can't run in the investors' model case; other suits remain possible.",
+  "quote": "Die Entscheidung bedeutet nicht, dass Wirecard-Aktionäre grundsätzlich nicht gegen EY klagen können.",
+  "url": "https://www.lto.de/recht/kanzleien-unternehmen/k/kapmug-musterverfahren-wirecard-schadensersatzansprueche-gegen-ey-beschluss-bgh-iii-zb7-25"
+ },
+ {
+  "id": "c51",
+  "kind": "press",
+  "claim": "Prosecutors asked for 13 years for Markus Braun; his defence asked for acquittal; verdict due 14 Jan 2027. MUST BE UPDATED after the verdict. (13 years: pollar.news, particle.news.)",
+  "quote": "Das Urteil wird am 14. Januar bekanntgegeben.",
+  "url": "https://ariva.de/news/wirecard-zweiter-freispruch-fuer-chefbuchhalter-gefordert-12248460"
+ },
+ {
+  "id": "c52",
+  "kind": "primary",
+  "claim": "2024: 29 FTSE 350 companies changed auditor, all from one Big Four firm to another.",
+  "quote": "they all switched from one Big Four firm to another Big Four firm",
+  "url": "https://media.frc.org.uk/documents/Audit_market_and_competition_developments_2025_Update.pdf"
+ },
+ {
+  "id": "c53",
+  "kind": "primary",
+  "claim": "The Big Four earned 98% of FTSE 350 audit fees in 2024.",
+  "quote": "they earned 98% of FTSE 350 audit fees",
+  "url": "https://media.frc.org.uk/documents/Audit_market_and_competition_developments_2025_Update.pdf"
+ },
+ {
+  "id": "c54",
+  "kind": "law-firm",
+  "claim": "Carillion: collapsed Jan 2018 with GBP 29m cash and GBP 7bn liabilities; the MP's fridge remark in 2018.",
+  "quote": "I wouldn't hire you to audit the contents of my fridge",
+  "url": "https://www.brickcourt.co.uk/news/detail/whats-in-the-fridge-frc-imposes-record-fine-on-kpmg-for-carillion-audit-failings"
+ },
+ {
+  "id": "c55",
+  "kind": "primary",
+  "claim": "Oct 2023: GBP 18.55m plus GBP 2.45m = GBP 21m after a 30% discount; the FRC's highest fine then (Brick Court Chambers).",
+  "quote": "reduced by 30% to £18,550,000",
+  "url": "https://www.frc.org.uk/news-and-events/news/2023/10/sanctions-against-kpmg-llp-kpmg-audit-plc-and-two-former-partners/"
+ },
+ {
+  "id": "c56",
+  "kind": "primary",
+  "claim": "Big Four Part I.A deficiency rate: 26% in 2023 (March 2025 release), 20% in 2024, 8% in 2025.",
+  "quote": "decreased to 8% in 2025, from 20% in 2024",
+  "url": "https://pcaobus.org/news-events/news-releases/news-release-detail/pcaob-staff-update-on-2025-inspections-of-public-company-audits-shows-continued-audit-quality-improvement"
+ },
+ {
+  "id": "c57",
+  "kind": "primary",
+  "claim": "In 2025 the PCAOB reviewed portions of 780 audits at 143 firms.",
+  "quote": "reviewed portions of 780 public company audits",
+  "url": "https://pcaobus.org/news-events/news-releases/news-release-detail/pcaob-staff-update-on-2025-inspections-of-public-company-audits-shows-continued-audit-quality-improvement"
+ },
+ {
+  "id": "c58",
+  "kind": "primary",
+  "claim": "Audits are selected by risk and at random, so rates don't describe all audits.",
+  "quote": "we generally use both risk-based and random methods of selection",
+  "url": "https://pcaobus.org/oversight/inspections/inspection-procedures"
+ },
+ {
+  "id": "c59",
+  "kind": "primary",
+  "claim": "s.104(g)(2): quality-control criticisms stay private if fixed within 12 months.",
+  "quote": "no portions of the inspection report that deal with criticisms of or potential defects in the quality control systems of the firm under inspection shall be made public if those criticisms or defects are addressed by the firm, to the satisfaction of the Board, not later than 12 months",
+  "url": "https://www.govinfo.gov/content/pkg/PLAW-107publ204/html/PLAW-107publ204.htm"
+ },
+ {
+  "id": "c60",
+  "kind": "press",
+  "claim": "2026 PCAOB budget: $362m, 9.4% lower.",
+  "quote": "9.4% less than last year",
+  "url": "https://www.cfodive.com/news/sec-cuts-pcaob-budget-slashes-compensation-accounting-fees-atkins-trump/810302/"
+ },
+ {
+  "id": "c61",
+  "kind": "law-firm",
+  "claim": "Chair Demetrios Logothetis retired from EY in 2019 after four decades.",
+  "quote": "Retired from EY in 2019 after four decades with the firm",
+  "url": "https://www.gunder.com/en/news-insights/blogs/public-ventures/a-new-day-at-the-pcaob-retired-big-four-audit-partner-to-helm-reconstituted-board"
+ },
+ {
+  "id": "c62",
+  "kind": "primary",
+  "claim": "The chair was sworn in on 10 Feb 2026, after the 2025 inspections.",
+  "quote": "sworn in on February 10, 2026",
+  "url": "https://pcaobus.org/about/the-board"
+ },
+ {
+  "id": "c63",
+  "kind": "primary",
+  "claim": "Jan Fleetham, retired after almost 20 years, told the Senate her $100,000 account, all company stock, was worth about $600, later $300-400 (2002).",
+  "quote": "I started out in 1978 as a secretary in the Data Processing Department ... I read the annual reports from the company ... As far as I was aware, there was never a hint of a problem, not from Enron, their auditors, nor from the financial community at large.",
+  "url": "https://www.govinfo.gov/content/pkg/CHRG-107shrg77706/html/CHRG-107shrg77706.htm"
+ },
+ {
+  "id": "c64",
+  "kind": "press",
+  "claim": "EY's reason for not going to the bank; experts called it unconvincing. KPMG's report could not conclusively confirm the Asian operations existed.",
+  "quote": "EY argued that confidentiality laws blocked it from going directly to the bank.",
+  "url": "https://www.irishtimes.com/business/financial-services/wirecard-and-ey-germany-the-anatomy-of-a-flawed-audit-1.4710898"
+ }
+]

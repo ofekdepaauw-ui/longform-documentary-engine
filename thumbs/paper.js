@@ -1,4 +1,4 @@
-// Cut-paper thumbnails: NODE_PATH=$(npm root -g) node paper.js <know|eyes|box|behind|peel (video 2)|fine|paid|burning|blind|blind2 (video 1)|burst|gag|peek|snow|sorry|arrow|fixed|fixed2 (video 4)> out.jpg
+// Cut-paper thumbnails: NODE_PATH=$(npm root -g) node paper.js <know|eyes|box|behind|peel (video 2)|fine|paid|burning|blind|blind2 (video 1)|burst|gag|peek|snow|sorry|arrow|fixed|fixed2 (video 4)|lens (video 1)|busy (video 2)> out.jpg
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const [which, out] = process.argv.slice(2);
 const font = fs.readFileSync(path.join(__dirname, 'fonts/anton.ttf')).toString('base64'), hand = fs.readFileSync(path.join(__dirname, '../engine/fonts/caveat-brush.woff2')).toString('base64');
@@ -127,6 +127,16 @@ const scenes = {
   // The owner's mix (29 Dec): the taped arrow, the sticky note and bold text, in the colour table's own colours.
   fixed: () => taped(BLACK, '#26272b', WHITE) + cut(p('M44 34L600 12L622 300Q596 338 560 352L62 366Z', YELLOW) + p('M622 300Q584 304 548 318Q562 336 560 352Q600 336 622 300Z', '#c9a600'), 'rotate(-2 330 190)') + bold('FIXED IT', 318, 256, 166, BLACK, -4),
   fixed2: () => taped(WHITE, '#cfcfd1', '#8A8F98') + bold('FIXED IT', 350, 262, 214, BLACK, -3),
+  // Second look for videos 1 and 2 (29 Dec), so no two videos share a layout. lens (video 1): he only sees one good spot. busy (video 2): staff cut out of paper.
+  lens: () => { const X = []; for (let r = 0; r < 4; r++) for (let k = 0; k < 7; k++) X.push(cut(line('M-52 -52L52 52M52 -52L-52 52', RED, 34), `translate(${70 + k * 190} ${75 + r * 190}) rotate(${(r * 5 + k * 7) % 13 - 6})`));
+    return `<rect width="1280" height="720" fill="${BLACK}"/>` + X.join('') + cut(line('M850 545L1130 790', '#8A8F98', 74)) + cut(p('M960 760L1090 590L1180 560L1330 660V800H960Z', '#3a3d44') + p('M985 640Q1010 560 1090 548L1150 610Q1120 700 1040 735Z', '#f0b48c') + line('M1000 590L1078 668M1035 560L1108 634', '#dd9a70', 9))
+      + cut(c(610, 335, 322, '#8A8F98') + c(610, 335, 280, '#ffffff')) + cut(line('M505 205L590 290L725 105', GREEN, 66) + '<rect x="440" y="40" width="340" height="320" fill="none"/>') + bold('ALL GOOD', 610, 480, 138, BLACK, 0) + line('M385 250Q420 150 510 105', '#d5e3ec', 16); },
+  busy: () => { const doll = x => `<g transform="translate(${x} 0)">` + p('M-124 500L-62 452L-62 440Q-84 420 -84 370Q-84 286 0 286Q84 286 84 370Q84 420 62 440L62 452L124 500V566L70 540V760H-70V540L-124 566Z', WHITE) + '</g>',
+      ink = (x, i) => `<g transform="translate(${x} 0)">` + p('M-80 356Q-70 292 0 290Q70 292 80 356Q40 322 0 326Q-40 322 -80 356Z', BLACK) + c(-28, 376, 15, BLACK, 17) + c(28, 376, 15, BLACK, 17) + p('M-42 408Q0 422 42 408Q36 446 0 446Q-36 446 -42 408Z', BLACK) + p('M-34 414Q0 425 34 414L32 424Q0 434 -32 424Z', '#fff') + p('M-13 462H13L20 560L0 590L-20 560Z', RED) + `<g transform="rotate(${i % 2 ? 12 : 6} 86 380)">` + cut(`<rect x="66" y="318" width="40" height="112" rx="16" fill="${GREEN}"/>`) + '</g></g>', D = [118, 354, 590, 826];
+    return `<rect width="1280" height="720" fill="${BLACK}"/>` + `<radialGradient id="spot" gradientUnits="userSpaceOnUse" cx="560" cy="560" r="720"><stop offset="0" stop-color="#8A8F98" stop-opacity=".6"/><stop offset="1" stop-color="#8A8F98" stop-opacity="0"/></radialGradient><rect width="1280" height="720" fill="url(#spot)"/>`
+      + cut(D.map(doll).join('') + p('M938 566V500L1000 452L1040 300L1300 270V760H960V556Z', WHITE)) + D.map(ink).join('') + [0, 236, 472, 708, 944].map(x => `<path d="M${x} 500V566" stroke="#8A8F98" stroke-width="5" stroke-dasharray="10 8"/>`).join('') + line('M960 560V720', '#8A8F98', 5)
+      + `<g transform="translate(1068 420) rotate(-14)">` + cut(p('M0 0L-36 -30L-150 170L-128 182Z', '#cfd3d9')) + cut(p('M0 0L30 -34L-10 212L-34 206Z', '#f4f5f7')) + cut(line('M6 -14L74 -96', RED, 34) + `<ellipse cx="112" cy="-150" rx="52" ry="68" transform="rotate(35 112 -150)" fill="none" stroke="${RED}" stroke-width="32"/>` + line('M-8 -14L-34 -108', RED, 34) + `<ellipse cx="-44" cy="-176" rx="50" ry="68" transform="rotate(-12 -44 -176)" fill="none" stroke="${RED}" stroke-width="32"/>`) + c(0, -6, 13, BLACK) + '</g>'
+      + bold('LOOK BUSY', 472, 228, 220, YELLOW, 0); },
 };
 (async () => {
   const b = await chromium.launch(), g = await b.newPage({ viewport: { width: 1280, height: 720 } });

@@ -9,3 +9,5 @@ Made 28 Dec 2026 with "Title and thumbnail" in `docs/STORY_RULES.md`. "x" = view
 | Rubber stamp "OK" on an empty vault | How did that pass? | [disguised brick](https://www.youtube.com/watch?v=OWwzQyXAvXI), 89x | dropped: two objects, and needs explaining |
 
 Uploaded with "ALL GOOD" (`blind`). The banknote accuses no named firm. Click rate after upload: to fill in.
+
+**New look, 29 Dec 2026** (the owner asked for one that doesn't share video 2's layout): a wall of red crosses, and a magnifying glass that shows only a green tick, "ALL GOOD" (`lens`). Question: how can he miss the rest? Learned from the same disguised brick, 89x: the lie and the truth in one picture. It names no firm.

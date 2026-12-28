@@ -101,7 +101,7 @@ A lesson only changes the rules when it shows up in 3 or more videos; before tha
 3. Script, graded and rewritten. **Review.**
 4. Investigator design plus a **60-second finished sample** with real voice, one chart, one character scene. **Stop here if it doesn't look like something you'd watch.**
 5. Full storyboard, render, QA. **Review.**
-6. Thumbnail and three titles. Private upload.
+6. Thumbnail and three titles (`docs/STORY_RULES.md`, "Writing the title"). Private upload.
 
 **Left out until video 1 exists:** automatic topic discovery, database, dashboards, automatic publishing, 4K, AI video, 3D.
 

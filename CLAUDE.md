@@ -10,7 +10,7 @@
 - 27 Dec 2026: sample version 2 approved (look and Jett's voice). Script draft 3 of `episodes/001-big-four` approved. Finished film approved 28 Dec. Next gate: the upload.
 - 28 Dec 2026: video 2 = "Could you fake a billion-dollar company?", 9 to 14 minutes, made with `docs/STORY_RULES.md`. Script and finished film approved 28 Dec. Next gate: the upload.
 
-**Before choosing a topic, or writing or grading a script: read `docs/STORY_RULES.md`** (what made the owner's target channel, @endsanimations, break out, the hook method, and the story loop: write `loops.md` before the draft, do a skip check after it). `python3 tools/story.py episodes/<id>` measures a script against it.
+**Before choosing a topic or a title, or writing or grading a script: read `docs/STORY_RULES.md`** (what made the owner's target channel, @endsanimations, break out, the hook method, and the story loop: write `loops.md` before the draft, do a skip check after it). `python3 tools/story.py episodes/<id>` measures a script against it.
 
 Evidence and ratings: `NICHE_VALIDATION.md`. Design and order of work: `ARCHITECTURE.md`. Build only the step we're on.
 

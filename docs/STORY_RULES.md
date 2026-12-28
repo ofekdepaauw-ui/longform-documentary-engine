@@ -79,6 +79,8 @@ Rewrite only the marked lines, then check again.
 
 **The owner's rules (28 Dec 2026):** the picture carries the hook, not the words. Three words at most. No word from the title. Not character-led. A little clickbait is fine, as long as the video delivers it.
 
+**The owner's picks, later on 28 Dec 2026 (these win where the notes below differ):** cut-paper pictures in the colours of the table below (black background, at most three strong colours, one job each), with one big human face (not Tally) and 2 words: "ALL GOOD" (blindfolded auditor, video 1) and "THEY KNOW" (staff staring at the boss, video 2). `thumbs/paper.js` draws them. They follow a study of about 300 thumbnails: the hits show **one big thing that is visibly fake or about to go wrong**, understood without reading. The same brick story got 89x its channel's median with a brick disguised as a hard drive, and about 1x with brick and drive kept apart. Faces, money figures and falling red lines were as common on flops as on hits. **[M]** for views, which are not clicks.
+
 What we saw on 28 Dec 2026 in 25 business channels (their 3 biggest videos against their own median, and their weakest) and 39 videos about auditors and Enron. **[M]** for views, **[E]** for the pattern:
 - **A verdict in 1 to 3 words** that makes you ask why: "GAME OVER", "THE END", "IT'S OVER", "NEVER FREE", "IT NEVER LOSES".
 - **The thing itself, recognizable and in trouble:** a building with its name, a burning car, a product. On our subject the best small-channel hits show the firms' names: "GAME OVER" with two of the four (3.6M views, 17 times the channel's median) and "THE END" with staff carrying boxes (1.6M, 7.5 times).

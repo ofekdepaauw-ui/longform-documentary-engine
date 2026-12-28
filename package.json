@@ -1,0 +1,7 @@
+{
+  "name": "longform-documentary-engine",
+  "private": true,
+  "description": "Draws the films: Canvas in a headless Chromium",
+  "engines": { "node": ">=20" },
+  "dependencies": { "playwright": "1.63.0" }
+}

@@ -9,7 +9,8 @@
 - 27 Dec 2026: cut-paper look with light effects, **bright and saturated** (LIFT / GRADE / EDGE in `engine/stage.js`), and one lead character, Tally, in every video.
 - 27 Dec 2026: sample version 2 approved (look and Jett's voice). Script draft 3 of `episodes/001-big-four` approved. Finished film approved 28 Dec. Next gate: the upload.
 - 28 Dec 2026: video 2 = "Could you fake a billion-dollar company?", 9 to 14 minutes, made with `docs/STORY_RULES.md`. Script and finished film approved 28 Dec. Next gate: the upload.
-- 28 Dec 2026: video 4 = "How long could you hide a billion-dollar mistake?" (`episodes/004-hidden-mistake`). Finished film approved 29 Dec. Next gate: the upload. Video 3 (`episodes/003-fake-airport`) is script only: don't make it until the owner asks.
+- 29 Dec 2026: the owner chose to make this repository public (replaces "stays private" of 28 Dec), knowing that scripts, research and logs can then be read. Never put private details of the owner or keys in it. Ask first before rewriting history, force-pushing, deleting production data, changing visibility, rotating keys, publishing, paying, or sending private data to a new service.
+- 28 Dec 2026: video 4 = "How long could you hide a billion-dollar mistake?" (`episodes/004-hidden-mistake`). Finished film approved 29 Dec. Next gate: the upload. Video 3 (`episodes/003-fake-airport`): on 29 Dec the owner asked for it through the "Make a video" workflow, in ready-made mode, as a test.
 
 **Before choosing a topic or a title, or writing or grading a script: read `docs/STORY_RULES.md`** (what made the owner's target channel, @endsanimations, break out, the hook method, and the story loop: write `loops.md` before the draft, do a skip check after it). `python3 tools/story.py episodes/<id>` measures a script against it.
 
@@ -20,7 +21,8 @@ Evidence and ratings: `NICHE_VALIDATION.md`. Design and order of work: `ARCHITEC
 - Every fact in a script points to a source. Living companies: court findings, regulator decisions, filings or attributed claims only.
 - The investigator is a cartoon who tells stories and never gives financial advice.
 - `python3 tools/claims.py episodes/<id>` checks that every number in `script.md` has a source in `claims.json`.
-- Run `python3 tools/gate.py` before a push (it looks for keys).
+- Run `bash tests/check.sh` before a push (tests, keys, dependencies); `python3 tools/gate.py` is the quick key check. A new workflow step: pinned action, `contents: read`, no `${{ }}` inside `run`.
+- Web pages only through `tools/webfetch.py`; files of a film through `save()` and `folder()` in `tools/episode.py`. A new outside service goes in `PRIVACY_INVENTORY.md`.
 - Before making a thumbnail: read "Title and thumbnail" in `docs/STORY_RULES.md` (four tests, the tricks chart and the colour table). Before preparing an upload: read "Ad breaks" there.
 - Keep verified facts, estimates and guesses apart.
 
@@ -44,7 +46,7 @@ Evidence and ratings: `NICHE_VALIDATION.md`. Design and order of work: `ARCHITEC
 Tally's moods: `library/tally/scenes.js`. Don't restyle Tally between videos.
 
 ## Without Claude
-`tools/auto.py` (28 Dec 2026, asked for by the owner) makes a whole film with a free AI model or pasted ChatGPT answers; `.github/workflows/make-video.yml` runs it, `docs/RUN_WITHOUT_CLAUDE.md` is the owner's manual. A backup for when tokens are out, not a replacement for the steps above; in this mode the script is passed by its grader, and only the upload waits for the owner.
+`tools/auto.py` (28 Dec 2026, asked for by the owner) makes a whole film with a free AI model or pasted ChatGPT answers, from a topic (automated) or from a finished script (ready-made, `SCRIPT_MODE.md`; research and writing are locked there); `.github/workflows/make-video.yml` runs it, `docs/RUN_WITHOUT_CLAUDE.md` is the owner's manual. A backup for when tokens are out, not a replacement for the steps above; in this mode the script is passed by its grader, and only the upload waits for the owner.
 - Shots come from `library/kit.js`, copied on top of the generated `scenes.js`; `MENU` in `tools/auto.py` is what the model may choose. A new kind of shot needs both.
 - To improve a film it made: edit its `script.md` and the `shot(...K({...}))` lines, or replace a line by a hand-written shot, then `python3 tools/run.py episodes/<id>`.
 

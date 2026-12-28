@@ -2,7 +2,6 @@
 One line = up to 24 words; mood carries over from the last *(mood)* tag. Numbers, years, money and initials are written out in `say`; names he gets wrong go in episodes/<id>/say.json.
 Run it again after a script change: a line whose words and mood are the same keeps its hand-tuned speed, loudness, pause and pick."""
 import json, re, sys
-from pathlib import Path
 
 #          rate gain pause pick
 MOOD = {"hushed": (12, -3, .4, "flat"), "tense": (13, -1, .35, "flat"), "dramatic": (12, 0, .6, "wide"), "cold": (12, -1, .4, "flat"),
@@ -48,7 +47,7 @@ def spoken(t, names={}):
     t = re.sub(N, lambda m: amount(m[1]), t)
     t = re.sub(r"\b[A-Z]{2,5}\b", lambda m: m[0] if m[0] in WORDS else " ".join(m[0]), t)
     t = t[:1].upper() + t[1:]
-    assert not re.search(r"\d", t), t
+    if re.search(r"\d", t): raise AssertionError(t)   # not an assert statement, which python -O would skip
     return t
 for a, b in {"In 2020, 2018 and 2026": "In twenty twenty, twenty eighteen and twenty twenty six", "October 31st, 2001": "October thirty-first, two thousand and one", "May 4, 1999, 85,000 people": "May fourth, nineteen ninety-nine, eighty-five thousand people",
              "$60 billion, 1.9%, £1 in 1907": "Sixty billion dollars, one point nine percent, one pound in nineteen oh seven", "EY paid 1,250 on the 20th": "E Y paid one thousand two hundred and fifty on the twentieth", "The 1990s, NASA, 2,000": "The nineteen nineties, NASA, two thousand",
@@ -64,21 +63,28 @@ def split(p):
 assert split('He said, "That is great." Then he left the room, and nobody at all in the whole building ever saw him or his papers again. Never.')[0].count('"') == 2
 
 if __name__ == "__main__":
-    ep = Path(sys.argv[1]); mood, lines, sect = "calm", [], 0; old, names = ep / "script.json", ep / "say.json"
-    was = {(L["text"], L["mood"]): L for L in json.loads(old.read_text())} if old.exists() else {}; names = json.loads(names.read_text()) if names.exists() else {}
-    for p in ("## " + (ep / "script.md").read_text().split("\n## ", 1)[1]).split("\n\n"):
+    from episode import folder_of, save
+    ep = folder_of(sys.argv[1]); mood, lines, sect = "calm", [], 0; old, names = ep / "script.json", ep / "say.json"
+    was = {(L["text"], L["mood"]): L for L in json.loads(old.read_text(encoding="utf-8"))} if old.exists() else {}; names = json.loads(names.read_text(encoding="utf-8")) if names.exists() else {}
+    md = (ep / "script.md").read_text(encoding="utf-8-sig")
+    if not re.search(r"\n## \d+", md): sys.exit("script.md has no part like `## 1. Name`, so there is nothing to read aloud. SCRIPT_MODE.md shows the form.")
+    for p in ("## " + md.split("\n## ", 1)[1]).split("\n\n"):
         p = p.strip()
-        if p.startswith("## "): sect = int(re.match(r"## (\d+)", p)[1]); first = True; continue
+        if p.startswith("## "): sect = int(q[1]) if (q := re.match(r"## (\d+)", p)) else sys.exit(f"a part without a number: {p[:60]}"); first = True; continue
         if m := re.match(r"\*\((\w+)\)\* ", p): mood = m[1]; p = p[m.end():]
         claims = re.findall(r"\[(c\d+)\]", p); p = re.sub(r" ?\[c\d+\]", "", p)
+        if mood not in MOOD: sys.exit(f"unknown mood ({mood}); choose from {', '.join(MOOD)}")
         for t in split(p):
             r, g, pause, pick = MOOD[mood]; L = {"text": t, "mood": mood, "rate": r, "gain": g, "pause": pause, "pick": pick, "section": sect, "source": claims}
             if first and lines: lines[-1]["pause"] = 1.1
             first = False
-            if spoken(t, names) != t: L["say"] = spoken(t, names)
+            try: say = spoken(t, names)
+            except AssertionError: sys.exit(f"a number or sign that can't be read aloud; write it in words: {t}")
+            if say != t: L["say"] = say
             lines.append(L)
+    if not lines: sys.exit("script.md has headings but no text to read aloud")
     lines[-1]["pause"] = 1.6
     tuned = lambda L: {k: v for k, v in was.get((L["text"], L["mood"]), {}).items() if k in ("rate", "gain", "pause", "pick")}
     lines = [{**L, **tuned(L)} for L in lines]
-    (ep / "script.json").write_text(json.dumps(lines, ensure_ascii=False, indent=1))
+    save(ep / "script.json", json.dumps(lines, ensure_ascii=False, indent=1))
     n = sum(len(L["text"].split()) for L in lines); print(len(lines), "lines,", n, "words, longest", max(len(L["text"].split()) for L in lines))

@@ -1,0 +1,52 @@
+{
+ "wipe": [
+  [
+   "paper_tear",
+   -13
+  ]
+ ],
+ "stamp": [
+  [
+   "stamp",
+   -10
+  ]
+ ],
+ "hit": [
+  [
+   "hit_dry",
+   -14
+  ],
+  [
+   "short-video-whoosh-01",
+   -15
+  ]
+ ],
+ "big": [
+  [
+   "whoosh",
+   -17
+  ],
+  [
+   "paper_pick",
+   -13
+  ],
+  [
+   "short-video-whoosh-01",
+   -17
+  ]
+ ],
+ "pop": [
+  [
+   "paper_pick",
+   -16
+  ],
+  [
+   "lamp_click",
+   -18
+  ],
+  [
+   "paper_pick",
+   -18
+  ]
+ ]
+}

@@ -1,0 +1,2 @@
+# What the sound mix and the checks need; the rest is standard Python.
+numpy==2.5.5

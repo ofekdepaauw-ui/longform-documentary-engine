@@ -1,0 +1,3 @@
+# Only for tests/check.sh; no film needs these.
+pip-audit==2.10.1
+ruff==0.17.8

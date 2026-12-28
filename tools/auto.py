@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import brain, lines, story
 from brain import ask
 ROOT = Path(__file__).resolve().parent.parent
-PASS, LOW = 85, 7   # docs/STORY_RULES.md "For the grader"
+PASS, LOW = 80, 7   # 80: owner, 28 Dec 2026. No category under 7: docs/STORY_RULES.md "For the grader"
 CATS = ["opening hook", "storytelling", "retention", "originality", "factual accuracy", "clarity", "emotion", "pacing", "visual potential", "monetization suitability"]
 rules = lambda a, b: "## " + a + (ROOT / "docs/STORY_RULES.md").read_text().split("\n## " + a, 1)[1].split("\n## " + b, 1)[0]
 example = lambda: "## 1." + (ROOT / "episodes/002-fake-billion/script.md").read_text().split("\n## 1.", 1)[1].split("\n## 4.", 1)[0]
@@ -171,7 +171,7 @@ def write(ep, plan, out, claims, minutes):
 
 def grade(ep, n, a, out, claims):
     """One or two graders who see only the script, the facts and the rubric."""
-    p = f"""You are a strict editor who did not write this script. Most scripts you read deserve 60 to 80. {PASS} means you would bet money that strangers watch it to the end.
+    p = f"""You are a strict editor who did not write this script. Most scripts you read deserve 60 to 80. 85 means you would bet money that strangers watch it to the end.
 
 {rules('For the grader', 'Video 1 against')}
 

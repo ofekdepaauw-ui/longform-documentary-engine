@@ -21,7 +21,7 @@ You can skip this. Then you paste every question into ChatGPT yourself: about 12
 ## When it asks for you
 
 - **"Your turn: one question for a free chatbot"**: Gemini is missing or used up for today. Copy the box into a new ChatGPT chat, copy the reply, open the link, paste, press **Commit changes**. It goes on by itself. Or wait a day and run it again with the film's name under "film".
-- **"The script did not pass yet"**: it stayed under 85 out of 100. Run it again with the film's name under "film". Give it more rounds, or tick "Use the best script even if it did not pass".
+- **"The script did not pass yet"**: it stayed under 80 out of 100, or one part was too weak or not proven. Run it again with the film's name under "film". Give it more rounds, or tick "Use the best script even if it did not pass".
 - **A job is red for another reason** (a server was busy, the time ran out): open the run and press **Re-run failed jobs**. Lines Jett already recorded are kept.
 
 ## To change something

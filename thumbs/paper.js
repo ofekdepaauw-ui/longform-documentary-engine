@@ -1,4 +1,4 @@
-// Cut-paper thumbnails: NODE_PATH=$(npm root -g) node paper.js <know|behind|peel (video 2)|fine|blind (video 1)> out.jpg
+// Cut-paper thumbnails: NODE_PATH=$(npm root -g) node paper.js <know|behind|peel (video 2)|fine|blind|blind2 (video 1)> out.jpg
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const [which, out] = process.argv.slice(2);
 const font = fs.readFileSync(path.join(__dirname, 'fonts/anton.ttf')).toString('base64');
@@ -55,6 +55,10 @@ const scenes = {
     + cut(p('M0 0H350V150H0Z', GREEN) + p('M10 10H340V140H10Z', '#fffdf2') + `<text x="175" y="122" font-family="Anton" font-size="112" text-anchor="middle" fill="${GREEN}">OK</text>`, 'translate(790 300) rotate(-9)')
     + cut(p('M-130 -22H130V26H-130Z', '#3a3d44') + p('M-34 -22C-20 -60 -58 -96 -44 -140H44C58 -96 20 -60 34 -22Z', '#8A8F98'), 'translate(730 560) rotate(-10)') + cut(p('M-52 34Q-66 -34 -24 -50Q34 -58 54 -20Q62 20 44 40Z', AUDITOR.skin) + line('M-28 -40H38M-34 -14H46M-32 12H44', AUDITOR.shade, 5), 'translate(712 455) rotate(-10)')
     + word('ALL', 745, 700, 170, WHITE) + word('GOOD', 1045, 700, 170, YELLOW),
+  // Two stops only: the blindfold, then the words. They stay clear of YouTube's length badge, bottom right.
+  blind2: () => night(430, 330)
+    + boss(380, 590, 1.72, [0, 0], -4, { ...AUDITOR, suit: '#5d626b', lapel: '#44484f', tie: '#1c1c1f', hair: '#b9bdc4' }, true)
+    + word('ALL', 975, 345, 260, WHITE) + word('GOOD', 975, 608, 260, YELLOW),
   peel: () => rays(640, 440, '#0f8fd6', '#1fa2ea')
     + `<g transform="translate(640 455) rotate(-8) scale(1.02)">` + cut(`<rect x="-480" y="-215" width="960" height="430" rx="34" fill="#8d99a8"/><rect x="-462" y="-197" width="924" height="394" rx="24" fill="#4d5866"/>`)
     + cut(`<rect x="-440" y="-176" width="880" height="352" rx="14" fill="#d9361c"/>`) + Array.from({ length: 60 }, (_, i) => c(-425 + (i * 197) % 850, -165 + (i * 83) % 330, 3 + i % 4, i % 2 ? '#b52a14' : '#ee5a38')).join('') + [40, 190, 340].map(x => c(x, 0, 52, '#7c1608', 62) + c(x + 6, 8, 44, '#3f0a04', 52)).join('')

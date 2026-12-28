@@ -2,7 +2,7 @@
  {
   "text": "You own a company worth a billion dollars.",
   "mood": "calm",
-  "rate": 14,
+  "rate": 12,
   "gain": -1,
   "pause": 0.35,
   "pick": "flat",
@@ -88,7 +88,7 @@
  {
   "text": "I'm Tally, and I'm keeping it on the wall, in chalk. It's the number of people who know. Right now there's one mark.",
   "mood": "sly",
-  "rate": 13,
+  "rate": 12,
   "gain": 0,
   "pause": 0.45,
   "pick": "wide",
@@ -509,7 +509,7 @@
  {
   "text": "But anyone can sit at a desk. So he wants to see a job you've finished.",
   "mood": "tense",
-  "rate": 13,
+  "rate": 12,
   "gain": -1,
   "pause": 0.35,
   "pick": "flat",
@@ -655,7 +655,7 @@
  {
   "text": "But its books said it had millions of dollars more in stock than it really had.",
   "mood": "curious",
-  "rate": 14,
+  "rate": 13,
   "gain": 0,
   "pause": 0.35,
   "pick": "wide",

@@ -1,0 +1,146 @@
+00 calm      natural 4.29  ending -85 dB  You own a company worth a billion dollars.
+01 amused    natural 3.76  ending -56 dB  It has a folding table, a phone, and one brick.
+02 tense     natural 4.34  ending -37 dB  The phone is ringing. Don't pick it up. Someone wants to check something, and nothing in this room survives being checked.
+03 curious   natural 4.30  ending -27 dB  So, could you fake a billion-dollar company?
+04 curious   natural 3.98  ending -41 dB  You'd think the billion is the hard part. But it's the easy part.
+05 curious   natural 4.09  ending -52 dB  A company in Britain once filed accounts saying it owned a hundred trillion pounds. That made it about thirty times more valuable than Apple.
+06 amused    natural 4.27  ending -47 dB  Someone claiming to speak for the company later called it a clerical error. The people who found it didn't believe that.
+07 sly       natural 4.29  ending -108 dB  So the big number is free. But there's a small number too, and that's the one that gets you.
+08 sly       natural 4.46  ending -109 dB  I'm Tally, and I'm keeping it on the wall, in chalk. It's the number of people who know. Right now there's one mark.
+09 sly       natural 3.61  ending -60 dB  That's you.
+10 curious   natural 4.16  ending -53 dB  So here's the game. Get to a billion, before somebody checks.
+11 grim      natural 4.25  ending -84 dB  And if you lose, you don't lose the company. There isn't one. You lose the next few years of your life.
+12 warm      natural 3.97  ending -100 dB  You start with the obvious thing. You write "one billion" on a form, and you send it in.
+13 excited   natural 4.15  ending -50 dB  And nobody stops you!
+14 curious   natural 4.35  ending -58 dB  Here's an even stranger one. Another British company said it was a bank with 58 billion pounds. Its website said it had 150,000 employees.
+15 amused    natural 4.14  ending -75 dB  But it filed the same accounts three years in a row, to the pound.
+16 amused    natural 4.27  ending -78 dB  So 150,000 people went to work for three years, and not one of them bought a stapler.
+17 calm      natural 4.30  ending -86 dB  And that's the trouble with a number on a form. You can't spend it.
+18 calm      natural 4.25  ending -100 dB  You need somebody to believe it, and pay you for it.
+19 calm      natural 4.13  ending -58 dB  So you find a buyer. She asks the one thing the form didn't.
+20 tense     natural 3.91  ending -54 dB  Who are your customers?
+21 tense     natural 3.84  ending -48 dB  You look at the brick.
+22 calm      natural 4.10  ending -29 dB  Real customers take years. But to a buyer, a customer is just a row in a list.
+23 calm      natural 4.25  ending -113 dB  So you ask someone who's good with computers to make you a very long list.
+24 nervous   natural 4.13  ending -46 dB  He asks if that's legal.
+25 curious   natural 4.41  ending -108 dB  That happened too. The founder of a student-aid company wanted a list like that.
+26 curious   natural 4.25  ending -65 dB  Her head of engineering was worried it was against the law. Prosecutors say the answer was, more or less:
+27 curious   natural 4.29  ending -106 dB  "We don't want to end up in orange jumpsuits."
+28 amused    natural 4.05  ending -27 dB  It didn't help. The engineer still said no.
+29 sly       natural 4.47  ending -47 dB  So your computer person says no too. But now he knows. That's two marks, and one of them doesn't like you.
+30 tense     natural 4.41  ending -77 dB  But the founder found somebody else to make the list. She had told JPMorgan Chase that she had four and a quarter million users.
+31 tense     natural 4.38  ending -79 dB  She had about 300,000. And the bank bought her company, for 175 million dollars.
+32 excited   natural 3.12  ending -57 dB  So it works!
+33 calm      natural 4.35  ending -51 dB  Then the bank says it did something very normal. It sent an email to 400,000 people on her list.
+34 amused    natural 4.48  ending -69 dB  Usually, it says, 99 percent of those emails arrive. This time, 28 percent.
+35 grim      natural 4.43  ending -83 dB  A jury found her guilty. She was sentenced to seven years and one month in prison.
+36 curious   natural 4.30  ending -112 dB  You get your list too, from someone who asks fewer questions. Three marks. But invented people don't answer email.
+37 curious   natural 4.28  ending -40 dB  So your next buyer doesn't want a list.
+38 tense     natural 4.21  ending -45 dB  He wants to come and visit.
+39 nervous   natural 4.07  ending -66 dB  So you need an office full of busy people. By Thursday.
+40 curious   natural 4.42  ending -100 dB  Enron had the same problem. In 1998, analysts from Wall Street were coming to look.
+41 curious   natural 4.34  ending -77 dB  So, according to people who worked there, about 75 employees were sent down to an empty trading floor, and told to look busy on the phone.
+42 amused    natural 4.05  ending -30 dB  They brought pictures from their own desks, so it would look lived in.
+43 amused    natural 4.38  ending -90 dB  Enron's spokeswoman said it was only a handful of people, and they weren't trying to mislead anyone.
+44 warm      natural 4.39  ending -110 dB  You call twelve friends who own a good shirt. Fifteen marks. Your visitor walks past, and everyone is on the phone.
+45 warm      natural 4.29  ending -47 dB  Unfortunately, nobody is on the other end.
+46 tense     natural 4.37  ending -80 dB  But anyone can sit at a desk. So he wants to see a job you've finished.
+47 curious   natural 4.26  ending -70 dB  In the 1980s, a carpet cleaner in California got that same question. His company said most of its money came from repairing damaged buildings.
+48 curious   natural 4.11  ending -49 dB  But those jobs didn't exist.
+49 sly       natural 4.43  ending -34 dB  When the auditor insisted, his people found a building in Sacramento that belonged to someone else.
+50 sly       natural 4.35  ending -110 dB  They got the keys for a weekend, and put their own signs on the walls. And the auditor believed it.
+51 amused    natural 4.43  ending -108 dB  For another visit, they had to pay builders to do real work in a half-finished building.
+52 amused    natural 4.44  ending -81 dB  Altogether, the company spent several million dollars, just to fool its auditors.
+53 amused    natural 4.27  ending -30 dB  So to fake a building job, they did a building job.
+54 calm      natural 4.36  ending -61 dB  But now he wants to see the next job, and the one after that. You need something he can count, and that's cheap.
+55 calm      natural 4.37  ending -58 dB  So you point at a wall of boxes, and tell him that these days, you make things.
+56 tense     natural 4.23  ending -108 dB  So he picks one up. It's empty. He'll be back on Monday, and he'd like to see them full.
+57 excited   natural 3.95  ending -36 dB  Finally! This is your brick's big moment.
+58 curious   natural 4.50  ending -49 dB  In 1987, a company in Colorado called MiniScribe made hard drives.
+59 curious   natural 4.39  ending -76 dB  But its books said it had millions of dollars more in stock than it really had.
+60 sly       natural 4.40  ending -109 dB  One Saturday in December, a group of its people went to a rented warehouse, and packed bricks. 26,000 of them.
+61 amused    natural 4.33  ending -46 dB  A pallet of bricks weighed about as much as a pallet of hard drives.
+62 amused    natural 4.33  ending -74 dB  Which means that somewhere, there was probably a meeting about it.
+63 calm      natural 4.48  ending -108 dB  In the books, those bricks became about four million dollars of stock, on its way somewhere. And the company passed its audit.
+64 warm      natural 4.15  ending -108 dB  So you fill your boxes with bricks. But you can't lift them all alone. So you bring in ten more people and some pizza.
+65 warm      natural 4.20  ending -55 dB  Twenty-five marks.
+66 nervous   natural 4.39  ending -73 dB  Then on Monday, before the visitor, you meet all ten of them at the coffee machine.
+67 nervous   natural 4.34  ending -92 dB  And you realise you can never be rude to any of these people again.
+68 curious   natural 4.38  ending -67 dB  But things that are on their way have to arrive. Then somebody has to pay. So your visitor asks the worst question so far.
+69 tense     natural 3.85  ending -67 dB  Where's the money?
+70 sly       natural 4.08  ending -60 dB  But money is easier to fake than bricks. It weighs nothing. It's one line, in a letter from a bank.
+71 curious   natural 4.10  ending -64 dB  A company owned by the Italian milk giant Parmalat had a document like that.
+72 curious   natural 4.33  ending -69 dB  It said about 4.9 billion dollars was sitting at Bank of America.
+73 calm      natural 4.26  ending -75 dB  Then, in December 2003, an auditor asked the bank. And the bank answered.
+74 dramatic  natural 4.17  ending -46 dB  There was no account.
+75 amused    natural 4.33  ending -55 dB  One question, 4.9 billion dollars. Parmalat was already in trouble. One week later, Italy's largest food company filed for bankruptcy.
+76 tense     natural 4.19  ending -108 dB  So that's why you don't pick up the phone. The list worked, and the bank letter worked, until somebody checked with somebody else.
+77 sly       natural 4.13  ending -54 dB  Unless you're the somebody else.
+78 curious   natural 4.43  ending -65 dB  At an American insurance company called Equity Funding, managers planned exactly that.
+79 curious   natural 4.38  ending -113 dB  They would sit in their own offices, pretend to be salesmen from all over the country, and tell the accountant on the speakerphone that the customers were real.
+80 amused    natural 4.25  ending -51 dB  Reporters at the time couldn't tell if they went through with it.
+81 excited   natural 4.27  ending -74 dB  But you do! You get a back room, with five phones and five voices. Thirty marks.
+82 excited   natural 4.03  ending -55 dB  Your visitor calls a customer, and the customer loves you. He calls a supplier. The supplier runs across the room, and loves you too.
+83 excited   natural 4.23  ending -79 dB  Then he calls the bank. The bank is out of breath, but yes, the money is there.
+84 hushed    natural 4.41  ending -59 dB  And that afternoon, he writes down what your company is worth, and he turns the paper around.
+85 dramatic  natural 4.33  ending -51 dB  One billion dollars.
+86 warm      natural 4.17  ending -48 dB  You did it. Congratulations.
+87 tense     natural 4.29  ending -70 dB  Now look at the wall. Thirty marks. Let's go and meet number thirty-one.
+88 warm      natural 4.39  ending -101 dB  Now swap chairs. You're not the boss any more. You're the new employee, and this is your first day.
+89 curious   natural 4.22  ending -45 dB  It looks wonderful from the street. You get a desk, a mug, and a pile of empty customer files.
+90 curious   natural 3.80  ending -27 dB  And your job is to fill them in. Name. Age. Blood pressure.
+91 calm      natural 4.37  ending -112 dB  Equity Funding said it had sold three billion dollars' worth of life insurance. About two billion of that was made up.
+92 calm      natural 4.29  ending -108 dB  So when an auditor asked to see a customer's file, it was "temporarily unavailable".
+93 calm      natural 4.37  ending -53 dB  And that night, up to a dozen people stayed late, and wrote one.
+94 amused    natural 4.42  ending -94 dB  One of them said: "I had fun being the doctor and giving the guy's blood pressure."
+95 curious   natural 4.35  ending -113 dB  But after a while you notice something. Nobody ever sends these customers a bill. And nobody ever complains.
+96 curious   natural 4.37  ending -45 dB  You have thousands of customers, and not one of them is angry.
+97 hushed    natural 4.32  ending -51 dB  That's when you know.
+98 dramatic  natural 4.40  ending -60 dB  Because from the street, this company is a skyscraper. But you're sitting behind it. And from behind, it's cardboard.
+99 tense     natural 4.32  ending -52 dB  So think about the list, the friends, the boxes, the phones. When you were the boss, you pointed all of it at the visitors.
+100 tense     natural 4.15  ending -78 dB  But the visitors were never the ones who could see the back.
+101 curious   natural 4.27  ending -81 dB  In 2026, fraud examiners published how real frauds at work come to light. All kinds, not only fake companies.
+102 curious   natural 4.30  ending -44 dB  The most common way was a tip: 43 percent. And more than half of those tips came from employees.
+103 dramatic  natural 4.30  ending -74 dB  So those marks on the wall aren't your team. Every one of them is a witness.
+104 tense     natural 4.45  ending -110 dB  So go back to the boss's chair. One of those marks is you. The other thirty are witnesses. And now you'd like to stop.
+105 curious   natural 4.18  ending -36 dB  But you can't. Equity Funding sold its fake customers to other insurance companies, for cash.
+106 curious   natural 4.32  ending -92 dB  So those companies expected a payment from every customer, every year. But fake customers don't pay. So Equity Funding had to pay for them.
+107 curious   natural 4.26  ending -77 dB  And to get that money, it invented more customers.
+108 calm      natural 4.28  ending -108 dB  An accountant worked it out for a magazine.
+109 calm      natural 4.43  ending -50 dB  Start with one million dollars of fake payments, and in year ten alone you'd have to invent 3.7 billion dollars of insurance.
+110 sly       natural 4.30  ending -59 dB  So you'll need even more people. And you can't fire the ones you have. They know.
+111 curious   natural 4.34  ending -105 dB  One manager quit, and told one of the top bosses why. The boss offered him a big raise to stay. He still said no.
+112 curious   natural 4.22  ending -63 dB  But he remembered what he heard next.
+113 sad       natural 4.13  ending -108 dB  "If I had met you before we started this, maybe I wouldn't have done it."
+114 hushed    natural 4.26  ending -43 dB  "But now we're trapped."
+115 calm      natural 4.27  ending -50 dB  And then, in February 1973, they did fire somebody. His name was Ronald Secrist.
+116 calm      natural 4.48  ending -82 dB  If they'd had a wall like yours, he'd have been one chalk mark.
+117 tense     natural 4.43  ending -72 dB  In March, he told a state regulator. And he told Ray Dirks, a man in New York whose job was studying insurance companies.
+118 curious   natural 4.37  ending -82 dB  Secrist said employees had already gone to the authorities, and nothing had happened.
+119 curious   natural 4.33  ending -91 dB  Dirks looked into it, and pushed the Wall Street Journal's man in Los Angeles to write about it. He wouldn't.
+120 curious   natural 4.20  ending -63 dB  He didn't believe that a fraud that big could go unnoticed.
+121 sly       natural 4.33  ending -83 dB  So that's what a really big lie buys you. It makes the truth sound ridiculous.
+122 tense     natural 4.25  ending -107 dB  But Dirks kept asking, and more employees said it was true. Then employees tipped off the outside accountants too.
+123 tense     natural 4.12  ending -76 dB  So they finally did what no auditor had done before. They phoned the customers.
+124 nervous   natural 4.12  ending -63 dB  You remember the customers. You wrote their blood pressure.
+125 hushed    natural 4.15  ending -122 dB  They reached thirty-five people.
+126 dramatic  natural 4.44  ending -93 dB  Only six said they had the policy.
+127 grim      natural 4.36  ending -90 dB  Less than a month after Secrist started talking, the company filed for bankruptcy. Twenty-two people were charged.
+128 sad       natural 4.47  ending -71 dB  The customers were invented. But the people who bought its shares were real. Some had paid more than 80 dollars a share.
+129 sad       natural 4.36  ending -110 dB  They had done nothing wrong, except believe it. And now those shares were worth nothing.
+130 curious   natural 3.93  ending -112 dB  So, could you fake a billion-dollar company?
+131 calm      natural 4.15  ending -57 dB  Yes. For a while. Equity Funding's invented customers lasted about three years. Parmalat's fake invoices seem to have lasted more than ten.
+132 calm      natural 4.31  ending -55 dB  But Parmalat also sold real milk.
+133 amused    natural 3.38  ending -105 dB  But look at what you've got.
+134 amused    natural 4.27  ending -33 dB  An office, a warehouse, five phone lines, a night shift, and thirty people you have to be nice to forever.
+135 amused    natural 4.27  ending -56 dB  You've built everything a real company has, except the part that makes money.
+136 dramatic  natural 4.18  ending -91 dB  You can fake the billion. But you need real people to help you. And every one of them knows.
+137 hushed    natural 4.48  ending -97 dB  Thirty-one marks. It only takes one of them to have a bad day. And there go those years I told you about.
+138 tense     natural 4.05  ending -51 dB  The phone is still ringing.
+139 tense     natural 4.26  ending -71 dB  It's been ringing since the beginning. So go on. Pick it up.
+140 hushed    natural 4.42  ending -98 dB  It isn't the bank. It isn't the auditor. It's a woman who's building a garden wall. And she just wanted to check something.
+141 warm      natural 4.01  ending -57 dB  Do you sell bricks?
+142 curious   natural 4.09  ending -48 dB  You look at the brick. You tell her it's four dollars.
+143 curious   natural 3.95  ending -42 dB  She says that's fine.
+144 amused    natural 4.24  ending -60 dB  So that's your first real customer.
+145 amused    natural 4.33  ending -50 dB  And four dollars is the first number in this whole company that you'd be happy for anyone to check.

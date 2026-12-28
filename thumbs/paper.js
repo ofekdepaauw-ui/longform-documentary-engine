@@ -1,4 +1,4 @@
-// Cut-paper thumbnails: NODE_PATH=$(npm root -g) node paper.js <know|eyes|box|behind|peel (video 2)|fine|paid|burning|blind|blind2 (video 1)|burst|gag|peek|snow|sorry|arrow (video 4)> out.jpg
+// Cut-paper thumbnails: NODE_PATH=$(npm root -g) node paper.js <know|eyes|box|behind|peel (video 2)|fine|paid|burning|blind|blind2 (video 1)|burst|gag|peek|snow|sorry|arrow|fixed|fixed2 (video 4)> out.jpg
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const [which, out] = process.argv.slice(2);
 const font = fs.readFileSync(path.join(__dirname, 'fonts/anton.ttf')).toString('base64'), hand = fs.readFileSync(path.join(__dirname, '../engine/fonts/caveat-brush.woff2')).toString('base64');
@@ -42,6 +42,12 @@ const man = (x, y, s, tilt = 0, wave = false) => { const S = '#ee1f1b', D = '#15
     : line('M-10 -80L-54 -46L-96 -70', D, 24) + line('M10 -80L54 -50L40 0L56 2', D, 24) + line('M30 -158L82 -176L112 -222', S, 24) + c(117, -234, 15, K) + line('M-30 -158L-80 -164L-102 -118', S, 24) + c(-104, -106, 15, K))
     + p('M-46 -66L-42 -172Q0 -198 42 -172L46 -66Z', S) + p('M-20 -184L0 -130L20 -184Z', '#fff8ea') + p('M-7 -180L7 -180L10 -128L0 -114L-10 -128Z', D)) + cut(c(0, -234, 52, K, 56) + p('M-54 -238C-64 -314 64 -318 54 -238L40 -262Q0 -276 -40 -262Z', D)) + eye(-19) + eye(21)
     + p(wave ? 'M-22 -206Q2 -198 26 -206Q20 -184 2 -184Q-16 -184 -22 -206Z' : 'M-22 -206H22V-188H-22Z', '#fff') + (wave ? '' : line('M-22 -197H22M-8 -206V-188M8 -206V-188', D, 3)) + (wave ? '' : drop(-78, -290, .55, '#eaf6ff') + drop(-50, -318, .4, '#eaf6ff')) + '</g>'; };
+
+// A crash with a green arrow taped over it; the man holds it up.
+const taped = (bg, grid, tape) => `<rect width="1280" height="720" fill="${bg}"/>` + Array.from({ length: 12 }, (_, i) => line(`M0 ${i * 72}H1280`, grid, 4) + line(`M${i * 116} 0V720`, grid, 4)).join('')
+  + (bg === BLACK ? `<radialGradient id="spot" gradientUnits="userSpaceOnUse" cx="1085" cy="540" r="330"><stop offset="0" stop-color="#8A8F98" stop-opacity=".85"/><stop offset="1" stop-color="#8A8F98" stop-opacity="0"/></radialGradient><rect width="1280" height="720" fill="url(#spot)"/>` : '')
+  + cut(line('M-30 560L110 450L230 530L380 425L560 500L690 560L800 545L905 820', RED, 62)) + `<g transform="translate(580 545) rotate(-33)">` + cut(p('M-20 -54H575V-122L775 0L575 122V54H-20Z', GREEN)) + cut(p('M-62 -72L44 -78L52 70L-54 76Z', tape)) + cut(p('M330 -82L432 -76L424 80L322 74Z', tape)) + '</g>' + man(1085, 712, 1.22, 0, true);
+const bold = (t, x, y, size, f, rot) => `<text transform="rotate(${rot} ${x} ${y})" x="${x}" y="${y}" font-family="Anton" font-size="${size}" text-anchor="middle" fill="${f}">${t}</text>`;
 
 const scenes = {
   know: () => night(390, 340)
@@ -118,6 +124,9 @@ const scenes = {
     + cut(line('M-30 330L130 250L250 310L400 190L560 270L700 420L820 400L960 800', RED, 62))
     + cut(p('M560 330L1010 128L980 62L1235 60L1130 292L1096 226L640 424Z', GREEN), 'rotate(-3 880 240)') + cut(p('M540 300L640 256L690 372L590 414Z', '#efe0a0', 'opacity=".92"')) + cut(p('M960 60L1040 20L1110 160L1030 196Z', '#efe0a0', 'opacity=".92"'))
     + man(1075, 690, 1.42, 0, true),
+  // The owner's mix (29 Dec): the taped arrow, the sticky note and bold text, in the colour table's own colours.
+  fixed: () => taped(BLACK, '#26272b', WHITE) + cut(p('M44 34L600 12L622 300Q596 338 560 352L62 366Z', YELLOW) + p('M622 300Q584 304 548 318Q562 336 560 352Q600 336 622 300Z', '#c9a600'), 'rotate(-2 330 190)') + bold('FIXED IT', 318, 256, 166, BLACK, -4),
+  fixed2: () => taped(WHITE, '#cfcfd1', '#8A8F98') + bold('FIXED IT', 350, 262, 214, BLACK, -3),
 };
 (async () => {
   const b = await chromium.launch(), g = await b.newPage({ viewport: { width: 1280, height: 720 } });

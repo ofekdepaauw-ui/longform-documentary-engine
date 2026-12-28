@@ -18,4 +18,6 @@ The owner wants "creativity and diversity" between videos: the first round repea
 | A big sticky note, "I'm sorry", over a crashing chart (`sorry`) | Who wrote it, and what did they do? | the same study: one object close up; it is the note from the film | passes, the calmest |
 | A man running from a giant snowball of losses (`snow`), no words | Can he outrun it? | [Why Hasn't the AI Bubble Popped?](https://www.youtube.com/watch?v=7rtn4doHIuY), 8.2x: the second before it goes wrong | passes, the most playful |
 
+**The owner liked the taped arrow and asked for a mix with bold text, in the colour table's colours:** the arrow plus the sticky note, "FIXED IT", on black (`fixed`, my pick) or on white (`fixed2`). The words are the man's claim and the red line behind the tape says the opposite.
+
 Title words left out: hide, billion, dollar, mistake. Click rate after upload: to fill in.

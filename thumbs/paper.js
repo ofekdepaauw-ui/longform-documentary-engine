@@ -8,8 +8,11 @@ const c = (x, y, r, f, ry = r) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${
 const line = (d, col, w) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const word = (s, x, y, size, f, a = 'middle') => `<text x="${x}" y="${y}" font-family="Anton" font-size="${size}" text-anchor="${a}" fill="${f}" stroke="#0b0d14" stroke-width="${size * .13}" stroke-linejoin="round" paint-order="stroke" filter="url(#lift)">${s}</text>`;
 const rays = (x, y, a, b, n = 18) => `<rect width="1280" height="720" fill="${a}"/>` + Array.from({ length: n }, (_, i) => { const q = i * 2 * Math.PI / n, w = Math.PI / n; return p(`M${x} ${y}L${x + 2000 * Math.cos(q)} ${y + 2000 * Math.sin(q)}L${x + 2000 * Math.cos(q + w)} ${y + 2000 * Math.sin(q + w)}Z`, b); }).join('');
-const drop = (x, y, s = 1) => cut(p('M0 -34C16 -8 24 4 24 18A24 24 0 0 1 -24 18C-24 4 -16 -8 0 -34Z', '#5fd0ff') + c(-8, 16, 5, '#dff6ff', 9), `translate(${x} ${y}) scale(${s})`);
+const drop = (x, y, s = 1, col = '#5fd0ff') => cut(p('M0 -34C16 -8 24 4 24 18A24 24 0 0 1 -24 18C-24 4 -16 -8 0 -34Z', col) + c(-8, 16, 5, '#dff6ff', 9), `translate(${x} ${y}) scale(${s})`);
 
+// The owner's colour guide (docs/STORY_RULES.md): dark background, at most three strong colours, one job each.
+const BLACK = '#0d0d0d', RED = '#E1251B', GREEN = '#00B140', YELLOW = '#FFD400', WHITE = '#e2e2e2';
+const night = (x, y, r = 620) => rays(x, y, BLACK, '#19191b') + `<radialGradient id="spot" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="${r}"><stop offset="0" stop-color="#8A8F98" stop-opacity=".62"/><stop offset="1" stop-color="#8A8F98" stop-opacity="0"/></radialGradient><rect width="1280" height="720" fill="url(#spot)"/>`;
 // "You": the red hero of the film. Origin = chin; look = where the eyes go.
 const YOU = { suit: '#ee1f1b', lapel: '#b81210', tie: '#ffc21a', skin: '#bd7145', ear: '#a9623a', shade: '#8f4f2c', hair: '#15151c' };
 const AUDITOR = { suit: '#2b3f66', lapel: '#1a2947', tie: '#22b35a', skin: '#f0b48c', ear: '#dd9a70', shade: '#b8734a', hair: '#8b93a3' };
@@ -18,19 +21,19 @@ const boss = (x, y, s, [lx, ly], tilt = 0, k = YOU, blind = false) => `<g transf
   + `<g transform="rotate(${tilt} 0 0)">` + cut(p('M-52 -40L52 -40L46 44Q0 74 -46 44Z', k.shade))
   + cut(c(-142, -150, 28, k.ear, 36) + c(142, -150, 28, k.ear, 36) + p('M-138 -190C-138 -310 138 -310 138 -190L132 -90C120 -10 60 22 0 22C-60 22 -120 -10 -132 -90Z', k.skin))
   + cut(p('M-148 -190C-160 -330 -40 -350 20 -338C120 -340 160 -270 146 -186L118 -200C112 -240 90 -252 60 -250C0 -236 -70 -238 -108 -252C-122 -236 -126 -214 -128 -186Z', k.hair))
-  + (blind ? cut(p('M-146 -196L146 -196L140 -112L-140 -112Z', '#15151c') + p('M140 -176L228 -214L214 -160L238 -120L140 -132Z', '#15151c')) + line('M-120 -176H120', '#343440', 6) : cut(c(-56, -150, 47, '#fff', 52) + c(56, -150, 47, '#fff', 52)) + c(-56 + lx, -150 + ly, 17, '#15151c') + c(56 + lx, -150 + ly, 17, '#15151c'))
+  + (blind ? cut(p('M-146 -196L146 -196L140 -112L-140 -112Z', RED) + p('M140 -176L228 -214L214 -160L238 -120L140 -132Z', RED)) + line('M-120 -176H120', '#ff6a5c', 6) : cut(c(-56, -150, 47, '#fff', 52) + c(56, -150, 47, '#fff', 52)) + c(-56 + lx, -150 + ly, 17, '#15151c') + c(56 + lx, -150 + ly, 17, '#15151c'))
   + line('M-104 -206Q-70 -236 -24 -222', '#15151c', 15) + line('M104 -206Q70 -236 24 -222', '#15151c', 15) + line('M-8 -108Q6 -92 12 -106', k.shade, 9)
   + cut(p('M-78 -72Q0 -52 78 -72Q74 -8 0 -8Q-74 -8 -78 -72Z', '#15151c') + p('M-68 -62Q0 -44 68 -62Q62 -18 0 -18Q-62 -18 -68 -62Z', '#fff')) + [-40, -14, 14, 40].map(q => line(`M${q} -53L${q} -21`, '#c3ccd7', 4)).join('')
   + '</g></g>';
 // Somebody who knows: flat, cold, staring.
-const staff = (x, y, s, skin, suit, hair, lx, ly = 6) => `<g transform="translate(${x} ${y}) scale(${s})">` + cut(p('M-190 620C-190 120 -150 60 -60 34L60 34C150 60 190 120 190 620Z', suit) + p('M-46 30L0 120L46 30Z', '#cfe0f5')) + cut(p('M-104 -170C-104 -270 104 -270 104 -170L98 -70C90 0 44 28 0 28C-44 28 -90 0 -98 -70Z', skin)) + cut(p(hair ? 'M-114 -150C-130 -300 130 -300 114 -150L112 -30L84 -60L88 -190Q0 -220 -88 -190L-84 -60L-112 -30Z' : 'M-112 -160C-120 -290 120 -290 112 -160L90 -196Q0 -216 -90 -196Z', '#0c1526'))
-  + cut(c(-44, -116, 35, '#fff', 30) + c(44, -116, 35, '#fff', 30)) + c(-44 + lx, -116 + ly, 14, '#0b0d14') + c(44 + lx, -116 + ly, 14, '#0b0d14') + p('M-86 -156L-8 -136L-8 -126L-86 -132Z', '#0c1526') + p('M86 -156L8 -136L8 -126L86 -132Z', '#0c1526') + line('M-34 -34L34 -34', '#0c1526', 10) + '</g>';
+const staff = (x, y, s, skin, suit, hair, lx, ly = 6) => `<g transform="translate(${x} ${y}) scale(${s})">` + cut(p('M-190 620C-190 120 -150 60 -60 34L60 34C150 60 190 120 190 620Z', suit) + p('M-46 30L0 120L46 30Z', '#c9ccd2')) + cut(p('M-104 -170C-104 -270 104 -270 104 -170L98 -70C90 0 44 28 0 28C-44 28 -90 0 -98 -70Z', skin)) + cut(p(hair ? 'M-114 -150C-130 -300 130 -300 114 -150L112 -30L84 -60L88 -190Q0 -220 -88 -190L-84 -60L-112 -30Z' : 'M-112 -160C-120 -290 120 -290 112 -160L90 -196Q0 -216 -90 -196Z', '#121214'))
+  + cut(c(-44, -116, 35, '#fff', 30) + c(44, -116, 35, '#fff', 30)) + c(-44 + lx, -116 + ly, 14, '#0b0d14') + c(44 + lx, -116 + ly, 14, '#0b0d14') + p('M-86 -156L-8 -136L-8 -126L-86 -132Z', '#121214') + p('M86 -156L8 -136L8 -126L86 -132Z', '#121214') + line('M-34 -34L34 -34', '#121214', 10) + '</g>';
 
 const scenes = {
-  know: () => rays(400, 330, '#12386b', '#174a87')
-    + staff(690, 330, .8, '#7fa0c9', '#1e4f8f', 0, -17) + staff(890, 300, .84, '#5f7fae', '#27638f', 1, -18) + staff(1095, 335, .8, '#8fb0d6', '#1d3f78', 0, -19) + staff(120, 330, .8, '#6b8cba', '#235a8c', 1, 17)
-    + boss(390, 520, 1.32, [22, 4], -4) + drop(150, 420, 1.3) + drop(610, 150, 1.25) + drop(625, 300, .9)
-    + word('THEY', 960, 520, 190, '#fff') + word('KNOW', 960, 700, 190, '#ffd21f'),
+  know: () => night(390, 340)
+    + staff(690, 330, .8, '#8A8F98', '#3a3d44', 0, -17) + staff(890, 300, .84, '#747982', '#2f3238', 1, -18) + staff(1095, 335, .8, '#989da6', '#3f4249', 0, -19) + staff(120, 330, .8, '#7d828b', '#33363c', 1, 17)
+    + boss(390, 520, 1.32, [22, 4], -4, { ...YOU, suit: RED, lapel: '#a3150d', tie: '#2a2a2e' }) + drop(150, 420, 1.3, '#d5e3ec') + drop(610, 150, 1.25, '#d5e3ec') + drop(625, 300, .9, '#d5e3ec')
+    + word('THEY', 960, 520, 190, WHITE) + word('KNOW', 960, 700, 190, YELLOW),
   behind: () => { const W = []; for (let r = 0; r < 11; r++) for (let k = 0; k < 4; k++) W.push(`<rect x="${32 + k * 62}" y="${150 + r * 52}" width="40" height="32" fill="${(r * 3 + k * 5) % 7 < 2 ? '#8fd3ff' : '#fff3b0'}"/>`);
     return rays(420, 260, '#ffb915', '#ffd04a') + p('M690 0H1280V720H640Z', '#123a70') + p('M640 640H1280V720H634Z', '#0c2850')
       + cut(p('M700 170L1190 690L1120 690L690 240Z', '#c98a45') + p('M690 420L960 690L890 690L680 490Z', '#b87a38'))
@@ -46,12 +49,12 @@ const scenes = {
       + boss(360, 520, 1.3, [-4, 4], -3, AUDITOR) + cut(p('M0 0H190V250H0Z', '#8a4a20') + p('M14 26H176V238H14Z', '#fffdf2') + p('M62 -14H128V22H62Z', '#c3ccd7') + line('M46 142L82 182L148 82', '#12b04b', 26), 'translate(560 400) rotate(9) scale(1.12)')
       + cut(p('M-46 36Q-58 -34 -20 -48Q30 -56 48 -20Q56 20 40 40Z', AUDITOR.skin) + line('M-24 -40H34M-30 -14H40M-28 12H38', AUDITOR.shade, 5), 'translate(610 668)')
       + word('LOOKS', 985, 510, 185, '#fff') + word('FINE', 985, 696, 185, '#ffd21f'); },
-  blind: () => rays(420, 330, '#f7a90f', '#ffc13a')
-    + boss(400, 520, 1.36, [0, 0], -4, AUDITOR, true)
+  blind: () => night(400, 330)
+    + boss(400, 520, 1.36, [0, 0], -4, { ...AUDITOR, suit: '#5d626b', lapel: '#44484f', tie: '#1c1c1f', hair: '#b9bdc4' }, true)
     + cut(p('M0 0H420V470H0Z', '#fffdf2') + [0, 1, 2, 3].map(i => p(`M40 ${52 + i * 44}H${[360, 300, 340, 260][i]}V${66 + i * 44}H40Z`, '#aab3c2')).join(''), 'translate(780 70) rotate(5)')
-    + cut(p('M0 0H350V150H0Z', '#12b04b') + p('M10 10H340V140H10Z', '#fffdf2') + `<text x="175" y="122" font-family="Anton" font-size="112" text-anchor="middle" fill="#12b04b">OK</text>`, 'translate(790 300) rotate(-9)')
-    + cut(p('M-130 -22H130V26H-130Z', '#7a3b16') + p('M-34 -22C-20 -60 -58 -96 -44 -140H44C58 -96 20 -60 34 -22Z', '#a5561f'), 'translate(730 560) rotate(-10)') + cut(p('M-52 34Q-66 -34 -24 -50Q34 -58 54 -20Q62 20 44 40Z', AUDITOR.skin) + line('M-28 -40H38M-34 -14H46M-32 12H44', AUDITOR.shade, 5), 'translate(712 455) rotate(-10)')
-    + word('ALL GOOD', 930, 700, 170, '#fff'),
+    + cut(p('M0 0H350V150H0Z', GREEN) + p('M10 10H340V140H10Z', '#fffdf2') + `<text x="175" y="122" font-family="Anton" font-size="112" text-anchor="middle" fill="${GREEN}">OK</text>`, 'translate(790 300) rotate(-9)')
+    + cut(p('M-130 -22H130V26H-130Z', '#3a3d44') + p('M-34 -22C-20 -60 -58 -96 -44 -140H44C58 -96 20 -60 34 -22Z', '#8A8F98'), 'translate(730 560) rotate(-10)') + cut(p('M-52 34Q-66 -34 -24 -50Q34 -58 54 -20Q62 20 44 40Z', AUDITOR.skin) + line('M-28 -40H38M-34 -14H46M-32 12H44', AUDITOR.shade, 5), 'translate(712 455) rotate(-10)')
+    + word('ALL', 745, 700, 170, WHITE) + word('GOOD', 1045, 700, 170, YELLOW),
   peel: () => rays(640, 440, '#0f8fd6', '#1fa2ea')
     + `<g transform="translate(640 455) rotate(-8) scale(1.02)">` + cut(`<rect x="-480" y="-215" width="960" height="430" rx="34" fill="#8d99a8"/><rect x="-462" y="-197" width="924" height="394" rx="24" fill="#4d5866"/>`)
     + cut(`<rect x="-440" y="-176" width="880" height="352" rx="14" fill="#d9361c"/>`) + Array.from({ length: 60 }, (_, i) => c(-425 + (i * 197) % 850, -165 + (i * 83) % 330, 3 + i % 4, i % 2 ? '#b52a14' : '#ee5a38')).join('') + [40, 190, 340].map(x => c(x, 0, 52, '#7c1608', 62) + c(x + 6, 8, 44, '#3f0a04', 52)).join('')

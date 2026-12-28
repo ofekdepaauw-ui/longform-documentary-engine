@@ -62,7 +62,23 @@ What we saw on 28 Dec 2026 in 25 business channels (their 3 biggest videos again
 - **Shredded paper didn't work:** two Arthur Andersen videos with it have 3,497 and 434 views.
 - In a [test with 378,230 creator votes](https://www.collabpals.com/research/youtube-thumbnail-tests), a money figure won 75 of 100 match-ups and big words 66. Those are creators' picks, not viewers' clicks.
 
-How to: settle title and thumbnail **before** the script. One subject, one contradiction, two strong colours. Make three different ideas and check them at 232 pixels wide beside real rivals. Never show a living firm doing something it wasn't found to have done.
+How to: settle title and thumbnail **before** the script. One subject, one contradiction. Make three different ideas and check them at 232 pixels wide beside real rivals. Never show a living firm doing something it wasn't found to have done.
+**Colour, from the [carousel by atifdzn](https://www.instagram.com/p/DhH-N2mHRCJ/) the owner sent (28 Dec 2026).** One designer's advice, given without data; a starting point, not a law.
+
+| Colour | Says | Use it here for |
+|---|---|---|
+| Black `#0d0d0d` | power, mystery, cinematic | **our default background**, so the subject glows |
+| Grey `#8A8F98` | serious, business | muted background when one colour must pop |
+| Red `#E1251B` | danger, drama | the thing going wrong; a warning word |
+| Green `#00B140` | money, growth | cash, numbers, a (false) approval |
+| Yellow `#FFD400` | "look here" | the one word or arrow that matters most |
+| White `#e2e2e2` | clean | the other words; a plain background for one object |
+| Blue `#1E6FFF` | trust, calm | a firm that looks safe; cool light against fire |
+| Orange `#FF7A00` | energy | an accent on dark or blue, never the background behind fire |
+| Purple, pink | fantasy, playful | not our subjects |
+
+Give each colour one job: a dark, quiet background and at most three strong colours. Fire on an orange sky disappears; on a dark sky it pops (compare the two "LOOKS FINE" versions).
+
 `thumbs/<id>/scenes3d.py` renders the picture in Blender (free: `python3 -m venv /opt/bl && /opt/bl/bin/pip install bpy`), `words.py` adds the words.
 
 ## For the grader

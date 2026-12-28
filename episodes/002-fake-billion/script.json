@@ -1,0 +1,1632 @@
+[
+ {
+  "text": "You own a company worth a billion dollars.",
+  "mood": "calm",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "It has a folding table, a phone, and one brick.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "The phone is ringing. Don't pick it up. Someone wants to check something, and nothing in this room survives being checked.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "So, could you fake a billion-dollar company?",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "You'd think the billion is the hard part. But it's the easy part.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c1"
+  ]
+ },
+ {
+  "text": "A company in Britain once filed accounts saying it owned a hundred trillion pounds. That made it about thirty times more valuable than Apple.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c1"
+  ]
+ },
+ {
+  "text": "Someone claiming to speak for the company later called it a clerical error. The people who found it didn't believe that.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c1"
+  ]
+ },
+ {
+  "text": "So the big number is free. But there's a small number too, and that's the one that gets you.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "I'm Tally, and I'm keeping it on the wall, in chalk. It's the number of people who know. Right now there's one mark.",
+  "mood": "sly",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "That's you.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "So here's the game. Get to a billion, before somebody checks.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "And if you lose, you don't lose the company. There isn't one. You lose the next few years of your life.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "You start with the obvious thing. You write \"one billion\" on a form, and you send it in.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "And nobody stops you!",
+  "mood": "excited",
+  "rate": 15,
+  "gain": 1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "Here's an even stranger one. Another British company said it was a bank with 58 billion pounds. Its website said it had 150,000 employees.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": [
+   "c2"
+  ],
+  "say": "Here's an even stranger one. Another British company said it was a bank with fifty-eight billion pounds. Its website said it had one hundred and fifty thousand employees."
+ },
+ {
+  "text": "But it filed the same accounts three years in a row, to the pound.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": [
+   "c2"
+  ]
+ },
+ {
+  "text": "So 150,000 people went to work for three years, and not one of them bought a stapler.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": [
+   "c2"
+  ],
+  "say": "So one hundred and fifty thousand people went to work for three years, and not one of them bought a stapler."
+ },
+ {
+  "text": "And that's the trouble with a number on a form. You can't spend it.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "You need somebody to believe it, and pay you for it.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "So you find a buyer. She asks the one thing the form didn't.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "Who are your customers?",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "You look at the brick.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "Real customers take years. But to a buyer, a customer is just a row in a list.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "So you ask someone who's good with computers to make you a very long list.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "He asks if that's legal.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "That happened too. The founder of a student-aid company wanted a list like that.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": [
+   "c3"
+  ]
+ },
+ {
+  "text": "Her head of engineering was worried it was against the law. Prosecutors say the answer was, more or less:",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": [
+   "c3"
+  ]
+ },
+ {
+  "text": "\"We don't want to end up in orange jumpsuits.\"",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": [
+   "c3"
+  ]
+ },
+ {
+  "text": "It didn't help. The engineer still said no.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": [
+   "c3"
+  ]
+ },
+ {
+  "text": "So your computer person says no too. But now he knows. That's two marks, and one of them doesn't like you.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "But the founder found somebody else to make the list. She had told JPMorgan Chase that she had four and a quarter million users.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c4"
+  ]
+ },
+ {
+  "text": "She had about 300,000. And the bank bought her company, for 175 million dollars.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c4"
+  ],
+  "say": "She had about three hundred thousand. And the bank bought her company, for one hundred and seventy-five million dollars."
+ },
+ {
+  "text": "So it works!",
+  "mood": "excited",
+  "rate": 15,
+  "gain": 1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "Then the bank says it did something very normal. It sent an email to 400,000 people on her list.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c5"
+  ],
+  "say": "Then the bank says it did something very normal. It sent an email to four hundred thousand people on her list."
+ },
+ {
+  "text": "Usually, it says, 99 percent of those emails arrive. This time, 28 percent.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": [
+   "c5"
+  ],
+  "say": "Usually, it says, ninety-nine percent of those emails arrive. This time, twenty-eight percent."
+ },
+ {
+  "text": "A jury found her guilty. She was sentenced to seven years and one month in prison.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c4"
+  ]
+ },
+ {
+  "text": "You get your list too, from someone who asks fewer questions. Three marks. But invented people don't answer email.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "So your next buyer doesn't want a list.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "He wants to come and visit.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "So you need an office full of busy people. By Thursday.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": []
+ },
+ {
+  "text": "Enron had the same problem. In 1998, analysts from Wall Street were coming to look.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c6"
+  ],
+  "say": "Enron had the same problem. In nineteen ninety-eight, analysts from Wall Street were coming to look."
+ },
+ {
+  "text": "So, according to people who worked there, about 75 employees were sent down to an empty trading floor, and told to look busy on the phone.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c6"
+  ],
+  "say": "So, according to people who worked there, about seventy-five employees were sent down to an empty trading floor, and told to look busy on the phone."
+ },
+ {
+  "text": "They brought pictures from their own desks, so it would look lived in.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c6",
+   "c6"
+  ]
+ },
+ {
+  "text": "Enron's spokeswoman said it was only a handful of people, and they weren't trying to mislead anyone.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c6",
+   "c6"
+  ]
+ },
+ {
+  "text": "You call twelve friends who own a good shirt. Fifteen marks. Your visitor walks past, and everyone is on the phone.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": []
+ },
+ {
+  "text": "Unfortunately, nobody is on the other end.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": []
+ },
+ {
+  "text": "But anyone can sit at a desk. So he wants to see a job you've finished.",
+  "mood": "tense",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 4,
+  "source": []
+ },
+ {
+  "text": "In the 1980s, a carpet cleaner in California got that same question. His company said most of its money came from repairing damaged buildings.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c7"
+  ],
+  "say": "In the nineteen eighties, a carpet cleaner in California got that same question. His company said most of its money came from repairing damaged buildings."
+ },
+ {
+  "text": "But those jobs didn't exist.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c7"
+  ]
+ },
+ {
+  "text": "When the auditor insisted, his people found a building in Sacramento that belonged to someone else.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c8"
+  ]
+ },
+ {
+  "text": "They got the keys for a weekend, and put their own signs on the walls. And the auditor believed it.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c8"
+  ]
+ },
+ {
+  "text": "For another visit, they had to pay builders to do real work in a half-finished building.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c8"
+  ]
+ },
+ {
+  "text": "Altogether, the company spent several million dollars, just to fool its auditors.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c8"
+  ]
+ },
+ {
+  "text": "So to fake a building job, they did a building job.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": []
+ },
+ {
+  "text": "But now he wants to see the next job, and the one after that. You need something he can count, and that's cheap.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 4,
+  "source": []
+ },
+ {
+  "text": "So you point at a wall of boxes, and tell him that these days, you make things.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 4,
+  "source": []
+ },
+ {
+  "text": "So he picks one up. It's empty. He'll be back on Monday, and he'd like to see them full.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 4,
+  "source": []
+ },
+ {
+  "text": "Finally! This is your brick's big moment.",
+  "mood": "excited",
+  "rate": 15,
+  "gain": 1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": []
+ },
+ {
+  "text": "In 1987, a company in Colorado called MiniScribe made hard drives.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c9"
+  ],
+  "say": "In nineteen eighty-seven, a company in Colorado called MiniScribe made hard drives."
+ },
+ {
+  "text": "But its books said it had millions of dollars more in stock than it really had.",
+  "mood": "curious",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c9"
+  ]
+ },
+ {
+  "text": "One Saturday in December, a group of its people went to a rented warehouse, and packed bricks. 26,000 of them.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c9"
+  ],
+  "say": "One Saturday in December, a group of its people went to a rented warehouse, and packed bricks. twenty-six thousand of them."
+ },
+ {
+  "text": "A pallet of bricks weighed about as much as a pallet of hard drives.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c9"
+  ]
+ },
+ {
+  "text": "Which means that somewhere, there was probably a meeting about it.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c9"
+  ]
+ },
+ {
+  "text": "In the books, those bricks became about four million dollars of stock, on its way somewhere. And the company passed its audit.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 5,
+  "source": [
+   "c9"
+  ]
+ },
+ {
+  "text": "So you fill your boxes with bricks. But you can't lift them all alone. So you bring in ten more people and some pizza.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": []
+ },
+ {
+  "text": "Twenty-five marks.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": []
+ },
+ {
+  "text": "Then on Monday, before the visitor, you meet all ten of them at the coffee machine.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": []
+ },
+ {
+  "text": "And you realise you can never be rude to any of these people again.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": []
+ },
+ {
+  "text": "But things that are on their way have to arrive. Then somebody has to pay. So your visitor asks the worst question so far.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": []
+ },
+ {
+  "text": "Where's the money?",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 5,
+  "source": []
+ },
+ {
+  "text": "But money is easier to fake than bricks. It weighs nothing. It's one line, in a letter from a bank.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "A company owned by the Italian milk giant Parmalat had a document like that.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c10"
+  ]
+ },
+ {
+  "text": "It said about 4.9 billion dollars was sitting at Bank of America.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c10"
+  ],
+  "say": "It said about four point nine billion dollars was sitting at Bank of America."
+ },
+ {
+  "text": "Then, in December 2003, an auditor asked the bank. And the bank answered.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 6,
+  "source": [
+   "c10"
+  ],
+  "say": "Then, in December two thousand and three, an auditor asked the bank. And the bank answered."
+ },
+ {
+  "text": "There was no account.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.6,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c10"
+  ]
+ },
+ {
+  "text": "One question, 4.9 billion dollars. Parmalat was already in trouble. One week later, Italy's largest food company filed for bankruptcy.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c10",
+   "c11"
+  ],
+  "say": "One question, four point nine billion dollars. Parmalat was already in trouble. One week later, Italy's largest food company filed for bankruptcy."
+ },
+ {
+  "text": "So that's why you don't pick up the phone. The list worked, and the bank letter worked, until somebody checked with somebody else.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "Unless you're the somebody else.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "At an American insurance company called Equity Funding, managers planned exactly that.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c12"
+  ]
+ },
+ {
+  "text": "They would sit in their own offices, pretend to be salesmen from all over the country, and tell the accountant on the speakerphone that the customers were real.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c12"
+  ]
+ },
+ {
+  "text": "Reporters at the time couldn't tell if they went through with it.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c12"
+  ]
+ },
+ {
+  "text": "But you do! You get a back room, with five phones and five voices. Thirty marks.",
+  "mood": "excited",
+  "rate": 15,
+  "gain": 1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "Your visitor calls a customer, and the customer loves you. He calls a supplier. The supplier runs across the room, and loves you too.",
+  "mood": "excited",
+  "rate": 15,
+  "gain": 1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "Then he calls the bank. The bank is out of breath, but yes, the money is there.",
+  "mood": "excited",
+  "rate": 15,
+  "gain": 1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "And that afternoon, he writes down what your company is worth, and he turns the paper around.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "One billion dollars.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.6,
+  "pick": "wide",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "You did it. Congratulations.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "Now look at the wall. Thirty marks. Let's go and meet number thirty-one.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "Now swap chairs. You're not the boss any more. You're the new employee, and this is your first day.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "It looks wonderful from the street. You get a desk, a mug, and a pile of empty customer files.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "And your job is to fill them in. Name. Age. Blood pressure.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "Equity Funding said it had sold three billion dollars' worth of life insurance. About two billion of that was made up.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c13",
+   "c14"
+  ]
+ },
+ {
+  "text": "So when an auditor asked to see a customer's file, it was \"temporarily unavailable\".",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c13",
+   "c14"
+  ]
+ },
+ {
+  "text": "And that night, up to a dozen people stayed late, and wrote one.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c13",
+   "c14"
+  ]
+ },
+ {
+  "text": "One of them said: \"I had fun being the doctor and giving the guy's blood pressure.\"",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c14"
+  ]
+ },
+ {
+  "text": "But after a while you notice something. Nobody ever sends these customers a bill. And nobody ever complains.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c15"
+  ]
+ },
+ {
+  "text": "You have thousands of customers, and not one of them is angry.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c15"
+  ]
+ },
+ {
+  "text": "That's when you know.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "Because from the street, this company is a skyscraper. But you're sitting behind it. And from behind, it's cardboard.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.6,
+  "pick": "wide",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "So think about the list, the friends, the boxes, the phones. When you were the boss, you pointed all of it at the visitors.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "But the visitors were never the ones who could see the back.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "In 2026, fraud examiners published how real frauds at work come to light. All kinds, not only fake companies.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c16"
+  ],
+  "say": "In twenty twenty six, fraud examiners published how real frauds at work come to light. All kinds, not only fake companies."
+ },
+ {
+  "text": "The most common way was a tip: 43 percent. And more than half of those tips came from employees.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c16"
+  ],
+  "say": "The most common way was a tip: forty-three percent. And more than half of those tips came from employees."
+ },
+ {
+  "text": "So those marks on the wall aren't your team. Every one of them is a witness.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 1.1,
+  "pick": "wide",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "So go back to the boss's chair. One of those marks is you. The other thirty are witnesses. And now you'd like to stop.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 8,
+  "source": []
+ },
+ {
+  "text": "But you can't. Equity Funding sold its fake customers to other insurance companies, for cash.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c22"
+  ]
+ },
+ {
+  "text": "So those companies expected a payment from every customer, every year. But fake customers don't pay. So Equity Funding had to pay for them.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c22"
+  ]
+ },
+ {
+  "text": "And to get that money, it invented more customers.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c22"
+  ]
+ },
+ {
+  "text": "An accountant worked it out for a magazine.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 8,
+  "source": [
+   "c22"
+  ]
+ },
+ {
+  "text": "Start with one million dollars of fake payments, and in year ten alone you'd have to invent 3.7 billion dollars of insurance.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 8,
+  "source": [
+   "c22"
+  ],
+  "say": "Start with one million dollars of fake payments, and in year ten alone you'd have to invent three point seven billion dollars of insurance."
+ },
+ {
+  "text": "So you'll need even more people. And you can't fire the ones you have. They know.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 8,
+  "source": []
+ },
+ {
+  "text": "One manager quit, and told one of the top bosses why. The boss offered him a big raise to stay. He still said no.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c24"
+  ]
+ },
+ {
+  "text": "But he remembered what he heard next.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c24"
+  ]
+ },
+ {
+  "text": "\"If I had met you before we started this, maybe I wouldn't have done it.\"",
+  "mood": "sad",
+  "rate": 11,
+  "gain": -3,
+  "pause": 0.55,
+  "pick": "flat",
+  "section": 8,
+  "source": []
+ },
+ {
+  "text": "\"But now we're trapped.\"",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 8,
+  "source": [
+   "c24"
+  ]
+ },
+ {
+  "text": "And then, in February 1973, they did fire somebody. His name was Ronald Secrist.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 9,
+  "source": [
+   "c17"
+  ],
+  "say": "And then, in February nineteen seventy-three, they did fire somebody. His name was Ronald Secrist."
+ },
+ {
+  "text": "If they'd had a wall like yours, he'd have been one chalk mark.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 9,
+  "source": [
+   "c17"
+  ]
+ },
+ {
+  "text": "In March, he told a state regulator. And he told Ray Dirks, a man in New York whose job was studying insurance companies.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 9,
+  "source": [
+   "c17"
+  ]
+ },
+ {
+  "text": "Secrist said employees had already gone to the authorities, and nothing had happened.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": [
+   "c18"
+  ]
+ },
+ {
+  "text": "Dirks looked into it, and pushed the Wall Street Journal's man in Los Angeles to write about it. He wouldn't.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": [
+   "c18"
+  ]
+ },
+ {
+  "text": "He didn't believe that a fraud that big could go unnoticed.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": [
+   "c18"
+  ]
+ },
+ {
+  "text": "So that's what a really big lie buys you. It makes the truth sound ridiculous.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "But Dirks kept asking, and more employees said it was true. Then employees tipped off the outside accountants too.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 9,
+  "source": [
+   "c18",
+   "c19"
+  ]
+ },
+ {
+  "text": "So they finally did what no auditor had done before. They phoned the customers.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 9,
+  "source": [
+   "c18",
+   "c19"
+  ]
+ },
+ {
+  "text": "You remember the customers. You wrote their blood pressure.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "They reached thirty-five people.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "Only six said they had the policy.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.6,
+  "pick": "wide",
+  "section": 9,
+  "source": [
+   "c19"
+  ]
+ },
+ {
+  "text": "Less than a month after Secrist started talking, the company filed for bankruptcy. Twenty-two people were charged.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 9,
+  "source": [
+   "c17",
+   "c20",
+   "c21"
+  ]
+ },
+ {
+  "text": "The customers were invented. But the people who bought its shares were real. Some had paid more than 80 dollars a share.",
+  "mood": "sad",
+  "rate": 11,
+  "gain": -3,
+  "pause": 0.55,
+  "pick": "flat",
+  "section": 9,
+  "source": [
+   "c20",
+   "c20"
+  ],
+  "say": "The customers were invented. But the people who bought its shares were real. Some had paid more than eighty dollars a share."
+ },
+ {
+  "text": "They had done nothing wrong, except believe it. And now those shares were worth nothing.",
+  "mood": "sad",
+  "rate": 11,
+  "gain": -3,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 9,
+  "source": [
+   "c20",
+   "c20"
+  ]
+ },
+ {
+  "text": "So, could you fake a billion-dollar company?",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 10,
+  "source": []
+ },
+ {
+  "text": "Yes. For a while. Equity Funding's invented customers lasted about three years. Parmalat's fake invoices seem to have lasted more than ten.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 10,
+  "source": [
+   "c26",
+   "c25"
+  ]
+ },
+ {
+  "text": "But Parmalat also sold real milk.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 10,
+  "source": [
+   "c26",
+   "c25"
+  ]
+ },
+ {
+  "text": "But look at what you've got.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 10,
+  "source": []
+ },
+ {
+  "text": "An office, a warehouse, five phone lines, a night shift, and thirty people you have to be nice to forever.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 10,
+  "source": []
+ },
+ {
+  "text": "You've built everything a real company has, except the part that makes money.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 10,
+  "source": []
+ },
+ {
+  "text": "You can fake the billion. But you need real people to help you. And every one of them knows.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.6,
+  "pick": "wide",
+  "section": 10,
+  "source": []
+ },
+ {
+  "text": "Thirty-one marks. It only takes one of them to have a bad day. And there go those years I told you about.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 10,
+  "source": []
+ },
+ {
+  "text": "The phone is still ringing.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 10,
+  "source": []
+ },
+ {
+  "text": "It's been ringing since the beginning. So go on. Pick it up.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 10,
+  "source": []
+ },
+ {
+  "text": "It isn't the bank. It isn't the auditor. It's a woman who's building a garden wall. And she just wanted to check something.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 10,
+  "source": []
+ },
+ {
+  "text": "Do you sell bricks?",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 10,
+  "source": []
+ },
+ {
+  "text": "You look at the brick. You tell her it's four dollars.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 10,
+  "source": []
+ },
+ {
+  "text": "She says that's fine.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 10,
+  "source": []
+ },
+ {
+  "text": "So that's your first real customer.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 10,
+  "source": []
+ },
+ {
+  "text": "And four dollars is the first number in this whole company that you'd be happy for anyone to check.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 1.6,
+  "pick": "wide",
+  "section": 10,
+  "source": []
+ }
+]

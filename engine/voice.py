@@ -84,7 +84,7 @@ def main(ep, only=None):
     CARRY = ' And after that, everything was quiet.'
     def first_part(raw):
         """Two-word lines get clipped by the model, so they are said with a second sentence; this cuts it off in the silence between."""
-        h = hear(raw); j = next((k for k in range(1, len(h)) if norm(h[k][0]) == 'and'), None)
+        h = hear(raw); j = next((k for k in range(1, len(h) - 1) if norm(h[k][0]) == 'and' and norm(h[k + 1][0]) == 'after'), None)
         if j is None: return raw
         lo, hi = int(max(0, h[j - 1][2] - .15) * SR), int((h[j][1] + .1) * SR); e = np.convolve(raw[lo:hi] ** 2, np.ones(1764) / 1764, 'same'); return raw[:lo + int(e.argmin())]
     for i, L in enumerate(script):

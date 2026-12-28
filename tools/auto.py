@@ -466,8 +466,9 @@ def publish_kit(ep, out, pack, L):
     claims = json.loads((ep / "claims.json").read_text()); W = json.loads((ep / "voice/lines.json").read_text()); names = re.findall(r"^## \d+\. (.*)", (ep / "script.md").read_text(), re.M); start = [0 if s == 1 else int(W[next(i for i, q in enumerate(L) if q["section"] == s)]["start"]) for s in range(1, len(names) + 1)]
     chapters = "\n".join(f"{a // 60}:{a % 60:02} {n}" for a, n in zip(start, names)); src = "\n".join(f"{t}: {u}" for u, t in {c["url"]: c["title"] for c in claims}.items()); title = re.search(r"^# (.*)", (ep / "script.md").read_text())[1]
     (up / "title-and-description.txt").write_text(f"TITLE\n{title}\n\nDESCRIPTION\n{pack['intro']}\n\n{chapters}\n\n{pack['invented']} The other cases are real. Sources are below. AI voice. Not financial advice.\n\n{(ep / 'credits.txt').read_text()}\nSources\n{src}\n")
-    (up / "check-the-facts.md").write_text("# Read this before you upload\n\nCode checked that every quote is really in its source, and every number too. It can't check that the script is fair or that the source is right. Open the links of anything you doubt.\n\n" + "\n".join(f"- **{c['claim']}**\n  \"{c['quote']}\"\n  {c['url']}" for c in claims) + "\n\n" + (ep / "grades.md").read_text() if (ep / "grades.md").exists() else "")
-    film = up / "film.mp4"; film.unlink(missing_ok=True); os.link(ep / "sample.mp4", film)
+    (up / "check-the-facts.md").write_text("# Read this before you upload\n\nCode checked that every quote is really in its source, and every number too. It can't check that the script is fair or that the source is right. Open the links of anything you doubt.\n\n" + "\n".join(f"- **{c['claim']}**\n  \"{c['quote']}\"\n  {c['url']}" for c in claims) + "\n\n" + ((ep / "grades.md").read_text() if (ep / "grades.md").exists() else ""))
+    film = up / "film.mp4"; film.unlink(missing_ok=True)  # paper grain makes the master 36 Mbit/s; GitHub refuses files over 2 GB, YouTube asks for 8
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ep / "sample.mp4", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", film], check=True)
 
 # ---------- one film ----------
 def main(o):

@@ -1,0 +1,1308 @@
+[
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": null,
+    "x": 560,
+    "y": 680,
+    "size": 0.9,
+    "turn": 0,
+    "move": "right",
+    "text": "",
+    "at": [
+     0,
+     "sit"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "boss",
+    "shapes": null,
+    "x": 1360,
+    "y": 680,
+    "size": 0.9,
+    "turn": 0,
+    "move": "left",
+    "text": "",
+    "at": [
+     0,
+     "shaking"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "table",
+    "shapes": [
+     [
+      "rect",
+      20,
+      180,
+      360,
+      40,
+      "#8B4513"
+     ],
+     [
+      "rect",
+      40,
+      220,
+      30,
+      160,
+      "#5C2E0A"
+     ],
+     [
+      "rect",
+      330,
+      220,
+      30,
+      160,
+      "#5C2E0A"
+     ],
+     [
+      "rect",
+      150,
+      165,
+      100,
+      15,
+      "#F4D03F"
+     ]
+    ],
+    "x": 960,
+    "y": 780,
+    "size": 1.5,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     0,
+     "across"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "light bulb",
+    "shapes": [
+     [
+      "line",
+      [
+       [
+        200,
+        0
+       ],
+       [
+        200,
+        110
+       ]
+      ],
+      8,
+      "#222222"
+     ],
+     [
+      "rect",
+      165,
+      110,
+      70,
+      50,
+      "#95A5A6"
+     ],
+     [
+      "rect",
+      160,
+      125,
+      80,
+      10,
+      "#7F8C8D"
+     ],
+     [
+      "rect",
+      160,
+      145,
+      80,
+      10,
+      "#7F8C8D"
+     ],
+     [
+      "oval",
+      200,
+      245,
+      110,
+      110,
+      "#FFD700"
+     ],
+     [
+      "oval",
+      165,
+      210,
+      30,
+      40,
+      "#FFF9C4"
+     ],
+     [
+      "line",
+      [
+       [
+        175,
+        160
+       ],
+       [
+        185,
+        220
+       ]
+      ],
+      6,
+      "#E67E22"
+     ],
+     [
+      "line",
+      [
+       [
+        225,
+        160
+       ],
+       [
+        215,
+        220
+       ]
+      ],
+      6,
+      "#E67E22"
+     ],
+     [
+      "line",
+      [
+       [
+        185,
+        220
+       ],
+       [
+        215,
+        220
+       ]
+      ],
+      6,
+      "#E67E22"
+     ],
+     [
+      "line",
+      [
+       [
+        50,
+        245
+       ],
+       [
+        20,
+        245
+       ]
+      ],
+      8,
+      "#FFEB3B"
+     ],
+     [
+      "line",
+      [
+       [
+        350,
+        245
+       ],
+       [
+        380,
+        245
+       ]
+      ],
+      8,
+      "#FFEB3B"
+     ],
+     [
+      "line",
+      [
+       [
+        200,
+        375
+       ],
+       [
+        200,
+        398
+       ]
+      ],
+      8,
+      "#FFEB3B"
+     ],
+     [
+      "text",
+      "1,000h",
+      200,
+      285,
+      44,
+      "#C0392B"
+     ]
+    ],
+    "x": 960,
+    "y": 230,
+    "size": 1.0,
+    "turn": 0,
+    "move": "swing",
+    "text": "",
+    "at": [
+     0,
+     "geneva"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Geneva, 1925",
+  "hit": [
+   0,
+   "hands"
+  ],
+  "kind": "free",
+  "at": [
+   0,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 7,
+  "place": "room",
+  "src": "Wikipedia: Phoebus cartel",
+  "wipe": 1,
+  "first": 1
+ },
+ {
+  "left": {
+   "value": "2,500 hrs",
+   "label": "Before cartel",
+   "size": 2500,
+   "at": [
+    1,
+    "2,500"
+   ]
+  },
+  "right": {
+   "value": "1,000 hrs",
+   "label": "Cartel limit",
+   "size": 1000,
+   "at": [
+    1,
+    "1,000"
+   ]
+  },
+  "kind": "compare",
+  "at": [
+   1,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 10,
+  "place": "burst"
+ },
+ {
+  "label": "Criminal fines",
+  "after": "$0M",
+  "hit": [
+   2,
+   "dollars"
+  ],
+  "kind": "score",
+  "at": [
+   2,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 13,
+  "place": "room",
+  "src": "Wikipedia: Phoebus cartel"
+ },
+ {
+  "title": "PHOEBUS BULB TEST",
+  "lines": [
+   {
+    "text": "Phoebus lab tests bulbs",
+    "at": [
+     3,
+     "tests"
+    ]
+   },
+   {
+    "text": "Over 1,000 hrs = penalty",
+    "at": [
+     3,
+     "penalizes"
+    ]
+   },
+   {
+    "text": "Too bright, too durable",
+    "at": [
+     3,
+     "longer"
+    ]
+   }
+  ],
+  "stamp": "FINED",
+  "hit": [
+   3,
+   "1,000"
+  ],
+  "kind": "document",
+  "at": [
+   3,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 16,
+  "place": "books",
+  "src": "Wikipedia: Phoebus cartel"
+ },
+ {
+  "verdict": "VIOLATED",
+  "note": "Sherman Anti-Trust Act",
+  "hit": [
+   4,
+   "violated"
+  ],
+  "kind": "court",
+  "at": [
+   4,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 20,
+  "place": "room",
+  "src": "Wikipedia: Phoebus cartel"
+ },
+ {
+  "note": "Your own partner flips",
+  "hit": [
+   5,
+   "partner"
+  ],
+  "kind": "night",
+  "at": [
+   5,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 23,
+  "place": "street",
+  "src": "Wikipedia: Phoebus cartel"
+ },
+ {
+  "note": "Whitacre calls the FBI",
+  "hit": [
+   6,
+   "alerts"
+  ],
+  "kind": "phone",
+  "at": [
+   6,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 26,
+  "place": "room",
+  "src": "Wikipedia: Lysine price-fixing conspiracy"
+ },
+ {
+  "places": [
+   {
+    "text": "Tokyo",
+    "at": [
+     7,
+     "tokyo"
+    ]
+   },
+   {
+    "text": "Paris",
+    "at": [
+     7,
+     "paris"
+    ]
+   },
+   {
+    "text": "Hong Kong",
+    "at": [
+     7,
+     "hong"
+    ]
+   }
+  ],
+  "kind": "world",
+  "at": [
+   7,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 29,
+  "place": "burst"
+ },
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": null,
+    "x": 450,
+    "y": 680,
+    "size": 0.9,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     7,
+     "unaware"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "inspector",
+    "shapes": null,
+    "x": 1480,
+    "y": 680,
+    "size": 0.9,
+    "turn": 0,
+    "move": "left",
+    "text": "",
+    "at": [
+     7,
+     "fbi"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "tape recorder",
+    "shapes": [
+     [
+      "rect",
+      40,
+      80,
+      320,
+      260,
+      "#2C3E50"
+     ],
+     [
+      "rect",
+      60,
+      100,
+      280,
+      140,
+      "#ECF0F1"
+     ],
+     [
+      "oval",
+      130,
+      170,
+      55,
+      55,
+      "#E74C3C"
+     ],
+     [
+      "oval",
+      130,
+      170,
+      18,
+      18,
+      "#FFFFFF"
+     ],
+     [
+      "oval",
+      270,
+      170,
+      55,
+      55,
+      "#E74C3C"
+     ],
+     [
+      "oval",
+      270,
+      170,
+      18,
+      18,
+      "#FFFFFF"
+     ],
+     [
+      "line",
+      [
+       [
+        130,
+        225
+       ],
+       [
+        270,
+        225
+       ]
+      ],
+      6,
+      "#111111"
+     ],
+     [
+      "rect",
+      70,
+      260,
+      180,
+      50,
+      "#34495E"
+     ],
+     [
+      "oval",
+      310,
+      285,
+      22,
+      22,
+      "#FF0000"
+     ],
+     [
+      "text",
+      "REC",
+      310,
+      325,
+      24,
+      "#FF0000"
+     ]
+    ],
+    "x": 960,
+    "y": 670,
+    "size": 1.2,
+    "turn": 0,
+    "move": "shake",
+    "text": "",
+    "at": [
+     7,
+     "recording"
+    ],
+    "arm": 1
+   },
+   {
+    "what": "microphone",
+    "shapes": [
+     [
+      "rect",
+      185,
+      200,
+      30,
+      180,
+      "#7F8C8D"
+     ],
+     [
+      "rect",
+      130,
+      360,
+      140,
+      25,
+      "#34495E"
+     ],
+     [
+      "oval",
+      200,
+      130,
+      65,
+      90,
+      "#F39C12"
+     ],
+     [
+      "line",
+      [
+       [
+        145,
+        110
+       ],
+       [
+        255,
+        110
+       ]
+      ],
+      6,
+      "#D35400"
+     ],
+     [
+      "line",
+      [
+       [
+        140,
+        135
+       ],
+       [
+        260,
+        135
+       ]
+      ],
+      6,
+      "#D35400"
+     ],
+     [
+      "line",
+      [
+       [
+        145,
+        160
+       ],
+       [
+        255,
+        160
+       ]
+      ],
+      6,
+      "#D35400"
+     ]
+    ],
+    "x": 960,
+    "y": 300,
+    "size": 0.8,
+    "turn": 0,
+    "move": "drop",
+    "text": "",
+    "at": [
+     7,
+     "audio"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "FBI secret recordings",
+  "hit": [
+   7,
+   "recording"
+  ],
+  "kind": "free",
+  "at": [
+   7,
+   "unaware"
+  ],
+  "mood": "grim",
+  "seed": 33,
+  "place": "room",
+  "src": "Wikipedia: Lysine price-fixing conspiracy"
+ },
+ {
+  "headline": "DOJ wins first international cartel case in 40 years",
+  "sub": "Landmark global price-fixing prosecution",
+  "kind": "news",
+  "at": [
+   8,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 36,
+  "place": "burst",
+  "src": "Wikipedia: Lysine price-fixing conspiracy"
+ },
+ {
+  "who": "3 ADM execs",
+  "sentence": "99 months",
+  "hit": [
+   9,
+   "99"
+  ],
+  "kind": "prison",
+  "at": [
+   9,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 39,
+  "place": "room",
+  "src": "Wikipedia: Lysine price-fixing conspiracy"
+ },
+ {
+  "notes": [
+   {
+    "text": "9 yrs for $9.5M theft",
+    "at": [
+     9,
+     "embezzling"
+    ]
+   },
+   {
+    "text": "Total: 99 mos + 9 yrs",
+    "at": [
+     10,
+     "behind"
+    ]
+   }
+  ],
+  "kind": "tally",
+  "at": [
+   9,
+   "while"
+  ],
+  "mood": "grim",
+  "seed": 42,
+  "place": "books",
+  "src": "Wikipedia: Lysine price-fixing conspiracy"
+ },
+ {
+  "title": "LENIENCY",
+  "lines": [
+   {
+    "text": "Confess first",
+    "at": [
+     11,
+     "whistleblowing"
+    ]
+   }
+  ],
+  "stamp": "WIPED OUT",
+  "hit": [
+   11,
+   "reduced"
+  ],
+  "kind": "document",
+  "at": [
+   11,
+   ""
+  ],
+  "mood": "nervous",
+  "seed": 14,
+  "place": "room",
+  "src": "Wikipedia: Price fixing",
+  "wipe": 1
+ },
+ {
+  "items": [
+   {
+    "what": "bottle",
+    "shapes": [
+     [
+      "rect",
+      200,
+      240,
+      180,
+      220,
+      "#2EC4B6"
+     ],
+     [
+      "rect",
+      200,
+      110,
+      120,
+      45,
+      "#011627"
+     ],
+     [
+      "rect",
+      200,
+      75,
+      140,
+      40,
+      "#E71D36"
+     ],
+     [
+      "rect",
+      200,
+      240,
+      150,
+      110,
+      "#FDFFFC"
+     ],
+     [
+      "rect",
+      200,
+      240,
+      54,
+      18,
+      "#E71D36"
+     ],
+     [
+      "rect",
+      200,
+      240,
+      18,
+      54,
+      "#E71D36"
+     ]
+    ],
+    "x": 480,
+    "y": 680,
+    "size": 1.2,
+    "turn": 5,
+    "move": "shake",
+    "text": "",
+    "at": [
+     12,
+     "13"
+    ],
+    "arm": 1
+   },
+   {
+    "what": "price arrow",
+    "shapes": [
+     [
+      "rect",
+      200,
+      260,
+      70,
+      160,
+      "#06D6A0"
+     ],
+     [
+      "poly",
+      [
+       [
+        200,
+        60
+       ],
+       [
+        310,
+        190
+       ],
+       [
+        90,
+        190
+       ]
+      ],
+      "#06D6A0"
+     ],
+     [
+      "oval",
+      200,
+      250,
+      44,
+      44,
+      "#073B4C"
+     ],
+     [
+      "text",
+      "$",
+      200,
+      265,
+      56,
+      "#FFD166"
+     ]
+    ],
+    "x": 1440,
+    "y": 480,
+    "size": 1.0,
+    "turn": 0,
+    "move": "rise",
+    "text": "",
+    "at": [
+     12,
+     "prices"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "vitamin pill",
+    "shapes": [
+     [
+      "oval",
+      200,
+      120,
+      75,
+      75,
+      "#FF5400"
+     ],
+     [
+      "rect",
+      200,
+      160,
+      150,
+      80,
+      "#FF5400"
+     ],
+     [
+      "oval",
+      200,
+      280,
+      75,
+      75,
+      "#FFD166"
+     ],
+     [
+      "rect",
+      200,
+      240,
+      150,
+      80,
+      "#FFD166"
+     ],
+     [
+      "oval",
+      165,
+      130,
+      16,
+      36,
+      "#FFBD00"
+     ],
+     [
+      "text",
+      "13",
+      200,
+      245,
+      72,
+      "#1D3557"
+     ]
+    ],
+    "x": 980,
+    "y": 460,
+    "size": 1.4,
+    "turn": -20,
+    "move": "grow",
+    "text": "",
+    "at": [
+     12,
+     "vitamin"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "13 vitamin firms",
+  "hit": [
+   12,
+   "inflate"
+  ],
+  "kind": "free",
+  "at": [
+   12,
+   ""
+  ],
+  "mood": "nervous",
+  "seed": 17,
+  "place": "burst",
+  "src": "Wikipedia: Price fixing"
+ },
+ {
+  "from": "boss",
+  "to": "inspector",
+  "fromName": "Aventis",
+  "toName": "EU",
+  "amount": "£3M",
+  "hit": [
+   12,
+   "million"
+  ],
+  "kind": "money",
+  "at": [
+   12,
+   "aventis"
+  ],
+  "mood": "nervous",
+  "seed": 20,
+  "place": "room"
+ },
+ {
+  "who": "boss",
+  "sentence": "4-6 months",
+  "hit": [
+   13,
+   "prison"
+  ],
+  "kind": "prison",
+  "at": [
+   13,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 23,
+  "place": "room",
+  "src": "Wikipedia: Price fixing"
+ },
+ {
+  "name": "INFINEON",
+  "sub": "$250,000 fines",
+  "stamp": "ASSISTED DOJ",
+  "hit": [
+   13,
+   "assist"
+  ],
+  "kind": "file",
+  "at": [
+   13,
+   "and"
+  ],
+  "mood": "tense",
+  "seed": 27,
+  "place": "books",
+  "src": "Wikipedia: Price fixing"
+ },
+ {
+  "label": "Criminal fines",
+  "after": "$585M",
+  "hit": [
+   15,
+   "fines"
+  ],
+  "kind": "score",
+  "at": [
+   14,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 30,
+  "place": "burst",
+  "src": "Wikipedia: Price fixing"
+ },
+ {
+  "left": {
+   "value": "$585M",
+   "label": "Total",
+   "size": 585,
+   "at": [
+    15,
+    "fixing"
+   ]
+  },
+  "right": {
+   "value": "$400M",
+   "label": "LG",
+   "size": 400,
+   "at": [
+    15,
+    "paying"
+   ]
+  },
+  "kind": "compare",
+  "at": [
+   15,
+   "for"
+  ],
+  "mood": "tense",
+  "seed": 33,
+  "place": "room"
+ },
+ {
+  "text": "Could you rig prices with your biggest rival?",
+  "kind": "question",
+  "at": [
+   16,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 36,
+  "place": "burst"
+ },
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": null,
+    "x": 280,
+    "y": 660,
+    "size": 1.0,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     17,
+     "you"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "table",
+    "shapes": [
+     [
+      "poly",
+      [
+       [
+        35,
+        190
+       ],
+       [
+        365,
+        190
+       ],
+       [
+        390,
+        218
+       ],
+       [
+        10,
+        218
+       ]
+      ],
+      "#8B5A2B"
+     ],
+     [
+      "rect",
+      200,
+      224,
+      380,
+      12,
+      "#5C3A1B"
+     ],
+     [
+      "rect",
+      50,
+      265,
+      22,
+      70,
+      "#4A2E14"
+     ],
+     [
+      "rect",
+      350,
+      265,
+      22,
+      70,
+      "#4A2E14"
+     ]
+    ],
+    "x": 960,
+    "y": 660,
+    "size": 3,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     17,
+     "slide"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "light bulb",
+    "shapes": [
+     [
+      "oval",
+      200,
+      160,
+      120,
+      120,
+      "#FFF3B0"
+     ],
+     [
+      "oval",
+      200,
+      155,
+      88,
+      92,
+      "#FFD60A"
+     ],
+     [
+      "poly",
+      [
+       [
+        145,
+        220
+       ],
+       [
+        255,
+        220
+       ],
+       [
+        235,
+        275
+       ],
+       [
+        165,
+        275
+       ]
+      ],
+      "#FFD60A"
+     ],
+     [
+      "oval",
+      168,
+      125,
+      22,
+      34,
+      "#FFFBE6"
+     ],
+     [
+      "line",
+      [
+       [
+        175,
+        220
+       ],
+       [
+        185,
+        165
+       ],
+       [
+        200,
+        185
+       ],
+       [
+        215,
+        165
+       ],
+       [
+        225,
+        220
+       ]
+      ],
+      6,
+      "#E85D04"
+     ],
+     [
+      "rect",
+      200,
+      290,
+      72,
+      22,
+      "#ADB5BD"
+     ],
+     [
+      "rect",
+      200,
+      314,
+      68,
+      18,
+      "#6C757D"
+     ],
+     [
+      "rect",
+      200,
+      336,
+      56,
+      16,
+      "#495057"
+     ],
+     [
+      "oval",
+      200,
+      352,
+      18,
+      10,
+      "#343A40"
+     ],
+     [
+      "text",
+      "1,000h",
+      200,
+      145,
+      36,
+      "#9D0208"
+     ]
+    ],
+    "x": 880,
+    "y": 530,
+    "size": 0.65,
+    "turn": 12,
+    "move": "right",
+    "text": "",
+    "at": [
+     17,
+     "bulb"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "boss",
+    "shapes": null,
+    "x": 1640,
+    "y": 660,
+    "size": 1.0,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     17,
+     "across"
+    ],
+    "arm": 0
+   }
+  ],
+  "hit": [
+   17,
+   "back"
+  ],
+  "kind": "free",
+  "at": [
+   17,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 40,
+  "place": "room",
+  "last": 1
+ }
+]

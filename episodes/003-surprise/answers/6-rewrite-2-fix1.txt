@@ -1,0 +1,50 @@
+{
+  "parts": [
+    {
+      "name": "The Secret Pact",
+      "paragraphs": [
+        {
+          "mood": "calm",
+          "text": "Could you rig prices with your biggest rival? You sit beside a thousand-hour light bulb, shaking hands. Raise prices, split profit—it looks easy until your partner sells you out."
+        },
+        {
+          "mood": "tense",
+          "text": "On January 15, 1925, European and U.S. firms formed the Phoebus cartel in Geneva. [c1] They cut light bulb lifespans from 2,500 down to 1,000 hours and fined any firm whose products lasted too long. [c2] [c3] But by 1949, a federal court found General Electric violated the Sherman Anti-Trust Act. [c4] I’m Tally, tracking prison months and fines in millions. Right now, zero."
+        },
+        {
+          "mood": "sly",
+          "text": "Next, you hide in food-additive giant ADM’s lysine cartel. Mark Whitacre alerted the FBI when his wife threatened to inform law enforcement herself. [c6] Then, as an undercover operative, he monitored secret meetings in Tokyo and Paris, [c7] taping hundreds of hours [c8] for the Justice Department's first international cartel win in over forty years. [c5]"
+        },
+        {
+          "mood": "grim",
+          "text": "In 1999, three top officials got 99 months in prison total. [c10] Whitacre got nine years for embezzling $9.5 million while assisting the investigation. [c9] Tally hits two hundred and seven prison months."
+        }
+      ]
+    },
+    {
+      "name": "The Snitching Race",
+      "paragraphs": [
+        {
+          "mood": "dramatic",
+          "text": "You tighten your circle—until regulators flip the game. Instead of chasing you, they reward whoever betrays you first."
+        },
+        {
+          "mood": "calm",
+          "text": "Under European leniency, the first whistleblower can see penalties wiped out. [c11] Competition chief Mario Monti found thirteen firms fixing vitamin prices, [c12] so you race to talk—like Aventis, escaping with a £3 million fine. [c13] Tally adds three million pounds in Europe."
+        },
+        {
+          "mood": "cold",
+          "text": "In the U.S., executive deals hit first. In October 2004, four Infineon chip-maker executives got reduced sentences of 4 to 6 months and $250,000 fines for helping the investigation. [c16] Tally adds twenty months and one million dollars."
+        },
+        {
+          "mood": "shock",
+          "text": "The bill explodes if you are second. LG, Sharp, and Chunghwa paid $585 million for fixing LCD prices [c14]—with LG alone paying $400 million. [c15] The total reaches five hundred and eighty-five million dollars."
+        },
+        {
+          "mood": "warm",
+          "text": "So could you rig prices? No. Leniency turns your partner into the trap. You slide that thousand-hour bulb back across the table."
+        }
+      ]
+    }
+  ]
+}

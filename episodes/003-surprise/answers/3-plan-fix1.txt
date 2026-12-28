@@ -1,0 +1,66 @@
+{
+  "titles": [
+    {
+      "title": "Could You Rig Prices With Your Biggest Rival?",
+      "formula": "Question"
+    },
+    {
+      "title": "Could You and Your Rivals Secretly Double Prices?",
+      "formula": "Question"
+    },
+    {
+      "title": "How Long Could You Secretly Overcharge Everyone?",
+      "formula": "Question"
+    },
+    {
+      "title": "How Secret Deals Between Huge Rivals Always Collapse",
+      "formula": "How to"
+    },
+    {
+      "title": "13 Secret Rivals Fixed Prices. Who Survived?",
+      "formula": "Number list"
+    },
+    {
+      "title": "You Make a Secret Price Deal With Your Rival. What Fails?",
+      "formula": "I tried"
+    },
+    {
+      "title": "The One Secret Meeting That Destroys Price Deals",
+      "formula": "Mistakes"
+    },
+    {
+      "title": "Secret Rival Deals vs. The First Person to Confess",
+      "formula": "Vs"
+    },
+    {
+      "title": "Huge Rivals Fixed Global Prices Until 1 Confessed",
+      "formula": "Result + time"
+    },
+    {
+      "title": "Don't Trust Your Rival When Fixing Prices Together",
+      "formula": "Warning"
+    }
+  ],
+  "title": "Could You Rig Prices With Your Biggest Rival?",
+  "big_question": "Could you and your fiercest rivals secretly agree to raise prices together and get away with it?",
+  "answer": "No, because the moment regulators offer full immunity to the first confessor, your secret partner will turn you in before lunch.",
+  "score": "criminal fines in millions",
+  "flip": "The government stops hunting cartels from the outside and instead creates a race where your own partner profits by betraying you first.",
+  "small_object": "a 1,000-hour light bulb",
+  "parts": [
+    {
+      "name": "The Secret Pact",
+      "opens": "Could you team up with rivals in private to cut quality and hold prices high?",
+      "guess": "Customers will boycott you, or moving meetings overseas will keep the pact out of reach.",
+      "really": "Corporations from Europe and the U.S. formed the Phoebus cartel in Geneva on January 15, 1925 [c1], cutting light bulb lifespans from 2,500 hours to 1,000 hours, raising prices, and fining firms whose bulbs lasted longer [c2, c3] until a federal court found General Electric violated the Sherman Anti-Trust Act in 1949 [c4]. Decades later, executives held secret meetings in Tokyo, Paris, Mexico City, and Hong Kong [c7], but Mark Whitacre alerted the FBI after his wife threatened to tell law enforcement herself [c6]. The FBI recorded hundreds of hours of audio and video [c8], winning its first successful international cartel prosecution in over 40 years [c5] and sending three ADM executives, including Michael D. Andreas, to prison for 99 months total [c10], even though Whitacre got nine years for embezzling $9.5 million while cooperating [c9].",
+      "leaves": "If wiretaps only work once someone slips up, what rule makes every rival turn on you on purpose?"
+    },
+    {
+      "name": "The Snitching Race",
+      "opens": "What happens when governments turn your cartel into a race to confess first?",
+      "guess": "Everyone stays quiet together so regulators can never build a case.",
+      "really": "Under the European Commission's leniency program, whistleblowing firms that cooperate can see penalties wiped out or reduced [c11]. When 13 companies illegally colluded to raise prices for vitamin pills and food additives [c12], Aventis was the first to cooperate and escaped with a £3 million fine [c13]. Those who don't walk in first face crushing bills: LG Display, Sharp, and Chunghwa Picture Tubes agreed to plead guilty and pay $585 million in criminal fines for fixing LCD panel prices [c14], with LG paying $400 million, the second-highest Antitrust Division fine up to that time [c15]. Individual executives cut deals too: in October 2004, four Infineon executives received reduced sentences of 4 to 6 months in federal prison and $250,000 fines after agreeing to assist the U.S. Department of Justice [c16].",
+      "leaves": "Could you ever trust a rival to keep a secret price deal when the first confessor pays the least?"
+    }
+  ]
+}

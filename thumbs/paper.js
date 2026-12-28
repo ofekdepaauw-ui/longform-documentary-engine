@@ -1,12 +1,13 @@
 // Cut-paper thumbnails: NODE_PATH=$(npm root -g) node paper.js <know|eyes|box|behind|peel (video 2)|fine|paid|burning|blind|blind2 (video 1)|burst|gag|peek|snow|sorry|arrow|fixed|fixed2 (video 4)|lens|both|both2 (video 1)|busy (video 2)> out.jpg
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
-const [which, out] = process.argv.slice(2);
+const [which, out, spec] = process.argv.slice(2), OWN = spec && JSON.parse(spec);   // spec (tools/auto.py): {words: ["ALL", "GOOD"], shapes: [...]} puts other words on a scene, or draws a new object for the scene `prop`
 const font = fs.readFileSync(path.join(__dirname, 'fonts/anton.ttf')).toString('base64'), hand = fs.readFileSync(path.join(__dirname, '../engine/fonts/caveat-brush.woff2')).toString('base64');
 const cut = (s, t = '') => `<g filter="url(#cut)" ${t && `transform="${t}"`}>${s}</g>`;
 const p = (d, f, x = '') => `<path d="${d}" fill="${f}" ${x}/>`;
 const c = (x, y, r, f, ry = r) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${ry}" fill="${f}"/>`;
 const line = (d, col, w) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const word = (s, x, y, size, f, a = 'middle') => `<text x="${x}" y="${y}" font-family="Anton" font-size="${size}" text-anchor="${a}" fill="${f}" stroke="#0b0d14" stroke-width="${size * .13}" stroke-linejoin="round" paint-order="stroke" filter="url(#lift)">${s}</text>`;
+const word = (s, x, y, size, f, a = 'middle') => OWN ? '' : text(s, x, y, size, f, a);
+const text = (s, x, y, size, f, a = 'middle') => `<text x="${x}" y="${y}" font-family="Anton" font-size="${size}" text-anchor="${a}" fill="${f}" stroke="#0b0d14" stroke-width="${size * .13}" stroke-linejoin="round" paint-order="stroke" filter="url(#lift)">${s}</text>`;
 const rays = (x, y, a, b, n = 18) => `<rect width="1280" height="720" fill="${a}"/>` + Array.from({ length: n }, (_, i) => { const q = i * 2 * Math.PI / n, w = Math.PI / n; return p(`M${x} ${y}L${x + 2000 * Math.cos(q)} ${y + 2000 * Math.sin(q)}L${x + 2000 * Math.cos(q + w)} ${y + 2000 * Math.sin(q + w)}Z`, b); }).join('');
 const drop = (x, y, s = 1, col = '#5fd0ff') => cut(p('M0 -34C16 -8 24 4 24 18A24 24 0 0 1 -24 18C-24 4 -16 -8 0 -34Z', col) + c(-8, 16, 5, '#dff6ff', 9), `translate(${x} ${y}) scale(${s})`);
 
@@ -54,7 +55,13 @@ const glass = eyes => { const X = []; for (let r = 0; r < 4; r++) for (let k = 0
     + boss(945, 520, 1.42, [0, 0], 4, GREY_SUIT, eyes) + cut(line('M520 490L690 690', '#8A8F98', 62)) + cut(c(335, 325, 305, '#8A8F98') + c(335, 325, 266, '#ffffff')) + cut(line('M235 205L318 288L450 108', GREEN, 64) + '<rect x="170" y="40" width="340" height="320" fill="none"/>') + bold('ALL GOOD', 335, 470, 132, BLACK, 0)
     + cut(p('M590 760L640 640L760 610L900 760Z', GREY_SUIT.suit) + p('M640 652L754 618L772 650L656 690Z', '#fff8ea')) + cut(p('M588 600Q612 560 668 566Q716 580 716 626Q700 668 648 668Q596 656 588 600Z', '#f0b48c') + line('M600 604L652 582M604 630L664 606', '#dd9a70', 9)); };
 
+// Shapes as in library/kit.js, drawn as paper: rect, oval, poly, line, text on a 400 x 400 sheet.
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const shape = ([k, ...v]) => k === 'rect' ? `<rect x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}" rx="5" fill="${v[4]}"/>` : k === 'oval' ? c(v[0], v[1], v[2], v[4], v[3]) : k === 'poly' ? p('M' + v[0].map(q => q.join(' ')).join('L') + 'Z', v[1]) : k === 'line' ? line('M' + v[0].map(q => q.join(' ')).join('L'), v[2], v[1]) : `<text x="${v[1]}" y="${v[2]}" font-family="Anton" font-size="${v[3]}" text-anchor="middle" fill="${v[4]}">${esc(v[0])}</text>`;
+const ownWords = () => OWN ? OWN.words.map((w, i) => text(esc(w), 965, ({ eyes: 425, know: 520 }[which] || 345) + i * ({ eyes: 220, know: 180 }[which] || 263), Math.min({ eyes: 215, know: 190 }[which] || 260, 560 / (w.length * .47)), i ? YELLOW : WHITE)).join('') : '';
+
 const scenes = {
+  prop: () => night(350, 360) + `<g transform="translate(40 40) rotate(-3) scale(1.6)">${cut(OWN.shapes.map(shape).join(''))}</g>`,
   know: () => night(390, 340)
     + staff(690, 330, .8, '#8A8F98', '#3a3d44', 0, -17) + staff(890, 300, .84, '#747982', '#2f3238', 1, -18) + staff(1095, 335, .8, '#989da6', '#3f4249', 0, -19) + staff(120, 330, .8, '#7d828b', '#33363c', 1, 17)
     + boss(390, 520, 1.32, [22, 4], -4, { ...YOU, suit: RED, lapel: '#a3150d', tie: '#2a2a2e' }) + drop(150, 420, 1.3, '#d5e3ec') + drop(610, 150, 1.25, '#d5e3ec') + drop(625, 300, .9, '#d5e3ec')
@@ -147,7 +154,7 @@ const scenes = {
 };
 (async () => {
   const b = await chromium.launch(), g = await b.newPage({ viewport: { width: 1280, height: 720 } });
-  await g.setContent(`<style>@font-face{font-family:Anton;src:url(data:font/ttf;base64,${font})}@font-face{font-family:Hand;src:url(data:font/woff2;base64,${hand})}body{margin:0}</style><svg width="1280" height="720"><defs><filter id="cut" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .5 0 0 0 -.17" result="g"/><feComposite in="g" in2="SourceAlpha" operator="in" result="g2"/><feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="g2"/></feMerge><feDropShadow in="m" dx="5" dy="8" stdDeviation="6" flood-opacity=".5"/></filter><filter id="lift" x="-10%" y="-20%" width="120%" height="140%"><feDropShadow dx="6" dy="9" stdDeviation="7" flood-opacity=".6"/></filter></defs>${scenes[which]()}</svg>`);
+  await g.setContent(`<style>@font-face{font-family:Anton;src:url(data:font/ttf;base64,${font})}@font-face{font-family:Hand;src:url(data:font/woff2;base64,${hand})}body{margin:0}</style><svg width="1280" height="720"><defs><filter id="cut" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .5 0 0 0 -.17" result="g"/><feComposite in="g" in2="SourceAlpha" operator="in" result="g2"/><feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="g2"/></feMerge><feDropShadow in="m" dx="5" dy="8" stdDeviation="6" flood-opacity=".5"/></filter><filter id="lift" x="-10%" y="-20%" width="120%" height="140%"><feDropShadow dx="6" dy="9" stdDeviation="7" flood-opacity=".6"/></filter></defs>${scenes[which]()}${ownWords()}</svg>`);
   await g.evaluate(() => Promise.all(['Anton', 'Hand'].map(q => document.fonts.load('80px ' + q))).then(() => document.fonts.ready));
   await g.screenshot({ path: out, type: 'jpeg', quality: 94 }); await b.close();
 })();

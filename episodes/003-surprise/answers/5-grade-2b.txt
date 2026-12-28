@@ -1,0 +1,52 @@
+{
+  "scores": {
+    "opening hook": 6,
+    "storytelling": 5,
+    "retention": 6,
+    "originality": 5,
+    "factual accuracy": 7,
+    "clarity": 7,
+    "emotion": 5,
+    "pacing": 6,
+    "visual potential": 6,
+    "monetization suitability": 8
+  },
+  "unsupported": [
+    {
+      "words": "Yet without a snitch, a 1949 court found General Electric violated the Sherman Anti-Trust Act.",
+      "why": "Claim [c4] confirms GE violated the Sherman Anti-Trust Act, but provides no evidence that this ruling occurred 'without a snitch'."
+    }
+  ],
+  "fixes": [
+    {
+      "words": "I'm Tally, tracking prison months and fines. Right now, zero.",
+      "problem": "Introducing an unprompted narrator persona named 'Tally' out of nowhere breaks immersion and feels gimmicky rather than engaging.",
+      "do": "Remove the persona introduction and track the tally naturally through onscreen graphics or narrative scorekeeping."
+    },
+    {
+      "words": "*(tense)* Shake hands and raise prices, until your partner betrays you first. Could you rig prices with your biggest rival?",
+      "problem": "The hook gives away the central thesis ('until your partner betrays you first') in sentence two before establishing tension, proof, or contrast.",
+      "do": "Set up the high-stakes payoff of collusion first with concrete stakes before hinting at betrayal."
+    },
+    {
+      "words": "Yet without a snitch, a 1949 court found General Electric violated the Sherman Anti-Trust Act.",
+      "problem": "Speculates that the investigation proceeded without informants, which is unsupported by the source facts.",
+      "do": "Focus strictly on the court ruling: 'By 1949, federal courts caught on, ruling that General Electric violated the Sherman Anti-Trust Act.'"
+    },
+    {
+      "words": "So you try Archer Daniels Midland's lysine cartel... Suppose you join 13 firms... In U.S. cases, four executives at German chip maker Infineon...",
+      "problem": "The script degenerates into a rapid-fire listicle of disconnected case studies (lightbulbs, lysine, vitamins, DRAM chips, LCD panels) without emotional depth.",
+      "do": "Anchor the narrative in one or two primary narratives (like Whitacre's ADM sting) and use the other cartel examples strictly as brief thematic illustrations."
+    },
+    {
+      "words": "Under the European Commission's leniency program, cooperating whistleblowers can have penalties reduced or wiped out.",
+      "problem": "Shifting abruptly to European regulatory policy sounds like reading an antitrust textbook rather than driving a dramatic dilemma.",
+      "do": "Frame it as a direct prisoner's dilemma choice: 'Regulators realized they didn't need to hunt cartels—they just offered total immunity to the first conspirator who squealed.'"
+    },
+    {
+      "words": "You slide that thousand-hour light bulb back across the table.",
+      "problem": "Bookending with the light bulb feels cute, but the metaphorical logic falls apart after hopping through lysine, vitamins, and LCD screens.",
+      "do": "Anchor the resolution in the psychological reality of mutual paranoia that every cartel creator faces."
+    }
+  ]
+}

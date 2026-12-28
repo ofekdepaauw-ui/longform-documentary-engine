@@ -1,6 +1,6 @@
 # Could you fake a billion-dollar company?
 
-Draft 6, plus the last grader's line fixes. Four graders who didn't write it, six passes: 74, 82, 84, 84, 82, then 83/100 (the bar is 85; no category under 7). The last fixes came after that and were not graded again. Narrator: Jett. Lead: Tally. `[c12]` points to a source in `claims.json` and is never read aloud. *(mood)* tells Jett how to play the lines that follow.
+Approved by the owner 28 Dec 2026. Draft 6, plus the last grader's line fixes. Four graders who didn't write it, six passes: 74, 82, 84, 84, 82, then 83/100 (the bar is 85; no category under 7). The last fixes came after that and were not graded again. Narrator: Jett. Lead: Tally. `[c12]` points to a source in `claims.json` and is never read aloud. *(mood)* tells Jett how to play the lines that follow.
 **Invented (say so in the description):** "your" company, the brick, the phone calls, the helpers, the garden wall. Everything with a source mark is real. Don't show the names or logos of the two British companies in c1 and c2.
 **Score on screen:** chalk marks on the wall, "people who know": 1, 2, 3, 15, 25, 30, 31.
 
@@ -154,7 +154,7 @@ So to fake a building job, they did a building job.
 
 *(amused)* One of them said: "I had fun being the doctor and giving the guy's blood pressure." [c14]
 
-But after a while you notice something. Nobody ever sends these customers a bill. [c15] And nobody ever complains. You have thousands of customers, and not one of them is angry.
+*(curious)* But after a while you notice something. Nobody ever sends these customers a bill. [c15] And nobody ever complains. You have thousands of customers, and not one of them is angry.
 
 *(hushed)* That's when you know.
 

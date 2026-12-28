@@ -101,6 +101,17 @@ What we saw on 28 Dec 2026 in 25 business channels (their 3 biggest videos again
 | **Proven angle** | you can name the outlier it learned from and why that one worked |
 | **Only ours** | with the channel name hidden, it still looks like us (cut paper on black), and no other channel could use the same picture for its own film |
 
+   Then hold what's left against this chart, from a second [taste.dsg post](https://www.instagram.com/p/DhAgbg2iKUN/) the owner sent (28 Dec 2026). It calls itself "opinion, not data", so it breaks ties; our own counts above win.
+
+| | Tricks |
+|---|---|
+| **Use, few others do** | title and picture tell one story; a question left open; reads on a phone; stands out in the feed; 1 to 3 words; one object close up; an action caught halfway; clear stakes; muted background; a real document or screenshot as proof; a plain, homemade look |
+| **Still works, but common** | one clear subject; strong contrast; a face with a feeling; eye contact; before and after; X against Y; an outline round the subject; a big money number (no better on hits than on flops in our counts) |
+| **Stop** | the title repeated; 6 or more words; 5 or more things in the picture; shocked open-mouth face; fire and explosions; red circles and arrows; emoji; stock photos; an AI look; copying big creators; a promise the film breaks |
+| **Skip** | tiny subject or text; logo; episode number; inside jokes; abstract art; a collage of photos; dark and muddy (our black background is fine only when the subject glows on it) |
+
+   Each idea needs at least two from the first row and none from "Stop". So: a nervous or grinning face, never a shocked one, and no new thumbnails built on fire.
+
 4. **Look at it small, among rivals:** 232 pixels wide, in a grid with real thumbnails from the same search. If your eye doesn't land on ours first, or needs a third stop, simplify and look again.
 5. Give the owner the best three with their one-line reasons and say which one you'd pick. After upload, note the click rate from YouTube Studio in `thumbnails.md`; our own numbers beat this advice.
 
@@ -123,6 +134,17 @@ Never show a living firm doing something it wasn't found to have done. The owner
 Give each colour one job: a dark, quiet background and at most three strong colours. Fire on an orange sky disappears; on a dark sky it pops (compare the two "LOOKS FINE" versions).
 
 `thumbs/<id>/scenes3d.py` renders the picture in Blender (free: `python3 -m venv /opt/bl && /opt/bl/bin/pip install bpy`), `words.py` adds the words.
+
+## Ad breaks
+
+From a [reel by blakefakhoury](https://www.instagram.com/reel/DgUJBZsPGK1/) the owner sent (28 Dec 2026), checked against YouTube's own pages. Only matters once the channel is allowed to earn from ads. The reel's "30% more" and "triple" are one creator's claims **[R]**; YouTube names no figure for the first and about 5% for the second.
+
+- **Length:** ads in the middle need a film of [8 minutes or more](https://support.google.com/youtube/answer/6175006). Never finish just under it; never pad to reach it.
+- **Where:** in the script, end each part on an open question followed by a pause and a new scene. That is where an ad may go. YouTube says slots in mid-sentence or mid-action are less likely to get an ad.
+- **At upload:** place slots by hand at the chapter starts in the description, none before the first turn of the story, at least 2 minutes apart (our choice). Leave "Automatic ad slots" on: YouTube measured [about 5% more income](https://blog.youtube/creator-and-artist-stories/mid-roll-ads-updates-explained/) on average for the two together. Move any slot Studio marks red.
+- **Not a slot every 30 seconds**, as the reel says. YouTube doesn't fill them all, and we live on people staying to the end.
+- **No "YouTube Ad Placer" extension:** the "[OFFICIAL]" in its name is its maker's own label, not YouTube's, and it would work inside the owner's Studio. A few slots by hand take a minute.
+- **Gambling and alcohol ads** are [blocked by default](https://support.google.com/youtube/answer/172795). Allowing them (Studio, Settings, Ad categories, Sensitive categories) [may raise income](https://support.google.com/youtube/answer/3111161), but puts betting ads beside films about people losing money. The owner decides; leave them blocked until then.
 
 ## For the grader
 

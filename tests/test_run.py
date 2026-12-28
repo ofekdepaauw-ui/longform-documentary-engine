@@ -87,7 +87,7 @@ class Answers(Temp):
         self.assertEqual(len(list((self.ep / "answers/unusable").iterdir())), 3)
     def test_edited_script_is_asked_again(self):
         with mock.patch.object(brain, "gemini", side_effect=['{"x": 1}', '{"x": 2}']) as g:
-            for prompt, x in (("old words", 1), ("old words", 1), ("new words", 2), ("new words", 2)): self.assertEqual(self.ask("8-package", prompt, lambda a: [], fresh=True), {"x": x})
+            for prompt, words, x in (("q", "old words", 1), ("the question itself was improved", "old words", 1), ("q", "new words", 2), ("q", "new words", 2)): self.assertEqual(self.ask("8-package", prompt, lambda a: [], about=words), {"x": x})
         self.assertEqual(g.call_count, 2)
     def test_no_key_leaves_a_question(self):
         with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "", "GITHUB_STEP_SUMMARY": str(self.root / "page"), "GITHUB_REPOSITORY": "a/b"}), self.assertRaises(SystemExit) as e: brain.ask(self.ep, "1-topic", "text\n~~~~~~\n# not outside the box", lambda a: [])

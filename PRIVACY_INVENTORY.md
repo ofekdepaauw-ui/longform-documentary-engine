@@ -29,7 +29,7 @@ Made on this computer, sent nowhere: Jett's voice, the check of the recordings (
 5. **Your files:** no picture, sound or film. Only text that the code puts in the question; no folder is ever sent.
 6. **Key and names:** the key goes in a header to `generativelanguage.googleapis.com` only; redirects are refused. No name, email or repository name. Google sees the address of the computer (GitHub's, when run there).
 7. **Logged:** the model's name and errors. Not the key, not the question.
-8. **Kept:** answers in `episodes/<name>/answers/`; the questions for shots and packaging in `ask/`. At Google: their terms.
+8. **Kept:** answers in `episodes/<name>/answers/`. At Google: their terms.
 9. **Off:** `--no-ai`, or take the key away.
 10. **When it is down:** other Gemini models are tried, with pauses; then the question waits in `ask/` for you. Nothing is lost.
 

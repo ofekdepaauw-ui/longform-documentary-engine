@@ -409,7 +409,7 @@ Kinds used just before this part: {before[-4:] or 'none'}. The object from the f
 === THE FACTS ===
 {listed([c for c in claims if c['id'] in {x for q in L[i0:i1] for x in q['source']}]) or 'none: this part is the invented story'}
 {JSON}""" + '{"shots": [{"line": ' + str(i0) + ', "kind": "phone", "note": "Unknown number", "hit": "ringing"}, {"line": ' + str(i0) + ', "word": "somebody", "kind": "people", "place": "street", "people": ["you", "inspector"], "speaker": "inspector", "say": "May I come in?", "hit": "asks"}]}'
-        a = ask(ep, f"7-shots-{s}", p, lambda a: build(a["shots"], L, i0, i1, claims, s * 7)[1], start=s, soft=True, fresh=True, tries=3 if brain.has_key() else 2)
+        a = ask(ep, f"7-shots-{s}", p, lambda a: build(a["shots"], L, i0, i1, claims, s * 7)[1], start=s, soft=True, about="\n".join(q["text"] for q in L[i0:i1]), tries=3 if brain.has_key() else 2)
         got, bad = build((a or {}).get("shots"), L, i0, i1, claims, s * 7); before += [q["kind"] for q in got]
         if bad: print(f"  part {s}: repaired {len(bad)} things in the shot list")
         got[0]["wipe"] = 1; shots += got
@@ -459,7 +459,7 @@ Make three different thumbnails. "scene" is one of: eyes (a nervous grinning bos
             if t.get("scene") == "prop" and (len(t.get("shapes") or []) < 4 or not all(map(shape_ok, t["shapes"]))): bad.append(f"thumbnail {i + 1}: shapes are missing or not in the asked form")
         if digits(a["intro"]) - digits(md): bad.append("the intro has a number that is not in the script")
         return bad + [f"{k} is empty" for k in (("intro",) if mode == READY else ("intro", "invented")) if not a.get(k)]
-    return ask(ep, "8-package", p, check, start=1, fresh=True)
+    return ask(ep, "8-package", p, check, start=1, about=md)
 
 def publish_kit(ep, out, pack, L):
     """upload/: everything the owner needs for YouTube. It never says that facts were checked when nobody checked them."""

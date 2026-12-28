@@ -31,7 +31,7 @@ class Base(unittest.TestCase):
         return types.SimpleNamespace(returncode=self.broke(cmd) if hasattr(self, "breaks") else 0, stdout="")
     def broke(self, cmd): return int(any(self.breaks in c for c in cmd))
 
-    def answer(self, ep, name, prompt, check, start=0, tries=3, soft=False, fresh=False):
+    def answer(self, ep, name, prompt, check, start=0, tries=3, soft=False, about=""):
         if brain.ONLY and not name.startswith(brain.ONLY): raise RuntimeError(name)
         self.asked.append(name); self.prompts = getattr(self, "prompts", []) + [prompt]
         if name == "8-package": return {"thumbnails": [{"scene": s, "words": ["THEY", "KNOW"]} for s in ("eyes", "blind", "know")], "intro": "Watch this.", "invented": ""}

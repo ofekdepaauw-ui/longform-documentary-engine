@@ -1,4 +1,4 @@
-// Cut-paper thumbnails: NODE_PATH=$(npm root -g) node paper.js <know|behind|peel (video 2)|fine|blind|blind2 (video 1)> out.jpg
+// Cut-paper thumbnails: NODE_PATH=$(npm root -g) node paper.js <know|eyes|box|behind|peel (video 2)|fine|paid|burning|blind|blind2 (video 1)> out.jpg
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const [which, out] = process.argv.slice(2);
 const font = fs.readFileSync(path.join(__dirname, 'fonts/anton.ttf')).toString('base64');
@@ -21,13 +21,20 @@ const boss = (x, y, s, [lx, ly], tilt = 0, k = YOU, blind = false) => `<g transf
   + `<g transform="rotate(${tilt} 0 0)">` + cut(p('M-52 -40L52 -40L46 44Q0 74 -46 44Z', k.shade))
   + cut(c(-142, -150, 28, k.ear, 36) + c(142, -150, 28, k.ear, 36) + p('M-138 -190C-138 -310 138 -310 138 -190L132 -90C120 -10 60 22 0 22C-60 22 -120 -10 -132 -90Z', k.skin))
   + cut(p('M-148 -190C-160 -330 -40 -350 20 -338C120 -340 160 -270 146 -186L118 -200C112 -240 90 -252 60 -250C0 -236 -70 -238 -108 -252C-122 -236 -126 -214 -128 -186Z', k.hair))
-  + (blind ? cut(p('M-146 -196L146 -196L140 -112L-140 -112Z', RED) + p('M140 -176L228 -214L214 -160L238 -120L140 -132Z', RED)) + line('M-120 -176H120', '#ff6a5c', 6) : cut(c(-56, -150, 47, '#fff', 52) + c(56, -150, 47, '#fff', 52)) + c(-56 + lx, -150 + ly, 17, '#15151c') + c(56 + lx, -150 + ly, 17, '#15151c'))
+  + (typeof blind === 'string' ? '' : blind ? cut(p('M-146 -196L146 -196L140 -112L-140 -112Z', RED) + p('M140 -176L228 -214L214 -160L238 -120L140 -132Z', RED)) + line('M-120 -176H120', '#ff6a5c', 6) : cut(c(-56, -150, 47, '#fff', 52) + c(56, -150, 47, '#fff', 52)) + c(-56 + lx, -150 + ly, 17, '#15151c') + c(56 + lx, -150 + ly, 17, '#15151c'))
   + line('M-104 -206Q-70 -236 -24 -222', '#15151c', 15) + line('M104 -206Q70 -236 24 -222', '#15151c', 15) + line('M-8 -108Q6 -92 12 -106', k.shade, 9)
   + cut(p('M-78 -72Q0 -52 78 -72Q74 -8 0 -8Q-74 -8 -78 -72Z', '#15151c') + p('M-68 -62Q0 -44 68 -62Q62 -18 0 -18Q-62 -18 -68 -62Z', '#fff')) + [-40, -14, 14, 40].map(q => line(`M${q} -53L${q} -21`, '#c3ccd7', 4)).join('')
-  + '</g></g>';
+  + (typeof blind === 'string' ? blind : '') + '</g></g>';
 // Somebody who knows: flat, cold, staring.
 const staff = (x, y, s, skin, suit, hair, lx, ly = 6) => `<g transform="translate(${x} ${y}) scale(${s})">` + cut(p('M-190 620C-190 120 -150 60 -60 34L60 34C150 60 190 120 190 620Z', suit) + p('M-46 30L0 120L46 30Z', '#c9ccd2')) + cut(p('M-104 -170C-104 -270 104 -270 104 -170L98 -70C90 0 44 28 0 28C-44 28 -90 0 -98 -70Z', skin)) + cut(p(hair ? 'M-114 -150C-130 -300 130 -300 114 -150L112 -30L84 -60L88 -190Q0 -220 -88 -190L-84 -60L-112 -30Z' : 'M-112 -160C-120 -290 120 -290 112 -160L90 -196Q0 -216 -90 -196Z', '#121214'))
   + cut(c(-44, -116, 35, '#fff', 30) + c(44, -116, 35, '#fff', 30)) + c(-44 + lx, -116 + ly, 14, '#0b0d14') + c(44 + lx, -116 + ly, 14, '#0b0d14') + p('M-86 -156L-8 -136L-8 -126L-86 -132Z', '#121214') + p('M86 -156L8 -136L8 -126L86 -132Z', '#121214') + line('M-34 -34L34 -34', '#121214', 10) + '</g>';
+
+const flame = (x, y, z) => cut(p('M0 0C-90 -20 -96 -120 -40 -180C-38 -140 -20 -130 -8 -150C6 -200 -10 -240 20 -290C40 -220 100 -170 92 -90C88 -30 50 0 0 0Z', '#ff4a14') + p('M4 -4C-46 -16 -52 -76 -16 -116C-10 -90 10 -92 16 -130C46 -96 62 -60 50 -30C42 -8 24 0 4 -4Z', '#ffc61a'), `translate(${x} ${y}) scale(${z})`);
+const GREY_SUIT = { ...AUDITOR, suit: '#5d626b', lapel: '#44484f', tie: '#1c1c1f', hair: '#b9bdc4' };
+// A banknote strapped over the eyes.
+const cash = cut(p('M-150 -166H150V-138H-150Z', '#e2e2e2')) + `<g transform="translate(0 -142) rotate(-3) scale(.94 .92) translate(0 149)">` + cut(`<rect x="-172" y="-222" width="344" height="146" rx="8" fill="${GREEN}"/>`) + `<rect x="-158" y="-208" width="316" height="118" rx="4" fill="none" stroke="#d6f7df" stroke-width="7"/>` + c(0, -149, 52, '#d6f7df') + `<text x="0" y="-110" font-family="Anton" font-size="98" text-anchor="middle" fill="#00702a">$</text>` + [-112, 112].map(x => `<text x="${x}" y="-126" font-family="Anton" font-size="56" text-anchor="middle" fill="#d6f7df">100</text>`).join('') + '</g>';
+// Eyes in the dark, all on the boss.
+const stare = (x, y, s, lx, ly) => `<g transform="translate(${x} ${y}) scale(${s})">` + [-1, 1].map(d => c(d * 48, 0, 42, '#fff', 36) + c(d * 48 + lx, ly, 17, '#0b0d14') + p(`M${d * 100} -52L${d * 2} -16L${d * 2} -50Z`, BLACK)).join('') + '</g>';
 
 const scenes = {
   know: () => night(390, 340)
@@ -42,7 +49,6 @@ const scenes = {
       + cut(p('M0 0H92V44H0Z', '#f3e3b5'), 'translate(690 300) rotate(-14)') + cut(p('M790 612L872 540Q990 640 1030 790L860 790Q840 690 790 612Z', '#ff2a24')) + cut(p('M784 600L862 524L890 552L808 630Z', '#fff8ea')) + cut(p('M-48 40Q-60 -40 -30 -76Q0 -96 34 -70Q58 -30 48 40Z', '#bd7145') + line('M-62 -52L-6 -46M-66 -26L-8 -22M-62 0L-10 2', '#bd7145', 25) + line('M-56 -39L-14 -35M-58 -13L-16 -10', '#8f4f2c', 5), 'translate(808 535) rotate(-40)')  
       + word("DON'T", 200, 235, 170, '#fff') + word('LOOK', 200, 425, 185, '#fff') + word('BEHIND', 196, 595, 134, '#ff3b2f'); },
   fine: () => { const W = []; for (let r = 0; r < 9; r++) for (let k = 0; k < 5; k++) W.push(`<rect x="${26 + k * 62}" y="${190 + r * 58}" width="42" height="36" fill="${(r * 3 + k * 5) % 6 < 2 ? '#ff8a1f' : '#ffe27a'}"/>`);
-    const flame = (x, y, z) => cut(p('M0 0C-90 -20 -96 -120 -40 -180C-38 -140 -20 -130 -8 -150C6 -200 -10 -240 20 -290C40 -220 100 -170 92 -90C88 -30 50 0 0 0Z', '#ff4a14') + p('M4 -4C-46 -16 -52 -76 -16 -116C-10 -90 10 -92 16 -130C46 -96 62 -60 50 -30C42 -8 24 0 4 -4Z', '#ffc61a'), `translate(${x} ${y}) scale(${z})`);
     return rays(960, 420, '#0d5560', '#12707c') + flame(850, 210, .72) + flame(1125, 220, .78) + flame(985, 200, .72)
       + cut(`<rect x="0" y="0" width="350" height="760" fill="#3b4a66"/>` + W.join('') + `<rect x="14" y="40" width="322" height="112" rx="6" fill="#111a2e"/><text x="175" y="130" font-family="Anton" font-size="92" text-anchor="middle" fill="#fff">ENRON</text>`, 'translate(800 150) rotate(3)')
       + flame(812, 440, .6) + flame(1165, 400, .72)
@@ -59,6 +65,18 @@ const scenes = {
   blind2: () => night(430, 330)
     + boss(380, 590, 1.72, [0, 0], -4, { ...AUDITOR, suit: '#5d626b', lapel: '#44484f', tie: '#1c1c1f', hair: '#b9bdc4' }, true)
     + word('ALL', 975, 345, 260, WHITE) + word('GOOD', 975, 608, 260, YELLOW),
+  paid: () => night(400, 330) + boss(385, 585, 1.7, [0, 0], -4, GREY_SUIT, cash) + word('LOOKS', 985, 345, 215, WHITE) + word('FINE', 985, 600, 255, YELLOW),
+  burning: () => night(400, 330) + flame(210, 330, 1.15) + flame(560, 330, 1.15) + flame(385, 260, 1.05) + boss(385, 640, 1.55, [0, 0], -4, GREY_SUIT, true) + word('LOOKS', 985, 345, 215, WHITE) + word('FINE', 985, 600, 255, YELLOW),
+  eyes: () => `<rect width="1280" height="720" fill="${BLACK}"/>` + `<radialGradient id="spot" gradientUnits="userSpaceOnUse" cx="390" cy="380" r="430"><stop offset="0" stop-color="#8A8F98" stop-opacity=".6"/><stop offset="1" stop-color="#8A8F98" stop-opacity="0"/></radialGradient><rect width="1280" height="720" fill="url(#spot)"/>`
+    + stare(765, 90, .9, -18, 8) + stare(990, 165, 1.05, -20, 6) + stare(1180, 70, .8, -18, 10) + stare(75, 110, .72, 16, 10)
+    + boss(390, 590, 1.62, [24, -8], -4, { ...YOU, suit: RED, lapel: '#a3150d', tie: '#2a2a2e' }) + drop(140, 250, 1.5, '#d5e3ec')
+    + word('THEY', 975, 425, 205, WHITE) + word('KNOW', 975, 645, 220, YELLOW),
+  box: () => night(400, 330, 700) + `<g transform="translate(120 40) rotate(-3)">`
+    + cut(`<rect width="500" height="760" fill="#b9793b"/>`) + Array.from({ length: 24 }, (_, i) => line(`M${12 + i * 21} 6V750`, '#a0642c', 5)).join('') + [300, 410].map(x => p(`M${x} 90l48 -62l48 62h-28v84h-40v-84Z`, '#3a2210')).join('')
+    + cut(p('M0 0H235L500 330V760H0Z', YELLOW)) + Array.from({ length: 40 }, (_, i) => [28 + (i % 5) * 94, 190 + Math.floor(i / 5) * 78]).filter(([x, y]) => y > 1.245 * (x + 70) - 250).map(([x, y]) => `<rect x="${x}" y="${y}" width="66" height="50" fill="#1c1c1f"/>`).join('')
+    + `<rect x="24" y="40" width="196" height="112" rx="6" fill="#1c1c1f"/><text x="122" y="138" font-family="Anton" font-size="100" text-anchor="middle" fill="#fff">HQ</text>`
+    + cut(p('M235 0Q190 190 215 300Q340 270 500 330Z', '#fff1a8') + p('M235 0Q215 180 240 278Q350 262 500 330Z', '#d9ab00')) + '</g>'
+    + word("DON'T", 940, 335, 225, WHITE) + word('TOUCH', 940, 590, 225, RED),
   peel: () => rays(640, 440, '#0f8fd6', '#1fa2ea')
     + `<g transform="translate(640 455) rotate(-8) scale(1.02)">` + cut(`<rect x="-480" y="-215" width="960" height="430" rx="34" fill="#8d99a8"/><rect x="-462" y="-197" width="924" height="394" rx="24" fill="#4d5866"/>`)
     + cut(`<rect x="-440" y="-176" width="880" height="352" rx="14" fill="#d9361c"/>`) + Array.from({ length: 60 }, (_, i) => c(-425 + (i * 197) % 850, -165 + (i * 83) % 330, 3 + i % 4, i % 2 ? '#b52a14' : '#ee5a38')).join('') + [40, 190, 340].map(x => c(x, 0, 52, '#7c1608', 62) + c(x + 6, 8, 44, '#3f0a04', 52)).join('')

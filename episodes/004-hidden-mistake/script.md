@@ -22,7 +22,7 @@ You're thinking, that isn't a billion. It's twenty thousand. But it doesn't have
 
 *(warm)* I'm Tally, and I've put up a calendar. It says Day one. You can still walk over to your boss and tell her. It'll be a horrible afternoon, and then it'll be over.
 
-*(grim)* Or you can shut the drawer. But every trader in this story who shut it went to prison. [c21]
+*(grim)* Or you can shut the drawer. But everyone in this story who shut it went to prison. [c21]
 
 *(hushed)* You shut the drawer.
 
@@ -160,7 +160,7 @@ You're thinking, that isn't a billion. It's twenty thousand. But it doesn't have
 
 *(calm)* Leeson lasted about two and a half years. [c3] Rusnak lasted nearly five. [c5] Hamanaka lasted ten. [c16]
 
-*(hushed)* Iguchi hid it for eleven years. [c6]
+*(hushed)* Iguchi kept it hidden for eleven years. [c6]
 
 *(amused)* And his bank, once it knew, managed about two months. [c14]
 

@@ -1,4 +1,4 @@
-// Cut-paper thumbnails: NODE_PATH=$(npm root -g) node paper.js <know|eyes|box|behind|peel (video 2)|fine|paid|burning|blind|blind2 (video 1)> out.jpg
+// Cut-paper thumbnails: NODE_PATH=$(npm root -g) node paper.js <know|eyes|box|behind|peel (video 2)|fine|paid|burning|blind|blind2 (video 1)|burst|gag|peek (video 4)> out.jpg
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const [which, out] = process.argv.slice(2);
 const font = fs.readFileSync(path.join(__dirname, 'fonts/anton.ttf')).toString('base64');
@@ -83,6 +83,20 @@ const scenes = {
     + cut(p('M-480 -181Q-480 -215 -446 -215H-60L-150 215H-446Q-480 215 -480 181Z', '#c3ccd7') + `<rect x="-430" y="-120" width="250" height="230" rx="8" fill="#fff"/><rect x="-430" y="-120" width="250" height="62" rx="8" fill="#0e9f4f"/>` + `<text x="-305" y="-72" font-family="Anton" font-size="42" text-anchor="middle" fill="#fff">HARD DRIVE</text>` + Array.from({ length: 22 }, (_, i) => `<rect x="${-412 + i * 10}" y="-36" width="${3 + i * 7 % 5}" height="74" fill="#15151c"/>`).join('') + `<rect x="-412" y="58" width="160" height="12" fill="#9aa3b5"/><rect x="-412" y="80" width="110" height="12" fill="#9aa3b5"/>` + [[-452, -186], [-452, 186]].map(([x, y]) => c(x, y, 14, '#6f7b8a') + line(`M${x - 8} ${y}H${x + 8}`, '#333c47', 4)).join(''))
     + cut(p('M-60 -215C20 -235 60 -190 44 -140L-52 250C-70 296 -130 280 -150 215Z', '#eef3f8') + p('M-60 -215C-6 -222 14 -186 2 -140L-92 246C-110 270 -138 250 -150 215Z', '#98a5b5'))
     + `</g>` + word('$4 MILLION', 640, 178, 176, '#ffd21f'),
+  // Video 4. burst: the drawer that won't stay shut. gag: paid to keep quiet. peek: something is in there.
+  burst: () => { const slip = (x, y, r, k, col = '#fff8ea') => cut(`<rect x="-62" y="-84" width="124" height="168" rx="4" fill="${col}"/>` + [0, 1, 2].map(i => `<rect x="-44" y="${10 + i * 22}" width="${84 - i * 18}" height="8" fill="${col === RED ? '#8d120c' : '#b9b3a4'}"/>`).join('') + `<text x="0" y="-14" font-family="Anton" font-size="62" text-anchor="middle" fill="${col === RED ? '#fff' : RED}">-$</text>`, `translate(${x} ${y}) rotate(${r}) scale(${k})`);
+    return night(400, 330) + [[690, 420, -28, 1.05], [790, 370, -14, 1.15, RED], [900, 345, 6, 1.2], [1010, 355, -8, 1.15, RED], [1115, 375, 14, 1.15], [1205, 430, 30, 1.05, RED], [850, 440, 12, 1], [970, 430, -4, 1.05], [1080, 450, 8, 1]].map(q => slip(...q)).join('')
+      + cut(p('M650 470H1262L1240 730H672Z', '#a8642c') + `<rect x="694" y="506" width="524" height="230" rx="8" fill="#c98442"/>` + `<rect x="880" y="590" width="152" height="34" rx="17" fill="#efe6cd"/>`, 'rotate(-2 950 600)')
+      + boss(372, 520, 1.36, [22, 12], -5, { ...YOU, suit: RED, lapel: '#a3150d', tie: '#2a2a2e' }) + drop(118, 300, 1.5, '#d5e3ec') + drop(600, 120, 1.15, '#d5e3ec')
+      + cut(p('M470 640L700 520L742 588L520 740Z', RED) + p('M686 512L742 484L786 556L734 594Z', '#fff8ea') + c(790, 512, 46, '#bd7145', 40))
+      + word("IT'S FINE", 950, 222, 178, YELLOW); },
+  gag: () => night(420, 340) + boss(420, 530, 1.42, [-20, 2], 3, { ...YOU, suit: RED, lapel: '#a3150d', tie: '#2a2a2e' })
+    + `<g transform="translate(420 530) scale(1.42) rotate(3) translate(4 -38) rotate(-5)">` + cut(`<rect x="-150" y="-54" width="300" height="122" rx="6" fill="${GREEN}"/>`) + `<rect x="-138" y="-43" width="276" height="100" rx="4" fill="none" stroke="#d6f7df" stroke-width="6"/>` + c(0, 7, 42, '#d6f7df') + `<text x="0" y="38" font-family="Anton" font-size="78" text-anchor="middle" fill="#00702a">$</text>` + [-104, 104].map(x => `<text x="${x}" y="24" font-family="Anton" font-size="46" text-anchor="middle" fill="#d6f7df">100</text>`).join('')
+    + cut(p('M-196 -58L-112 -76L-104 -28L-190 -10Z', '#e9dfb8')) + cut(p('M108 -30L192 -44L198 4L114 18Z', '#e9dfb8')) + `</g>` + drop(150, 330, 1.45, '#d5e3ec') + drop(690, 210, 1.2, '#d5e3ec')
+    + word('SAY', 1010, 330, 200, WHITE) + word('NOTHING', 1010, 530, 156, YELLOW),
+  peek: () => night(640, 330, 700) + cut(`<rect x="60" y="250" width="1160" height="520" rx="14" fill="#5a3014"/>`) + `<rect x="92" y="282" width="1096" height="440" fill="#050507"/>` + stare(640, 372, 1.75, 8, 10).replace(BLACK, '#050507')
+    + cut(`<rect x="40" y="440" width="1200" height="330" rx="12" fill="#c98442"/><rect x="76" y="474" width="1128" height="300" rx="6" fill="#b87436"/>`) + cut(`<rect x="500" y="590" width="280" height="54" rx="27" fill="${YELLOW}"/>`)
+    + word("DON'T LOOK", 640, 205, 190, WHITE),
 };
 (async () => {
   const b = await chromium.launch(), g = await b.newPage({ viewport: { width: 1280, height: 720 } });

@@ -1,4 +1,4 @@
-// Cut-paper thumbnails: NODE_PATH=$(npm root -g) node paper.js <know|eyes|box|behind|peel (video 2)|fine|paid|burning|blind|blind2 (video 1)|burst|gag|peek|snow|sorry|arrow|fixed|fixed2 (video 4)|lens (video 1)|busy (video 2)> out.jpg
+// Cut-paper thumbnails: NODE_PATH=$(npm root -g) node paper.js <know|eyes|box|behind|peel (video 2)|fine|paid|burning|blind|blind2 (video 1)|burst|gag|peek|snow|sorry|arrow|fixed|fixed2 (video 4)|lens|both|both2 (video 1)|busy (video 2)> out.jpg
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const [which, out] = process.argv.slice(2);
 const font = fs.readFileSync(path.join(__dirname, 'fonts/anton.ttf')).toString('base64'), hand = fs.readFileSync(path.join(__dirname, '../engine/fonts/caveat-brush.woff2')).toString('base64');
@@ -48,6 +48,11 @@ const taped = (bg, grid, tape) => `<rect width="1280" height="720" fill="${bg}"/
   + (bg === BLACK ? `<radialGradient id="spot" gradientUnits="userSpaceOnUse" cx="1085" cy="540" r="330"><stop offset="0" stop-color="#8A8F98" stop-opacity=".85"/><stop offset="1" stop-color="#8A8F98" stop-opacity="0"/></radialGradient><rect width="1280" height="720" fill="url(#spot)"/>` : '')
   + cut(line('M-30 560L110 450L230 530L380 425L560 500L690 560L800 545L905 820', RED, 62)) + `<g transform="translate(580 545) rotate(-33)">` + cut(p('M-20 -54H575V-122L775 0L575 122V54H-20Z', GREEN)) + cut(p('M-62 -72L44 -78L52 70L-54 76Z', tape)) + cut(p('M330 -82L432 -76L424 80L322 74Z', tape)) + '</g>' + man(1085, 712, 1.22, 0, true);
 const bold = (t, x, y, size, f, rot) => `<text transform="rotate(${rot} ${x} ${y})" x="${x}" y="${y}" font-family="Anton" font-size="${size}" text-anchor="middle" fill="${f}">${t}</text>`;
+
+const glass = eyes => { const X = []; for (let r = 0; r < 4; r++) for (let k = 0; k < 7; k++) X.push(cut(line('M-48 -48L48 48M48 -48L-48 48', '#8f1710', 30), `translate(${70 + k * 190} ${75 + r * 190}) rotate(${(r * 5 + k * 7) % 13 - 6})`));
+  return `<rect width="1280" height="720" fill="${BLACK}"/>` + X.join('') + `<radialGradient id="spot" gradientUnits="userSpaceOnUse" cx="930" cy="360" r="420"><stop offset=".45" stop-color="${BLACK}" stop-opacity=".85"/><stop offset="1" stop-color="${BLACK}" stop-opacity="0"/></radialGradient><rect width="1280" height="720" fill="url(#spot)"/>`
+    + boss(945, 520, 1.42, [0, 0], 4, GREY_SUIT, eyes) + cut(line('M520 490L690 690', '#8A8F98', 62)) + cut(c(335, 325, 305, '#8A8F98') + c(335, 325, 266, '#ffffff')) + cut(line('M235 205L318 288L450 108', GREEN, 64) + '<rect x="170" y="40" width="340" height="320" fill="none"/>') + bold('ALL GOOD', 335, 470, 132, BLACK, 0)
+    + cut(p('M590 760L640 640L760 610L900 760Z', GREY_SUIT.suit) + p('M640 652L754 618L772 650L656 690Z', '#fff8ea')) + cut(p('M588 600Q612 560 668 566Q716 580 716 626Q700 668 648 668Q596 656 588 600Z', '#f0b48c') + line('M600 604L652 582M604 630L664 606', '#dd9a70', 9)); };
 
 const scenes = {
   know: () => night(390, 340)
@@ -137,6 +142,8 @@ const scenes = {
       + cut(D.map(doll).join('') + p('M938 566V500L1000 452L1040 300L1300 270V760H960V556Z', WHITE)) + D.map(ink).join('') + [0, 236, 472, 708, 944].map(x => `<path d="M${x} 500V566" stroke="#8A8F98" stroke-width="5" stroke-dasharray="10 8"/>`).join('') + line('M960 560V720', '#8A8F98', 5)
       + `<g transform="translate(1068 420) rotate(-14)">` + cut(p('M0 0L-36 -30L-150 170L-128 182Z', '#cfd3d9')) + cut(p('M0 0L30 -34L-10 212L-34 206Z', '#f4f5f7')) + cut(line('M6 -14L74 -96', RED, 34) + `<ellipse cx="112" cy="-150" rx="52" ry="68" transform="rotate(35 112 -150)" fill="none" stroke="${RED}" stroke-width="32"/>` + line('M-8 -14L-34 -108', RED, 34) + `<ellipse cx="-44" cy="-176" rx="50" ry="68" transform="rotate(-12 -44 -176)" fill="none" stroke="${RED}" stroke-width="32"/>`) + c(0, -6, 13, BLACK) + '</g>'
       + bold('LOOK BUSY', 472, 228, 220, YELLOW, 0); },
+  // The owner's mix for video 1: the first idea's covered-eyed auditor holding the glass. both = blindfold, both2 = banknote.
+  both: () => glass(true), both2: () => glass(cash),
 };
 (async () => {
   const b = await chromium.launch(), g = await b.newPage({ viewport: { width: 1280, height: 720 } });

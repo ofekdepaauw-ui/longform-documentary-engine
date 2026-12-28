@@ -2,7 +2,7 @@
 
 `node brand/make.js [NAME]` draws the profile picture and banner into `brand/out/` (not in git), with `check.jpg` showing them at YouTube's real sizes. The tagline is at the top of `scenes.js`; `description.txt` is the channel description. Fonts: Anton and Archivo (SIL Open Font License).
 
-28 Dec 2026: the owner rejected the first version (Tally's face, "Tally the Damage") as too childish and asked for another name. This version is a torn letter and a night city with no cartoon face. Name still to be approved: Unaccounted (suggested), Insolvent or Overstated.
+28 Dec 2026: the owner rejected the first version (Tally's face, "Tally the Damage") as too childish and asked for another name. This version is a torn letter and a night city with no cartoon face. The owner chose the name **Unaccounted** the same day.
 
 ## Why it looks like this
 Measured 27 Dec 2026 on the public pages of 24 channels in or near our niche:

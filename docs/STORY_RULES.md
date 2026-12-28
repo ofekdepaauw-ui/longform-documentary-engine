@@ -108,6 +108,8 @@ After upload, write the formula next to the title in `titles.md`, so we learn fr
 
 **The owner's picks, later on 28 Dec 2026 (these win where the notes below differ):** cut-paper pictures in the colours of the table below (black background, at most three strong colours, one job each), with one big human face (not Tally) and 2 words: "ALL GOOD" (blindfolded auditor, video 1) and "THEY KNOW" (staff staring at the boss, video 2). `thumbs/paper.js` draws them. They follow a study of about 300 thumbnails: the hits show **one big thing that is visibly fake or about to go wrong**, understood without reading. The same brick story got 89x its channel's median with a brick disguised as a hard drive, and about 1x with brick and drive kept apart. Faces, money figures and falling red lines were as common on flops as on hits. **[M]** for views, which are not clicks.
 
+**The owner, 29 Dec 2026 (wins over the picks above):** thumbnails need "creativity and diversity" between videos. Don't reuse the last video's layout: change the background colour, the size of the person (or leave them out) and where the words sit, if there are any. Put the new one beside the earlier videos' thumbnails before showing it. The big face is an option now, not the default. Cut paper, bold text and **the colour table below stay** (the owner, same night: "don't forget the color palette"): black or white behind, exact colours, three strong ones at most.
+
 What we saw on 28 Dec 2026 in 25 business channels (their 3 biggest videos against their own median, and their weakest) and 39 videos about auditors and Enron. **[M]** for views, **[E]** for the pattern:
 - **A verdict in 1 to 3 words** that makes you ask why: "GAME OVER", "THE END", "IT'S OVER", "NEVER FREE", "IT NEVER LOSES".
 - **The thing itself, recognizable and in trouble:** a building with its name, a burning car, a product. On our subject the best small-channel hits show the firms' names: "GAME OVER" with two of the four (3.6M views, 17 times the channel's median) and "THE END" with staff carrying boxes (1.6M, 7.5 times).
@@ -181,7 +183,7 @@ Run `python3 tools/story.py episodes/<id>` first; it shows our numbers beside en
 - **Retention** also at most 6/10 if the big question is answered before the last 15%, or if any part ends with nothing unanswered. Do your own skip check and quote every line where you would leave.
 - **Originality** at most 5/10 if it retells an ends or IFNation video, or could be posted by any fraud channel.
 - **Clarity** at most 6/10 if a 14-year-old couldn't repeat the question after 20 seconds.
-Still 85 to pass, no category under 7, so any cap above means a rewrite.
+80 to pass (the owner lowered it from 85 on 28 Dec 2026), and a script that passes is approved: record the voice without asking. Still no category under 7, so any cap above means a rewrite.
 
 ## Video 1 against these rules
 

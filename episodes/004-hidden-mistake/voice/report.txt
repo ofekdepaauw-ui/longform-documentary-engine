@@ -1,0 +1,115 @@
+00 calm      natural 4.33  ending -120 dB  You've just lost twenty thousand dollars.
+01 nervous   natural 4.36  ending -76 dB  It isn't your money. It's the bank's. You pressed "sell" when you meant "buy", and it's ten past four on a Friday.
+02 hushed    natural 4.10  ending -54 dB  Nobody's noticed.
+03 sly       natural 4.20  ending -40 dB  And there's a drawer in your desk.
+04 curious   natural 4.34  ending -43 dB  So, how long could you hide a billion-dollar mistake?
+05 curious   natural 4.34  ending -58 dB  You're thinking, that isn't a billion. It's twenty thousand. But it doesn't have to start as a billion.
+06 curious   natural 4.35  ending -77 dB  One of the most famous began with a slip of twenty thousand pounds, and it wasn't even his.
+07 curious   natural 4.46  ending -109 dB  Another began with somewhere between 70,000 and 200,000 dollars. They'd have fitted in your drawer.
+08 tense     natural 4.17  ending -83 dB  And they stayed hidden for a lot longer than a weekend. You'll have a number in your head right now. It's probably in weeks.
+09 tense     natural 3.98  ending -123 dB  Keep it there.
+10 warm      natural 4.38  ending -113 dB  I'm Tally, and I've put up a calendar. It says Day one. You can still walk over to your boss and tell her.
+11 warm      natural 3.48  ending -39 dB  It'll be a horrible afternoon, and then it'll be over.
+12 grim      natural 4.42  ending -79 dB  Or you can shut the drawer. But everyone in this story who shut it went to prison.
+13 hushed    natural 4.19  ending -62 dB  You shut the drawer.
+14 curious   natural 4.38  ending -56 dB  In July 1992, Nick Leeson was running a small office in Singapore for Barings, Britain's oldest merchant bank.
+15 curious   natural 4.34  ending -103 dB  The way he tells it, someone new on his team sold when she should have bought. It cost twenty thousand pounds.
+16 warm      natural 4.25  ending -69 dB  She was in tears. So he told her he'd put it in the error account. "They won't even see it."
+17 calm      natural 4.39  ending -37 dB  It was a special account, for mistakes too small to bother London with. The number was 88888, because in Chinese, eight is lucky.
+18 excited   natural 4.37  ending -46 dB  And it works for you too! Monday, nobody says a word. Tuesday, nothing. By Day five, you're eating lunch again.
+19 tense     natural 4.41  ending -84 dB  But a hidden loss isn't gone. It's just waiting. And in December, somebody adds up the year.
+20 sly       natural 4.14  ending -56 dB  So it can't just be hidden. By December it has to be zero.
+21 sly       natural 4.37  ending -74 dB  And you only know one way to make twenty thousand dollars by December.
+22 nervous   natural 4.45  ending -85 dB  You make a bet, with the bank's money. And you win! The hole's down to twelve thousand.
+23 calm      natural 4.26  ending -58 dB  So you make another one. Now it's forty-five.
+24 curious   natural 4.37  ending -72 dB  And the drawer does something strange to you. It makes every bet look free. If you win, there was never a hole.
+25 curious   natural 4.35  ending -46 dB  And if you lose, well, you were already hiding it.
+26 excited   natural 4.47  ending -79 dB  And sometimes it really works. Leeson says that in 1993 his hole was six million pounds deep, and he won it all back.
+27 excited   natural 4.00  ending -84 dB  Every pound. The way he tells it, he was out. And he swore he'd never touch that error account again.
+28 hushed    natural 4.24  ending -91 dB  Nobody knew. He could have walked away.
+29 calm      natural 4.42  ending -56 dB  By the end of that year, it was more than twenty million. By the end of the next, more than two hundred million.
+30 sly       natural 4.17  ending -61 dB  That's the trouble with getting out once. You don't learn "never again". You learn "it works".
+31 tense     natural 4.36  ending -72 dB  So it's Day four hundred. There are three million dollars in your drawer, and you have to lean on it.
+32 tense     natural 4.43  ending -98 dB  And this morning there's an email from someone in accounts. It has your name in it, and a question mark.
+33 sly       natural 4.39  ending -77 dB  So now you need some paper that says everything's fine.
+34 curious   natural 4.24  ending -86 dB  A trader in Baltimore called John Rusnak needed that too.
+35 curious   natural 4.40  ending -62 dB  He'd lost a fortune, and he had to show deals that would cancel it out. There weren't any. So he made the letters himself.
+36 curious   natural 4.17  ending -94 dB  And he kept them on his computer, in a file called "fake docs".
+37 amused    natural 4.25  ending -74 dB  Which is at least an honest name for it.
+38 curious   natural 4.37  ending -43 dB  Toshihide Iguchi had it easier. He traded American government bonds for a Japanese bank called Daiwa, in New York.
+39 curious   natural 4.40  ending -107 dB  When he lost, he quietly sold bonds that the bank was looking after, some of them for its customers.
+40 tense     natural 4.42  ending -109 dB  Another bank sent a statement, listing the bonds that were left. And it went to the man in charge of the paperwork.
+41 tense     natural 4.40  ending -96 dB  That was Iguchi, too. So he made a new one, with all the missing bonds still on it.
+42 calm      natural 4.07  ending -105 dB  There were about thirty thousand secret trades.
+43 warm      natural 4.37  ending -56 dB  So you do the same, and it's oddly peaceful. There are two banks now. There's the real one, and there's the one you type.
+44 warm      natural 4.42  ending -79 dB  And the one you type is having a wonderful year.
+45 nervous   natural 4.43  ending -54 dB  But it only exists as long as you're there to type it. So what happens if the mail comes, and you're on a beach?
+46 calm      natural 4.21  ending -108 dB  The label on your drawer says forty million now. So you don't go to the beach.
+47 curious   natural 4.42  ending -61 dB  Iguchi didn't, either. His bank said later that he never took a long holiday. A couple of days, at most.
+48 curious   natural 4.30  ending -107 dB  Rusnak did go on holiday, but he was allowed to keep trading from home.
+49 sly       natural 4.32  ending -113 dB  That's why a lot of banks make people take two weeks off. It looks like kindness. It's so that somebody else opens your mail.
+50 amused    natural 4.41  ending -59 dB  So on Day nine hundred, your sister gets married, and you're on the phone behind the cake.
+51 amused    natural 4.33  ending -79 dB  On Day thirteen hundred you have the flu, and you go in. Then somebody asks if you have any hobbies.
+52 amused    natural 4.26  ending -59 dB  And you realise it's this.
+53 warm      natural 4.20  ending -78 dB  And they love you for it! You're always there. Your numbers are beautiful, because you write them. Iguchi was made an executive vice president.
+54 warm      natural 4.42  ending -41 dB  In 1993, the chairman of Barings told the Bank of England that it was "not actually terribly difficult" to make money in that business.
+55 amused    natural 4.23  ending -53 dB  It isn't. You just type it.
+56 tense     natural 4.05  ending -73 dB  But when you're a star, people come to look at you. And this morning, there are inspectors in the lobby.
+57 curious   natural 4.35  ending -31 dB  In the early nineties, the American central bank sent its people to look at Daiwa in New York.
+58 curious   natural 4.44  ending -57 dB  And prosecutors said the bank dressed up a trading floor as a storage room. When the inspectors had gone, the traders came back.
+59 amused    natural 4.37  ending -28 dB  So you hand out boxes. Twelve traders in good shoes are carrying boxes.
+60 amused    natural 4.24  ending -52 dB  You've given one of them a mop, and he's holding it like a golf club.
+61 nervous   natural 4.39  ending -112 dB  The inspectors aren't stupid. In 1992, they told Daiwa that its controls were poor.
+62 nervous   natural 4.41  ending -96 dB  A year later, they were led to believe that Iguchi wasn't running both the trading and the paperwork any more.
+63 nervous   natural 3.94  ending -44 dB  They found out later that he was.
+64 excited   natural 4.27  ending -113 dB  But that day, they leave! You've hidden it from accounts, from your boss, and now from the government.
+65 excited   natural 4.34  ending -26 dB  There's nobody left to hide it from.
+66 calm      natural 4.43  ending -47 dB  The calendar's run out of wall. And the label on the drawer says one billion, one hundred million dollars. That was Iguchi's number.
+67 calm      natural 4.02  ending -108 dB  A magazine worked it out. It was like losing 400,000 dollars, every working day.
+68 sad       natural 4.07  ending -82 dB  And nobody ever asked if you were all right.
+69 hushed    natural 4.35  ending -107 dB  You can't win it back. You can't leave. You've tried everything except one thing.
+70 hushed    natural 4.40  ending -65 dB  So one night in July, you take a clean sheet of paper. And for the first time in years, you type something true.
+71 calm      natural 4.44  ending -66 dB  In July 1995, Iguchi wrote to the president of Daiwa, and confessed. It took him thirty typed pages.
+72 nervous   natural 4.24  ending -105 dB  So you post yours, and you wait for the police. You pack a bag. You can't eat.
+73 nervous   natural 4.17  ending -104 dB  Then the phone rings, and it's head office. They've read your letter.
+74 hushed    natural 4.20  ending -81 dB  And they'd like you to keep going.
+75 dramatic  natural 4.38  ending -89 dB  That happened. Daiwa admitted it. After the confession, it told Iguchi to go on hiding the losses.
+76 dramatic  natural 4.07  ending -97 dB  It said it had payments to keep up, and it didn't want him to run away.
+77 curious   natural 4.38  ending -55 dB  So read that letter again. Only this time, it's addressed to you. You're the president of the bank.
+78 warm      natural 4.40  ending -50 dB  It's a lovely office. Ten minutes ago, you had one of the twenty biggest banks in the world.
+79 warm      natural 4.38  ending -55 dB  Now there's a letter on your desk. You didn't lose this money. You're only reading about it.
+80 warm      natural 3.83  ending -109 dB  You could pick up the phone right now and tell everybody. It'd be a horrible afternoon, and then it'd be over.
+81 hushed    natural 4.06  ending -43 dB  Nobody's noticed.
+82 sly       natural 4.23  ending -111 dB  And there's a drawer in your desk, too.
+83 dramatic  natural 4.18  ending -34 dB  Look at the calendar. It says Day one.
+84 tense     natural 4.30  ending -86 dB  You'd think that hiding it was one man's weakness. But then a whole bank got the same choice. And it shut the drawer.
+85 tense     natural 4.31  ending -80 dB  On the 31st of July, it sent a report to the American authorities, and prosecutors said it listed 600 million dollars' worth of bonds that the bank knew were gone.
+86 grim      natural 4.29  ending -48 dB  It got a fine of 340 million dollars. At the time, that was the biggest ever in an American criminal case.
+87 grim      natural 4.37  ending -59 dB  And it was given ninety days to leave the country.
+88 curious   natural 4.05  ending -65 dB  So the boss won't always stop you. What does?
+89 calm      natural 4.33  ending -110 dB  Go back to your own desk. Your drawer's still shut, and you're listening. For what? Footsteps? Detectives?
+90 curious   natural 4.36  ending -53 dB  A copper trader in Japan, Yasuo Hamanaka, lost 2.6 billion dollars. And officials at his company said he was caught because he slipped up.
+91 curious   natural 4.37  ending -108 dB  He put one of his secret deals through the normal accounts.
+92 amused    natural 4.27  ending -74 dB  So he lied for years, and he was caught by filling in the right form.
+93 tense     natural 4.35  ending -111 dB  For Leeson, it was an earthquake. In January 1995, he'd bet that Japan's stock market would stay calm.
+94 tense     natural 4.34  ending -113 dB  The next morning, one hit the city of Kobe. More than six thousand people were killed.
+95 calm      natural 4.46  ending -89 dB  In Singapore, he bet more, to win it back. In a few weeks, more than two hundred million pounds became 827 million.
+96 hushed    natural 4.18  ending -77 dB  He left a note that said "I'm sorry", and he ran.
+97 curious   natural 4.24  ending -57 dB  And once his bosses decided he'd run, how long did it take them to find the hole? Hours. The account with the lucky number.
+98 curious   natural 4.21  ending -56 dB  The one nobody would even see.
+99 dramatic  natural 4.09  ending -106 dB  So that's how safe your drawer is. It's safe until somebody else sits down at your desk.
+100 sad       natural 4.47  ending -108 dB  Barings had been around for 233 years. It was sold for one pound.
+101 curious   natural 4.23  ending -49 dB  So what was the number in your head? Weeks? Months?
+102 calm      natural 4.39  ending -31 dB  Leeson lasted about two and a half years. Rusnak lasted nearly five. Hamanaka lasted ten.
+103 hushed    natural 4.26  ending -31 dB  Iguchi kept it hidden for eleven years.
+104 amused    natural 4.40  ending -42 dB  And his bank, once it knew, managed about two months.
+105 tense     natural 4.37  ending -88 dB  So that's your answer. Eleven years, for a billion dollars. But I can only count the ones who were found.
+106 tense     natural 4.39  ending -110 dB  Iguchi thought that fewer than one in twenty may ever get reported. So somewhere, right now, somebody's on the phone behind a wedding cake.
+107 sad       natural 4.24  ending -108 dB  The judge gave Iguchi four years in prison. But look at your calendar. You've already done eleven. The wedding. The flu.
+108 sad       natural 4.14  ending -70 dB  All those mornings, getting to the mail first.
+109 hushed    natural 4.19  ending -61 dB  That's what was in the drawer. The years.
+110 calm      natural 4.41  ending -57 dB  So. It's ten past four, on a Friday. It's still Day one. It's still twenty thousand dollars, and the drawer's still open.
+111 nervous   natural 4.23  ending -111 dB  You get up. You walk over to your boss's office, and you tell her. All of it. The wrong button, everything.
+112 nervous   natural 4.36  ending -97 dB  She looks at you for a very long time. Then she gets up, and she closes the door.
+113 hushed    natural 4.29  ending -44 dB  "Oh, thank God," she says.
+114 amused    natural 3.89  ending -50 dB  And she opens her drawer.

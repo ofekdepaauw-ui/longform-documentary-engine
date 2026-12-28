@@ -46,7 +46,7 @@ episodes/001-big-four/
 | 1 Topic | Claude + `research/` scripts | **You approve** |
 | 2 Research | Claude | Key claims have a primary source or two independent ones; allegations marked as such |
 | 3 Script | Claude | Every number, quote and date in the script points to a claim |
-| 4 Grade | A fresh Claude session that didn't write it and sees only the script and the claims | 85/100 with no category under 7/10. **You approve** |
+| 4 Grade | A fresh Claude session that didn't write it and sees only the script and the claims | 80/100 with no category under 7/10. Passing is approval (owner, 28 Dec 2026) |
 | 5 Voice | Script | Transcript matches the script; names checked against a pronunciation list |
 | 6 Storyboard | Claude | Every sentence has a shot; no composition twice within 60 seconds |
 | 7 Assets | Code-drawn + library | Matches the character sheet; reuse before making new |

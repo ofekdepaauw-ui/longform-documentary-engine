@@ -7,7 +7,7 @@
 - 27 Dec 2026: niche = fraud and collapse stories plus the powerful companies people already pay. Video 1: "Four firms check the world's books. Who checks them?"
 - 27 Dec 2026: narrator = "Jett" (ZONOS3-Mini preset, from the Shorts repo), acting every line: excited, afraid, dramatic, sad.
 - 27 Dec 2026: cut-paper look with light effects, **bright and saturated** (LIFT / GRADE / EDGE in `engine/stage.js`), and one lead character, Tally, in every video.
-- 27 Dec 2026: sample version 2 approved (look and Jett's voice). Script draft 3 of `episodes/001-big-four` approved. Next gate: the finished video.
+- 27 Dec 2026: sample version 2 approved (look and Jett's voice). Script draft 3 of `episodes/001-big-four` approved. Finished film approved 28 Dec. Next gate: the upload.
 - 28 Dec 2026: video 2 = "Could you fake a billion-dollar company?", 9 to 14 minutes, made with `docs/STORY_RULES.md`. Next gate: its script.
 
 **Before choosing a topic, or writing or grading a script: read `docs/STORY_RULES.md`** (what made the owner's target channel, @endsanimations, break out, and the hook method). `python3 tools/story.py episodes/<id>` measures a script against it.
@@ -45,4 +45,7 @@ Tally's moods: `library/tally/scenes.js`. Don't restyle Tally between videos.
 - claude-video-vision: watch our own film or a reference video. Local Whisper unless a free Gemini key is set (`GEMINI_API_KEY`); never a paid backend.
 - gsap-skills, motion-skills, kinetic-typography, map-animation, data-animation, youtube-video: ideas for easing, charts, maps and titles. Our engine is Canvas, so port the idea to `library/pieces.js`; don't add GSAP or Remotion to it.
 - impeccable: web pages and thumbnails' layout, not the film's own look (that is fixed above).
+- vox-explainer (`.claude/skills/`): Vox story arc and collage look. Its picture, voice and music steps are paid (Atlas Cloud): don't use them, use our engine.
+- claude-drawing (`.claude/skills/`): paints backdrops, props and thumbnail art with code in 83 styles, free. Not for Tally.
+- bang-motion: openers, camera moves and explainer styles as a web page (GSAP; text in Indonesian). Port ideas to `library/pieces.js`. Its Higgsfield and GPT Image parts are paid: don't use them.
 - More packs: `claude plugin install <pack>@motion-skills --scope project`. Each one adds text to every session, so only when a film needs it.

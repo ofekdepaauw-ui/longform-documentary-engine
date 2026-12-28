@@ -9,6 +9,7 @@ MODELS = ["gemini-helium", "gemini-4-helium", "gemini-4-hydrogen", "gemini-3.8-f
           "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
 NEEDS_YOU = 3   # exit code: waiting for a pasted answer, not a failure
 _out = set()    # models that can't be used any more in this run
+_slow = set()   # models that hung once; a second time puts them in _out
 
 has_key = lambda: bool(os.environ.get("GEMINI_API_KEY"))
 
@@ -38,7 +39,9 @@ def gemini(prompt, start=0):
                 msg = e.read().decode(errors="replace"); why = str(e.code)
                 if "API_KEY_INVALID" in msg or "API key not valid" in msg: sys.exit("The GEMINI_API_KEY is not valid. Make a new free one at aistudio.google.com")
                 if e.code in (400, 403, 404) or e.code == 429 and re.search("per ?day", msg, re.I): _out.add(m)
-            except (OSError, ValueError, KeyError, IndexError, TypeError) as e: why = repr(e)[:100]
+            except (OSError, ValueError, KeyError, IndexError, TypeError) as e:
+                why = repr(e)[:100]
+                if "timed out" in why: (_out if m in _slow else _slow).add(m)   # 11 hanging models would cost 44 minutes a question
             print(f"  {m}: {why}", file=sys.stderr, flush=True)
     return None
 

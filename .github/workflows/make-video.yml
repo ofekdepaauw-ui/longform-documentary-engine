@@ -45,10 +45,11 @@ jobs:
           if [ -n "$FILM" ] && [ ! -d "episodes/$FILM" ]; then echo "There is no film called $FILM yet, so this starts a new one"; TOPIC="${TOPIC:-$FILM}"; FILM=; fi
           if [ -n "$FILM" ]; then args+=(--id "$FILM"); else args+=(--minutes "${MINUTES:-10}"); fi
           [ "$ACCEPT" = true ] && args+=(--accept)
-          code=0; python3 tools/auto.py "${args[@]}" -- "$TOPIC" || code=$?
+          code=0; timeout 100m python3 tools/auto.py "${args[@]}" -- "$TOPIC" || code=$?
           id=$(sed -n 's/^id=//p' "$GITHUB_OUTPUT" | tail -1)
           [ $code = 0 ] && echo "go=yes" >> "$GITHUB_OUTPUT"
           if [ $code != 0 ] && [ $code != 3 ] && [ -f "episodes/$id/grades.md" ]; then { echo "## The script did not pass yet"; echo "Film: \`$id\`. Run the workflow again with this name under \"film\", and either more rounds or \"use the best script\"."; cat "episodes/$id/grades.md"; } >> "$GITHUB_STEP_SUMMARY"; fi
+          [ $code = 124 ] && echo "The free AI was too slow today. What it wrote is kept: run it again with \`$id\` under \"film\"." >> "$GITHUB_STEP_SUMMARY"
           [ $code = 3 ] && exit 0   # waiting for a pasted answer
           exit $code
       - name: Keep what was written

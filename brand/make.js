@@ -7,7 +7,7 @@ const NAME = (process.argv[2] || 'UNACCOUNTED').toUpperCase();
 const font = [['Anton', 'anton'], ['Archivo', 'archivo-600'], ['Special Elite', '../../engine/fonts/special-elite']].map(([n, f]) => `@font-face{font-family:"${n}";src:url(data:font/woff2;base64,${fs.readFileSync(path.join(__dirname, 'fonts', f + '.woff2')).toString('base64')})}`).join('');
 (async () => {
   fs.mkdirSync(OUT, { recursive: true }); const b = await chromium.launch(), done = {};
-  for (const [name, w, h, ts] of [['avatar', 1024, 1024, 1.6], ['banner', 2560, 1440, 1.6]]) {
+  for (const [name, w, h, ts] of [['avatar', 1024, 1024, 1.6], ['banner', 2560, 1440, 1.6], ['bannerBlack', 2560, 1440, 1.6]]) {
     const p = await b.newPage(); p.on('pageerror', e => { throw e; });
     const stage = swap(swap(read('engine/stage.js'), 'const W = 1920, H = 1080', `const W = ${w}, H = ${h}`), 'TS = 1.6', `TS = ${ts}`);
     await p.setContent(`<style>${font}</style><canvas id="c" width="${w}" height="${h}"></canvas>`);
@@ -15,7 +15,7 @@ const font = [['Anton', 'anton'], ['Archivo', 'archivo-600'], ['Special Elite', 
     await p.addScriptTag({ content: stage + read('brand/scenes.js') + `;${name}(new Stage(document.getElementById('c').getContext('2d', { alpha: false })), ${JSON.stringify(NAME)});` });
     const url = await p.evaluate(n => document.getElementById('c').toDataURL(n === 'avatar' ? 'image/png' : 'image/jpeg', .94), name), buf = Buffer.from(url.split(',')[1], 'base64');
     fs.writeFileSync(path.join(OUT, name + (name === 'avatar' ? '.png' : '.jpg')), buf); done[name] = url;
-    assert(buf.length < (name === 'banner' ? 6e6 : 15e6), name + ' is over YouTube\'s upload limit');
+    assert(buf.length < (name === 'avatar' ? 15e6 : 6e6), name + ' is over YouTube\'s upload limit');
   }
   const p = await b.newPage({ viewport: { width: 1300, height: 1010 } }), a = (s, bg) => `<img src="${done.avatar}" style="width:${s}px;height:${s}px;border-radius:50%;background:${bg}">`;
   const crop = (w, h, sw, sh) => `<div style="width:${w}px;height:${h}px;overflow:hidden;position:relative;border-radius:10px"><img src="${done.banner}" style="position:absolute;width:${2560 * w / sw}px;left:${-(2560 - sw) / 2 * w / sw}px;top:${-(1440 - sh) / 2 * w / sw}px"></div>`;

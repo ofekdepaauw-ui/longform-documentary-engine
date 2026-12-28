@@ -1,0 +1,61 @@
+{
+  "scores": {
+    "opening hook": 10,
+    "storytelling": 7,
+    "retention": 6,
+    "originality": 5,
+    "factual accuracy": 9,
+    "clarity": 9,
+    "emotion": 7,
+    "pacing": 7,
+    "visual potential": 8,
+    "monetization suitability": 10
+  },
+  "unsupported": [
+    {
+      "words": "With zero fines or prison months tallied",
+      "why": "Fact [c4] confirms a violation of the Sherman Act but does not state the penalty was zero; this is an assumption not present in the provided facts."
+    },
+    {
+      "words": "added 99 prison months",
+      "why": "Fact [c10] says the sentences totaled 99 months, not that they were 'added' to a previous tally."
+    }
+  ],
+  "fixes": [
+    {
+      "words": "With zero fines or prison months tallied",
+      "problem": "Unproven by facts and interrupts the 'scorekeeping' flow before the tally is actually established.",
+      "do": "Change to 'With the first cartel broken, you move to the shadows of the food industry' to maintain the narrative without assuming the legal outcome."
+    },
+    {
+      "words": "Originality score: 5",
+      "problem": "The Phoebus and ADM (The Informant) cases are common knowledge in this niche and retell well-known corporate history.",
+      "do": "Introduce a less-known modern cartel earlier or frame the ADM case through a more unique angle than the standard 'wife threatened him' beat."
+    },
+    {
+      "words": "Retention score: 6",
+      "problem": "The 'tally' mentioned in the grader instructions isn't introduced until halfway through the script.",
+      "do": "Establish the 'Global Price-Fixing Tally' in the first 30 seconds to track fines and prison time from the start."
+    },
+    {
+      "words": "added 99 prison months",
+      "problem": "Inaccurate phrasing of fact [c10].",
+      "do": "Change to 'totaled 99 months behind bars'."
+    },
+    {
+      "words": "Section 1 transition to Section 2",
+      "problem": "The skip check reveals a potential exit point when moving from 1999 history to 'Vowing silence' without a clear stakes reset.",
+      "do": "Add a line: 'But if the FBI can't catch you, the law will make your partner do it for them.'"
+    },
+    {
+      "words": "you'd talk first like Aventis",
+      "problem": "The shift to the second-person 'you'd' is slightly clunky here.",
+      "do": "Rewrite as: 'You have to be the first to talk—just like Aventis, who traded a confession for a smaller £3 million fine.'"
+    },
+    {
+      "words": "put reduced sentences... on the U.S. tally",
+      "problem": "A bit wordy for a fast-paced script.",
+      "do": "Change to: 'Four Infineon executives trade secrets for just 6 months in prison, adding another notch to the U.S. tally.'"
+    }
+  ]
+}

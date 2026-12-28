@@ -1,0 +1,38 @@
+{
+  "parts": [
+    {
+      "name": "The Thousand-Hour Trap",
+      "paragraphs": [
+        {
+          "mood": "curious",
+          "text": "You sit in a Geneva hotel in 1925, shaking hands with your biggest rival. Together, you agree to cut the life of every light bulb you sell from 2,500 hours to exactly 1,000 to double your sales. [c1] [c2] It is an easy billion. We will track your risks on the Global Cartel Tally: currently zero months in prison and zero dollars in fines."
+        },
+        {
+          "mood": "sly",
+          "text": "But the pact is ruthless. To prevent cheating, the Phoebus cartel actually tests your bulbs and fines you if they last longer than the agreed 1,000 hours. [c3] This shadow government works until 1949, when a federal court finds General Electric violated the Sherman Anti-Trust Act. [c4] You move to the shadows of the food industry to hide, but the betrayal is closer than you think."
+        },
+        {
+          "mood": "grim",
+          "text": "At ADM, executive Mark Whitacre’s wife threatens to call the FBI herself unless he confesses. [c6] You are at secret dinners in Tokyo or Hong Kong, casually fixing prices, unaware the FBI is recording hundreds of hours of video through Whitacre’s hidden wires. [c7] [c8] It is the Justice Department’s first international cartel win in forty years. [c5] In 1999, the trap snaps: three top officials receive sentences totaling 99 months, while Whitacre gets nine years for embezzling. [c9] [c10] Tally: 207 months behind bars."
+        }
+      ]
+    },
+    {
+      "name": "The Leniency Race",
+      "paragraphs": [
+        {
+          "mood": "nervous",
+          "text": "But if the FBI cannot catch you, the law will make your partner do it for them. Regulators now use a leniency program: the first company to confess can have its penalties wiped out. [c11] In a thirteen-company vitamin cartel, Aventis races to Brussels to talk first, escaping with a paltry £3 million fine while the others are crushed. [c12] [c13]"
+        },
+        {
+          "mood": "tense",
+          "text": "In 2004, four Infineon executives trade secrets for reduced sentences of just six months each. [c16] If you are not the first to snitch, you are the target. LG Display stayed silent longer and was hit with a $400 million fine, part of a massive $585 million payout for fixing LCD prices. [c14] [c15]"
+        },
+        {
+          "mood": "cold",
+          "text": "How long could you keep a secret with your rival? You cannot. The math of the prisoner’s dilemma turns your partner into a trap. Final Tally: 231 months and over $585 million in fines. You slide that thousand-hour light bulb back across the table."
+        }
+      ]
+    }
+  ]
+}

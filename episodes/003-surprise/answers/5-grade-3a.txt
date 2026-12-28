@@ -1,0 +1,92 @@
+{
+  "scores": {
+    "opening hook": 5,
+    "storytelling": 4,
+    "retention": 4,
+    "originality": 4,
+    "factual accuracy": 5,
+    "clarity": 6,
+    "emotion": 4,
+    "pacing": 4,
+    "visual potential": 6,
+    "monetization suitability": 6
+  },
+  "unsupported": [
+    {
+      "words": "Tally adds twenty months and one million dollars.",
+      "why": "[c16] states four Infineon executives received reduced sentences of '4 to 6 months' each, which could total anywhere from 16 to 24 months; 'twenty months' is an invented guess. It also assumes $250,000 per executive rather than $250,000 total."
+    },
+    {
+      "words": "In the U.S., executive deals hit first.",
+      "why": "Nothing in [c14]-[c16] proves the October 2004 Infineon executive plea deals happened 'first' ahead of the LCD cartel fines or inside the same conspiracy."
+    },
+    {
+      "words": "The bill explodes if you are second.",
+      "why": "Neither [c14] nor [c15] states that LG Display, Sharp, and Chunghwa were 'second' to confess or that their $585 million fine came from losing a leniency race."
+    },
+    {
+      "words": "The total reaches five hundred and eighty-five million dollars.",
+      "why": "Tally previously added 'one million dollars' from Infineon (plus three million pounds in Europe), so adding $585 million should equal $586 million, not $585 million."
+    },
+    {
+      "words": "Under European leniency, the first whistleblower can see penalties wiped out.",
+      "why": "[c11] says 'whistleblowing firms that co-operate' can see penalties wiped out or reduced, without specifying that only 'the first' whistleblower qualifies."
+    },
+    {
+      "words": "food-additive giant ADM’s lysine cartel",
+      "why": "[c5]-[c10] describe ADM fixing prices of lysine and food additives via its BioProducts Division, not that ADM is a 'food-additive giant'."
+    }
+  ],
+  "fixes": [
+    {
+      "words": "Could you rig prices with your biggest rival? You sit beside a thousand-hour light bulb, shaking hands. Raise prices, split profit—it looks easy until your partner sells you out.",
+      "problem": "Fails the opening hook cap: sentence one asks an abstract question instead of placing the viewer in the situation, proof is missing, and sentence three spoils the video's main answer immediately.",
+      "do": "Put the viewer directly inside the secret handshake in sentence one, pair it with concrete real-world stakes/proof (hundreds of millions in fines or FBI wiretaps), and cut the spoiler so the question stays open."
+    },
+    {
+      "words": "I’m Tally, tracking prison months and fines in millions. Right now, zero.",
+      "problem": "Skip-check exit: the abrupt 'I'm Tally' narrator persona breaks immersion, feels gimmicky, and later breaks its own math while mixing embezzlement prison time with cartel sentences.",
+      "do": "Cut the Tally persona and replace it with an explicit on-screen stakes tracker that separates cartel fines from personal embezzlement."
+    },
+    {
+      "words": "On January 15, 1925, European and U.S. firms formed the Phoebus cartel in Geneva.",
+      "problem": "Skip-check exit: jumping straight from a generic hook into a dry 1925 textbook date invites an instant swipe away and reads like any standard fraud-facts video.",
+      "do": "Lead with the absurd hook of Phoebus—engineers deliberately cutting 2,500-hour bulbs to 1,000 hours and fining any rival whose bulbs lasted too long—before introducing the Geneva date."
+    },
+    {
+      "words": "In 1999, three top officials got 99 months in prison total. [c10] Whitacre got nine years for embezzling $9.5 million while assisting the investigation. [c9] Tally hits two hundred and seven prison months.",
+      "problem": "Retention cap violation and skip-check exit: Section 1 ends with a flat arithmetic summary and nothing left unanswered, giving viewers a clean stopping point, while lumping Whitacre's embezzlement into the cartel total.",
+      "do": "Separate Whitacre's $9.5M embezzlement sentence from the cartel penalties and end Section 1 on an unresolved question: if one rogue insider can wreck a global pact, what happens when regulators pay your rivals to turn you in?"
+    },
+    {
+      "words": "Next, you hide in food-additive giant ADM’s lysine cartel. Mark Whitacre alerted the FBI when his wife threatened to inform law enforcement herself.",
+      "problem": "Skip-check exit: 'Next, you hide...' feels like a disconnected slide transition from 1949 GE to 1990s ADM, and Whitacre's multi-city FBI sting is rushed through in two sentences.",
+      "do": "Use a causal bridge explaining why cartels survived GE only to collapse under FBI wiretaps, and slow down to dramatize Whitacre recording secret meetings in Tokyo, Paris, Mexico City, and Hong Kong."
+    },
+    {
+      "words": "In the U.S., executive deals hit first. In October 2004, four Infineon chip-maker executives got reduced sentences of 4 to 6 months and $250,000 fines for helping the investigation. [c16] Tally adds twenty months and one million dollars.",
+      "problem": "Factual error and skip-check confusion: 'twenty months' invents a sum from a 4-to-6-month range, 'hit first' has no support in the facts, and jumping from European vitamins to German chipmakers feels arbitrary.",
+      "do": "Remove the invented 'twenty months' total and 'hit first' framing; either clarify that Infineon is a separate semiconductor plea-deal example or cut it so the leniency thread stays focused."
+    },
+    {
+      "words": "The bill explodes if you are second. LG, Sharp, and Chunghwa paid $585 million for fixing LCD prices [c14]—with LG alone paying $400 million. [c15] The total reaches five hundred and eighty-five million dollars.",
+      "problem": "Unsupported claim and broken math: [c14] and [c15] never say these companies were 'second,' and the final sum drops the $1 million added in the previous paragraph.",
+      "do": "Delete 'if you are second,' fix the running dollar total, and highlight the verified contrast from [c15] that LG's $400 million fine was the second-highest criminal fine ever imposed by the DOJ Antitrust Division at the time."
+    },
+    {
+      "words": "Under European leniency, the first whistleblower can see penalties wiped out. [c11] Competition chief Mario Monti found thirteen firms fixing vitamin prices, [c12] so you race to talk—like Aventis, escaping with a £3 million fine. [c13]",
+      "problem": "Skip-check exit and minor factual stretch: [c11] does not restrict leniency strictly to 'the first' firm, and the script misses the prisoner's dilemma tension of 13 rivals scrambling at once.",
+      "do": "Stick to [c11] ('whistleblowing firms that co-operate') and build the game-theory trap: explain why waiting makes you the target while confessing early lets Aventis walk away with a £3 million fine."
+    },
+    {
+      "words": "So could you rig prices? No. Leniency turns your partner into the trap. You slide that thousand-hour bulb back across the table.",
+      "problem": "At 2.1 minutes, the payoff arrives far too early and lacks weight because the answer was already given in the third sentence and each case is only 2-3 sentences long.",
+      "do": "Expand the script toward 8-12 minutes by dwelling on the mechanics of cartel enforcement, the paranoia of secret meetings, and the leniency prisoner's dilemma, holding back the final 'No' until the last 15%."
+    },
+    {
+      "words": "*(calm)* ... *(tense)* ... *(sly)* ... *(grim)* ... *(dramatic)*",
+      "problem": "Only 10% of sentences open on causal or contrastive pivots ('but/so/because/until'), forcing bracketed tone tags to manufacture tension that is missing from the sentences themselves.",
+      "do": "Rewrite sentence openings with causal and contrastive turns ('but,' 'so,' 'until,' 'instead') so each paragraph naturally tightens the trap on the viewer."
+    }
+  ]
+}

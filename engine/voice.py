@@ -70,8 +70,9 @@ def main(ep, only=None):
     from faster_whisper import WhisperModel
     from transformers import AutoProcessor, Zonos3MiniForConditionalGeneration
     script = json.load(open(f'{ep}/script.json')); out = f'{ep}/voice'; os.makedirs(out, exist_ok=True)
-    proc = AutoProcessor.from_pretrained('Zyphra/ZONOS3-Mini'); model = Zonos3MiniForConditionalGeneration.from_pretrained('Zyphra/ZONOS3-Mini').eval()
-    who = torch.tensor(json.load(open(f'{ROOT}/library/voice/jett.json'))['jett'])[None]; ears = WhisperModel('small.en', compute_type='int8')
+    jett = dict(pretrained_model_name_or_path='Zyphra/ZONOS3-Mini', revision='8843977b1f3340c2bd8d7082692809ad5189e33c')   # exact versions, so a changed or hijacked upload is never loaded
+    proc = AutoProcessor.from_pretrained(**jett); model = Zonos3MiniForConditionalGeneration.from_pretrained(**jett).eval()
+    who = torch.tensor(json.load(open(f'{ROOT}/library/voice/jett.json'))['jett'])[None]; ears = WhisperModel('small.en', compute_type='int8', revision='d1d751a5f8271d482d14ca55d9e2deeebbae577f')
     f0 = lambda x: (lambda f: f[f > 0])(parselmouth.Sound(x.astype(float), SR).to_pitch(pitch_floor=60, pitch_ceiling=500).selected_array['frequency'])
     def take(L, seed):
         torch.manual_seed(seed); say = re.sub(r'!$', '!! —', L.get('say', L['text']))

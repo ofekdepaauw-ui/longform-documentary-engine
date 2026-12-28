@@ -1,0 +1,15 @@
+# Settings of the code check (ruff). This project is not a package.
+[tool.ruff]
+line-length = 400
+extend-exclude = [".claude", "thumbs/*/*.py"]   # outside skills; Blender scripts, which use names only Blender knows
+
+[tool.ruff.lint]
+select = ["E9", "F", "PLE", "S"]
+ignore = [
+  "S101",          # asserts are this project's small self-checks
+  "S603", "S607",  # programs are started from lists, never through a shell (S602 and S605 stay on)
+  "S311",          # random numbers are for pictures, not for secrets
+  "S310",          # web pages go through tools/webfetch.py; tools/brain.py and research/ have fixed addresses
+]
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]

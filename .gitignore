@@ -1,20 +1,49 @@
 # media goes to Google Drive, not git
 *.mp4
+*.mov
+*.webm
 *.wav
-node_modules/
-__pycache__/
+*.part
+# keys and logins (tools/gate.py refuses them too)
 .env
+.env.*
+!.env.example
 *.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+.netrc
+.npmrc
+*cookies*.txt
 credentials*.json
 client_secret*.json
+service-account*.json
 token*.json
+token*.pickle
+# made by the tools, can be made again
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
 preview/
 shots/
 review/
 segs.txt
 *.log
+.lock
 run.json
 voice/old/
+voice/moving.json
 keys.json
 episodes/*/cues.json
 brand/out/
+*.zip
+# the computer and the editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/settings.local.json

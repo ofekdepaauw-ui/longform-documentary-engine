@@ -1,0 +1,21 @@
+# Runs on every pull request: tests, keys in the files and in the whole history, known holes in dependencies, code analysis. Free tools, about 3 minutes, may only read.
+# The same on your own computer: bash tests/check.sh
+name: Checks
+on:
+  pull_request:
+  workflow_dispatch:
+concurrency: { group: "checks-${{ github.ref }}", cancel-in-progress: true }
+permissions: { contents: read }
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "22.24.0", package-manager-cache: false }
+      - run: bash tests/check.sh --install

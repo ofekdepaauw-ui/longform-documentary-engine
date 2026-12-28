@@ -86,7 +86,24 @@ What we saw on 28 Dec 2026 in 25 business channels (their 3 biggest videos again
 - **Shredded paper didn't work:** two Arthur Andersen videos with it have 3,497 and 434 views.
 - In a [test with 378,230 creator votes](https://www.collabpals.com/research/youtube-thumbnail-tests), a money figure won 75 of 100 match-ups and big words 66. Those are creators' picks, not viewers' clicks.
 
-How to: settle title and thumbnail **before** the script. One subject, one contradiction. Make three different ideas and check them at 232 pixels wide beside real rivals. Never show a living firm doing something it wasn't found to have done.
+**Making one, before the script.** The four tests come from a [carousel by taste.dsg](https://www.instagram.com/p/Dgv9WrJCPnv/) the owner sent (28 Dec 2026). Its point: AI copies the average, and an average picture looks fine but gets no clicks. It sells thumbnail work and gives no source for its "2% against 9%" clicks **[R]**; "start from outliers" matches what we measured above.
+
+1. **Start from outliers, not from a prompt.** Find 5 to 10 videos near our subject with at least 3 times their own channel's median views (`research/audit.py` and `topics.py` find them). For each, write in one line what the viewer wonders on seeing it. Borrow that reason, never the picture.
+2. **Make three different ideas** in `episodes/<id>/thumbnails.md`, each from another outlier. One line each: what you see, the question it raises, why it should work. "Looks cool" is not a reason.
+3. **Cross out every idea that fails a test:**
+
+| Test | Passes when |
+|---|---|
+| **Curiosity gap** | it shows the question and hides the answer; the film gives the answer |
+| **One focal point** | the eye makes two stops: the main thing, then the words. Anything else is cut, or turned grey and small. If the words only repeat the picture, change them |
+| **Proven angle** | you can name the outlier it learned from and why that one worked |
+| **Only ours** | with the channel name hidden, it still looks like us (cut paper on black), and no other channel could use the same picture for its own film |
+
+4. **Look at it small, among rivals:** 232 pixels wide, in a grid with real thumbnails from the same search. If your eye doesn't land on ours first, or needs a third stop, simplify and look again.
+5. Give the owner the best three with their one-line reasons and say which one you'd pick. After upload, note the click rate from YouTube Studio in `thumbnails.md`; our own numbers beat this advice.
+
+Never show a living firm doing something it wasn't found to have done. The owner's rules above and the colours below win over the carousel.
+
 **Colour, from the [carousel by atifdzn](https://www.instagram.com/p/DhH-N2mHRCJ/) the owner sent (28 Dec 2026).** One designer's advice, given without data; a starting point, not a law.
 
 | Colour | Says | Use it here for |

@@ -1,0 +1,94 @@
+{
+  "titles": [
+    {
+      "title": "Could You Rig Prices With Your Biggest Rival?",
+      "formula": "Question"
+    },
+    {
+      "title": "Could You and Your Rivals Secretly Double Prices?",
+      "formula": "Question"
+    },
+    {
+      "title": "How Long Could You Secretly Overcharge Everyone?",
+      "formula": "Question"
+    },
+    {
+      "title": "How Secret Deals Between Huge Rivals Always Collapse",
+      "formula": "How to"
+    },
+    {
+      "title": "13 Secret Rivals Fixed Prices. Who Survived?",
+      "formula": "Number list"
+    },
+    {
+      "title": "You Make a Secret Price Deal With Your Rival. What Fails?",
+      "formula": "I tried"
+    },
+    {
+      "title": "The One Secret Meeting That Destroys Price Deals",
+      "formula": "Mistakes"
+    },
+    {
+      "title": "Secret Rival Deals vs. The First Person to Confess",
+      "formula": "Vs"
+    },
+    {
+      "title": "Huge Rivals Fixed Global Prices Until 1 Confessed",
+      "formula": "Result + time"
+    },
+    {
+      "title": "Don't Trust Your Rival When Fixing Prices Together",
+      "formula": "Warning"
+    }
+  ],
+  "title": "Could You Rig Prices With Your Biggest Rival?",
+  "big_question": "Could you and your fiercest rivals secretly agree to raise prices together and get away with it?",
+  "answer": "No, because the moment regulators offer full immunity to the first confessor, your secret partner will turn you in before lunch.",
+  "score": "criminal fines in millions",
+  "flip": "The government stops hunting cartels from the outside and instead creates a race where your own partner profits by betraying you first.",
+  "small_object": "a 1,000-hour light bulb",
+  "parts": [
+    {
+      "name": "The Lightbulb Pact",
+      "opens": "Could you and your competitors simply sign a private treaty to make worse products at higher prices?",
+      "guess": "The public will notice the drop in quality and boycott your product.",
+      "really": "Corporations from Europe and the United States incorporated Phœbus S.A. in Geneva on January 15, 1925 [c1]. They cut bulb lifespans from 2,500 hours to 1,000 hours, raised prices, and fined manufacturers whose bulbs lasted longer than 1,000 hours [c2, c3], until a federal court found General Electric violated the Sherman Anti-Trust Act in 1949 [c4].",
+      "leaves": "What happens if you move all your price-fixing meetings overseas to stay off federal radar?"
+    },
+    {
+      "name": "The Secret World Tour",
+      "opens": "Can you protect your secret price agreement by meeting only in foreign luxury hotel suites?",
+      "guess": "Foreign jurisdictions will keep your secret meetings hidden from local authorities.",
+      "really": "Cartel executives flew to secret meetings in Tokyo, Paris, Mexico City, and Hong Kong to fix prices on food additives [c7]. But Mark Whitacre alerted the FBI after his wife threatened to inform law enforcement herself [c6], allowing the FBI to capture hundreds of hours of secret audio and video recordings [c8].",
+      "leaves": "Can company bosses protect themselves if an informant is caught committing crimes too?"
+    },
+    {
+      "name": "The 99-Month Fall",
+      "opens": "Will the government's entire conspiracy case collapse if their star informant is corrupt?",
+      "guess": "If the insider gets caught breaking the law, prosecutors will have to throw out the evidence.",
+      "really": "Even though Mark Whitacre received a nine-year federal prison sentence for embezzling $9.5 million while serving as an informant [c9], the DOJ achieved its first successful international cartel prosecution in over 40 years [c5], sending three top Archer Daniels Midland executives including Michael D. Andreas to prison for 99 months [c10].",
+      "leaves": "What new rule makes keeping the cartel secret completely impossible for every member?"
+    },
+    {
+      "name": "The Snitching Race",
+      "opens": "What happens when governments stop relying on wiretaps and change the rules of the game?",
+      "guess": "Companies will draft stricter non-disclosure contracts to keep rivals loyal.",
+      "really": "Antitrust authorities introduced leniency policies where whistleblowing firms that cooperate see penalties wiped out or reduced [c11]. When 13 companies illegally colluded to fix prices for vitamin pills and food additives [c12], Aventis raced to regulators first and escaped with a fine of just £3 million [c13].",
+      "leaves": "Can modern tech hardware giants avoid the leniency trap if everyone stays silent?"
+    },
+    {
+      "name": "The Half-Billion Bill",
+      "opens": "Can tech firms afford to stay silent and tough it out together against federal investigators?",
+      "guess": "Without an immediate confession, the tech giants can force regulators into a stalemate.",
+      "really": "LG Display, Sharp, and Chunghwa Picture Tubes agreed to plead guilty and pay $585 million in criminal fines for fixing LCD panel prices [c14], with LG paying $400 million, the second-highest fine of its kind at the time [c15].",
+      "leaves": "What happens to the individual executives when company loyalty clashes with individual prison time?"
+    },
+    {
+      "name": "The Final Betrayal",
+      "opens": "Will your executive partners face prison for the cartel, or will they trade your freedom for theirs?",
+      "guess": "Executives will stick together on company legal advice to protect their careers.",
+      "really": "Four Infineon executives broke ranks, agreed to assist the U.S. Department of Justice, and secured reduced sentences of 4 to 6 months in federal prison and $250,000 fines [c16], leaving anyone who remained silent to face the full weight of federal prison.",
+      "leaves": "Was teaming up to rig prices ever a viable business plan in the end?"
+    }
+  ]
+}

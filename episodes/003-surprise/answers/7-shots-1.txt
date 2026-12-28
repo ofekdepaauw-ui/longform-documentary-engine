@@ -1,0 +1,255 @@
+{
+  "shots": [
+    {
+      "line": 0,
+      "kind": "free",
+      "place": "room",
+      "items": [
+        {
+          "what": "you",
+          "x": 560,
+          "y": 680,
+          "size": 0.9,
+          "turn": 0,
+          "move": "right",
+          "at": "sit"
+        },
+        {
+          "what": "boss",
+          "x": 1360,
+          "y": 680,
+          "size": 0.9,
+          "turn": 0,
+          "move": "left",
+          "at": "shaking"
+        },
+        {
+          "what": "table",
+          "shapes": [
+            ["rect", 20, 180, 360, 40, "#8B4513"],
+            ["rect", 40, 220, 30, 160, "#5C2E0A"],
+            ["rect", 330, 220, 30, 160, "#5C2E0A"],
+            ["rect", 150, 165, 100, 15, "#F4D03F"]
+          ],
+          "x": 960,
+          "y": 780,
+          "size": 1.5,
+          "turn": 0,
+          "move": "pop",
+          "at": "across"
+        },
+        {
+          "what": "light bulb",
+          "shapes": [
+            ["line", [[200, 0], [200, 110]], 8, "#222222"],
+            ["rect", 165, 110, 70, 50, "#95A5A6"],
+            ["rect", 160, 125, 80, 10, "#7F8C8D"],
+            ["rect", 160, 145, 80, 10, "#7F8C8D"],
+            ["oval", 200, 245, 110, 110, "#FFD700"],
+            ["oval", 165, 210, 30, 40, "#FFF9C4"],
+            ["line", [[175, 160], [185, 220]], 6, "#E67E22"],
+            ["line", [[225, 160], [215, 220]], 6, "#E67E22"],
+            ["line", [[185, 220], [215, 220]], 6, "#E67E22"],
+            ["line", [[50, 245], [20, 245]], 8, "#FFEB3B"],
+            ["line", [[350, 245], [380, 245]], 8, "#FFEB3B"],
+            ["line", [[200, 375], [200, 398]], 8, "#FFEB3B"],
+            ["text", "1,000h", 200, 285, 44, "#C0392B"]
+          ],
+          "x": 960,
+          "y": 230,
+          "size": 1.0,
+          "turn": 0,
+          "move": "swing",
+          "at": "Geneva"
+        }
+      ],
+      "note": "Geneva, 1925",
+      "hit": "hands"
+    },
+    {
+      "line": 1,
+      "kind": "compare",
+      "place": "burst",
+      "left": {
+        "value": "2,500 hrs",
+        "label": "Before cartel",
+        "size": 2500,
+        "at": "2,500"
+      },
+      "right": {
+        "value": "1,000 hrs",
+        "label": "Cartel limit",
+        "size": 1000,
+        "at": "1,000"
+      }
+    },
+    {
+      "line": 2,
+      "kind": "score",
+      "place": "room",
+      "label": "Criminal fines",
+      "after": "$0M",
+      "hit": "dollars"
+    },
+    {
+      "line": 3,
+      "kind": "document",
+      "place": "books",
+      "title": "PHOEBUS BULB TEST",
+      "lines": [
+        {
+          "text": "Phoebus lab tests bulbs",
+          "at": "tests"
+        },
+        {
+          "text": "Over 1,000 hrs = penalty",
+          "at": "penalizes"
+        },
+        {
+          "text": "Too bright, too durable",
+          "at": "longer"
+        }
+      ],
+      "stamp": "FINED",
+      "hit": "1,000"
+    },
+    {
+      "line": 4,
+      "kind": "court",
+      "place": "room",
+      "verdict": "VIOLATED",
+      "note": "Sherman Anti-Trust Act",
+      "hit": "violated"
+    },
+    {
+      "line": 5,
+      "kind": "night",
+      "place": "street",
+      "note": "Your own partner flips",
+      "hit": "partner"
+    },
+    {
+      "line": 6,
+      "kind": "phone",
+      "place": "room",
+      "note": "Whitacre calls the FBI",
+      "hit": "alerts"
+    },
+    {
+      "line": 7,
+      "kind": "world",
+      "place": "burst",
+      "places": [
+        {
+          "text": "Tokyo",
+          "at": "Tokyo"
+        },
+        {
+          "text": "Paris",
+          "at": "Paris"
+        },
+        {
+          "text": "Hong Kong",
+          "at": "Hong"
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "word": "unaware",
+      "kind": "free",
+      "place": "room",
+      "items": [
+        {
+          "what": "you",
+          "x": 450,
+          "y": 680,
+          "size": 0.9,
+          "turn": 0,
+          "move": "pop",
+          "at": "unaware"
+        },
+        {
+          "what": "inspector",
+          "x": 1480,
+          "y": 680,
+          "size": 0.9,
+          "turn": 0,
+          "move": "left",
+          "at": "FBI"
+        },
+        {
+          "what": "tape recorder",
+          "shapes": [
+            ["rect", 40, 80, 320, 260, "#2C3E50"],
+            ["rect", 60, 100, 280, 140, "#ECF0F1"],
+            ["oval", 130, 170, 55, 55, "#E74C3C"],
+            ["oval", 130, 170, 18, 18, "#FFFFFF"],
+            ["oval", 270, 170, 55, 55, "#E74C3C"],
+            ["oval", 270, 170, 18, 18, "#FFFFFF"],
+            ["line", [[130, 225], [270, 225]], 6, "#111111"],
+            ["rect", 70, 260, 180, 50, "#34495E"],
+            ["oval", 310, 285, 22, 22, "#FF0000"],
+            ["text", "REC", 310, 325, 24, "#FF0000"]
+          ],
+          "x": 960,
+          "y": 670,
+          "size": 1.2,
+          "turn": 0,
+          "move": "shake",
+          "at": "recording"
+        },
+        {
+          "what": "microphone",
+          "shapes": [
+            ["rect", 185, 200, 30, 180, "#7F8C8D"],
+            ["rect", 130, 360, 140, 25, "#34495E"],
+            ["oval", 200, 130, 65, 90, "#F39C12"],
+            ["line", [[145, 110], [255, 110]], 6, "#D35400"],
+            ["line", [[140, 135], [260, 135]], 6, "#D35400"],
+            ["line", [[145, 160], [255, 160]], 6, "#D35400"]
+          ],
+          "x": 960,
+          "y": 300,
+          "size": 0.8,
+          "turn": 0,
+          "move": "drop",
+          "at": "audio"
+        }
+      ],
+      "note": "FBI secret recordings",
+      "hit": "recording"
+    },
+    {
+      "line": 8,
+      "kind": "news",
+      "place": "burst",
+      "headline": "DOJ wins first international cartel case in 40 years",
+      "sub": "Landmark global price-fixing prosecution"
+    },
+    {
+      "line": 9,
+      "kind": "prison",
+      "place": "room",
+      "who": "3 ADM execs",
+      "sentence": "99 months",
+      "hit": "99"
+    },
+    {
+      "line": 9,
+      "word": "while",
+      "kind": "tally",
+      "place": "books",
+      "notes": [
+        {
+          "text": "9 yrs for $9.5M theft",
+          "at": "embezzling"
+        },
+        {
+          "text": "Total: 99 mos + 9 yrs",
+          "at": "behind"
+        }
+      ]
+    }
+  ]
+}

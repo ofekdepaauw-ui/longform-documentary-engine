@@ -1,0 +1,76 @@
+{
+  "scores": {
+    "opening hook": 5,
+    "storytelling": 4,
+    "retention": 4,
+    "originality": 5,
+    "factual accuracy": 7,
+    "clarity": 6,
+    "emotion": 4,
+    "pacing": 4,
+    "visual potential": 6,
+    "monetization suitability": 8
+  },
+  "unsupported": [
+    {
+      "words": "Decades later, executives met in Tokyo, Paris, Mexico City, and Hong Kong. Mark Whitacre still alerted the FBI after his wife threatened to go herself.",
+      "why": "Reverses the sequence of [c6] and [c7]: Whitacre alerted the FBI first, and only afterward attended and monitored those meetings in Tokyo, Paris, Mexico City, and Hong Kong as an undercover operative. Saying 'still alerted' implies he blew the whistle after or despite those meetings."
+    },
+    {
+      "words": "Wait too long, and the score explodes. The Justice Department announced LG Display, Sharp, and Chunghwa Picture Tubes agreed to plead guilty and pay $585 million in criminal fines for fixing LCD panel prices.",
+      "why": "Claims [c14] and [c15] only prove that the three companies agreed to plead guilty and pay $585 million ($400 million from LG). They do not state that those companies paid those fines because they 'waited too long' in a leniency race or lost to a cooperating whistleblower."
+    }
+  ],
+  "fixes": [
+    {
+      "words": "I'm Tally, tracking criminal fines in millions. Right now, zero.",
+      "problem": "Major skip point and broken retention mechanic. Tally shows up randomly six sentences in, kills momentum right after GE's 1949 violation, and then never speaks again or updates the score across the rest of the script (mixing £3 million, $585 million, and $250,000 fines with no running total).",
+      "do": "Either cut Tally completely or actually update the running score after every penalty in consistent units—and include both fines and prison months—so the scoreboard earns its place."
+    },
+    {
+      "words": "Wait too long, and the score explodes. The Justice Department announced LG Display, Sharp, and Chunghwa Picture Tubes agreed to plead guilty and pay $585 million in criminal fines for fixing LCD panel prices.",
+      "problem": "Swipe-away press-release phrasing copied straight from the claim, plus an unsupported implication that the LCD fines resulted from losing a leniency race.",
+      "do": "Rewrite in natural spoken language without 'The Justice Department announced... agreed to plead guilty,' and frame it accurately as the massive price of getting caught fixing LCD prices rather than falsely implying a late-confessor penalty."
+    },
+    {
+      "words": "Decades later, executives met in Tokyo, Paris, Mexico City, and Hong Kong. Mark Whitacre still alerted the FBI after his wife threatened to go herself.",
+      "problem": "Confusing skip point with flipped chronology and zero context: viewers are never told what cartel or product this is (lysine/food additives) or who Mark Whitacre works for (ADM).",
+      "do": "Introduce ADM and the lysine cartel first, then put Whitacre's wife threatening to go to the FBI before the undercover meetings in Tokyo, Paris, Mexico City, and Hong Kong."
+    },
+    {
+      "words": "You sit across from your biggest rival beside a thousand-hour light bulb. Shake hands, raise prices, split the profit. Could you rig prices with your biggest rival? Try meeting abroad. On January 15, 1925, European and U.S. firms formed the Phoebus cartel in Geneva.",
+      "problem": "The viewer is in the scene in sentence one, and the question is clear, but there are zero stakes and no hint of the betrayal twist before dropping into a flat textbook date dump.",
+      "do": "Open with the immediate danger—hint that you won't get caught by detectives first, you'll get sold out by the rival across the table—before launching into the 1925 Geneva light bulb pact."
+    },
+    {
+      "words": "Three ADM officials, including Michael D. Andreas, got 99 months in prison total.",
+      "problem": "Undefined entities throughout the script ('ADM', 'Mario Monti', 'Infineon') make the middle feel like reading unedited flashcards and cause clarity drops for anyone who doesn't already know antitrust history.",
+      "do": "Briefly identify each person and company in plain words (ADM's food-additives business, EU competition chief Mario Monti, chip maker Infineon) or trim extra cases so every remaining name lands."
+    },
+    {
+      "words": "So you tighten your circle. Then regulators flip the game.",
+      "problem": "The script drops 'you' for a 131-word stretch and only opens 10% of sentences on causal words like but/so/because (versus 37-39% in breakouts), making the body feel like a disconnected case list.",
+      "do": "Put 'you' back inside each real-world scenario (facing a partner's spouse, deciding whether to confess first) and stitch beats together with sharper causal transitions ('But...', 'So...', 'Because...')."
+    },
+    {
+      "words": "In October 2004, four Infineon executives got 4 to 6 months in prison and $250,000 fines after agreeing to help the Justice Department.",
+      "problem": "Feels bolted on out of nowhere, jumps backward in time to October 2004 with no setup of what Infineon made or conspired on, and omits the word 'reduced' from [c16]—hiding the very leniency payoff it's supposed to illustrate.",
+      "do": "Move it earlier or clearly distinguish executive prison deals from corporate fines, restore 'reduced sentences' to prove the benefit of cooperating, and clarify the case context without going beyond [c16]."
+    },
+    {
+      "words": "Could You Rig Prices With Your Biggest Rival? (entire 2.1-minute runtime across 5 cartels)",
+      "problem": "Five separate cartels are crammed into 2.1 minutes, leaving no room for tension, character detail, emotion, or stakes—every case gets flattened into one or two summary lines.",
+      "do": "Either expand this to an 8-12 minute script where each cartel plays out as a tense scene with choices, or cut down to 2-3 deeply told cases (Phoebus, Lysine/Whitacre, EU Vitamins) instead of speed-running five."
+    },
+    {
+      "words": "Aventis walked in first and escaped with a £3 million fine.",
+      "problem": "Switches silently from unmentioned fines to British pounds (£3M) and then U.S. dollars ($585M), making comparisons murky for a viewer following the 'bill.'",
+      "do": "Clearly signal the shift from Europe's leniency deal to U.S. criminal fines so the viewer understands the contrast is between regimes and cases, not one unified scoreboard."
+    },
+    {
+      "words": "So could you rig prices with your biggest rival? No. Once talking first cuts the bill, your partner betrays you before lunch.",
+      "problem": "Generic takeaway any fraud channel could post, and Part 1 already showed cartels getting busted before leniency programs entered the story (1949 GE verdict, 1999 ADM sentences).",
+      "do": "Tighten the ending to tie both parts together cleanly: why keeping a secret fails even on its own, and why leniency turns the rival's own fear into the trap."
+    }
+  ]
+}

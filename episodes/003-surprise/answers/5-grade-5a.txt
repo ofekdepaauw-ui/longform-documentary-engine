@@ -1,0 +1,42 @@
+{
+  "scores": {
+    "opening hook": 5,
+    "storytelling": 5,
+    "retention": 5,
+    "originality": 6,
+    "factual accuracy": 9,
+    "clarity": 6,
+    "emotion": 5,
+    "pacing": 5,
+    "visual potential": 6,
+    "monetization suitability": 8
+  },
+  "unsupported": [],
+  "fixes": [
+    {
+      "words": "Could you keep a secret with your biggest rival? You sit in Geneva in 1925, shaking hands across a table.",
+      "problem": "Sentence one is an abstract rhetorical question rather than placing the viewer directly inside the high-stakes scene, violating the opening hook rule.",
+      "do": "Merge and immerse immediately in sentence one: 'In 1925, you sit in a Geneva boardroom shaking hands with your fiercest competitor to commit a global crime.'"
+    },
+    {
+      "words": "At food maker ADM, Mark Whitacre alerts the FBI... In October 2004, four Infineon executives... LG Display, Sharp, and Chunghwa Picture Tubes...",
+      "problem": "Severe anthology whiplash. The script jumps rapidly across five unrelated cartels (Phoebus lightbulbs, ADM lysine, vitamin cartel, Infineon memory chips, and LCD panels) in under 350 words, making it feel like a Wikipedia listicle.",
+      "do": "Pick one core case study as the main spine (e.g., ADM or Phoebus) and use leniency rules and other cases strictly as rapid supporting beats rather than resetting the setting every two sentences."
+    },
+    {
+      "words": "We will track your crime on the Global Cartel Tally: zero months in prison and zero dollars in fines.",
+      "problem": "The scorecard is introduced artificially and then largely abandoned after section 1, failing to sustain gamified tension.",
+      "do": "Keep the running tally active at each transition or discard the gimmick in favor of immediate narrative stakes."
+    },
+    {
+      "words": "Holdouts get crushed: LG Display, Sharp, and Chunghwa Picture Tubes agree to pay $585 million in criminal fines for fixing LCD panel prices, with LG paying $400 million of that total.",
+      "problem": "Viewer skip point: pure data dump of corporate names and dollar figures with zero sensory detail or human tension.",
+      "do": "Frame it through the prisoner's dilemma dilemma: show the panic of sitting in an executive suite realizing your co-conspirator is currently walking into the DOJ to turn state's evidence."
+    },
+    {
+      "words": "Could you rig prices with your biggest rival? No. Once confessing cuts penalties, fear turns your partner into the trap.",
+      "problem": "The conclusion states the answer flatly and abruptly without resolving a personal dramatic arc.",
+      "do": "Show the practical aftermath of the prisoner's dilemma: the moment the first CEO leaves the secret room to call their lawyers before the other one can reach the elevator."
+    }
+  ]
+}

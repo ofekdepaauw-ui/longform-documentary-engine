@@ -1,0 +1,267 @@
+[
+ {
+  "text": "Could you keep a secret with your biggest rival? You sit in Geneva in 1925, shaking hands across a table.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c1",
+   "c2"
+  ],
+  "say": "Could you keep a secret with your biggest rival? You sit in Geneva in nineteen twenty-five, shaking hands across a table."
+ },
+ {
+  "text": "Together, you agree to cut light bulb lifespans from 2,500 hours down to 1,000 hours while raising prices.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c1",
+   "c2"
+  ],
+  "say": "Together, you agree to cut light bulb lifespans from two thousand five hundred hours down to one thousand hours while raising prices."
+ },
+ {
+  "text": "We will track your crime on the Global Cartel Tally: zero months in prison and zero dollars in fines.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c1",
+   "c2"
+  ]
+ },
+ {
+  "text": "To enforce the deal, the Phoebus cartel tests manufactured bulbs and penalizes companies whose products last longer than 1,000 hours.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c3",
+   "c4"
+  ],
+  "say": "To enforce the deal, the Phoebus cartel tests manufactured bulbs and penalizes companies whose products last longer than one thousand hours."
+ },
+ {
+  "text": "In 1949, a federal district court determines General Electric violated the Sherman Anti-Trust Act.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c3",
+   "c4"
+  ],
+  "say": "In nineteen forty-nine, a federal district court determines General Electric violated the Sherman Anti-Trust Act."
+ },
+ {
+  "text": "But if the FBI cannot catch you, your own partner will.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c3",
+   "c4"
+  ],
+  "say": "But if the F B I cannot catch you, your own partner will."
+ },
+ {
+  "text": "At food maker ADM, Mark Whitacre alerts the FBI to a price-fixing scheme after his wife threatens to inform law enforcement herself.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 1,
+  "source": [
+   "c6",
+   "c7",
+   "c8",
+   "c5",
+   "c10",
+   "c9"
+  ],
+  "say": "At food maker A D M, Mark Whitacre alerts the F B I to a price-fixing scheme after his wife threatens to inform law enforcement herself."
+ },
+ {
+  "text": "You sit in secret cartel meetings in Tokyo, Paris, Mexico City, and Hong Kong, unaware the FBI is recording hundreds of hours of audio and video.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 1,
+  "source": [
+   "c6",
+   "c7",
+   "c8",
+   "c5",
+   "c10",
+   "c9"
+  ],
+  "say": "You sit in secret cartel meetings in Tokyo, Paris, Mexico City, and Hong Kong, unaware the F B I is recording hundreds of hours of audio and video."
+ },
+ {
+  "text": "This yields the Department of Justice's first international cartel win in over four decades.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 1,
+  "source": [
+   "c6",
+   "c7",
+   "c8",
+   "c5",
+   "c10",
+   "c9"
+  ]
+ },
+ {
+  "text": "In 1999, three top ADM executives receive federal prison sentences totaling 99 months, while Whitacre gets a nine-year sentence for embezzling $9.5 million.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 1,
+  "source": [
+   "c6",
+   "c7",
+   "c8",
+   "c5",
+   "c10",
+   "c9"
+  ],
+  "say": "In nineteen ninety-nine, three top A D M executives receive federal prison sentences totaling ninety-nine months, while Whitacre gets a nine-year sentence for embezzling nine point five million dollars."
+ },
+ {
+  "text": "Tally: 99 months plus nine years behind bars.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 1,
+  "source": [
+   "c6",
+   "c7",
+   "c8",
+   "c5",
+   "c10",
+   "c9"
+  ],
+  "say": "Tally: ninety-nine months plus nine years behind bars."
+ },
+ {
+  "text": "Then regulators flip the rules on you. Under the European Commission leniency program, whistleblowing companies can have penalties reduced or eliminated.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": [
+   "c11",
+   "c12",
+   "c13"
+  ]
+ },
+ {
+  "text": "When Mario Monti states 13 companies colluded illegally to inflate prices for food additives and vitamin pills, Aventis is fined £3 million after becoming the first company to cooperate.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": [
+   "c11",
+   "c12",
+   "c13"
+  ],
+  "say": "When Mario Monti states thirteen companies colluded illegally to inflate prices for food additives and vitamin pills, Aventis is fined three million pounds after becoming the first company to cooperate."
+ },
+ {
+  "text": "In October 2004, four Infineon executives receive reduced sentences of 4 to 6 months in federal prison and $250,000 fines after agreeing to assist the Department of Justice.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 2,
+  "source": [
+   "c16",
+   "c14",
+   "c15"
+  ],
+  "say": "In October two thousand and four, four Infineon executives receive reduced sentences of four to six months in federal prison and two hundred and fifty thousand dollars fines after agreeing to assist the Department of Justice."
+ },
+ {
+  "text": "Holdouts get crushed:",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 2,
+  "source": [
+   "c16",
+   "c14",
+   "c15"
+  ]
+ },
+ {
+  "text": "LG Display, Sharp, and Chunghwa Picture Tubes agree to pay $585 million in criminal fines for fixing LCD panel prices, with LG paying $400 million of that total.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 2,
+  "source": [
+   "c16",
+   "c14",
+   "c15"
+  ],
+  "say": "L G Display, Sharp, and Chunghwa Picture Tubes agree to pay five hundred and eighty-five million dollars in criminal fines for fixing L C D panel prices, with L G paying four hundred million dollars of that total."
+ },
+ {
+  "text": "Could you rig prices with your biggest rival? No. Once confessing cuts penalties, fear turns your partner into the trap.",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "You slide that thousand-hour light bulb back across the table.",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 1.6,
+  "pick": "flat",
+  "section": 2,
+  "source": []
+ }
+]

@@ -1,0 +1,14 @@
+{
+  "topic": "Could you team up with your biggest rivals to secretly charge everyone more?",
+  "slug": "price-fixing-cartels",
+  "angle": "Instead of cutting prices to beat your competitors, you call a truce and agree to keep prices high together—which looks like effortless profit until wiretaps, a government snitching race, and federal courts destroy each smarter version of the scheme.",
+  "articles": [
+    "Lysine price-fixing conspiracy",
+    "Price fixing",
+    "Phoebus cartel",
+    "Archer Daniels Midland",
+    "Mark Whitacre",
+    "Hoffmann-La Roche",
+    "United States v. Apple Inc."
+  ]
+}

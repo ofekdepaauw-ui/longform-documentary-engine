@@ -36,7 +36,7 @@ Not touched on purpose: `engine/render.js`, `stage.js`, `page.html`, `library/pi
 
 | Check | Result |
 |---|---|
-| Unit tests (54): fetcher 10, ready-made and automated mode and page reading 25, runs, files and AI answers 13, workflows 6 | pass |
+| Unit tests (54): fetcher 10, ready-made and automated mode and page reading 23, runs, files and AI answers 15, workflows 6 | pass |
 | `tools/gate.py`, its self-test, all tracked files | pass, no keys |
 | gitleaks 8.30.1, whole history, all branches | pass, no leaks |
 | pip-audit, four lists | pass; torch 2.6.0 is left out of the list and named as an exception |

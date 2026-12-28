@@ -21,7 +21,7 @@ def main(ep):
     voice = load(f'{ep}/voice/voice.wav')[:N]; voice = np.pad(voice, ((0, N - len(voice)), (0, 0)))
     talk = np.zeros(N, 'f4')
     for L in lines: talk[int(max(0, L['start'] - .12) * SR):int((L['end'] + .15) * SR)] = 1
-    k = np.hanning(18); talk = np.interp(np.arange(N) / 441, np.arange(N // 441 + 1), np.convolve(talk[::441][:N // 441 + 1], k / k.sum(), 'same')).astype('f4')   # smoothed at 100 steps a second: fast enough for a long film
+    k = np.hanning(18); c = talk[::441]; talk = np.interp(np.arange(N) / 441, np.arange(len(c)), np.convolve(c, k / k.sum(), 'same')).astype('f4')   # smoothed at 100 steps a second: fast enough for a long film
     bed, fx = np.zeros((N, 2), 'f4'), np.zeros((N, 2), 'f4')
     def put(bus, name, x, a, g, b=None, fade=.35):
         i = int(a * SR)

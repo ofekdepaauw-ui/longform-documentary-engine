@@ -1,0 +1,156 @@
+[
+ {
+  "id": "c1",
+  "kind": "press",
+  "claim": "Leeson's own account (Rogue Trader): a new trader sold instead of bought, a GBP 20,000 loss booked to error account 88888 (8 is lucky). The article misprints the year as 1994; the account was opened in July 1992 (Outlook India, from the Singapore inspectors' report). The official inquiry could not establish his motives, so the script says 'the way he tells it'. The trader stays unnamed. Same article: she came to him in tears; London wanted an account for discrepancies 'too trivial for London to be bothered with'. 'Britain's oldest merchant bank' is how it is described in Parliament (c4's page).",
+  "quote": "I'll just book it into the error account and nobody will mind. They won't even see it",
+  "url": "https://www.irishtimes.com/news/the-man-who-broke-the-queen-s-bank-1.31807"
+ },
+ {
+  "id": "c2",
+  "kind": "press",
+  "claim": "Iguchi's early loss: about $200,000 (Newsweek and Time, 1995); $70,000 in his own book (Wikipedia, Toshihide Iguchi). The script gives the range.",
+  "quote": "Early on, the novice trader misjudged the market, racking up a $200,000 loss",
+  "url": "https://www.newsweek.com/billion-dollar-bath-184196"
+ },
+ {
+  "id": "c3",
+  "kind": "secondary",
+  "claim": "Leeson, by his book: cleared a GBP 6m hole in 1993 and vowed not to use the account again; the Kobe earthquake on 17 Jan 1995, the day after his bet on a calm market; the note 'I'm sorry'; fled 23 Feb 1995. July 1992 to Feb 1995 is about two and a half years. Same page: he tried to recoup with 'increasingly risky new trades' after the earthquake.",
+  "quote": "once in 1993 where he was able to cover a £6 million negative balance in the error account and after which he vowed not to use the account again",
+  "url": "https://en.wikipedia.org/wiki/Nick_Leeson"
+ },
+ {
+  "id": "c4",
+  "kind": "primary",
+  "claim": "Chancellor to Parliament on the Board of Banking Supervision report: losses over GBP 20m by end of 1993, over GBP 200m by end of 1994, GBP 827m after the collapse on 26 Feb 1995.",
+  "quote": "By the end of 1993, the cumulative loss was more than £20 million and, by the end of 1994, it was more than £200 million.",
+  "url": "https://api.parliament.uk/historic-hansard/commons/1995/jul/18/barings"
+ },
+ {
+  "id": "c5",
+  "kind": "press",
+  "claim": "Rusnak, Allfirst, Baltimore: a computer file called 'fake docs' with letters for deals that didn't exist; hiding from 1997 until February 2002; $691m.",
+  "quote": "He created a file on his personal computer called \"fake docs\" and printed letters",
+  "url": "https://www.irishtimes.com/business/sliding-yen-spelt-the-end-of-run-1.1101995"
+ },
+ {
+  "id": "c6",
+  "kind": "primary",
+  "claim": "Federal Reserve notice, 2 Oct 1995: Iguchi lost about $1.1bn from 1984 to mid-1995, 'over an 11-year period', and sold bonds belonging to Daiwa and to customers.",
+  "quote": "over an 11-year period, he lost approximately $1.1 billion",
+  "url": "https://www.federalreserve.gov/supervisionreg/files/19951002.pdf"
+ },
+ {
+  "id": "c7",
+  "kind": "press",
+  "claim": "Newsweek 1995: 30,000 unauthorised trades; an average $400,000 lost every business day; statements from Bankers Trust came to Iguchi and he forged duplicates; no long vacation, only a couple of days; why banks make staff take two weeks; executive vice president; letter of 30 typed pages, July 1995.",
+  "quote": "How could one trader lose an average of $400,000 every business day since 1984 and not draw attention?",
+  "url": "https://www.newsweek.com/billion-dollar-bath-184196"
+ },
+ {
+  "id": "c8",
+  "kind": "secondary",
+  "claim": "Rusnak was allowed to keep trading from home during vacation (NYU Stern case study on the Ludwig report).",
+  "quote": "Mr. Rusnak was allowed to continue trading from home during vacation.",
+  "url": "https://web-static.stern.nyu.edu/om/faculty/pinedo/ofs/download/AIB_Case.doc"
+ },
+ {
+  "id": "c9",
+  "kind": "press",
+  "claim": "Peter Baring to the Bank of England, 1993.",
+  "quote": "that it was not actually terribly difficult to make money at the securities business",
+  "url": "https://www.irishtimes.com/news/the-man-who-broke-the-queen-s-bank-1.31807"
+ },
+ {
+  "id": "c10",
+  "kind": "press",
+  "claim": "Prosecutors: Daiwa disguised a downtown trading floor as a storage room during Federal Reserve audits. Regulators gave it 90 days to leave the US. American Banker reports the same, for 1986 to 1993. Time: 'no sooner had the Feds left than the traders reappeared'.",
+  "quote": "disguising a downtown trading floor as a nondescript storage room during audits by Federal Reserve regulators",
+  "url": "https://time.com/archive/6728157/booting-out-the-bank/"
+ },
+ {
+  "id": "c11",
+  "kind": "primary",
+  "claim": "Federal Reserve notice: criticised controls in November 1992 and 1993; was led to believe Iguchi no longer ran both sides; had reasonable cause to believe that wasn't so.",
+  "quote": "did not change the reporting lines and that, in fact, Iguchi continued to exercise control",
+  "url": "https://www.federalreserve.gov/supervisionreg/files/19951002.pdf"
+ },
+ {
+  "id": "c12",
+  "kind": "press",
+  "claim": "Daiwa admitted telling Iguchi to go on concealing after he confessed, and gave its reasons. The world's 19th-largest bank.",
+  "quote": "Because we needed to continue making interest payments and wanted to prevent Iguchi from fleeing, we directed the actions be continued",
+  "url": "https://www.baltimoresun.com/news/bs-xpm-1995-10-21-1995294018-story.html"
+ },
+ {
+  "id": "c13",
+  "kind": "press",
+  "claim": "Prosecutors: the 31 July 1995 report to the Fed left out the loss and claimed $600m of bonds the bank knew were sold.",
+  "quote": "In the report, Daiwa said it still held $600 million in Treasury bonds that the bank knew Iguchi had actually sold to cover losses.",
+  "url": "https://www.spokesman.com/stories/1995/oct/21/scandal-rocks-bank-criminal-charges-loom-in-daiwa/"
+ },
+ {
+  "id": "c14",
+  "kind": "press",
+  "claim": "Daiwa pleaded guilty, $340m, then the largest fine in a US criminal case; admitted directing the cover-up for two months.",
+  "quote": "The fine, the largest ever for a U.S. criminal case",
+  "url": "https://www.deseret.com/1996/2/29/19227826/bank-fined-340-million-for-hiding-its-trading-scandal-from-regulators"
+ },
+ {
+  "id": "c15",
+  "kind": "press",
+  "claim": "Hamanaka, Sumitomo: $2.6bn, eight years in prison, March 1998.",
+  "quote": "sentenced to eight years in prison March 26 for fraud and forgery that eventually cost the trading giant some $2.6 billion",
+  "url": "https://www.japantimes.co.jp/news/1998/03/26/national/rogue-copper-trader-draws-eight-year-prison-term"
+ },
+ {
+  "id": "c16",
+  "kind": "press",
+  "claim": "Hamanaka: ten years; officials said he slipped by registering one off-the-book deal through the regular channels.",
+  "quote": "If Hamanaka hadn’t slipped in early May by registering one of his off-the-book deals through the regular channels of company accounting, the deception might still be going on",
+  "url": "https://www.spokesman.com/stories/1996/jun/15/unauthorized-trades-produce-huge-loss-for/"
+ },
+ {
+  "id": "c17",
+  "kind": "press",
+  "claim": "Singapore inspectors' report, as reported by Outlook India: account 88888 was found within hours of concluding that Leeson had fled.",
+  "quote": "Yet within hours after the group's senior management concluded that Leeson had fled",
+  "url": "https://www.outlookindia.com/business/lessons-from-leeson-news-200464"
+ },
+ {
+  "id": "c18",
+  "kind": "press",
+  "claim": "Barings was bought by ING for GBP 1 in March 1995. Age: NBR's '233-year-old investment bank'.",
+  "quote": "Barings is officially acquired by Dutch investment group ING for the nominal sum of £1",
+  "url": "https://thejournal.ie/nick-leeson-barings-1957799-Feb2015"
+ },
+ {
+  "id": "c19",
+  "kind": "press",
+  "claim": "Iguchi in 2014: less than 5 percent of unauthorised trading cases may be reported. His estimate, not a measurement.",
+  "quote": "Less than 5 percent of unauthorized financial trading cases may be getting reported, said Toshihide Iguchi",
+  "url": "https://japantimes.co.jp/news/2014/05/07/business/corporate-business/rogue-trader-illicit-deals-unnoticed"
+ },
+ {
+  "id": "c20",
+  "kind": "press",
+  "claim": "Iguchi was sentenced to four years.",
+  "quote": "who was jailed for four years in 1996",
+  "url": "https://www.scmp.com/business/article/1501183/rogue-bankers-are-not-criminals-says-trader-who-lost-us11b"
+ },
+ {
+  "id": "c21",
+  "kind": "secondary",
+  "claim": "Prison: Leeson six and a half years (this page), Rusnak seven and a half (Wikipedia, John Rusnak), Hamanaka eight (c15), Iguchi four (c20).",
+  "quote": "sentenced him to six and a half years in Changi Prison",
+  "url": "https://en.wikipedia.org/wiki/Nick_Leeson"
+ },
+ {
+  "id": "c22",
+  "kind": "press",
+  "claim": "The Kobe earthquake of 17 January 1995 killed 6,434 people.",
+  "quote": "caused the death of 6,434 people",
+  "url": "https://www.nippon.com/en/japan-data/h00629/"
+ }
+]

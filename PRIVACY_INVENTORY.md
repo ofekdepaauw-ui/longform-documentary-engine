@@ -51,7 +51,7 @@ The same questions as above, but you see each one first and you choose the servi
 6. **Keys:** `GEMINI_API_KEY` as a repository secret, given to one step. The run's own token is given to the two steps that save.
 7. **Logged:** the topic, titles of sources, the score, and file names. Job logs and summaries are visible to everybody who can see the repository, and are kept 90 days unless you change it.
 9. **Off:** run on your own computer. 10. **Down or out of minutes:** the same command works on your computer.
-- **Never make this repository public:** every script, also earlier versions, would be readable, and so would logs and releases.
+- **When this repository is public** (the owner's choice, 29 Dec 2026), everybody can read every script, also earlier versions and films not yet on YouTube, plus run logs, question pages and finished films under Releases. Secrets stay hidden.
 - Commits carry the author's email address; eight carry a personal one (see SECURITY_AUDIT.md, "Git history").
 
 ## Downloads

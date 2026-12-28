@@ -8,7 +8,7 @@ All of this repository at commit `ee4d066` and its whole history (all branches a
 
 Not looked at: the separate Shorts repository, the settings behind the GitHub login (collaborators, deploy keys, webhooks, Actions settings: this session has no access), the insides of the model files.
 
-**How bad** is judged for this project: private, one owner, no server, nobody outside can start a run.
+**How bad** is judged for the repository as it was on that day: private, one owner, no server. The owner chose on 29 Dec to make it public. Then scripts and logs can be read by everybody, but only people with write access can start the film workflow, and a stranger's pull request gets read rights and no secrets.
 
 ## Confirmed and fixed
 
@@ -102,5 +102,5 @@ Files are written whole or not at all. Renumbering writes its plan first; a test
 3. **Look once** at who has access: https://github.com/ofekdepaauw-ui/longform-documentary-engine/settings/access
 4. **Two-step login** on GitHub and Google, if it isn't on.
 5. **Actions settings** (https://github.com/ofekdepaauw-ui/longform-documentary-engine/settings/actions): choose "Read repository contents" as the default. The workflows name their own rights, so nothing breaks.
-6. **Branch protection** is not offered for private repositories on the free plan, so nothing but care stops a direct push to main.
+6. **Branch protection** is free once the repository is public. The film workflow pushes to main, so a rule that demands pull requests must let it through.
 7. **Claude plugins:** `.claude/settings.json` loads five outside plugin packs in their newest version. They can change what Claude does here. Not changed, because you asked for them; remove the ones you don't use.

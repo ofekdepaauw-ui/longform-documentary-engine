@@ -2,7 +2,7 @@
 
 Turns a topic or your own finished script into a narrated cut-paper documentary: voice, pictures, music and effects, checks, three thumbnails, a title and a description. It never uploads anything to YouTube.
 
-**This repository is private and stays private.** It holds unpublished scripts and research.
+**Everything here can be read by everybody once this repository is public** (the owner's choice, 29 Dec 2026): scripts, research, the logs of runs, and films waiting under Releases. Keep keys in GitHub secrets, never in a file.
 
 ## Two ways to make a film
 

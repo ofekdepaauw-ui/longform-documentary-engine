@@ -1,4 +1,4 @@
-"""Video 2's thumbnail pictures: <python with bpy> scenes3d.py <flat|bricks|phone> out.png [samples]. Words: ../001-big-four/words.py."""
+"""Video 2's thumbnail pictures: <python with bpy> scenes3d.py <flat|bricks|phone|sold|team> out.png [samples]. Words: ../001-big-four/words.py."""
 from pathlib import Path
 kit = Path(__file__).resolve().parent.parent / '001-big-four/scenes3d.py'
 exec(kit.read_text().split('\nif which ==')[0])  # the shared helpers
@@ -31,6 +31,28 @@ elif which == 'bricks':   # the box says hard drives
     P += one(-.9, -.4, Z + .62, (0, 0, .35)) + one(1.3, .3, Z + .6, (0, 0, -.3)) + one(.3, .1, Z + 1.3, (.1, 0, .1))
     for p in P: p.parent = e
     e.rotation_euler = (0, 0, a); e.location = (-2.5, 0, 0); light('AREA', (-5, -9, 11), 1900, (1, .93, .85), 3, (-2, 0, 3)); light('AREA', (8, 5, 7), 1300, (.4, .65, 1), 4, (-2, 0, 3)); camera((.2, -14, 8.6), (.55, 0, 2.35), 31)
+elif which == 'sold':   # one ordinary brick, treated like a treasure
+    sky((.012, .016, .025), (.003, .004, .007), 1); box(0, 0, -.1, 80, 80, .2, mat('fl', (.03, .032, .04), .15)); box(0, 9, 8, 80, .3, 16, mat('wl', (.035, .05, .09), .8)); velvet, gold = mat('velvet', (.02, .025, .06), .9), mat('gold', (1, .62, .12), .2, 1); red = mat('brick', (.62, .035, .012), .85); dark = mat('dk', (.05, .006, .003), .9); X = -2.7
+    box(X, 0, .75, 4.6, 3.4, 1.5, velvet, bevel=.08); box(X, 0, 1.6, 4.9, 3.7, .2, gold, bevel=.05); e = bpy.data.objects.new('e', None); S.collection.objects.link(e); P = [box(0, 0, 0, 3.7, 1.75, 1.25, red, bevel=.07)] + [disc(k * 1.05, 0, .64, .34, .06, dark, (0, 0, 0)) for k in (-1, 0, 1)]
+    for p in P: p.parent = e
+    e.location = (X, 0, 2.36); e.rotation_euler = (0, 0, R(-16))
+    tag = bpy.data.objects.new('tag', None); S.collection.objects.link(tag); T = [box(0, 0, 0, 4.9, .06, 1.15, mat('tag', (1, .98, .9), .6, emit=.35), bevel=.03), word('$1,000,000,000', 0, -.06, 0, 1, mat('green', (0, .33, .06), .6), width=4.6)]
+    for q in T: q.parent = tag
+    tag.location = (X, -1.95, .82)
+    light('SPOT', (X - 1, -4, 11), 9000, (1, .93, .8), 34, (X, 0, 2.4)); light('AREA', (-9, 5, 6), 1300, (.3, .5, 1), 4, (X, 0, 2.6)); light('AREA', (-8, -10, 5), 700, (1, .9, .8), 4, (X, 0, 1.8)); camera((-.4, -13, 4.6), (.2, 0, 2.05), 33)
+elif which == 'team':   # an office where every worker is a cardboard cut-out
+    sky((.02, .028, .045), (.004, .006, .012), 1); box(0, 0, -.1, 80, 80, .2, mat('fl', (.03, .035, .05), .3)); box(0, 15, 6, 80, .3, 12, mat('wl', (.05, .08, .16), .8)); card = mat('card', (.66, .4, .17), .85); wood = mat('desk', (.3, .13, .05), .4); white = mat('wh', (.95, .95, .92), .5); redp = mat('ph', (.85, .02, .01), .2); skin = [mat('s%d' % i, c, .7) for i, c in enumerate([(.95, .62, .42), (.5, .26, .14), (.8, .47, .28)])]; suit = [mat('u%d' % i, c, .7, emit=.08) for i, c in enumerate([(.03, .2, .75), (.75, .03, .03), (.02, .45, .2), (.85, .4, .02), (.35, .08, .5)])]; hair = mat('hair', (.03, .02, .02), .8); ink = mat('ink', (.02, .02, .025), .7)
+    def person(x, y, k, i, turn):
+        e = bpy.data.objects.new('p', None); S.collection.objects.link(e); up = (R(90), 0, 0)
+        def layer(d, m, g=0): return [disc(0, d, 3.55, .78 + g, .07, m[0], up), box(0, d, 1.35, 2.3 + g * 2, .07, 2.7 + g * 2, m[1], bevel=.03), box(0, d, 2.75, .6 + g * 2, .07, .5, m[0])]
+        P = layer(.1, (card, card), .13) + layer(0, (skin[i % 3], suit[i % 5])); P += [box(0, -.05, 4.12, 1.15, .06, .42, hair, bevel=.02), box(0, -.06, 2.0, .55, .05, 1.4, white), box(0, -.1, 1.9, .2, .05, 1.2, mat('tie', (.02, .02, .03), .6))] + [disc(a, -.06, 3.6, .1, .05, ink, up) for a in (-.27, .27)] + [box(0, -.06, 3.2, .5, .05, .09, ink), rod((0, .15, 3.1), (0, 2.1, 0), .1, wood), rod((.7, .15, 2.2), (.7, 1.6, 0), .08, wood)]
+        for p in P: p.parent = e
+        e.location = (x, y, 0); e.rotation_euler = (0, 0, R(turn)); e.scale = (k, k, k)
+    n = 0
+    for row, y in enumerate((0, 4.6, 9)):
+        for x in (-5.9, -1.9, 2.1, 6.1): person(x + row * .5, y, 1, n * 2 + row, -34); n += 1
+    for x in (-5.9, -1.9, 2.1, 6.1): box(x - .5, -1.5, .62, 2.6, 1.2, 1.25, wood, bevel=.05); box(x - .5, -1.5, 1.42, 1.0, .6, .3, redp, bevel=.1); rod((x - 1.15, -1.5, 1.72), (x + .15, -1.5, 1.72), .13, redp)
+    light('AREA', (-7, -10, 9), 1900, (1, .95, .88), 4, (0, 0, 2)); light('AREA', (12, 3, 8), 2400, (1, .65, .3), 4, (0, 3, 2)); camera((.6, -14.5, 5.6), (.2, 0, 3.15), 30)
 else:   # the phone nobody should pick up
     sky((.012, .016, .025), (.003, .004, .007), 1); box(0, 3, -.12, 60, 34, .24, mat('table', (.05, .055, .07), .18)); red = mat('red', (.85, .015, .01), .16, emit=.12); blk = mat('blk', (.012, .012, .015), .3); cream = mat('cream', (.95, .93, .86), .35); chrome = mat('ch', (.8, .8, .82), .15, 1)
     e = bpy.data.objects.new('e', None); S.collection.objects.link(e); bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 1.35)); b = bpy.context.object; b.data.materials.append(red)

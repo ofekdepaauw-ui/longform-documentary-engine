@@ -81,18 +81,19 @@ The formulas come from a [carousel by shubhek.gupta](https://www.instagram.com/p
 
 | Formula | Why it gets the click | In our films | Example from video 1 or 2 |
 |---|---|---|---|
-| **How to** | a clear result | "How [something absurd] really happened". Never a how-to for a crime | How a Company Passed Its Audit With 26,000 Bricks |
+| **How to** | a clear result | "How [something absurd] really happened". Never a how-to for a crime | How a Company Faked $4 Million With 26,000 Bricks |
 | **Number list** | you know what you get | one striking number from `claims.json`, not "7 facts about" | 4 Firms Check 80% of the US Stock Market. Who Checks Them? |
 | **I tried** | an experiment; what happened? | **you** try it. Never "I": Tally didn't do it | You Have a Phone and One Brick. Fake a $1B Company. |
 | **Mistakes** | nobody wants to be wrong | the small thing that sinks the big lie | The Small Number That Ruins a Billion-Dollar Lie |
-| **Vs** | a choice, so a winner | two sides of one case, and the film says who wins | 26,000 Bricks vs. One Auditor: Who Wins? |
+| **Vs** | a choice, so a winner | two sides of one case, and the film says who wins | 26,000 Bricks vs. One Inspector: Who Wins? |
 | **Result + time** | big change, short time | a collapse with its clock | America's 7th Largest Company Had 32 Days Left |
-| **Warning** | avoid a costly move | something the viewer already trusts or pays for. No financial advice | Before You Trust an Audit, See Who Pays for It |
+| **Warning** | avoid a costly move | something the viewer already trusts or pays for. No financial advice | Don't Trust the Numbers. See Who Pays the Checker. |
 
 **For every video, before the script:**
 1. Write 10 titles in `episodes/<id>/titles.md`: three questions about the viewer ("Could you...", "How long could you...") and one per formula. If a formula only works by bending a fact, skip it and say so.
 2. Cross out every title that fails one of these:
    - a 14-year-old who has never heard of the company gets it and wants the answer;
+   - no trade words (owner, 28 Dec 2026: "audit" is out). Use money, fake, lie, inspector, or the object itself;
    - the film really answers it, and every number or claim in it is in `claims.json`;
    - it accuses no living person or firm of more than a court or regulator found;
    - the point is in the first 50 characters, because phones cut the rest;

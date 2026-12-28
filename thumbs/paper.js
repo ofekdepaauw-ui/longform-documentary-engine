@@ -1,7 +1,7 @@
-// Cut-paper thumbnails: NODE_PATH=$(npm root -g) node paper.js <know|eyes|box|behind|peel (video 2)|fine|paid|burning|blind|blind2 (video 1)|burst|gag|peek (video 4)> out.jpg
+// Cut-paper thumbnails: NODE_PATH=$(npm root -g) node paper.js <know|eyes|box|behind|peel (video 2)|fine|paid|burning|blind|blind2 (video 1)|burst|gag|peek|snow|sorry|arrow (video 4)> out.jpg
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const [which, out] = process.argv.slice(2);
-const font = fs.readFileSync(path.join(__dirname, 'fonts/anton.ttf')).toString('base64');
+const font = fs.readFileSync(path.join(__dirname, 'fonts/anton.ttf')).toString('base64'), hand = fs.readFileSync(path.join(__dirname, '../engine/fonts/caveat-brush.woff2')).toString('base64');
 const cut = (s, t = '') => `<g filter="url(#cut)" ${t && `transform="${t}"`}>${s}</g>`;
 const p = (d, f, x = '') => `<path d="${d}" fill="${f}" ${x}/>`;
 const c = (x, y, r, f, ry = r) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${ry}" fill="${f}"/>`;
@@ -35,6 +35,13 @@ const GREY_SUIT = { ...AUDITOR, suit: '#5d626b', lapel: '#44484f', tie: '#1c1c1f
 const cash = cut(p('M-150 -166H150V-138H-150Z', '#e2e2e2')) + `<g transform="translate(0 -142) rotate(-3) scale(.94 .92) translate(0 149)">` + cut(`<rect x="-172" y="-222" width="344" height="146" rx="8" fill="${GREEN}"/>`) + `<rect x="-158" y="-208" width="316" height="118" rx="4" fill="none" stroke="#d6f7df" stroke-width="7"/>` + c(0, -149, 52, '#d6f7df') + `<text x="0" y="-110" font-family="Anton" font-size="98" text-anchor="middle" fill="#00702a">$</text>` + [-112, 112].map(x => `<text x="${x}" y="-126" font-family="Anton" font-size="56" text-anchor="middle" fill="#d6f7df">100</text>`).join('') + '</g>';
 // Eyes in the dark, all on the boss.
 const stare = (x, y, s, lx, ly) => `<g transform="translate(${x} ${y}) scale(${s})">` + [-1, 1].map(d => c(d * 48, 0, 42, '#fff', 36) + c(d * 48 + lx, ly, 17, '#0b0d14') + p(`M${d * 100} -52L${d * 2} -16L${d * 2} -50Z`, BLACK)).join('') + '</g>';
+
+// A small whole figure, feet at (x, y): running for his life, or (wave) holding something up with a grin.
+const man = (x, y, s, tilt = 0, wave = false) => { const S = '#ee1f1b', D = '#15151c', K = '#bd7145', eye = q => c(q, -234, 17, '#fff', 19) + c(q + (wave ? 0 : -8), -232, 7, D);
+  return `<g transform="translate(${x} ${y}) scale(${s}) rotate(${tilt})">` + cut((wave ? line('M-16 -76L-20 0L-34 0', D, 24) + line('M16 -76L20 0L34 0', D, 24) + line('M36 -158L74 -116L46 -84', S, 24) + c(42, -80, 13, K) + line('M-36 -160L-78 -200L-84 -252', S, 24) + c(-85, -266, 15, K)
+    : line('M-10 -80L-54 -46L-96 -70', D, 24) + line('M10 -80L54 -50L40 0L56 2', D, 24) + line('M30 -158L82 -176L112 -222', S, 24) + c(117, -234, 15, K) + line('M-30 -158L-80 -164L-102 -118', S, 24) + c(-104, -106, 15, K))
+    + p('M-46 -66L-42 -172Q0 -198 42 -172L46 -66Z', S) + p('M-20 -184L0 -130L20 -184Z', '#fff8ea') + p('M-7 -180L7 -180L10 -128L0 -114L-10 -128Z', D)) + cut(c(0, -234, 52, K, 56) + p('M-54 -238C-64 -314 64 -318 54 -238L40 -262Q0 -276 -40 -262Z', D)) + eye(-19) + eye(21)
+    + p(wave ? 'M-22 -206Q2 -198 26 -206Q20 -184 2 -184Q-16 -184 -22 -206Z' : 'M-22 -206H22V-188H-22Z', '#fff') + (wave ? '' : line('M-22 -197H22M-8 -206V-188M8 -206V-188', D, 3)) + (wave ? '' : drop(-78, -290, .55, '#eaf6ff') + drop(-50, -318, .4, '#eaf6ff')) + '</g>'; };
 
 const scenes = {
   know: () => night(390, 340)
@@ -97,10 +104,24 @@ const scenes = {
   peek: () => night(640, 330, 700) + cut(`<rect x="60" y="250" width="1160" height="520" rx="14" fill="#5a3014"/>`) + `<rect x="92" y="282" width="1096" height="440" fill="#050507"/>` + stare(640, 372, 1.75, 8, 10).replace(BLACK, '#050507')
     + cut(`<rect x="40" y="440" width="1200" height="330" rx="12" fill="#c98442"/><rect x="76" y="474" width="1128" height="300" rx="6" fill="#b87436"/>`) + cut(`<rect x="500" y="590" width="280" height="54" rx="27" fill="${YELLOW}"/>`)
     + word("DON'T LOOK", 640, 205, 190, WHITE),
+  // Video 4, second round (the owner: "creativity and diversity", too close to video 2): no big face, no black, no words on the right.
+  // snow: the small slip that grew. sorry: the note a trader left. arrow: the lie taped over the truth.
+  snow: () => { const hill = 'M-20 300L1300 660V760H-20Z', R = [];
+    for (let i = 0; i < 17; i++) { const q = i * 2.4, r = 178 * Math.sqrt((16 - i) / 16); R.push(`<g transform="translate(${r * Math.cos(q)} ${r * Math.sin(q)}) rotate(${i * 47 % 70 - 35}) scale(1.7)"><rect x="-44" y="-30" width="88" height="60" rx="4" fill="${i % 3 ? '#fffdf6' : RED}"/><text x="0" y="21" font-family="Anton" font-size="50" text-anchor="middle" fill="${i % 3 ? RED : '#fff'}">-$</text></g>`); }
+    return `<rect width="1280" height="720" fill="#1E8BFF"/>` + p('M0 0H1280V300L700 0Z', '#3a9cff') + cut(p('M700 470L960 210L1130 380L1230 300L1400 520V720H700Z', '#1672dc')) + cut(p(hill, '#f4faff')) + line('M-20 338L300 424', '#c3dcf5', 30)
+      + cut(c(480, 262, 250, '#ffffff') + c(480, 262, 234, '#dcecfb')) + `<g transform="translate(480 262)">` + R.map(q => cut(q)).join('') + `</g>`
+      + man(985, 565, 1.3, 15); },
+  sorry: () => `<rect width="1280" height="720" fill="#20262f"/>` + cut(`<rect x="-60" y="-60" width="1400" height="850" rx="30" fill="#0f2a3a"/>`) + Array.from({ length: 9 }, (_, i) => line(`M${i * 160} 0V720`, '#1a3e52', 3) + line(`M0 ${i * 90}H1280`, '#1a3e52', 3)).join('')
+    + cut(line('M-20 130L110 90L200 170L300 120L400 250L520 210L700 420L820 380L1010 610L1100 590L1240 760', RED, 34)) + cut(p('M330 66L948 30L985 560Q940 640 880 668L372 676Z', '#ffd83a') + p('M985 560Q930 566 858 590Q880 630 880 668Q950 636 985 560Z', '#e0a900'), 'rotate(-3 640 360)')
+    + `<g transform="rotate(-7 640 340)" font-family="Hand" font-weight="700" fill="#14244d" text-anchor="middle"><text x="640" y="320" font-size="230">I'm</text><text x="640" y="530" font-size="230">sorry</text></g>`,
+  arrow: () => `<rect width="1280" height="720" fill="#f3ead6"/>` + Array.from({ length: 12 }, (_, i) => line(`M0 ${i * 72}H1280`, '#dccfb2', 4) + line(`M${i * 116} 0V720`, '#dccfb2', 4)).join('')
+    + cut(line('M-30 330L130 250L250 310L400 190L560 270L700 420L820 400L960 800', RED, 62))
+    + cut(p('M560 330L1010 128L980 62L1235 60L1130 292L1096 226L640 424Z', GREEN), 'rotate(-3 880 240)') + cut(p('M540 300L640 256L690 372L590 414Z', '#efe0a0', 'opacity=".92"')) + cut(p('M960 60L1040 20L1110 160L1030 196Z', '#efe0a0', 'opacity=".92"'))
+    + man(1075, 690, 1.42, 0, true),
 };
 (async () => {
   const b = await chromium.launch(), g = await b.newPage({ viewport: { width: 1280, height: 720 } });
-  await g.setContent(`<style>@font-face{font-family:Anton;src:url(data:font/ttf;base64,${font})}body{margin:0}</style><svg width="1280" height="720"><defs><filter id="cut" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .5 0 0 0 -.17" result="g"/><feComposite in="g" in2="SourceAlpha" operator="in" result="g2"/><feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="g2"/></feMerge><feDropShadow in="m" dx="5" dy="8" stdDeviation="6" flood-opacity=".5"/></filter><filter id="lift" x="-10%" y="-20%" width="120%" height="140%"><feDropShadow dx="6" dy="9" stdDeviation="7" flood-opacity=".6"/></filter></defs>${scenes[which]()}</svg>`);
-  await g.evaluate(() => document.fonts.load('80px Anton').then(() => document.fonts.ready));
+  await g.setContent(`<style>@font-face{font-family:Anton;src:url(data:font/ttf;base64,${font})}@font-face{font-family:Hand;src:url(data:font/woff2;base64,${hand})}body{margin:0}</style><svg width="1280" height="720"><defs><filter id="cut" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .5 0 0 0 -.17" result="g"/><feComposite in="g" in2="SourceAlpha" operator="in" result="g2"/><feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="g2"/></feMerge><feDropShadow in="m" dx="5" dy="8" stdDeviation="6" flood-opacity=".5"/></filter><filter id="lift" x="-10%" y="-20%" width="120%" height="140%"><feDropShadow dx="6" dy="9" stdDeviation="7" flood-opacity=".6"/></filter></defs>${scenes[which]()}</svg>`);
+  await g.evaluate(() => Promise.all(['Anton', 'Hand'].map(q => document.fonts.load('80px ' + q))).then(() => document.fonts.ready));
   await g.screenshot({ path: out, type: 'jpeg', quality: 94 }); await b.close();
 })();

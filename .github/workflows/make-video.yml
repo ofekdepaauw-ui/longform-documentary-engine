@@ -8,7 +8,7 @@ on:
     inputs:
       topic: { description: "What should it be about? Leave empty and it picks a story", required: false, default: "" }
       minutes: { description: "Length in minutes", required: false, default: "10" }
-      film: { description: "Only to continue a film: its folder name, like 003-name", required: false, default: "" }
+      film: { description: "LEAVE EMPTY for a new film. To continue one: its folder name, like 003-name", required: false, default: "" }
       links: { description: "Web pages it must use, with spaces between them (may be empty)", required: false, default: "" }
       rounds: { description: "How often the script may be graded and fixed", required: false, default: "5" }
       accept: { description: "Use the best script even if it did not pass", type: boolean, default: false }
@@ -42,6 +42,7 @@ jobs:
         run: |
           [ "$GITHUB_EVENT_NAME" = push ] && FILM=$(git show --name-only --format= HEAD | sed -nE 's#^episodes/([a-z0-9-]+)/answers/.*#\1#p' | head -1)
           args=(--until shots --rounds "${ROUNDS:-5}" --links "$LINKS")
+          if [ -n "$FILM" ] && [ ! -d "episodes/$FILM" ]; then echo "There is no film called $FILM yet, so this starts a new one"; TOPIC="${TOPIC:-$FILM}"; FILM=; fi
           if [ -n "$FILM" ]; then args+=(--id "$FILM"); else args+=(--minutes "${MINUTES:-10}"); fi
           [ "$ACCEPT" = true ] && args+=(--accept)
           code=0; python3 tools/auto.py "${args[@]}" -- "$TOPIC" || code=$?

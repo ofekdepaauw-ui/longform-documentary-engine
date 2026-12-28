@@ -9,13 +9,14 @@
 - 27 Dec 2026: cut-paper look with light effects, **bright and saturated** (LIFT / GRADE / EDGE in `engine/stage.js`), and one lead character, Tally, in every video.
 - 27 Dec 2026: sample version 2 approved (look and Jett's voice). Script draft 3 of `episodes/001-big-four` approved. Finished film approved 28 Dec. Next gate: the upload.
 - 28 Dec 2026: video 2 = "Could you fake a billion-dollar company?", 9 to 14 minutes, made with `docs/STORY_RULES.md`. Script and finished film approved 28 Dec. Next gate: the upload.
+- 28 Dec 2026: video 4 = "How long could you hide a billion-dollar mistake?" (`episodes/004-hidden-mistake`). Finished film approved 29 Dec. Next gate: the upload. Video 3 (`episodes/003-fake-airport`) is script only: don't make it until the owner asks.
 
 **Before choosing a topic or a title, or writing or grading a script: read `docs/STORY_RULES.md`** (what made the owner's target channel, @endsanimations, break out, the hook method, and the story loop: write `loops.md` before the draft, do a skip check after it). `python3 tools/story.py episodes/<id>` measures a script against it.
 
 Evidence and ratings: `NICHE_VALIDATION.md`. Design and order of work: `ARCHITECTURE.md`. Build only the step we're on.
 
 ## Always
-- The owner approves the topic, the script, the 60-second sample, the final video and every upload.
+- The owner approves the topic, the 60-second sample, the final video and every upload. Scripts: an independent grade of 80+ (no category under 7) counts as approved (owner, 28 Dec 2026).
 - Every fact in a script points to a source. Living companies: court findings, regulator decisions, filings or attributed claims only.
 - The investigator is a cartoon who tells stories and never gives financial advice.
 - `python3 tools/claims.py episodes/<id>` checks that every number in `script.md` has a source in `claims.json`.

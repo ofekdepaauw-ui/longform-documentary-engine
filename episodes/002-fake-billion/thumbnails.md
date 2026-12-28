@@ -9,3 +9,5 @@ Made 28 Dec 2026 with "Title and thumbnail" in `docs/STORY_RULES.md`. "x" = view
 | Brick in a suit behind the boss's desk | Who fell for that? | same | dropped: close to the brick thumbnails rivals already have |
 
 Uploaded with the earlier "THEY KNOW" (`know`). Click rate after upload: to fill in.
+
+**New look, 29 Dec 2026** (the owner asked for more variety between videos): grinning office workers cut out of one strip of paper, scissors still open, "LOOK BUSY" (`busy`). Question: who is fooled by a paper staff? Learned from [Fake Salaryman Scam](https://www.youtube.com/watch?v=MQmrgPiBw1Q), 7.3x: identical smiling faces. The words come from the film: Enron's employees were told to look busy (c6). Not used: the owner keeps the uploaded one.

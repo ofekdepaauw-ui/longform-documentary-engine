@@ -42,6 +42,11 @@ Evidence and ratings: `NICHE_VALIDATION.md`. Design and order of work: `ARCHITEC
 
 Tally's moods: `library/tally/scenes.js`. Don't restyle Tally between videos.
 
+## Without Claude
+`tools/auto.py` (28 Dec 2026, asked for by the owner) makes a whole film with a free AI model or pasted ChatGPT answers; `.github/workflows/make-video.yml` runs it, `docs/RUN_WITHOUT_CLAUDE.md` is the owner's manual. A backup for when tokens are out, not a replacement for the steps above; in this mode the script is passed by its grader, and only the upload waits for the owner.
+- Shots come from `library/kit.js`, copied on top of the generated `scenes.js`; `MENU` in `tools/auto.py` is what the model may choose. A new kind of shot needs both.
+- To improve a film it made: edit its `script.md` and the `shot(...K({...}))` lines, or replace a line by a hand-written shot, then `python3 tools/run.py episodes/<id>`.
+
 ## Installed skills (`.claude/settings.json`, asked for by the owner 28 Dec 2026)
 - claude-video-vision: watch our own film or a reference video. Local Whisper unless a free Gemini key is set (`GEMINI_API_KEY`); never a paid backend.
 - gsap-skills, motion-skills, kinetic-typography, map-animation, data-animation, youtube-video: ideas for easing, charts, maps and titles. Our engine is Canvas, so port the idea to `library/pieces.js`; don't add GSAP or Remotion to it.

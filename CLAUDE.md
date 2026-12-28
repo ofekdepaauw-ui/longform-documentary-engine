@@ -20,7 +20,7 @@ Evidence and ratings: `NICHE_VALIDATION.md`. Design and order of work: `ARCHITEC
 - The investigator is a cartoon who tells stories and never gives financial advice.
 - `python3 tools/claims.py episodes/<id>` checks that every number in `script.md` has a source in `claims.json`.
 - Run `python3 tools/gate.py` before a push (it looks for keys).
-- Before making a thumbnail: read "Title and thumbnail" in `docs/STORY_RULES.md` (four tests and the colour table).
+- Before making a thumbnail: read "Title and thumbnail" in `docs/STORY_RULES.md` (four tests, the tricks chart and the colour table). Before preparing an upload: read "Ad breaks" there.
 - Keep verified facts, estimates and guesses apart.
 
 ## Making the picture and sound

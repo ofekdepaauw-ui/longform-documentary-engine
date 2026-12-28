@@ -1,0 +1,1300 @@
+[
+ {
+  "text": "You've just lost twenty thousand dollars.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "It isn't your money. It's the bank's. You pressed \"sell\" when you meant \"buy\", and it's ten past four on a Friday.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "Nobody's noticed.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "And there's a drawer in your desk.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "So, how long could you hide a billion-dollar mistake?",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "You're thinking, that isn't a billion. It's twenty thousand. But it doesn't have to start as a billion.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c1",
+   "c2"
+  ]
+ },
+ {
+  "text": "One of the most famous began with a slip of twenty thousand pounds, and it wasn't even his.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c1",
+   "c2"
+  ]
+ },
+ {
+  "text": "Another began with somewhere between 70,000 and 200,000 dollars. They'd have fitted in your drawer.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c1",
+   "c2"
+  ],
+  "say": "Another began with somewhere between seventy thousand and two hundred thousand dollars. They'd have fitted in your drawer."
+ },
+ {
+  "text": "And they stayed hidden for a lot longer than a weekend. You'll have a number in your head right now. It's probably in weeks.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "Keep it there.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "I'm Tally, and I've put up a calendar. It says Day one. You can still walk over to your boss and tell her.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "It'll be a horrible afternoon, and then it'll be over.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "Or you can shut the drawer. But every trader in this story who shut it went to prison.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 1,
+  "source": [
+   "c21"
+  ]
+ },
+ {
+  "text": "You shut the drawer.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "In July 1992, Nick Leeson was running a small office in Singapore for Barings, Britain's oldest merchant bank.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": [
+   "c1"
+  ],
+  "say": "In July nineteen ninety-two, Nick Leeson was running a small office in Singapore for Barings, Britain's oldest merchant bank."
+ },
+ {
+  "text": "The way he tells it, someone new on his team sold when she should have bought. It cost twenty thousand pounds.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": [
+   "c1"
+  ]
+ },
+ {
+  "text": "She was in tears. So he told her he'd put it in the error account. \"They won't even see it.\"",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": [
+   "c1"
+  ]
+ },
+ {
+  "text": "It was a special account, for mistakes too small to bother London with. The number was 88888, because in Chinese, eight is lucky.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 2,
+  "source": [
+   "c1"
+  ],
+  "say": "It was a special account, for mistakes too small to bother London with. The number was eight, eight, eight, eight, eight, because in Chinese, eight is lucky."
+ },
+ {
+  "text": "And it works for you too! Monday, nobody says a word. Tuesday, nothing. By Day five, you're eating lunch again.",
+  "mood": "excited",
+  "rate": 15,
+  "gain": 1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "But a hidden loss isn't gone. It's just waiting. And in December, somebody adds up the year.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "So it can't just be hidden. By December it has to be zero.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "And you only know one way to make twenty thousand dollars by December.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 1.1,
+  "pick": "wide",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "You make a bet, with the bank's money. And you win! The hole's down to twelve thousand.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "So you make another one. Now it's forty-five.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "And the drawer does something strange to you. It makes every bet look free. If you win, there was never a hole.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "And if you lose, well, you were already hiding it.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "And sometimes it really works. Leeson says that in 1993 his hole was six million pounds deep, and he won it all back.",
+  "mood": "excited",
+  "rate": 15,
+  "gain": 1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": [
+   "c3"
+  ],
+  "say": "And sometimes it really works. Leeson says that in nineteen ninety-three his hole was six million pounds deep, and he won it all back."
+ },
+ {
+  "text": "Every pound. The way he tells it, he was out. And he swore he'd never touch that error account again.",
+  "mood": "excited",
+  "rate": 15,
+  "gain": 1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": [
+   "c3"
+  ]
+ },
+ {
+  "text": "Nobody knew. He could have walked away.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "By the end of that year, it was more than twenty million. By the end of the next, more than two hundred million.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c4"
+  ]
+ },
+ {
+  "text": "That's the trouble with getting out once. You don't learn \"never again\". You learn \"it works\".",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "So it's Day four hundred. There are three million dollars in your drawer, and you have to lean on it.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "And this morning there's an email from someone in accounts. It has your name in it, and a question mark.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "So now you need some paper that says everything's fine.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 4,
+  "source": []
+ },
+ {
+  "text": "A trader in Baltimore called John Rusnak needed that too.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c5"
+  ]
+ },
+ {
+  "text": "He'd lost a fortune, and he had to show deals that would cancel it out. There weren't any. So he made the letters himself.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c5"
+  ]
+ },
+ {
+  "text": "And he kept them on his computer, in a file called \"fake docs\".",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c5"
+  ]
+ },
+ {
+  "text": "Which is at least an honest name for it.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": []
+ },
+ {
+  "text": "Toshihide Iguchi had it easier. He traded American government bonds for a Japanese bank called Daiwa, in New York.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c6"
+  ]
+ },
+ {
+  "text": "When he lost, he quietly sold bonds that the bank was looking after, some of them for its customers.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c6"
+  ]
+ },
+ {
+  "text": "Another bank sent a statement, listing the bonds that were left. And it went to the man in charge of the paperwork.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c7",
+   "c7"
+  ]
+ },
+ {
+  "text": "That was Iguchi, too. So he made a new one, with all the missing bonds still on it.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c7",
+   "c7"
+  ]
+ },
+ {
+  "text": "There were about thirty thousand secret trades.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c7"
+  ]
+ },
+ {
+  "text": "So you do the same, and it's oddly peaceful. There are two banks now. There's the real one, and there's the one you type.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": []
+ },
+ {
+  "text": "And the one you type is having a wonderful year.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": []
+ },
+ {
+  "text": "But it only exists as long as you're there to type it. So what happens if the mail comes, and you're on a beach?",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 1.1,
+  "pick": "wide",
+  "section": 4,
+  "source": []
+ },
+ {
+  "text": "The label on your drawer says forty million now. So you don't go to the beach.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 5,
+  "source": []
+ },
+ {
+  "text": "Iguchi didn't, either. His bank said later that he never took a long holiday. A couple of days, at most.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c7",
+   "c8"
+  ]
+ },
+ {
+  "text": "Rusnak did go on holiday, but he was allowed to keep trading from home.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c7",
+   "c8"
+  ]
+ },
+ {
+  "text": "That's why a lot of banks make people take two weeks off. It looks like kindness. It's so that somebody else opens your mail.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c7"
+  ]
+ },
+ {
+  "text": "So on Day nine hundred, your sister gets married, and you're on the phone behind the cake.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": []
+ },
+ {
+  "text": "On Day thirteen hundred you have the flu, and you go in. Then somebody asks if you have any hobbies.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": []
+ },
+ {
+  "text": "And you realise it's this.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": []
+ },
+ {
+  "text": "And they love you for it! You're always there. Your numbers are beautiful, because you write them. Iguchi was made an executive vice president.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c7",
+   "c9"
+  ]
+ },
+ {
+  "text": "In 1993, the chairman of Barings told the Bank of England that it was \"not actually terribly difficult\" to make money in that business.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c7",
+   "c9"
+  ],
+  "say": "In nineteen ninety-three, the chairman of Barings told the Bank of England that it was \"not actually terribly difficult\" to make money in that business."
+ },
+ {
+  "text": "It isn't. You just type it.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": []
+ },
+ {
+  "text": "But when you're a star, people come to look at you. And this morning, there are inspectors in the lobby.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 5,
+  "source": []
+ },
+ {
+  "text": "In the early nineties, the American central bank sent its people to look at Daiwa in New York.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c10"
+  ]
+ },
+ {
+  "text": "And prosecutors said the bank dressed up a trading floor as a storage room. When the inspectors had gone, the traders came back.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c10"
+  ]
+ },
+ {
+  "text": "So you hand out boxes. Twelve traders in good shoes are carrying boxes.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "You've given one of them a mop, and he's holding it like a golf club.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "The inspectors aren't stupid. In 1992, they told Daiwa that its controls were poor.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c11"
+  ],
+  "say": "The inspectors aren't stupid. In nineteen ninety-two, they told Daiwa that its controls were poor."
+ },
+ {
+  "text": "A year later, they were led to believe that Iguchi wasn't running both the trading and the paperwork any more.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c11"
+  ]
+ },
+ {
+  "text": "They found out later that he was.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c11"
+  ]
+ },
+ {
+  "text": "But that day, they leave! You've hidden it from accounts, from your boss, and now from the government.",
+  "mood": "excited",
+  "rate": 15,
+  "gain": 1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "There's nobody left to hide it from.",
+  "mood": "excited",
+  "rate": 15,
+  "gain": 1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "The calendar's run out of wall. And the label on the drawer says one billion, one hundred million dollars. That was Iguchi's number.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 6,
+  "source": [
+   "c6",
+   "c7"
+  ]
+ },
+ {
+  "text": "A magazine worked it out. It was like losing 400,000 dollars, every working day.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 6,
+  "source": [
+   "c6",
+   "c7"
+  ],
+  "say": "A magazine worked it out. It was like losing four hundred thousand dollars, every working day."
+ },
+ {
+  "text": "And nobody ever asked if you were all right.",
+  "mood": "sad",
+  "rate": 11,
+  "gain": -3,
+  "pause": 0.55,
+  "pick": "flat",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "You can't win it back. You can't leave. You've tried everything except one thing.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "So one night in July, you take a clean sheet of paper. And for the first time in years, you type something true.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "In July 1995, Iguchi wrote to the president of Daiwa, and confessed. It took him thirty typed pages.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c7"
+  ],
+  "say": "In July nineteen ninety-five, Iguchi wrote to the president of Daiwa, and confessed. It took him thirty typed pages."
+ },
+ {
+  "text": "So you post yours, and you wait for the police. You pack a bag. You can't eat.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "Then the phone rings, and it's head office. They've read your letter.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "And they'd like you to keep going.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "That happened. Daiwa admitted it. After the confession, it told Iguchi to go on hiding the losses.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.6,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c12",
+   "c12"
+  ]
+ },
+ {
+  "text": "It said it had payments to keep up, and it didn't want him to run away.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.6,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c12",
+   "c12"
+  ]
+ },
+ {
+  "text": "So read that letter again. Only this time, it's addressed to you. You're the president of the bank.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "It's a lovely office. Ten minutes ago, you had one of the twenty biggest banks in the world.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c12"
+  ]
+ },
+ {
+  "text": "Now there's a letter on your desk. You didn't lose this money. You're only reading about it.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c12"
+  ]
+ },
+ {
+  "text": "You could pick up the phone right now and tell everybody. It'd be a horrible afternoon, and then it'd be over.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c12"
+  ]
+ },
+ {
+  "text": "Nobody's noticed.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "And there's a drawer in your desk, too.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "Look at the calendar. It says Day one.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.6,
+  "pick": "wide",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "You'd think that hiding it was one man's weakness. But then a whole bank got the same choice. And it shut the drawer.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c13"
+  ]
+ },
+ {
+  "text": "On the 31st of July, it sent a report to the American authorities, and prosecutors said it listed 600 million dollars' worth of bonds that the bank knew were gone.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c13"
+  ],
+  "say": "On the thirty-first of July, it sent a report to the American authorities, and prosecutors said it listed six hundred million dollars' worth of bonds that the bank knew were gone."
+ },
+ {
+  "text": "It got a fine of 340 million dollars. At the time, that was the biggest ever in an American criminal case.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c14",
+   "c10"
+  ],
+  "say": "It got a fine of three hundred and forty million dollars. At the time, that was the biggest ever in an American criminal case."
+ },
+ {
+  "text": "And it was given ninety days to leave the country.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c14",
+   "c10"
+  ]
+ },
+ {
+  "text": "So the boss won't always stop you. What does?",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 1.1,
+  "pick": "wide",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "Go back to your own desk. Your drawer's still shut, and you're listening. For what? Footsteps? Detectives?",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 8,
+  "source": []
+ },
+ {
+  "text": "A copper trader in Japan, Yasuo Hamanaka, lost 2.6 billion dollars. And officials at his company said he was caught because he slipped up.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c15",
+   "c16"
+  ],
+  "say": "A copper trader in Japan, Yasuo Hamanaka, lost two point six billion dollars. And officials at his company said he was caught because he slipped up."
+ },
+ {
+  "text": "He put one of his secret deals through the normal accounts.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c15",
+   "c16"
+  ]
+ },
+ {
+  "text": "So he lied for years, and he was caught by filling in the right form.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": []
+ },
+ {
+  "text": "For Leeson, it was an earthquake. In January 1995, he'd bet that Japan's stock market would stay calm.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 8,
+  "source": [
+   "c22"
+  ],
+  "say": "For Leeson, it was an earthquake. In January nineteen ninety-five, he'd bet that Japan's stock market would stay calm."
+ },
+ {
+  "text": "The next morning, one hit the city of Kobe. More than six thousand people were killed.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 8,
+  "source": [
+   "c22"
+  ]
+ },
+ {
+  "text": "In Singapore, he bet more, to win it back. In a few weeks, more than two hundred million pounds became 827 million.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 8,
+  "source": [
+   "c3",
+   "c4"
+  ],
+  "say": "In Singapore, he bet more, to win it back. In a few weeks, more than two hundred million pounds became eight hundred and twenty-seven million."
+ },
+ {
+  "text": "He left a note that said \"I'm sorry\", and he ran.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 8,
+  "source": [
+   "c3"
+  ]
+ },
+ {
+  "text": "And once his bosses decided he'd run, how long did it take them to find the hole? Hours. The account with the lucky number.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c17"
+  ]
+ },
+ {
+  "text": "The one nobody would even see.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c17"
+  ]
+ },
+ {
+  "text": "So that's how safe your drawer is. It's safe until somebody else sits down at your desk.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.6,
+  "pick": "wide",
+  "section": 8,
+  "source": []
+ },
+ {
+  "text": "Barings had been around for 233 years. It was sold for one pound.",
+  "mood": "sad",
+  "rate": 11,
+  "gain": -3,
+  "pause": 0.55,
+  "pick": "flat",
+  "section": 8,
+  "source": [
+   "c18"
+  ],
+  "say": "Barings had been around for two hundred and thirty-three years. It was sold for one pound."
+ },
+ {
+  "text": "So what was the number in your head? Weeks? Months?",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 1.1,
+  "pick": "wide",
+  "section": 8,
+  "source": []
+ },
+ {
+  "text": "Leeson lasted about two and a half years. Rusnak lasted nearly five. Hamanaka lasted ten.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 9,
+  "source": [
+   "c3",
+   "c5",
+   "c16"
+  ]
+ },
+ {
+  "text": "Iguchi hid it for eleven years.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 9,
+  "source": [
+   "c6"
+  ]
+ },
+ {
+  "text": "And his bank, once it knew, managed about two months.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": [
+   "c14"
+  ]
+ },
+ {
+  "text": "So that's your answer. Eleven years, for a billion dollars. But I can only count the ones who were found.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 9,
+  "source": [
+   "c19"
+  ]
+ },
+ {
+  "text": "Iguchi thought that fewer than one in twenty may ever get reported. So somewhere, right now, somebody's on the phone behind a wedding cake.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 9,
+  "source": [
+   "c19"
+  ]
+ },
+ {
+  "text": "The judge gave Iguchi four years in prison. But look at your calendar. You've already done eleven. The wedding. The flu.",
+  "mood": "sad",
+  "rate": 11,
+  "gain": -3,
+  "pause": 0.55,
+  "pick": "flat",
+  "section": 9,
+  "source": [
+   "c20"
+  ]
+ },
+ {
+  "text": "All those mornings, getting to the mail first.",
+  "mood": "sad",
+  "rate": 11,
+  "gain": -3,
+  "pause": 0.55,
+  "pick": "flat",
+  "section": 9,
+  "source": [
+   "c20"
+  ]
+ },
+ {
+  "text": "That's what was in the drawer. The years.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "So. It's ten past four, on a Friday. It's still Day one. It's still twenty thousand dollars, and the drawer's still open.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "You get up. You walk over to your boss's office, and you tell her. All of it. The wrong button, everything.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "She looks at you for a very long time. Then she gets up, and she closes the door.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "\"Oh, thank God,\" she says.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "And she opens her drawer.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 1.6,
+  "pick": "wide",
+  "section": 9,
+  "source": []
+ }
+]

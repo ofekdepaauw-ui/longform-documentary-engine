@@ -1,6 +1,6 @@
 # Could you sell an airport that doesn't exist?
 
-DRAFT 3, waiting for the owner's approval. A Claude that didn't write it graded it 74, 79, then 81/100 (the bar is 85; no category under 7); three small line fixes came after that. Narrator: Jett. Lead: Tally. `[c12]` points to a source in `claims.json` and is never read aloud. *(mood)* tells Jett how to play the lines that follow.
+DRAFT 3, approved by the owner on 28 Dec 2026. A Claude that didn't write it graded it 74, 79, then 81/100 (the bar was 85, now 80; no category under 7); three small line fixes came after that. Narrator: Jett. Lead: Tally. `[c12]` points to a source in `claims.json` and is never read aloud. *(mood)* tells Jett how to play the lines that follow.
 **Invented (say so in the description):** "your" airport, the goat, the windsock, your buyer, the phone calls. Everything with a source mark is real.
 **Score on screen:** an airport departures board that shows what somebody has paid: 0 / 0 / 93,500 / 750,000.31 / 6.7 million / 4.75 million / 190 million / and last, 93.31, with your name on it.
 

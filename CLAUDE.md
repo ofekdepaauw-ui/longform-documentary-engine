@@ -15,7 +15,7 @@
 Evidence and ratings: `NICHE_VALIDATION.md`. Design and order of work: `ARCHITECTURE.md`. Build only the step we're on.
 
 ## Always
-- The owner approves the topic, the script, the 60-second sample, the final video and every upload.
+- The owner approves the topic, the 60-second sample, the final video and every upload. Scripts: an independent grade of 80+ (no category under 7) counts as approved (owner, 28 Dec 2026).
 - Every fact in a script points to a source. Living companies: court findings, regulator decisions, filings or attributed claims only.
 - The investigator is a cartoon who tells stories and never gives financial advice.
 - `python3 tools/claims.py episodes/<id>` checks that every number in `script.md` has a source in `claims.json`.

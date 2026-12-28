@@ -181,7 +181,7 @@ Run `python3 tools/story.py episodes/<id>` first; it shows our numbers beside en
 - **Retention** also at most 6/10 if the big question is answered before the last 15%, or if any part ends with nothing unanswered. Do your own skip check and quote every line where you would leave.
 - **Originality** at most 5/10 if it retells an ends or IFNation video, or could be posted by any fraud channel.
 - **Clarity** at most 6/10 if a 14-year-old couldn't repeat the question after 20 seconds.
-Still 85 to pass, no category under 7, so any cap above means a rewrite.
+80 to pass (the owner lowered it from 85 on 28 Dec 2026), and a script that passes is approved: record the voice without asking. Still no category under 7, so any cap above means a rewrite.
 
 ## Video 1 against these rules
 

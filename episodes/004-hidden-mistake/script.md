@@ -1,6 +1,6 @@
 # How long could you hide a billion-dollar mistake?
 
-DRAFT 3, waiting for the owner's approval. A Claude that didn't write it graded it 79, 83, then 84/100 (the bar is 85; no category under 7); three small line fixes came after that. Narrator: Jett. Lead: Tally. `[c12]` points to a source in `claims.json` and is never read aloud. *(mood)* tells Jett how to play the lines that follow.
+DRAFT 3, approved by the owner on 28 Dec 2026. A Claude that didn't write it graded it 79, 83, then 84/100 (the bar was 85, now 80; no category under 7); three small line fixes came after that. Narrator: Jett. Lead: Tally. `[c12]` points to a source in `claims.json` and is never read aloud. *(mood)* tells Jett how to play the lines that follow.
 **Invented (say so in the description):** "your" bank, your mistake, the drawer, the wedding, the man with the mop, your boss. Everything with a source mark is real.
 **Score on screen:** a wall calendar (Day 1) next to a drawer that gets harder to close, with the size of the hole on its label.
 

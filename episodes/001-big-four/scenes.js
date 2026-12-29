@@ -1,5 +1,6 @@
 // Video 1: "Four firms check the world's books. Who checks them?" Every shot hangs on the narrator's words.
 const DURATION = E(185) + 5, tl = (S, t, x, y, o = {}) => tally(S, x, y, { talk: mouth(t), ...o });
+ENTER = 'pop';   // made before 29 Dec 2026: cards and words still grow in
 function drawFrame(S, t) { play(S, t); }
 
 // ================= 1. Cold open =================

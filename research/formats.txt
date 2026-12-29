@@ -1,0 +1,31 @@
+# Title formats, ours and other niches'. Run: python3 topics.py formats.txt out.csv formats
+could you survive | could you
+how long could you | how long could you,how long can you
+could you become | could you
+could you get away with | get away with
+what if you | what if you
+what happens if you | what happens if
+you wake up in | you wake up,you woke up
+your life as a | your life as,life as a
+a day in the life of a scammer | life of,day in
+why you would not last | wouldn't last,wouldn't survive,not survive
+how to disappear | how to disappear,disappear
+how to rob a bank movie logic | how to rob,how to steal,heist
+every type of fraud explained | every
+every level of wealth explained | every level,levels of
+every job explained in minutes | every
+the dumbest criminals explained | dumbest,stupidest
+the man who fooled | the man who,the woman who
+he stole millions and nobody noticed | nobody noticed,no one noticed
+how one mistake destroyed | mistake
+one mistake cost billions | mistake,cost
+the scam that | scam
+i investigated | i investigated,investigat
+i spent a day with | i spent
+can you spot the fake | spot the,which one
+the rise and fall of | rise and fall
+things that make no sense explained | make no sense,makes no sense
+you are the ceo | you are the,you're the
+you inherit a billion dollars | you inherit,you have
+how much money would it take to | how much,would it take
+the economics of | economics of

@@ -1,0 +1,10 @@
+{
+ "mode": "automated",
+ "stages": {
+  "topic": "done",
+  "sources": "done",
+  "facts": "done",
+  "plan": "done",
+  "script": "failed"
+ }
+}

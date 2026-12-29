@@ -1,0 +1,115 @@
+{
+  "titles": [
+    {
+      "title": "Could you rig a multi-million dollar jackpot?",
+      "formula": "Could you"
+    },
+    {
+      "title": "How one man stole $24 million from McDonald's",
+      "formula": "Number list"
+    },
+    {
+      "title": "I tried to cheat the lottery (and failed)",
+      "formula": "I tried"
+    },
+    {
+      "title": "The small mistake that exposed a $13M scam",
+      "formula": "Mistakes"
+    },
+    {
+      "title": "Lottery vs McDonald's: Who rigged it better?",
+      "formula": "Vs"
+    },
+    {
+      "title": "How $13M in lottery prizes was stolen",
+      "formula": "How to"
+    },
+    {
+      "title": "Why the perfect lottery hack collapsed",
+      "formula": "Result + time"
+    },
+    {
+      "title": "Warning: How insiders stole your prize money",
+      "formula": "Warning"
+    },
+    {
+      "title": "How long until you get caught stealing a jackpot?",
+      "formula": "Result + time"
+    },
+    {
+      "title": "Could you outsmart a random number generator?",
+      "formula": "Could you"
+    }
+  ],
+  "title": "Could you rig a multi-million dollar jackpot?",
+  "big_question": "Could you successfully rig a multi-million dollar jackpot without getting caught?",
+  "answer": "No; because every attempt relies on human access, and humans leave evidence that eventually forces the system to evolve, catching the next cheater.",
+  "score": "Total fraudulent winnings",
+  "flip": "The transition from the 'perfect' crime to the 'inevitable' capture, shifting the perspective from the schemer's logic to the investigator's forensic process.",
+  "small_object": "A ping-pong ball",
+  "parts": [
+    {
+      "name": "The Perfect Draw",
+      "opens": "How do you control pure chance?",
+      "guess": "The viewer thinks of complex math or hacking.",
+      "really": "You use physical access to weight ping-pong balls to force a specific outcome [c2, c3].",
+      "leaves": "How do you hide the rigged balls?"
+    },
+    {
+      "name": "Burning the Evidence",
+      "opens": "How do you destroy the proof?",
+      "guess": "They hide them or bury them.",
+      "really": "You burn them in a paint can [c5], but leave a digital footprint behind [c6].",
+      "leaves": "What happens when the system changes?"
+    },
+    {
+      "name": "Scaling the Greed",
+      "opens": "Can you scale this to a global brand?",
+      "guess": "You'd use the same physical trick.",
+      "really": "You move to McDonald's Monopoly pieces because of a stolen seal supply [c11, c12].",
+      "leaves": "How long can you sell these pieces?"
+    },
+    {
+      "name": "The Insider's Market",
+      "opens": "How do you sell the winning tickets?",
+      "guess": "You cash them in slowly.",
+      "really": "You sell them to organized crime to move prizes faster, leading to a commercial appearance [c13, c14].",
+      "leaves": "What happens when an anonymous tip hits?"
+    },
+    {
+      "name": "The FBI's Net",
+      "opens": "Why do the scammers get caught?",
+      "guess": "They get too greedy or sloppy.",
+      "really": "The investigation, 'Final Answer,' sweeps up dozens of conspirators based on the pieces [c17, c21].",
+      "leaves": "Is there a way to avoid physical evidence?"
+    },
+    {
+      "name": "Digital Ghost",
+      "opens": "How do you cheat without touching balls or pieces?",
+      "guess": "By hacking the central server.",
+      "really": "You use a USB flash drive to install a self-destructing rootkit [c27, c29].",
+      "leaves": "How does the machine leave a trail?"
+    },
+    {
+      "name": "The Time Clock",
+      "opens": "Can software be perfect?",
+      "guess": "Yes, if the code is hidden well.",
+      "really": "Forensic analysis finds the code is programmed for specific dates [c30], leaving a date-stamp in the system.",
+      "leaves": "Does the system ever really learn?"
+    },
+    {
+      "name": "The Security Myth",
+      "opens": "Why keep running the game after a breach?",
+      "guess": "Because they fixed everything.",
+      "really": "Internal memos show security lacked confidence but kept the games running anyway [c36].",
+      "leaves": "What is the final cost to the consumer?"
+    },
+    {
+      "name": "Total Collapse",
+      "opens": "Can you actually get away with it?",
+      "guess": "Maybe for a while.",
+      "really": "You serve years in prison [c33, c40] while the corporations move to app-based verification, making your old physical tricks impossible [c23].",
+      "leaves": "None"
+    }
+  ]
+}

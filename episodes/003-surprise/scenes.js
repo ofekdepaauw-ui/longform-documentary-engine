@@ -1,5 +1,6 @@
 // Ready-made shots for films made without Claude. tools/auto.py puts this file on top of a generated scenes.js, then one `shot(...K({...}))` per shot.
 // Every kind gets p = {kind, at: [line, word], seed, mood, ...its own fields}; [line, word] pairs are moments the narrator says that word. The menu the AI model chooses from is MENU in tools/auto.py.
+ENTER = 'pop';   // made before 29 Dec 2026: cards and words still grow in
 function drawFrame(S, t) { play(S, t); }
 const lin = k => clamp(k), sq = k => clamp(k) ** 2, you = (x, px, py, s, o = {}) => man(x, px, py, s, { col: '#e0322c', tie: '#ffd36b', hair: 0, ...o });
 const COATS = ['#2f7f96', '#a8722c', '#7a4aa0', '#2f8a5a', '#c0567a', '#3f5fae', '#6b7d3a', '#b8653a', '#3b8f8a', '#8a4a5e'], folk = (x, i, px, py, s, o = {}) => man(x, px, py, s, { col: COATS[i % 10], tie: ['#ffd36b', '#efe2bd', '#9adcc0'][i % 3], hair: (i * 7 + 1) % 4, ...o });

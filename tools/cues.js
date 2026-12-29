@@ -6,7 +6,7 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applic
 let pieces = fs.readFileSync(path.join(ROOT, 'library/pieces.js'), 'utf8');
 const swap = (from, to) => { if (!pieces.includes(from)) throw new Error('pieces.js changed, update cues.js: ' + from); pieces = pieces.replace(from, to); };
 swap('const pop = (t, a, d = .4) => ', "window.CUES = []; const NOTE = (k, a) => CUES.push([k, a]), pop = (t, a, d = .4) => (NOTE('pop', a), 0) || ");
-swap("} = {}) => { const k = pop(t, when, .32)", "} = {}) => { NOTE('big', when); const k = pop(t, when, .32)");
+swap("} = {}) => { const k = grow ?", "} = {}) => { NOTE('big', when); const k = grow ?");
 swap('=> { if (t < when) return; const k = 1 + 1.6', "=> { NOTE('stamp', when); if (t < when) return; const k = 1 + 1.6");
 const srv = http.createServer((q, r) => { const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!p.startsWith(ROOT + path.sep) || !fs.existsSync(p)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': types[path.extname(p)] || 'x' }); r.end(p.endsWith('library/pieces.js') ? pieces : fs.readFileSync(p)); }).listen(0, '127.0.0.1', async () => {
   const b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', e => { console.error('[page]', e.message); process.exitCode = 1; });

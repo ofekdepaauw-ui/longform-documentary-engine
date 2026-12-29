@@ -81,6 +81,24 @@ Rewrite only the marked lines, then check again.
 
 (The last two marks in step 2 and step 4 come from a [carousel by razvanpb](https://www.instagram.com/p/DhLapJvljuN/) the owner sent, 29 Dec 2026: six prompts for a faceless channel. Its income screenshots prove nothing about the prompts **[R]**. It wants the last line to push the next video; we give that job to the end screen, because ends finishes on its story **[E]**.)
 
+## Choosing the format (the kind of title, before the topic)
+
+From a [reel by Jimmy](https://www.instagram.com/reel/Dfqf2zsOa8X/) the owner sent (29 Dec 2026), retelling a talk by Victor Gu. His point: your market is your format, not your niche. Views follow supply and demand, so look for a format many people watch and few people make. The sign is a **small channel with a huge video**: then the format did it, not the audience. His view counts are his own **[R]**. Three ways to win: make the best version, bring in a format proven in another niche, or make lots of it (not for us).
+
+What we found that day with `research/topics.py` **[M]** (YouTube's own search, about 25 to 120 videos per format, so a sample):
+
+| Format | Videos found | Over 100K views | Small channels (under 50K subscribers) over 100K | For us |
+|---|---|---|---|---|
+| **"Could you..."** | 23 | 13 (57%) | 3: 4.6M, 348K, 265K | **Keep it as our main format.** Most hits, fewest makers |
+| "Your life as..." | 118 | 45 (38%) | 8, best 1.1M | mostly famous people from history |
+| "The economics of owning..." | 74 | 18 (24%) | 6: 705K, 664K, 641K... | crowded in fraud too: one got 605K, most 5 to 2,236 |
+| "Every ... explained" | 48 | 8 (17%) | 3, best 1.4M | a list, so no story ladder |
+| "... at every level" | 109 | 16 (15%) | 10: 1.45M, 1.3M, 1.0M... | a ladder by nature, but **already crowded in fraud**: the first got 390K and 200K, about 25 later copies mostly under 10K |
+
+What it teaches **[E]**: a format brought into fraud early wins, and the twentieth copy gets nothing. So "every level" is only worth it with something the copies lack, such as a real, sourced case on every step.
+
+**Before choosing a topic:** run `cd research && python3 topics.py formats.txt out.csv formats` (under a minute; add new title formats to `formats.txt`). Go for a format where at least three small channels passed 100K, then search it with our subject: more than about ten recent copies means we're late. Move fast on a fresh one, and note the format and the date in `titles.md`.
+
 ## Writing the title
 
 The formulas come from a [carousel by shubhek.gupta](https://www.instagram.com/p/DgsMHU2IJkc/) the owner sent (28 Dec 2026). It gives no data **[R]**, and its examples are for tutorials, so the last two columns are our version for true stories **[E]**.
@@ -172,6 +190,19 @@ Never show a living firm doing something it wasn't found to have done. The owner
 Give each colour one job: a dark, quiet background and at most three strong colours. Fire on an orange sky disappears; on a dark sky it pops (compare the two "LOOKS FINE" versions).
 
 `thumbs/<id>/scenes3d.py` renders the picture in Blender (free: `python3 -m venv /opt/bl && /opt/bl/bin/pip install bpy`), `words.py` adds the words.
+
+## Signs of AI editing
+
+From a [reel by Hugo Manning](https://www.instagram.com/reel/DfOz1JRjz1m/) the owner sent (29 Dec 2026): what makes viewers think "AI made this". One creator's opinion **[R]**, about talking-head clips, so the last column is what it means for our films.
+
+| Sign | In our films |
+|---|---|
+| **Everything pops up** | our real fault: 111, 76 and 58 pops in videos 1, 2 and 4. Cards, words and speech bubbles are now simply there on the spoken word (`arrive` in `library/pieces.js`). `pop`, or `pop: true` on `big`, is for the one thing in a shot that matters most; at most one for every three shots (`tools/check_scenes.py` counts them). Otherwise let things be carried in, dropped, stamped or already there |
+| **Every word of a caption moves** | we burn in no captions. `kin` (the narrator's words appearing) only for a quote or a key line, a few times per film |
+| **The italic font everyone uses** | we don't: Alfa Slab One, Special Elite, Rock Salt. Keep them |
+| **Emoji and icons** | none. Draw the real object, or show the real document |
+| **Rounded corners on every box** | paper is cut with scissors: corners of 8 pixels or less on new cards. Only a speech bubble is round |
+| **Dead space** | his "nothing above 0.1 seconds" is for clips. Ours is 0.35 between lines, up to 1.6 before a new part, on purpose. Never a longer pause without something happening on screen |
 
 ## Ad breaks
 

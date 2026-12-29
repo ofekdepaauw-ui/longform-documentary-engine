@@ -23,6 +23,9 @@ const column = (key, name, col, ny = 450, size = 0) => sheet(key, 300, 900, (x) 
 
 // ---------- timing ----------
 const pop = (t, a, d = .4) => ramp(t, a, a + d, back), slam = (t, h, k = 6) => t > h ? Math.exp(-(t - h) * k) : 0;
+/** arrive: how cards, words and speech bubbles come in: simply there on the cue, as if a hand laid them down. Growing out of nothing (pop) is for the one thing in a shot that earns it; on everything it looks machine-made. */
+let ENTER = 'still';   // the films approved before 29 Dec 2026 say ENTER = 'pop' at the top, so a rebuild looks the same
+const arrive = (t, a, d, end = 1e9, off = .2) => { const k = pop(t, a, d); return ENTER === 'pop' ? k * (1 - ramp(t, end, end + off)) : +(t >= a && t < end + off / 2); };
 /** put: a sheet by its centre, growing from nothing as k goes 0 to 1 (use with pop). */
 const put = (x, c, px, py, k = 1, o = {}) => { if (k > .01) lay(x, c, px, py, { ax: .5, ay: .5, shadow: 28, ...o, s: (o.s || 1) * k }); };
 
@@ -48,8 +51,8 @@ function play(S, t) {
 }
 
 // ---------- text on top of the picture (sharp, after the light) ----------
-/** big: a word or a number that lands on `when`. */
-const big = (t, s, when, px, py, size, col = '#ffd36b', { rot = 0, font = SLAB, end = 1e9, sub = '', subCol = PAL.paper, align = 'center' } = {}) => { const k = pop(t, when, .32) * (1 - ramp(t, end, end + .25)); if (t >= when && k > .01) over(x => { x.translate(px, py); x.rotate(rot); x.scale(k, k); x.shadowColor = 'rgba(3,10,16,.7)'; x.shadowBlur = 22; x.shadowOffsetY = 9; type(x, s, 0, size * .34, size, font, col, align); if (sub) type(x, sub, 0, size * .34 + 66, 46, TYPED, subCol, align); }); };
+/** big: a word or a number that is there on `when`; `pop: true` for the one that matters most. */
+const big = (t, s, when, px, py, size, col = '#ffd36b', { rot = 0, font = SLAB, end = 1e9, sub = '', subCol = PAL.paper, align = 'center', pop: grow = false } = {}) => { const k = grow ? pop(t, when, .32) * (1 - ramp(t, end, end + .25)) : arrive(t, when, .32, end, .25); if (t >= when && k > .01) over(x => { x.translate(px, py); x.rotate(rot); x.scale(k, k); x.shadowColor = 'rgba(3,10,16,.7)'; x.shadowBlur = 22; x.shadowOffsetY = 9; type(x, s, 0, size * .34, size, font, col, align); if (sub) type(x, sub, 0, size * .34 + 66, 46, TYPED, subCol, align); }); };
 /** kin: the narrator's own words appear as he says them. i = line, from / to = word positions. */
 const kin = (t, i, px, py, w, size, { from = 0, to = 1e9, font = TYPED, col = '#22333a', align = 'left', lead = 1.38, draw = over, quote = true } = {}) => draw(x => { x.font = `${size}px ${font}`; let cx = 0, cy = 0; const rows = [[]]; for (const [s0, a] of WORDS[i].words.slice(from, to)) { const s = quote ? s0 : s0.replace(/["“”]/g, ''), l = x.measureText(s + ' ').width; if (cx + l > w && cx) { cx = 0; rows.push([]); } rows[rows.length - 1].push([s, cx, a, l]); cx += l; }
   rows.forEach((r, j) => { const l = r[r.length - 1], tot = l[1] + l[3], off = align === 'center' ? (w - tot) / 2 : 0; for (const [s, q, a] of r) if (t >= a - .06) { x.globalAlpha = ramp(t, a - .06, a + .1); type(x, s, px + off + q, py + j * size * lead + (1 - ramp(t, a - .06, a + .14)) * 12, size, font, col, 'left'); } }); x.globalAlpha = 1; });

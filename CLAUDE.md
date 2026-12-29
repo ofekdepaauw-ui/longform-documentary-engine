@@ -14,6 +14,8 @@
 
 **Before choosing a topic or a title, or writing or grading a script: read `docs/STORY_RULES.md`** (what made the owner's target channel, @endsanimations, break out, the hook method, and the story loop: write `loops.md` before the draft, do a skip check after it). `python3 tools/story.py episodes/<id>` measures a script against it.
 
+**Before writing a script, also read `docs/RETENTION_NOTES.md` if it exists**: the seconds where viewers left our earlier videos, and the fix. Say in `loops.md` which ones this script avoids.
+
 Evidence and ratings: `NICHE_VALIDATION.md`. Design and order of work: `ARCHITECTURE.md`. Build only the step we're on.
 
 ## Always
@@ -55,6 +57,7 @@ Tally's moods: `library/tally/scenes.js`. Don't restyle Tally between videos.
 - gsap-skills, motion-skills, kinetic-typography, map-animation, data-animation, youtube-video: ideas for easing, charts, maps and titles. Our engine is Canvas, so port the idea to `library/pieces.js`; don't add GSAP or Remotion to it.
 - impeccable: web pages and thumbnails' layout, not the film's own look (that is fixed above).
 - vox-explainer (`.claude/skills/`): Vox story arc and collage look. Its picture, voice and music steps are paid (Atlas Cloud): don't use them, use our engine.
+- yt-retention, yt-stats, yt-reply (`.claude/skills/`, from a reel the owner sent 29 Dec 2026): read YouTube Studio through Claude in Chrome on the owner's laptop. Run yt-retention once a video has a retention graph. The pack's other nine (script, hook, title, thumbnail, Shorts, SEO, ideas, plan, humanizer) are left out: `docs/STORY_RULES.md` already covers most of that and would clash with them.
 - claude-drawing (`.claude/skills/`): paints backdrops, props and thumbnail art with code in 83 styles, free. Not for Tally.
 - bang-motion: openers, camera moves and explainer styles as a web page (GSAP; text in Indonesian). Port ideas to `library/pieces.js`. Its Higgsfield and GPT Image parts are paid: don't use them.
 - More packs: `claude plugin install <pack>@motion-skills --scope project`. Each one adds text to every session, so only when a film needs it.

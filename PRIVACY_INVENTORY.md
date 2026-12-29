@@ -13,6 +13,7 @@ State: 28 Dec 2026, checked in the code. "Your script" means the text of a film 
 | **Hugging Face** | no | no | no | none | `HF_HUB_OFFLINE=1` after the first download |
 | **PyPI, PyTorch, npm, nodejs.org, Playwright, Ubuntu** | no | no | no | none | only setup.sh uses them |
 | **YouTube, public pages** (`research/*.py`) | no | channel names and search words | no | none | don't run them |
+| **YouTube Studio**, through Claude in Chrome (skills yt-retention, yt-stats, yt-reply) | no | no | no; Claude sees your channel's numbers and comments, and replies are posted only after your yes | your own signed-in Chrome, no password asked | disconnect Claude in Chrome |
 | **Claude** | yes, what you work on | yes | what it looks at | your account | the no-Claude way |
 | **Google Drive** | no code here uses it | no | only if you or Claude put them there | your account | don't |
 

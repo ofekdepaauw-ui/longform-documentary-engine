@@ -23,7 +23,7 @@ Evidence and ratings: `NICHE_VALIDATION.md`. Design and order of work: `ARCHITEC
 - `python3 tools/claims.py episodes/<id>` checks that every number in `script.md` has a source in `claims.json`.
 - Run `bash tests/check.sh` before a push (tests, keys, dependencies); `python3 tools/gate.py` is the quick key check. A new workflow step: pinned action, `contents: read`, no `${{ }}` inside `run`.
 - Web pages only through `tools/webfetch.py`; files of a film through `save()` and `folder()` in `tools/episode.py`. A new outside service goes in `PRIVACY_INVENTORY.md`.
-- Before making a thumbnail: read "Title and thumbnail" in `docs/STORY_RULES.md` (four tests, the tricks chart and the colour table). Before preparing an upload: read "Ad breaks" there.
+- Before making a thumbnail: read "Title and thumbnail" in `docs/STORY_RULES.md` (four tests, the tricks chart and the colour table). Before preparing an upload: read "Ad breaks" there, name the end screen's film and give the owner three thumbnails for YouTube's own test ("Writing the title").
 - Keep verified facts, estimates and guesses apart.
 
 ## Making the picture and sound

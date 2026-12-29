@@ -1,8 +1,9 @@
 # A whole film without Claude: Actions -> "Make a video" -> Run workflow. How to use it: docs/RUN_WITHOUT_CLAUDE.md
 # Three jobs, because the voice alone can take hours: write (free AI model) -> voice (Jett) -> film (pictures, sound, checks, thumbnail) -> a release to download.
 # It never uploads to YouTube. Setup: repo secret GEMINI_API_KEY (free, aistudio.google.com). Without it, or when it is used up, the run shows a question to paste into ChatGPT;
-# committing the reply as episodes/<id>/answers/<name>.txt starts this workflow again (commits made by the workflow itself don't).
-# A script of your own: put it on main as episodes/<name>/script.md, then run this with "ready-made" and that name (docs: SCRIPT_MODE.md).
+# committing the reply as episodes/<id>/answers/<name>.txt on the branch "films" starts this workflow again (commits made by the workflow itself don't).
+# Everything it writes goes to the branch "films" (tools/films.sh), never to main. The code always comes from main.
+# A script of your own: put it on main or on films as episodes/<name>/script.md, then run this with "ready-made" and that name (docs: SCRIPT_MODE.md).
 # Safety: every job may only read unless it says otherwise, actions are pinned to an exact commit, the AI key goes to one step, and what is typed in the form reaches the shell only as environment variables.
 name: Make a video
 on:
@@ -16,7 +17,7 @@ on:
       rounds: { description: "How often the script may be graded and fixed", required: false, default: "5" }
       accept: { description: "Use the best script even if it did not pass", type: boolean, default: false }
   push:
-    branches: [main]
+    branches: [films]
     paths: ["episodes/*/answers/*.txt"]
 concurrency: { group: make-video, cancel-in-progress: false }
 permissions: { contents: read }
@@ -29,9 +30,12 @@ jobs:
     outputs: { id: "${{ steps.write.outputs.id }}", go: "${{ steps.write.outputs.go }}" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { ref: "${{ github.ref_name }}", fetch-depth: 2, persist-credentials: false }
+        with: { ref: "${{ github.event_name == 'push' && github.event.repository.default_branch || github.ref_name }}", persist-credentials: false }
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: { python-version: "3.13" }
+      - name: Earlier work
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: bash tools/films.sh get
       - name: Sources, script, grading, shot list
         id: write
         env:
@@ -45,11 +49,11 @@ jobs:
           ROUNDS: ${{ inputs.rounds }}
           ACCEPT: ${{ inputs.accept }}
         run: |
-          [ "$GITHUB_EVENT_NAME" = push ] && FILM=$(git show --name-only --format= HEAD | sed -nE 's#^episodes/([a-z0-9-]+)/answers/.*#\1#p' | head -1)
+          [ "$GITHUB_EVENT_NAME" = push ] && FILM=$(git show --name-only --format= FETCH_HEAD | sed -nE 's#^episodes/([a-z0-9-]+)/answers/.*#\1#p' | head -1)
           args=(--until shots "--rounds=${ROUNDS:-5}")
           if [ "$MODE" = ready-made ]; then
             if [ -z "$FILM" ] || [ ! -f "episodes/$FILM/script.md" ]; then
-              { echo "## Your script is not there yet"; echo "1. [Open this page]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/new/$GITHUB_REF_NAME?filename=episodes/010-my-film/script.md), change \`010-my-film\` to a name you like, paste your script and press **Commit changes**."; echo "2. Run this workflow again with **ready-made** and that name under \"film\"."; } >> "$GITHUB_STEP_SUMMARY"
+              { echo "## Your script is not there yet"; echo "1. [Open this page]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/new/films?filename=episodes/010-my-film/script.md), change \`010-my-film\` to a name you like, paste your script and press **Commit changes**."; echo "2. Run this workflow again with **ready-made** and that name under \"film\"."; } >> "$GITHUB_STEP_SUMMARY"
               echo "There is no script.md for this film; the summary page says how to add one."; exit 1
             fi
             args+=(--mode ready); TOPIC=; ACCEPT=
@@ -67,11 +71,7 @@ jobs:
       - name: Keep what was written
         if: always() && steps.write.outputs.id != ''
         env: { ID: "${{ steps.write.outputs.id }}", GH_TOKEN: "${{ github.token }}" }
-        run: |
-          git config user.name "video-maker"; git config user.email "video-maker@users.noreply.github.com"
-          git add "episodes/$ID"; git diff --cached --quiet || git commit -qm "Video maker: $ID"
-          login() { git -c credential.helper='!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f' "$@"; }   # the token is used here and stored nowhere
-          for n in 1 2 3; do login pull -q --rebase origin "$GITHUB_REF_NAME" && login push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep $((n * 5)); done; exit 1
+        run: bash tools/films.sh save "$ID"
 
   voice:
     needs: write
@@ -81,7 +81,10 @@ jobs:
     env: { ID: "${{ needs.write.outputs.id }}", HF_HUB_DISABLE_TELEMETRY: "1" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { ref: "${{ github.ref_name }}", persist-credentials: false }
+        with: { ref: "${{ github.event_name == 'push' && github.event.repository.default_branch || github.ref_name }}", persist-credentials: false }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: films, path: films-branch, persist-credentials: false }
+      - run: rm -rf "episodes/$ID" && mv "films-branch/episodes/$ID" episodes/ && rm -rf films-branch   # exactly what the write job saved
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: { python-version: "3.13" }
       - name: Room for the voice model
@@ -109,7 +112,10 @@ jobs:
     env: { ID: "${{ needs.write.outputs.id }}", HF_HUB_DISABLE_TELEMETRY: "1" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { ref: "${{ github.ref_name }}", persist-credentials: false }
+        with: { ref: "${{ github.event_name == 'push' && github.event.repository.default_branch || github.ref_name }}", persist-credentials: false }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: films, path: films-branch, persist-credentials: false }
+      - run: rm -rf "episodes/$ID" && mv "films-branch/episodes/$ID" episodes/ && rm -rf films-branch   # exactly what the write job saved
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: { python-version: "3.13" }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -125,6 +131,6 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           cd "episodes/$ID/upload"
-          gh release view "$ID" >/dev/null 2>&1 || gh release create "$ID" --title "$ID (not on YouTube)" --notes-file title-and-description.txt --target "$GITHUB_REF_NAME"
+          gh release view "$ID" >/dev/null 2>&1 || gh release create "$ID" --title "$ID (not on YouTube)" --notes-file title-and-description.txt --target films
           gh release upload "$ID" --clobber film.mp4 thumbnail-*.jpg title-and-description.txt check-the-facts.md
           { echo "## Your film is ready"; echo "[Download the film, thumbnails and description]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$ID)"; echo; echo "Watch it and read check-the-facts.md before you upload it."; } >> "$GITHUB_STEP_SUMMARY"

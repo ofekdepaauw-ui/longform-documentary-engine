@@ -144,6 +144,15 @@ class Automated(Base):
         a = {"topic": "t", "slug": "a-b", "angle": "x", "articles": ["Bernie Madoff", "Enron", "Wirecard"]}; self.assertTrue(seen[0](a)); a["articles"].reverse(); self.assertFalse(seen[0](a))
 
 
+class Rewrite(Base):
+    def test_useless_rewrite_keeps_the_best_script(self):
+        ep = Path(tempfile.mkdtemp()); self.addCleanup(shutil.rmtree, ep); g = {"total": 83, "scores": {}, "low": ["originality"], "unsupported": [], "fixes": []}
+        go = lambda accept: auto.script(ep, {}, {"title": "T"}, [], 10, 5, accept)
+        with mock.patch.object(auto, "write", return_value={"parts": []}), mock.patch.object(auto, "grade", return_value=g), mock.patch.object(auto, "improve", side_effect=brain.Useless("bad")), mock.patch.object(auto, "markdown", return_value="# T\n"), contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaises(SystemExit) as e: go(False)
+            self.assertIn("83/100", str(e.exception)); self.assertFalse((ep / "script.md").exists())
+            go(True); self.assertEqual((ep / "script.md").read_text(), "# T\n"); self.assertIn("NOT passed", (ep / "grades.md").read_text())
+
 class Pages(unittest.TestCase):
     def test_reads_like_before(self):
         self.assertEqual(auto.page_text("<ul><li><p>" + "One long sentence here. " * 3 + "</p></li></ul><script>var a = '<p>" + "x " * 40 + "</p>'</script><svg><h1>" + "y " * 40 + "</h1></svg><h2>" + "Two &lt;b&gt; <i>words</i> " * 4 + "</h2>"), ("One long sentence here. " * 3).strip() + "\n" + ("Two <b> words " * 4).strip())

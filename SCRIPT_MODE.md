@@ -26,7 +26,7 @@ Useful extras: `--id 010-my-film` chooses the folder, `--until script` only chec
 
 ## Ready-made, on GitHub
 
-1. Open **Add file, Create new file** on the main branch, name it `episodes/010-my-film/script.md`, paste your script, press **Commit changes**.
+1. Open **Add file, Create new file** on the branch `films`, name it `episodes/010-my-film/script.md`, paste your script, press **Commit changes**. (The branch appears after the first run. A script that is on main works too, and wins if both exist.)
 2. **Actions, Make a video, Run workflow**: mode *ready-made*, film `010-my-film`.
 
 The script is not typed into the form on purpose: the form has one line and GitHub shows it in the run.

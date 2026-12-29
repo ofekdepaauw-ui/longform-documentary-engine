@@ -231,7 +231,8 @@ def script(ep, plan, out, claims, minutes, rounds, accept):
         rank = (passed(g), -len(g["unsupported"]), g["total"])
         if not best or rank > best[0]: best = (rank, a, g)
         if passed(g) or n == rounds: break
-        a = improve(ep, n, best[1], best[2], out, claims, minutes)   # always from the best one, so a bad rewrite is dropped
+        try: a = improve(ep, n, best[1], best[2], out, claims, minutes)   # always from the best one, so a bad rewrite is dropped
+        except brain.Useless as e: print(f"{e}\nNo usable rewrite, so the best script so far counts", flush=True); break
     ok, _, total = best[0]; a, g = best[1], best[2]
     save(ep / "grades.md", f"{PASS} passes, no category under {LOW}, no unproven sentence.\n\n| Round | Score | Too low | Unproven |\n|---|---|---|---|\n" + "\n".join(log) + f"\n\nUsed: {total:g}/100, {'passed' if ok else 'NOT passed'}.\n" + "".join(f"\n- Still unproven: \"{u.get('words')}\" ({u.get('why')})" for u in g["unsupported"]) + "\n")
     md = markdown(out["title"], a); save(ep / "draft.md", md)

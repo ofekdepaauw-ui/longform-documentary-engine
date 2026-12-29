@@ -69,11 +69,17 @@ The target channel does this **[M, from its transcripts]**: the buffet film asks
 - nothing is unanswered (the most dangerous: a part ends with a neat conclusion);
 - the next minute can be guessed;
 - a paragraph only informs: no one wants, risks or loses anything;
-- it announces instead of doing ("let's look at", "first, some background").
+- it announces instead of doing ("let's look at", "first, some background");
+- about 60 words (20 to 30 seconds) pass without a new question, a turn or a payoff;
+- a sentence sums up what the viewer just saw.
 
 Rewrite only the marked lines, then check again.
 
 **3. Think, don't fill in a form.** The reel's warning is that Claude copies steps and misses why they work. If a line follows a rule but a friend wouldn't lean in, the line is wrong. No "but wait", no "you won't believe", no hook that the film doesn't pay off, and don't close every part with the same kind of question.
+
+**4. Lead to the next film.** The last scene still closes the story: no summary, no "watch this next". The end screen does the leading: choose the one film of ours whose question fits best after this ending, and note it in `titles.md`.
+
+(The last two marks in step 2 and step 4 come from a [carousel by razvanpb](https://www.instagram.com/p/DhLapJvljuN/) the owner sent, 29 Dec 2026: six prompts for a faceless channel. Its income screenshots prove nothing about the prompts **[R]**. It wants the last line to push the next video; we give that job to the end screen, because ends finishes on its story **[E]**.)
 
 ## Choosing the format (the kind of title, before the topic)
 
@@ -108,15 +114,18 @@ The formulas come from a [carousel by shubhek.gupta](https://www.instagram.com/p
 | **Warning** | avoid a costly move | something the viewer already trusts or pays for. No financial advice | Don't Trust the Numbers. See Who Pays the Checker. |
 
 **For every video, before the script:**
+0. Is it a series? Name the feeling that gets the click (curiosity, shock, hope, fear of missing out) and write five more titles the same idea could carry, each on a real case. If you can't, the idea is a one-off: say so when you propose the topic (same carousel).
 1. Write 10 titles in `episodes/<id>/titles.md`: three questions about the viewer ("Could you...", "How long could you...") and one per formula. If a formula only works by bending a fact, skip it and say so.
 2. Cross out every title that fails one of these:
    - a 14-year-old who has never heard of the company gets it and wants the answer;
    - no trade words (owner, 28 Dec 2026: "audit" is out). Use money, fake, lie, inspector, or the object itself;
    - the film really answers it, and every number or claim in it is in `claims.json`;
    - it accuses no living person or firm of more than a court or regulator found;
-   - the point is in the first 50 characters, because phones cut the rest;
+   - the point is in the first 50 characters, because phones cut the rest, and the whole title stays under 60;
    - it repeats no word from the thumbnail, and it isn't a rival's title with a word swapped.
 3. Give the owner the best three, each from a different formula, with one line on why, and say which one you'd pick. On a tie the question about the viewer wins: that is what the breakout channels use **[M]**, the formulas are only advice.
+
+**Test them on real viewers (free).** YouTube Studio on a computer [compares up to three titles, thumbnails or pairs](https://support.google.com/youtube/answer/16391400) and keeps the one with the most watch time, within two weeks. It doesn't work on a private video, so start it once the film is public. Use the three thumbnails first, clearly different from each other, with the title unchanged; changing either one during the test stops it. Needs "advanced features" on the channel.
 
 After upload, write the formula next to the title in `titles.md`, so we learn from our own views which ones work.
 
@@ -138,7 +147,7 @@ What we saw on 28 Dec 2026 in 25 business channels (their 3 biggest videos again
 **Making one, before the script.** The four tests come from a [carousel by taste.dsg](https://www.instagram.com/p/Dgv9WrJCPnv/) the owner sent (28 Dec 2026). Its point: AI copies the average, and an average picture looks fine but gets no clicks. It sells thumbnail work and gives no source for its "2% against 9%" clicks **[R]**; "start from outliers" matches what we measured above.
 
 1. **Start from outliers, not from a prompt.** Find 5 to 10 videos near our subject with at least 3 times their own channel's median views (`research/audit.py` and `topics.py` find them). For each, write in one line what the viewer wonders on seeing it. Borrow that reason, never the picture.
-2. **Make three different ideas** in `episodes/<id>/thumbnails.md`, each from another outlier. One line each: what you see, the question it raises, why it should work. "Looks cool" is not a reason.
+2. **Make three different ideas** in `episodes/<id>/thumbnails.md`, each from another outlier. One line each: what you see, the one feeling it gives in half a second, where the eye lands first and second, the question it raises, why it should work. "Looks cool" is not a reason.
 3. **Cross out every idea that fails a test:**
 
 | Test | Passes when |

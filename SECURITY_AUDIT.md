@@ -102,5 +102,5 @@ Files are written whole or not at all. Renumbering writes its plan first; a test
 3. **Look once** at who has access: https://github.com/ofekdepaauw-ui/longform-documentary-engine/settings/access
 4. **Two-step login** on GitHub and Google, if it isn't on.
 5. **Actions settings** (https://github.com/ofekdepaauw-ui/longform-documentary-engine/settings/actions): choose "Read repository contents" as the default. The workflows name their own rights, so nothing breaks.
-6. **Branch protection** is free once the repository is public. The film workflow pushes to main, so a rule that demands pull requests must let it through.
+6. **Branch protection** is free once the repository is public. On since 29 Dec 2026: main takes changes through a pull request only, so the film workflow saves its work on the branch `films`.
 7. **Claude plugins:** `.claude/settings.json` loads five outside plugin packs in their newest version. They can change what Claude does here. Not changed, because you asked for them; remove the ones you don't use.

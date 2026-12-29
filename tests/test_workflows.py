@@ -50,11 +50,32 @@ class Form(unittest.TestCase):
         self.assertIn("--id=003-mine", self.run_step(MODE="automated", FILM="003-mine")[1])
     def test_ready(self):
         _, args, _, _ = self.run_step(MODE="ready-made", FILM="003-mine", TOPIC="ignored", ACCEPT="true"); self.assertEqual(args, ["tools/auto.py", "--until", "shots", "--rounds=5", "--mode", "ready", "--id=003-mine", "--", ""])
-        for film in ("", "not-there"): code, args, _, page = self.run_step(MODE="ready-made", FILM=film); self.assertEqual((code, args), (1, None)); self.assertIn("new/main?filename=episodes/", page)
+        for film in ("", "not-there"): code, args, _, page = self.run_step(MODE="ready-made", FILM=film); self.assertEqual((code, args), (1, None)); self.assertIn("new/films?filename=episodes/", page)
     def test_hostile(self):
         for evil in ("$(touch HACKED)", "`touch HACKED`", "x; touch HACKED", '"; touch HACKED; "', "a\ntouch HACKED", "--id=../../etc", "-h"):
             for field in ("TOPIC", "LINKS", "FILM", "MINUTES", "ROUNDS", "MODE"):
                 _, args, left, _ = self.run_step(**{field: evil}); self.assertNotIn("HACKED", left, (field, evil))
                 if field == "TOPIC" and "\n" not in evil: self.assertEqual(args[args.index("--") + 1], evil)
+
+
+class Films(unittest.TestCase):
+    """tools/films.sh against a repository that refuses every push to main, like ours does."""
+    def test_save_and_continue(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d); env = {**os.environ, "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+            def sh(cwd, *a, ok=True):
+                r = subprocess.run(a, cwd=cwd, env=env, capture_output=True, text=True)
+                if ok: self.assertEqual(r.returncode, 0, r.stderr)
+                return r
+            films = lambda cwd, *a, **k: sh(cwd, "bash", str(ROOT / "tools/films.sh"), *a, **k)
+            def job(name): sh(d, "git", "clone", "-q", "--depth=1", "-b", "main", f"file://{d / 'origin'}", name); return d / name
+            sh(d, "git", "init", "-q", "--bare", "-b", "main", "origin"); sh(d, "git", "init", "-q", "-b", "main", "seed"); s = d / "seed"
+            (s / "episodes/003-mine").mkdir(parents=True); (s / "episodes/003-mine/script.md").write_text("one"); sh(s, "git", "add", "-A"); sh(s, "git", "commit", "-qm", "1"); sh(s, "git", "push", "-q", str(d / "origin"), "main")
+            hook = d / "origin/hooks/update"; hook.write_text('#!/bin/sh\n[ "$1" != refs/heads/main ]\n'); hook.chmod(0o755)
+            a = job("a"); films(a, "get"); (a / "episodes/005-new").mkdir(); (a / "episodes/005-new/script.md").write_text("new"); films(a, "save", "005-new"); films(a, "save", "005-new")
+            hook.unlink(); (s / "episodes/003-mine/script.md").write_text("two"); sh(s, "git", "commit", "-qam", "2"); sh(s, "git", "push", "-q", str(d / "origin"), "main")
+            b = job("b"); films(b, "get"); self.assertEqual((b / "episodes/005-new/script.md").read_text(), "new"); self.assertEqual((b / "episodes/003-mine/script.md").read_text(), "two")
+            self.assertEqual(sh(b, "git", "show", "--name-only", "--format=", "FETCH_HEAD").stdout.split(), ["episodes/005-new/script.md"])   # how a pasted answer tells which film it is for
+            self.assertNotEqual(films(b, "save", "../x", ok=False).returncode, 0)
 
 if __name__ == "__main__": unittest.main()

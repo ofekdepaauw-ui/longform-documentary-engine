@@ -15,6 +15,8 @@ _slow = set()   # models that hung once; a second time puts them in _out
 
 has_key = lambda: bool(os.environ.get("GEMINI_API_KEY")) and not OFFLINE
 
+class Useless(SystemExit): """Every try gave an answer that can't be used."""
+
 class Stay(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *a): return None   # the key goes to Google's address and nowhere else
 web = urllib.request.build_opener(Stay)
@@ -58,7 +60,7 @@ def by_hand(ep, name, prompt):
     rel = f"episodes/{ep.name}/answers/{name}.txt"; repo, page = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_STEP_SUMMARY")
     if page and repo:
         fence = "~" * (max(map(len, re.findall("~+", prompt)), default=0) + 4)   # text from a web page can't close the box
-        link = f"https://github.com/{repo}/new/{os.environ.get('GITHUB_REF_NAME', 'main')}?filename={rel}"
+        link = f"https://github.com/{repo}/new/films?filename={rel}"
         with open(page, "a", encoding="utf-8") as f:
             f.write(f"## Your turn: one question for a free chatbot\n\n1. Copy the text in the box below (button in its top right corner) into a **new** ChatGPT chat.\n2. Copy the whole reply.\n3. [Open this page]({link}), paste the reply, press **Commit changes**. The video goes on by itself.\n\n{fence}text\n{prompt}\n{fence}\n")
     print(f"\nYOUR TURN\n1. Open {q}\n2. Paste all of it into a NEW ChatGPT chat (free is fine)\n3. Save the reply as {ep / 'answers' / (name + '.txt')}\n4. Run: python3 tools/auto.py --id {ep.name}"); sys.exit(NEEDS_YOU)
@@ -93,4 +95,4 @@ def ask(ep, name, prompt, check, start=0, tries=3, soft=False, about=""):
         more = "\n\n=== YOUR EARLIER ANSWER ===\n" + raw[:60000] + "\n\n=== WHAT IS WRONG WITH IT (fix all of it, keep the rest, send the whole JSON again) ===\n- " + "\n- ".join(bad[:25])
     if soft: return out
     aside(ep, answers(ep, name))
-    sys.exit(f"{name}: {tries} answers and none usable (moved to answers/unusable). Run it again to ask anew.\n- " + "\n- ".join(bad[:10]))
+    raise Useless(f"{name}: {tries} answers and none usable (moved to answers/unusable). Run it again to ask anew.\n- " + "\n- ".join(bad[:10]))

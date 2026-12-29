@@ -15,7 +15,7 @@ You can skip this. Then you paste every question into ChatGPT yourself: about 12
 ## Every video
 
 1. Open https://github.com/ofekdepaauw-ui/longform-documentary-engine/actions/workflows/make-video.yml and press **Run workflow**.
-2. Leave the mode on *automated*. Type a topic, or leave it empty. Press the green button.
+2. Leave the mode on *automated*. Type a topic, or leave it empty. (For a script you already have: mode *ready-made* and its folder name under "film".) Press the green button.
 3. Come back in a few hours. A 10-minute film takes roughly 4 to 6 hours, most of it Jett's voice.
 4. Open the run. At the bottom is a link to your film, the thumbnails, the title and the description.
 5. Watch the film and read `check-the-facts.md`. Then upload it yourself.
@@ -28,7 +28,7 @@ You can skip this. Then you paste every question into ChatGPT yourself: about 12
 
 ## To change something
 
-Everything is in `episodes/<name>/`. Edit `script.md` on GitHub and run the workflow again with that name under "film": the pictures and the packaging are asked again, and only changed lines are recorded again. To get another answer to one question, delete that file in `answers/`.
+Everything a run writes is on the branch [films](https://github.com/ofekdepaauw-ui/longform-documentary-engine/tree/films), in `episodes/<name>/` (main only takes changes through a pull request). Edit `script.md` there and run the workflow again with that name under "film": the pictures and the packaging are asked again, and only changed lines are recorded again. To get another answer to one question, delete that file in `answers/`.
 
 ## What it can't do
 

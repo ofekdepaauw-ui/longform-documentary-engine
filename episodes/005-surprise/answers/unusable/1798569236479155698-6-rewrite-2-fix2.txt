@@ -1,0 +1,144 @@
+{
+  "parts": [
+    {
+      "name": "The Green Slip",
+      "paragraphs": [
+        {
+          "mood": "sly",
+          "text": "You sit in the driver\u2019s seat of a brand-new diesel car and watch the technician plug a diagnostic cable into your dashboard. You know exactly what is about to happen because you helped design the secret mode inside this car's computer that only turns on when it feels the wheels spinning on these metal rollers. How long could you fake a smog test with a hidden shortcut before the world finds out your clean engine is actually a pollution machine? It looks easy because the garage never moves and the technician is only looking at a screen, but you are sitting on a scandal that will eventually cost thirty-three billion dollars. [c26] While you wait for that crisp green pass slip, eleven million of your cars are pumping up to forty times the legal limit of nitrogen oxide into the air, all while you collect green car subsidies for being environmentally friendly. [c18] [c12] The very first version of your trick fails almost immediately, but you are about to see how a simple lie in a ledger can stretch for nearly two decades."
+        },
+        {
+          "mood": "amused",
+          "text": "I\u2019m Tally. I count the money that vanishes when a company\u2019s reputation collapses and the years they spend hoping no one lifts the hood. To understand how you get away with this for a decade, you have to see why a physical wire is a terrible secret."
+        },
+        {
+          "mood": "curious",
+          "text": "Imagine you are an engineer in nineteen seventy-three. You want to beat the new emissions standards, but you don't have complex software to hide behind. So you bolt a tiny temperature switch under the hood that shuts off your pollution controls whenever the morning air gets cold. Inside a warm laboratory, the car breathes clean and hands you the paperwork you need. Out on a real winter road, the car saves fuel by pouring soot into the neighborhood. You think you've found a clever way to keep your customers happy without the cost of real filters, but regulators have a habit of looking for physical shortcuts."
+        },
+        {
+          "mood": "cold",
+          "text": "Because a wire you can poke with a screwdriver is easy to find, the EPA caught this hardware trick in nineteen seventy-three and ordered Chrysler, Ford, General Motors, and Toyota to stop using those switches. [c1] Your company, Volkswagen, tried to hide two similar temperature-sensing switches from the government, and it cost you a fine of one hundred and twenty thousand dollars to settle the case without admitting you did anything wrong. [c2] Score: The hardware trick was caught by regulators in 1973. [c1]"
+        }
+      ]
+    },
+    {
+      "name": "The Interpretation",
+      "paragraphs": [
+        {
+          "mood": "sly",
+          "text": "You realize that if you want to win, you have to take the off-switch out of the engine bay and bury it inside the car's brain. By the early nineties, you notice a massive loophole in the way the government tests vehicles. The EPA conducts its lab tests with the air conditioning and the cabin heat turned off. [c3] This is your opening. You write a rule into the engine control unit to change the fuel mixture whenever those systems are running. Because the technician in the lab never turns on the air conditioning, the car stays in its clean mode for the entire test. You assume that because the code is just a series of ones and zeros, no one will ever find the shortcut."
+        },
+        {
+          "mood": "shock",
+          "text": "But you aren't the only one who noticed. In 1995, regulators ordered General Motors to recall nearly half a million Cadillacs for using this exact air-conditioning trick. [c3] You are forced to pay an eleven-million-dollar fine. When the EPA and Justice Department contend that you intentionally violated emissions standards, you tell them it is just a matter of interpretation. [c4] So you pivot to a different sensor. You program your vans to disable pollution controls only when they reach highway speeds. [c5] Because the lab test happens at low speeds on rollers, the car stays clean. But in 1996, Ford had to spend nearly eight million dollars to settle charges over that highway defeat device. [c5]"
+        },
+        {
+          "mood": "dramatic",
+          "text": "Because the pressure to save fuel is so high, the gambling doesn't stop. In 1998, the EPA caught seven major diesel truck makers using software to run pollution controls during the twenty-minute lab test and then shutting them down during normal highway cruising. [c6] [c7] These trucks were emitting three times the allowed nitrogen oxide pollution on the open road. [c7] You are hit with over eighty million dollars in fines and forced to spend a billion dollars on fixes. [c6] Yet in 2001, you get a lucky break. The Washington Post reported that the EPA shut down its own on-road testing project called ROVER, even though early tests showed a twenty percent gap between lab and real-world emissions. [c8] Score: These early software tricks triggered a wave of enforcement through the late nineties. [c3] [c6]"
+        }
+      ]
+    },
+    {
+      "name": "The Perfect Illusion",
+      "paragraphs": [
+        {
+          "mood": "tense",
+          "text": "With the road patrol gone, you realize you don't just need one sensor to hide your tracks. It is two thousand and six, and your new diesel engine cannot pass US standards without burning too much fuel or wearing out its parts. [c10] You need a miracle to stay in the American market. So you write a piece of code that watches the entire environment. It monitors steering wheel movement, barometric pressure, and how long the engine has been running. [c19] It even checks if the front wheels are spinning while the back wheels sit still. Because the car only sees those specific signals when it is strapped to a lab treadmill, it switches into a low-emission mode for the rollers."
+        },
+        {
+          "mood": "warm",
+          "text": "You get your clean paperwork and your green car subsidies. [c12] And because the car runs powerful and fast on the real road where the software knows you aren't being watched, your customers love you. You put this software into eleven million vehicles worldwide. [c18] You feel untouchable because for years, every time a regulator plugs into your car, the screen says you are a hero of the environment. You have built a secret world for your car\u2019s computer to live in, and as long as the car stays on the rollers, the illusion holds. You are winning a game that no one else even knows is being played."
+        },
+        {
+          "mood": "amused",
+          "text": "But the trade-off is real. When Consumer Reports eventually tested these vehicles, they found that when the car wasn't in its low-emission mode, a 2011 Jetta\u2019s fuel economy dropped from fifty to forty-six miles per gallon and its acceleration slowed down. [c20] A 2015 model showed similar drops in efficiency. [c20] You knew these cars weren't actually clean, but you assumed that as long as the lab was happy, the road didn't matter. But while you are counting your profits, researchers in Europe are starting to wonder why the air in their cities isn't getting any better despite your clean pass slips."
+        }
+      ]
+    },
+    {
+      "name": "The Trunk Rig",
+      "paragraphs": [
+        {
+          "mood": "tense",
+          "text": "The cracks begin to open quietly. In 2011, the European Commission's Joint Research Centre reported that diesel cars were emitting far more pollution on the road than their lab results suggested. [c13] By 2013, they issued a warning that modern vehicles could use sensors like non-rotating wheels to detect when they were being tested. [c14] You think a warning report from a committee isn't enough to stop you. You figure only a massive government agency could afford to rebuild a road-testing unit and crack the millions of lines of code you've hidden. But it doesn't take a government. It takes a small group of researchers with a portable lab in a trunk."
+        },
+        {
+          "mood": "shock",
+          "text": "In 2013, the ICCT hired West Virginia University researchers to drive US diesels on real roads using a Japanese on-board exhaust system. [c15] They weren't in a lab. They were driving on hills and highways in California. They found that two of your cars were pouring out massive amounts of extra pollution that never showed up in the garage. [c15] In May 2014, they handed those findings to the California Air Resources Board and the EPA. [c16] For a year, you try to explain away the results, but the numbers don't lie. In September 2015, the EPA issued you a notice of violation for intentionally programming engines to cheat the test. [c17]"
+        },
+        {
+          "mood": "grim",
+          "text": "The vehicles were emitting up to forty times the legal limit on the street. [c18] Score: Volkswagen\u2019s secret code ran for roughly nine years before a road test broke the illusion. [c10] [c17] You are about to find out that a nine-year lie carries a thirty-three-billion-dollar price tag. [c26] But as you prepare to face the fallout, you realize that even nine years isn't the record for faking a test. Someone else was already running a much longer streak without using a single line of cheat code."
+        }
+      ]
+    },
+    {
+      "name": "The Fallout",
+      "paragraphs": [
+        {
+          "mood": "fear",
+          "text": "You are sitting in the executive suite when the news breaks. Within days, your company's stock loses a third of its value. [c21] You have to find a way to stop the bleeding. So you pivot to the old playbook. You blame a few rogue engineers and claim the company didn't know what was happening. On twenty-three September, two thousand and fifteen, you resign as CEO, accepting responsibility while asserting you were not aware of any wrongdoing. [c22] But weeks later, rigging is discovered in a million of your gasoline cars too. [c23] You are forced to quit your role as Audi chairman just a week after that. [c23]"
+        },
+        {
+          "mood": "cold",
+          "text": "The \"rogue engineer\" story begins to fall apart because reports surface that at least thirty managers knew about the deceit for years. [c11] In January 2017, the company has to plead guilty to criminal charges in the United States and sign a Statement of Facts. [c25] In that document, you admit that management actually asked engineers to build these cheat devices because your diesel models could not pass US tests without them. [c25] You admit you deliberately sought to conceal them from the government. [c25] By June 2020, the cost of the scandal in fines, penalties, and buybacks hits thirty-three point three billion dollars. [c26]"
+        },
+        {
+          "mood": "dramatic",
+          "text": "But the money is only half of the story. In 2018, the US government charged you with fraud and conspiracy. [c27] The indictment alleges you approved the continued concealment of the cheat at a business conference in Germany. [c28] The Attorney General warns that anyone trying to deceive the United States will pay a heavy price. [c27] You watch from across the ocean as your colleagues are led away. A compliance liaison who sent emails about the cheat pleads guilty and gets seven years in prison. [c28] But because you are in Germany and your health is failing, your trial is repeatedly delayed and finally suspended in June 2026. [c30]"
+        }
+      ]
+    },
+    {
+      "name": "Bosses in Court",
+      "paragraphs": [
+        {
+          "mood": "tense",
+          "text": "If you were the one who suggested hiding the evidence, this is when you panic. In June 2018, prosecutors arrest Audi CEO Rupert Stadler. [c32] They claim he was tampering with evidence after a phone call where he suggested putting a witness on leave. [c33] For years, he insists he did nothing wrong, but in May 2023, he becomes the highest-ranking executive to confess to the fraud. [c34] He receives a suspended sentence and a fine of over one million dollars. [c34] Separately, a German court sends two other managers to prison for their roles in the deception. [c35] You might think this wipeout scared every rival into following the rules, but the gambling didn't stop."
+        },
+        {
+          "mood": "shock",
+          "text": "Because you weren't the only one with a secret. Even while your scandal was breaking, road tests found that new 2016 diesel models were still five times over the legal limit. [c39] A study found massive deviations between lab and road results for brands like Volvo, Renault, Jeep, and Hyundai. [c36] Regulators allege that over one hundred thousand Ram and Jeep vehicles also had defeat devices hidden inside them. [c37] And then there is the company that didn't even bother with clever code. They just changed the numbers on the paper before anyone could see them. This simple lie lasted far longer than any software trick."
+        },
+        {
+          "mood": "cold",
+          "text": "In August 2022, the world learns that Hino Motors was expelled from its partnership with Toyota and Isuzu. [c38] An investigation found that Hino had been falsifying emissions data on its engines going back to at least October 2003. [c38] This wasn't a complex algorithm reacting to wheel speed; it was a nineteen-year run of fake numbers. Score: Hino Motors falsified engine data for nearly nineteen years. [c38] When a lie lasts that long, the bill isn't just paid in fines. It is paid by everyone breathing on the street."
+        }
+      ]
+    },
+    {
+      "name": "The Human Toll",
+      "paragraphs": [
+        {
+          "mood": "grim",
+          "text": "You realize that while you were winning your game against the lab rollers, real people were standing on the sidewalk. By 2024, the UK government is investigating forty-seven different car models across twenty brands for similar cheating. [c40] Almost two million people are pursuing claims in the UK High Court against eighteen different automakers. [c41] But a court settlement cannot fix a pair of lungs. A study estimated that the fallout from this era caused about one hundred and twenty-four thousand early deaths across the UK and the EU. [c42] It caused over seven hundred billion dollars in economic damage. [c42]"
+        },
+        {
+          "mood": "sad",
+          "text": "Because the damage is already done, another eighty-one thousand premature deaths are projected by twenty-forty. [c42] Most of the cars you rigged will be in a junkyard by then, but the air they filled with nitrogen oxide doesn't clear as soon as the engine stops. You thought you were just finding a way to save fuel and keep your stock price high, but you were gambling with the lives of the people who bought your cars. After a toll that large, you expect the government to keep its foot on the neck of every engineer who tries this again. But the clock just reset."
+        },
+        {
+          "mood": "cold",
+          "text": "In January 2026, the US Justice Department announced a major shift. [c43] They stated they will no longer pursue criminal charges under the Clean Air Act for people involved with these defeat devices. [c43] The criminal threat that once faced the bosses in Wolfsburg has been pulled back. You realize that how long you can fake a test doesn't just depend on your code; it depends on whether the people in charge of the rules are still willing to enforce them."
+        }
+      ]
+    },
+    {
+      "name": "The Final Roll",
+      "paragraphs": [
+        {
+          "mood": "amused",
+          "text": "Think back to that garage. Think about the green slip in your hand. On paper, it looks like a perfect victory. It says your car is clean and you followed the law. But that paper is only a record of how well you tricked a machine that never left the room. So how long could you fake a car smog test? If you use a physical switch under the hood, you might last a year before a technician lifts the hood in 1973. [c1] If you use basic software tricks from the nineties, you might last five years before the recalls land. [c3] [c6]"
+        },
+        {
+          "mood": "tense",
+          "text": "If you build a secret world for your engine computer, as Volkswagen did, you can last nine years. [c10] [c17] You can fool eleven million people until a portable lab in a California trunk proves your exhaust is forty times dirtier than you claimed. [c15] [c18] And if you simply lie about the data in your reports, as Hino did, you can stretch the deception for nearly nineteen years before the truth comes out. [c38]"
+        },
+        {
+          "mood": "hushed",
+          "text": "You hold that green pass slip and fold it in half. It is light and clean. It looks harmless right until you picture the exhaust box in a California trunk proving what really happened once your wheels left those rollers. The paper was the only thing that was ever clean. The lie lasted for decades, but the damage will last much longer. When you walk out of the garage, remember that the screen you were watching wasn't the real world. It was just a mode."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "parts": [
+    {
+      "name": "The Cold Switch",
+      "paragraphs": [
+        {
+          "mood": "sly",
+          "text": "You sign off on one line of engine code. At that moment, the lab printer hands you a crisp green pass slip."
+        },
+        {
+          "mood": "curious",
+          "text": "How long could you fake a smog test across an entire fleet? It sounds easy, because the metal rollers never leave the garage."
+        },
+        {
+          "mood": "shock",
+          "text": "Yet one secret mode fooled labs on 11 million cars. [c18] It pumped up to 40 times the legal nitrogen oxide into real air. [c18] And it ultimately cost $33.3 billion. [c26]"
+        },
+        {
+          "mood": "curious",
+          "text": "Before software enters the room, you try the simplest trick on the workbench. You bolt a tiny temperature switch under the hood."
+        },
+        {
+          "mood": "sly",
+          "text": "The switch shuts pollution controls off whenever the morning turns cold. But inside a warm test bay, your car breathes clean and collects that green slip."
+        },
+        {
+          "mood": "amused",
+          "text": "I'm Tally. I count how long shortcuts survive, and regulators love lifting the hood."
+        },
+        {
+          "mood": "cold",
+          "text": "So your very first shortcut fails almost immediately. In 1973, the EPA ordered Chrysler, Ford, General Motors, and Toyota to stop using ambient temperature switches that disabled pollution controls at low temperatures. [c1]"
+        },
+        {
+          "mood": "tense",
+          "text": "That same year, Volkswagen settled with the EPA for a $120,000 fine without admitting wrongdoing. [c2] The agency caught them failing to disclose two temperature-sensing switches affecting emissions. [c2]"
+        },
+        {
+          "mood": "grim",
+          "text": "Score check: your mechanical trick is caught in 1973 the moment regulators look under the hood. [c1] [c2]"
+        },
+        {
+          "mood": "nervous",
+          "text": "Because a physical wire is easy to trace, what happens when you bury the off-switch deep inside computer software?"
+        }
+      ]
+    },
+    {
+      "name": "Code in the Cabin",
+      "paragraphs": [
+        {
+          "mood": "sly",
+          "text": "Drop the wrench and open a laptop. You notice EPA lab tests always run with air conditioning and cabin heat switched off. [c3]"
+        },
+        {
+          "mood": "curious",
+          "text": "So you program the car's computer to stay clean during tests. Then it relaxes the moment a driver turns on the blower or merges onto the highway. [c3] [c5]"
+        },
+        {
+          "mood": "amused",
+          "text": "Who is going to read millions of lines of factory code? You think you just bought endless cover."
+        },
+        {
+          "mood": "shock",
+          "text": "First, General Motors gets caught. In 1995, regulators ordered General Motors to recall 470,000 model year 1991 through 1995 Cadillacs and pay an US$11 million fine. [c3]"
+        },
+        {
+          "mood": "cold",
+          "text": "The company programmed the engine computer to enrich fuel whenever cabin climate controls ran. [c3] The EPA and Justice Department contended GM intentionally violated emissions standards, but GM called it \"a matter of interpretation.\" [c4]"
+        },
+        {
+          "mood": "tense",
+          "text": "Next comes Ford. In 1996, Ford reached a consent decree to spend $7.9 million over a defeat device on 60,000 model year 1997 Econoline vans. [c5] Their software disabled nitrogen oxide controls at highway speeds. [c5]"
+        },
+        {
+          "mood": "dramatic",
+          "text": "Then regulators target heavy haulers. In 1998, the EPA hit seven major diesel engine makers with $83.4 million in fines and over $1 billion in fixes. [c6]"
+        },
+        {
+          "mood": "grim",
+          "text": "Their truck software ran clean during twenty-minute lab tests. [c7] But on the highway, it disabled controls and emitted up to three times the allowed nitrogen oxide. [c7]"
+        },
+        {
+          "mood": "tense",
+          "text": "Score check: software tricks on climate dials and highway speeds get cracked across passenger cars and heavy trucks. [c3] [c5] [c6]"
+        },
+        {
+          "mood": "curious",
+          "text": "Surely regulators now deploy road sensors everywhere. Instead, The Washington Post reported the EPA built a road-testing system called ROVER in the late 1990s, then shut it down in 2001. [c8]"
+        },
+        {
+          "mood": "hushed",
+          "text": "The project died despite early tests showing 10 to 20 percent gaps between lab and road emissions. [c8]"
+        },
+        {
+          "mood": "nervous",
+          "text": "Because the road tester is gone, nobody is sniffing real streets. So why hide behind one dial when your code can sense the entire testing room?"
+        }
+      ]
+    },
+    {
+      "name": "The Treadmill Trick",
+      "paragraphs": [
+        {
+          "mood": "sly",
+          "text": "Now your software trick gets far more sophisticated. A vehicle strapped to stationary rollers behaves unlike any car on a real road."
+        },
+        {
+          "mood": "cold",
+          "text": "In 2007, Volkswagen canceled its licensing deal for BlueTec and chose to use its own pollution control technology. [c9]"
+        },
+        {
+          "mood": "grim",
+          "text": "In reality, the system failed to deliver low fuel use alongside legal nitrogen oxide output. [c10]"
+        },
+        {
+          "mood": "tense",
+          "text": "So around 2006, Volkswagen programmed engine computers—particularly for the EA 189 engine—to switch into a compliant mode only when detecting an emissions test. [c10]"
+        },
+        {
+          "mood": "curious",
+          "text": "Your code watches steering wheel movement, barometric pressure, engine run time, and wheel speeds. [c19] When all clues point to a lab test, it runs clean and prints a green pass slip."
+        },
+        {
+          "mood": "excited",
+          "text": "Because the trick works, the software goes into about 11 million model year 2009 through 2015 cars worldwide, including 500,000 in the United States. [c18]"
+        },
+        {
+          "mood": "warm",
+          "text": "Those low laboratory readings even help your cars earn green car subsidies and tax exemptions in the US. [c12]"
+        },
+        {
+          "mood": "amused",
+          "text": "On open asphalt, drivers get the performance they want. In Consumer Reports' testing, a 2011 Jetta went from 9.9 to 10.5 seconds to 60 mph and dropped from 50 to 46 mpg. [c20] Their 2015 car moved from 9.1 to 9.2 seconds and 53 to 50 mpg. [c20]"
+        },
+        {
+          "mood": "tense",
+          "text": "Score check: your code is live across 11 million vehicles worldwide, collecting subsidies while buyers celebrate the fuel economy. [c12] [c18]"
+        },
+        {
+          "mood": "nervous",
+          "text": "With the EPA's road rig shut down since 2001, who could possibly catch you on an open highway? [c8]"
+        }
+      ]
+    },
+    {
+      "name": "Caught From a Trunk",
+      "paragraphs": [
+        {
+          "mood": "calm",
+          "text": "You assume only a massive government agency with deep budgets could build a portable sniffer and inspect your code."
+        },
+        {
+          "mood": "tense",
+          "text": "Yet warning signs appear across the Atlantic. In 2011, the European Commission's Joint Research Centre reported that on-road diesel nitrogen oxide emissions averaged far above lab levels. [c13]"
+        },
+        {
+          "mood": "cold",
+          "text": "By 2013, the research center warned that modern vehicle sensors, such as stationary non-rotating wheels, allow cars to detect a laboratory test. [c14] It explained that vehicle functions can activate exclusively in a test mode. [c14]"
+        },
+        {
+          "mood": "curious",
+          "text": "Still, a research paper cannot revoke a certification. Catching the cheat required a small independent crew with gear crammed in a trunk."
+        },
+        {
+          "mood": "dramatic",
+          "text": "In 2013, the International Council on Clean Transportation commissioned West Virginia University researchers to test US diesel cars on live roads. [c15]"
+        },
+        {
+          "mood": "shock",
+          "text": "Using a Japanese on-board system in California, researchers detected excess nitrogen oxide from two out of three tested cars. [c15] Both vehicles were made by Volkswagen. [c15]"
+        },
+        {
+          "mood": "tense",
+          "text": "In May 2014, the group published the findings and alerted California regulators and the EPA. [c16]"
+        },
+        {
+          "mood": "cold",
+          "text": "So in September 2015, the EPA issued Volkswagen Group a notice of violation of the Clean Air Act. [c17] The agency revealed the cars only activated emissions controls during lab tests. [c17]"
+        },
+        {
+          "mood": "shock",
+          "text": "On real roads, those cars emitted up to 40 times more nitrogen oxide. [c18]"
+        },
+        {
+          "mood": "grim",
+          "text": "Score check: Volkswagen's code beat the lab from around 2006 until September 2015—roughly nine years of deception. [c10] [c17]"
+        },
+        {
+          "mood": "nervous",
+          "text": "So you reach for the classic executive playbook: blame rogue engineers, pay a fine, and move on. But how fast does that cover story fall apart?"
+        }
+      ]
+    },
+    {
+      "name": "The Guilty Flip",
+      "paragraphs": [
+        {
+          "mood": "tense",
+          "text": "At first, you attempt to contain the blast. But within days of the EPA notice, Volkswagen's stock loses a third of its value. [c21]"
+        },
+        {
+          "mood": "cold",
+          "text": "Three top brand and research chiefs are suspended immediately. [c21] On 23 September 2015, CEO Martin Winterkorn resigns, blaming \"the terrible mistakes of a few people.\" [c22]"
+        },
+        {
+          "mood": "grim",
+          "text": "He claims he is unaware of any personal wrongdoing. [c22] But on 11 November 2015, he also resigns as Audi chairman after test rigging surfaces in nearly one million gasoline cars. [c23]"
+        },
+        {
+          "mood": "shock",
+          "text": "Der Spiegel reported in 2015 that at least 30 managers knew about the deceit for years, though Volkswagen denied it that year. [c11]"
+        },
+        {
+          "mood": "dramatic",
+          "text": "Then comes the complete flip. You thought you could treat this as an administrative dispute over software settings."
+        },
+        {
+          "mood": "cold",
+          "text": "Instead, in January 2017, Volkswagen pleads guilty to US criminal charges. [c25] The company signs an agreed Statement of Facts. [c25]"
+        },
+        {
+          "mood": "tense",
+          "text": "The document admits management asked engineers to develop defeat devices because its diesels could not pass US tests without them. [c25] It admits the company deliberately sought to conceal them. [c25]"
+        },
+        {
+          "mood": "grim",
+          "text": "Because of that confession, the penalties spiral. Volkswagen announced plans to spend €16.2 billion, or US$18.32 billion, and agreed to pay up to $14.7 billion to settle US civil charges. [c24]"
+        },
+        {
+          "mood": "shock",
+          "text": "In April 2017, a US judge ordered a $2.8 billion criminal fine. [c25] German authorities added a €1bn fine. [c31] By 1 June 2020, the total cost reached $33.3 billion. [c26]"
+        },
+        {
+          "mood": "curious",
+          "text": "Score check: a $33.3 billion catastrophe. [c26] When your company signs a criminal confession, can you still keep your top executives out of prison?"
+        }
+      ]
+    },
+    {
+      "name": "Bosses on Trial",
+      "paragraphs": [
+        {
+          "mood": "fear",
+          "text": "If you sit in the boardroom, the paper trail is now pointing straight at your office door."
+        },
+        {
+          "mood": "cold",
+          "text": "In 2017, compliance liaison Oliver Schmidt pleaded guilty and received a seven-year jail term. [c28]"
+        },
+        {
+          "mood": "dramatic",
+          "text": "On 3 May 2018, a US indictment charged Winterkorn with fraud and conspiracy. [c27] Attorney General Jeff Sessions warned that anyone trying to deceive the United States would \"pay a heavy price.\" [c27]"
+        },
+        {
+          "mood": "tense",
+          "text": "The indictment alleges Winterkorn was briefed on the defeat device at a 2015 Wolfsburg conference and approved continued concealment. [c28] Committee chairman Herbert Behrens was reportedly incredulous when Winterkorn claimed he had never heard the term \"defeat device\" before 2015 news reports. [c29]"
+        },
+        {
+          "mood": "cold",
+          "text": "Winterkorn denied wrongdoing in a German court in February 2024. [c30] But in June 2026, his German criminal trial was indefinitely suspended due to continued health issues. [c30]"
+        },
+        {
+          "mood": "shock",
+          "text": "Meanwhile, Munich prosecutors executed an arrest warrant against Audi CEO Rupert Stadler on 18 June 2018. [c32] They claimed he was tampering with evidence after a phone call suggesting putting a witness on leave. [c33]"
+        },
+        {
+          "mood": "grim",
+          "text": "Stadler insisted for years he did nothing wrong. But on 16 May 2023, he accepted a plea deal and pleaded guilty, becoming the highest-ranking executive to confess. [c34]"
+        },
+        {
+          "mood": "cold",
+          "text": "He walked away with a suspended sentence and a €1.1 million fine. [c34] Separately, a German court sentenced four former managers for fraud, sending two to prison and giving two suspended sentences. [c35]"
+        },
+        {
+          "mood": "curious",
+          "text": "Score check: top bosses avoid prison cells, while the company absorbs the record fines. [c26] [c30] [c34]"
+        },
+        {
+          "mood": "nervous",
+          "text": "If nine years sounds like a long run, wait until you look at the rest of the industry. Did another carmaker keep a false record alive even longer?"
+        }
+      ]
+    },
+    {
+      "name": "The Longer Streak",
+      "paragraphs": [
+        {
+          "mood": "sly",
+          "text": "While Volkswagen took the brunt of the scandal, independent testers turned their equipment toward every other brand on the road."
+        },
+        {
+          "mood": "shock",
+          "text": "A study by the ICCT and ADAC showed the biggest real-world emissions deviations came from Volvo, Renault, Jeep, Hyundai, Citroën, and Fiat. [c36]"
+        },
+        {
+          "mood": "tense",
+          "text": "Regulators alleged defeat devices sat inside over 100,000 model year 2014 through 2016 Ram 1500 and Jeep Grand Cherokee EcoDiesel vehicles produced by Fiat Chrysler. [c37]"
+        },
+        {
+          "mood": "cold",
+          "text": "Furthermore, an analysis by the ICCT and FIA Foundation found new diesel models from 2016 emitted over five times above the EU limit for nitrogen oxides. [c39]"
+        },
+        {
+          "mood": "dramatic",
+          "text": "In 2024, the UK government announced it was investigating 47 different car models across 20 brands by 11 manufacturers, with more to follow. [c40] Almost 2 million consumer claims were being pursued in the UK High Court against 18 automakers over alleged defeat devices. [c41]"
+        },
+        {
+          "mood": "shock",
+          "text": "Yet the longest paper trail belonged to a commercial truck builder. In August 2022, Toyota and Isuzu expelled Hino Motors from their partnership. [c38]"
+        },
+        {
+          "mood": "grim",
+          "text": "A self-commissioned investigation revealed Hino falsified emissions data on some engines going back to at least October 2003. [c38]"
+        },
+        {
+          "mood": "cold",
+          "text": "Score check: falsified emissions data reaching back to at least October 2003 before the August 2022 expulsion. [c38]"
+        },
+        {
+          "mood": "sad",
+          "text": "And the ultimate cost was never just corporate cash. Across the UK and EU combined, a study estimated Dieselgate caused about 124,000 early deaths and €760bn in economic damage. [c42]"
+        },
+        {
+          "mood": "hushed",
+          "text": "The study projected another 81,000 premature deaths and €430bn in damage by 2040 without intervention. [c42]"
+        },
+        {
+          "mood": "nervous",
+          "text": "With human damage that staggering, how long will governments keep pursuing defeat devices in criminal court?"
+        }
+      ]
+    },
+    {
+      "name": "The Slip That Lied",
+      "paragraphs": [
+        {
+          "mood": "cold",
+          "text": "The answer shifts faster than you expect. How long you can fake a test depends entirely on whether anyone is still willing to prosecute it."
+        },
+        {
+          "mood": "shock",
+          "text": "In January 2026, the US Justice Department announced it would no longer pursue criminal charges under the Clean Air Act based on allegations of involvement with defeat devices. [c43]"
+        },
+        {
+          "mood": "calm",
+          "text": "So return to the question you asked at the roller bay. How long could you fake a car smog test?"
+        },
+        {
+          "mood": "tense",
+          "text": "With crude temperature switches under the hood in 1973, regulators caught them in the open air during initial inspections. [c1] [c2]"
+        },
+        {
+          "mood": "cold",
+          "text": "With software hiding behind air conditioning and highway cruising in the nineteen-nineties, regulators cracked GM's 1991 through 1995 Cadillacs, Ford's 1997 vans, and seven diesel truck makers in 1998. [c3] [c5] [c6]"
+        },
+        {
+          "mood": "grim",
+          "text": "With sophisticated code detecting every vibration of the testing bay, Volkswagen kept the secret from around 2006 until September 2015. [c10] [c17]"
+        },
+        {
+          "mood": "dramatic",
+          "text": "That gave them nine years on paper, until an exhaust pipe sniffer in a California trunk broke the illusion. [c15] [c17] And in commercial engines, Hino's falsified data stretched back to at least October 2003. [c38]"
+        },
+        {
+          "mood": "hushed",
+          "text": "Look back at that crisp green pass slip sitting on your desk. You can fold it, file it away, and pretend the test never lies."
+        },
+        {
+          "mood": "cold",
+          "text": "The paper makes it look spotless, right until you take the car out on the open road—where the air remembers every single mile."
+        }
+      ]
+    }
+  ]
+}

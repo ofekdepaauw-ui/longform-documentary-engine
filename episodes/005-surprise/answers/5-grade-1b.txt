@@ -1,0 +1,92 @@
+{
+  "scores": {
+    "opening hook": 6,
+    "storytelling": 6,
+    "retention": 5,
+    "originality": 5,
+    "factual accuracy": 7,
+    "clarity": 7,
+    "emotion": 6,
+    "pacing": 5,
+    "visual potential": 7,
+    "monetization suitability": 8
+  },
+  "unsupported": [
+    {
+      "words": "Years beating the test: less than one.",
+      "why": "Claims [c1] and [c2] only state that the EPA order and Volkswagen settlement occurred in 1973; neither states when automakers began using the temperature switches, so a duration of 'less than one' year is unsupported."
+    },
+    {
+      "words": "With a simple temperature switch in 1973, barely a year before regulators stepped in.",
+      "why": "Claims [c1] and [c2] provide no start date for the 1973 ambient temperature switches, so 'barely a year' invents a timeline not in the facts."
+    },
+    {
+      "words": "Years beating the test climbs toward five.",
+      "why": "Combined with the 1990s summary, [c3] spans 1991–1995 model years fined in 1995, [c5] involves 1997 model year vans addressed in 1996, and [c6] gives no start date at all for the 1998 diesel truck fines."
+    },
+    {
+      "words": "With software hiding behind cabin heat and highway cruising in the nineties, around five years until the fines landed.",
+      "why": "Generalizes 'around five years' across [c3], [c5], and [c6], even though [c5] was caught before/during model year 1997 (1996) and [c6] provides no start year."
+    },
+    {
+      "words": "Without cheat mode, a 2011 Jetta went from 9.9 to 10.5 seconds from 0 to 60 mph and dropped from 50 to 46 mpg.",
+      "why": "Claim [c20] gives Consumer Reports' before-and-after acceleration and fuel economy figures without specifying that the slower/lower numbers occurred 'Without cheat mode'."
+    },
+    {
+      "words": "Prosecutors called it intentional; GM called it \"a matter of interpretation.\"",
+      "why": "Claim [c4] attributes the allegation to 'the EPA and Justice Department,' not specifically criminal 'Prosecutors'."
+    }
+  ],
+  "fixes": [
+    {
+      "words": "You roll onto the metal rollers, and the printer hands you a crisp green pass slip. How long could you fake a smog test with a secret mode inside your car's computer? It sounds easy, because the garage never moves, yet the very first shortcut fails almost immediately.",
+      "problem": "Missing concrete proof in the opening hook (capping it at 6/10), and 'roll onto the metal rollers' makes it sound like a car owner at a local inspection rather than an automaker rigging factory ECUs.",
+      "do": "Put the viewer in the automaker/engineer seat immediately and drop one piece of hard proof in the hook (e.g., how a secret mode fooled labs on 11 million cars while pumping 40 times the legal exhaust before costing $33.3 billion)."
+    },
+    {
+      "words": "Your clock stops. For Volkswagen's code, years beating the test stops at nine.",
+      "problem": "Answers the title's big question before the halfway point, making Parts 5–8 feel like an aftermath epilogue where viewers drop off.",
+      "do": "Do not stop the clock in Part 4. Show VW getting caught at nine years, then immediately reveal someone else was already running a longer streak—saving the true maximum timeline and final verdict for the last 15%."
+    },
+    {
+      "words": "In 2011, the European Commission's Joint Research Centre reported average on-road NOx of 0.93 plus or minus 0.39 g/km across tested diesels. For Euro 5 models, it was 0.62 plus or minus 0.19 g/km.",
+      "problem": "Skip-check failure: spoken math like '0.93 plus or minus 0.39 g/km' and jargon like 'Euro 5' makes strangers swipe away immediately.",
+      "do": "Cut the decimals and standard deviations; state plainly that European road tests spotted diesels pouring out far more pollution on real streets than in the lab."
+    },
+    {
+      "words": "In 1998, the EPA hit seven diesel engine makers—Caterpillar, Cummins, Detroit Diesel, Mack Trucks, Navistar International, Renault Trucks, and Volvo Trucks—with $83.4 million in fines and over $1 billion in fixes.",
+      "problem": "Skip-check failure: rattling off seven corporate names in one sentence halts pacing and kills momentum.",
+      "do": "Replace the seven-brand roll call with 'seven major diesel truck makers' and spotlight the $1 billion repair bill and 3x highway pollution."
+    },
+    {
+      "words": "Three top figures—Heinz-Jakob Neusser, Ulrich Hackenberg, and Wolfgang Hatz—are suspended.",
+      "problem": "Skip-check failure: dumping three unfamiliar executive names with zero backstory makes viewers tune out.",
+      "do": "Cut the three names and say 'three top brand and R&D chiefs are suspended' so attention stays on the CEO's deflection."
+    },
+    {
+      "words": "On 23 September 2015, CEO Martin Winterkorn resigns, blaming \"the terrible mistakes of a few people\" while asserting he was \"not aware of any wrongdoing on my part.\" On 11 November 2015, he quits as Audi chairman too, a week after test rigging surfaces in nearly one million gasoline-powered cars.",
+      "problem": "Parts 5 and 6 collapse into a Wikipedia-style date timeline with a 264-word stretch without 'you' (1.7 'you' per 100 words overall) and only 8% causal sentence openers ('but/so/because').",
+      "do": "Keep 'you' in the driver's seat ('So you blame a few rogue engineers and resign... But weeks later, another million gas cars blow your cover'), strip minor calendar dates, and connect beats with 'But / So / Because'."
+    },
+    {
+      "words": "In 1973, the EPA ordered Chrysler, Ford Motor Company, General Motors, and Toyota to stop using ambient temperature switches that disabled pollution controls at low temperatures.",
+      "problem": "Dry textbook opening line right after the Tally intro, paired immediately with an unsupported 'less than one' year score.",
+      "do": "Dramatize the physical wrench-and-wire trick first, shorten 'Ford Motor Company' to 'Ford', and drop the invented '<1 year' claim in favor of 'the EPA caught it in 1973'."
+    },
+    {
+      "words": "So you pivot to the old playbook—blame a few programmers, pay a manageable fine, and wait for it to blow over.",
+      "problem": "Part 4 ends on a flat statement rather than a sharp unanswered hook.",
+      "do": "End Part 4 with an explicit question or sting—e.g., asking how fast your 'manageable fine' spirals into a criminal guilty plea."
+    },
+    {
+      "words": "Still, if you thought that scared the whole industry straight, take a look at the rest of the lot.",
+      "problem": "Part 6 ends without a concrete unanswered question, and the transition into Part 7 makes Hino's 19-year falsification feel bolted on after the main story ended.",
+      "do": "End Part 6 with a direct hook ('If nine years sounds long, wait until you see how long another automaker hid fake engine numbers—without even using cheat code'), reframing Part 7 as the true climax of the timer."
+    },
+    {
+      "words": "With a simple temperature switch in 1973, barely a year before regulators stepped in. With software hiding behind cabin heat and highway cruising in the nineties, around five years until the fines landed.",
+      "problem": "Repeats unsupported duration estimates ('barely a year', 'around five years') in the final payoff.",
+      "do": "Recap only the verified timelines—1973 hardware bans, 1990s software recalls, VW's nine-year code run, and Hino's data falsification stretching back nearly 19 years to 2003."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "titles": [
+    {
+      "title": "How Long Could You Fake a Car Smog Test?",
+      "formula": "Question (How long could you)"
+    },
+    {
+      "title": "Could You Outsmart a Smog Test With Code?",
+      "formula": "Question (Could you)"
+    },
+    {
+      "title": "Could Your Car Computer Fool an Inspector?",
+      "formula": "Question (Could you)"
+    },
+    {
+      "title": "How Secret Car Code Fooled Smog Inspectors",
+      "formula": "How to"
+    },
+    {
+      "title": "$33.3 Billion: The Lie Inside 11 Million Cars",
+      "formula": "Number list"
+    },
+    {
+      "title": "You Put Cheat Code in Your Car's Computer",
+      "formula": "I tried"
+    },
+    {
+      "title": "The One Road Test That Sunk a $33.3B Car Lie",
+      "formula": "Mistakes"
+    },
+    {
+      "title": "Secret Car Code vs One Portable Exhaust Box",
+      "formula": "Vs"
+    },
+    {
+      "title": "One Third of a Car Giant's Value Gone in Days",
+      "formula": "Result + time"
+    },
+    {
+      "title": "Why a Clean Diesel Smog Test Can Lie to You",
+      "formula": "Warning"
+    }
+  ],
+  "title": "How Long Could You Fake a Car Smog Test?",
+  "big_question": "How long could you pass a government smog test using a secret test mode in your car's computer?",
+  "answer": "On a single engine lineup, Volkswagen's secret code ran from roughly 2006 to September 2015—about nine years—before an on-road portable test broke the illusion, while another maker falsified engine data for nearly 19 years from 2003 to 2022; yet even after $33.3 billion in VW costs and an estimated 124,000 early deaths, the US Justice Department stepped back from criminal Clean Air Act charges in 2026.",
+  "score": "Years beating the test",
+  "flip": "Around 55% in (Part 5), the story flips from 'clever engineers tweaking software to squeeze extra mileage out of a predictable treadmill test' to 'top-down corporate fraud concealing an engine that could not pass legally at all—spewing up to 40 times legal NOx, triggering $33.3 billion in costs, prison sentences, industry-wide probes, and an estimated 124,000 early deaths.'",
+  "small_object": "A freshly printed green PASS smog slip from the lab inspection",
+  "parts": [
+    {
+      "name": "The Cold Switch",
+      "opens": "How long could you pass a government smog test using a secret test mode in your car's computer—and what happens when you start with a simple physical switch?",
+      "guess": "A simple temperature switch that turns pollution controls off in cold weather seems too small and mechanical for inspectors in a warm lab to notice.",
+      "really": "You pull onto the lab rollers, get a clean PASS smog slip, and try a simple 1973 trick: temperature switches that shut off pollution controls in the cold [c1, c2]. Regulators spot it fast—ordering Chrysler, Ford, GM, and Toyota to stop [c1], while Volkswagen pays a $120,000 fine without admitting wrongdoing over two undisclosed temperature-sensing switches [c2]. Years beating the test: under 1.",
+      "leaves": "If hardware switches are too easy to inspect under the hood, what happens when you hide the off-switch inside engine computer software?"
+    },
+    {
+      "name": "Software Off-Switches",
+      "opens": "If hardware switches are too easy to inspect under the hood, what happens when you hide the off-switch inside engine computer software?",
+      "guess": "Because EPA lab tests turn off cabin heat and air conditioning and follow a predictable 20-minute lab cycle, software that only cheats outside those exact conditions should go undetected.",
+      "really": "From 1995 to 1998, software tricks scale up and still get caught: GM recalls 470,000 model year 1991–1995 Cadillacs and pays $11 million for enriching fuel when AC or cabin heat runs, calling it 'a matter of interpretation' [c3, c4]; Ford spends $7.9 million over 60,000 Econoline vans shutting off NOx controls at highway speeds [c5]; and seven diesel truck makers—Caterpillar, Cummins, Detroit Diesel, Mack, Navistar, Renault, and Volvo—are fined $83.4 million plus over $1 billion to fix highway-cruise software emitting up to 3x allowed NOx [c6, c7]. Yet the EPA shuts down its own on-road tester ROVER in 2001 despite 10–20% lab-to-road gaps [c8]. Years beating the test climbs to 5.",
+      "leaves": "With the government's own road-testing program shut down, what if your code waits to see every single clue of a lab treadmill before turning clean?"
+    },
+    {
+      "name": "The Perfect Illusion",
+      "opens": "With the government's own road-testing program shut down, what if your code waits to see every single clue of a lab treadmill before turning clean?",
+      "guess": "If the computer checks steering movement, front and rear wheel speeds, air pressure, and test duration all at once, it will only act clean inside the lab and give drivers better speed and fuel economy everywhere else.",
+      "really": "In 2007, Volkswagen cancels its BlueTec deal [c9] after failing to pair low fuel use with legal NOx, having chosen around 2006 to program ECUs like the EA 189 to detect lab tests using wheel speeds, steering wheel movement, barometric pressure, and run time [c10, c19]. Installed in about 11 million model year 2009–2015 cars globally (500,000 in the US) [c18], it wins US green car subsidies and tax breaks [c12], while Consumer Reports later finds cheat mode shaved 0–60 mph times and boosted Jetta mileage from 46 to 50 mpg and 50 to 53 mpg [c20]. Years beating the test climbs toward 8.",
+      "leaves": "If the lab still prints a clean pass and drivers love the mileage, who could possibly catch your car on an open highway?"
+    },
+    {
+      "name": "The Trunk Trap",
+      "opens": "If the lab still prints a clean pass and drivers love the mileage, who could possibly catch your car on an open highway?",
+      "guess": "Only a massive federal enforcement agency could ever afford to rebuild a road-testing unit and expose code buried in millions of cars.",
+      "really": "In 2011, EU Joint Research Centre tests find high average on-road diesel NOx [c13], and in 2013 they warn that sensors like non-rotating wheels let cars detect lab tests [c14]. That same year, the ICCT hires West Virginia University researchers who drive in California with a Japanese on-board exhaust system and catch extra NOx from two of three tested cars—both VWs [c15]. Reported to CARB and the EPA in May 2014 [c16], it leads to a September 2015 EPA Clean Air Act violation notice revealing real-world NOx up to 40 times the limit [c17, c18]. Years beating the test stops at 9 for VW.",
+      "leaves": "Now that regulators caught the software, can you contain it by blaming a few engineers and paying a manageable fine like the 1990s?"
+    },
+    {
+      "name": "Not a Fuel Tweak",
+      "opens": "Now that regulators caught the software, can you contain it by blaming a few engineers and paying a manageable fine like the 1990s?",
+      "guess": "It was just an overzealous fuel-economy tweak by a handful of programmers, so firing a few people and settling with the EPA will close the book.",
+      "really": "FLIP: VW stock drops a third in days, CEO Martin Winterkorn resigns blaming 'a few people' while denying awareness, three top engineers are suspended [c21, c22], and he soon quits Audi too after rigging is revealed in nearly one million gasoline cars [c23]. Though VW denied a 2015 Der Spiegel report that at least 30 managers knew [c11], in January 2017 VW pleads guilty to US criminal charges, admitting in a Statement of Facts that management asked engineers for defeat devices because the engines could not pass US tests without them and hid them [c25]. Penalties snowball to $14.7B civil [c24], $2.8B criminal [c25], €1B in Germany [c31], and $33.3 billion total by June 2020 [c26].",
+      "leaves": "When a carmaker signs a criminal guilty plea admitting top-down deceit, do the executives in charge actually go to prison?"
+    },
+    {
+      "name": "Bosses in Court",
+      "opens": "When a carmaker signs a criminal guilty plea admitting top-down deceit, do the executives in charge actually go to prison?",
+      "guess": "Once the company pleads guilty and names its own cover-up, every top executive at the center will quickly be convicted and jailed.",
+      "really": "Compliance liaison Oliver Schmidt pleads guilty in 2017 and gets seven years in prison [c28]. US prosecutors indict Winterkorn in 2018 over a 2015 Wolfsburg briefing [c27, c28]; after denying he had ever heard 'defeat device' before 2015 [c29] and denying wrongdoing in a German court in 2024, his German trial is indefinitely suspended in June 2026 due to health issues [c30]. Meanwhile, Munich prosecutors arrest Audi CEO Rupert Stadler in 2018 for alleged witness tampering [c32, c33]; he pleads guilty in 2023 for a suspended sentence and €1.1 million fine [c34], and a German court sentences four former VW managers for fraud, sending two to prison [c35].",
+      "leaves": "With VW exposed and executives in court, did the rest of the auto industry finally clean up its diesels?"
+    },
+    {
+      "name": "Everyone Else's Exhaust",
+      "opens": "With VW exposed and executives in court, did the rest of the auto industry finally clean up its diesels?",
+      "guess": "Seeing a $33.3 billion wipeout and executives in handcuffs would scare every rival into abandoning test-mode tricks immediately.",
+      "really": "An ICCT and ADAC study finds the biggest real-world deviations at Volvo, Renault, Jeep, Hyundai, Citroën, and Fiat [c36]. US regulators accuse Fiat Chrysler of defeat devices in over 100,000 Ram 1500 and Jeep Grand Cherokee EcoDiesels [c37], while 2016 EU diesels still average over five times the NOx limit [c39]. And in August 2022, Toyota and Isuzu expel Hino Motors after an investigation reveals falsified engine emissions data going back to at least October 2003—stretching the industry's cheating span to nearly 19 years [c38].",
+      "leaves": "If the problem stretched across dozens of brands and nearly two decades, how big is the final bill landing on carmakers and the public?"
+    },
+    {
+      "name": "Two Million Claims",
+      "opens": "If the problem stretched across dozens of brands and nearly two decades, how big is the final bill landing on carmakers and the public?",
+      "guess": "Apart from VW's $33.3 billion hit, the rest amounts to scattered regulatory recalls and minor consumer rebates.",
+      "really": "By 2024, the UK government is investigating 47 models across 20 brands by 11 manufacturers [c40], while nearly two million consumer claims hit the UK High Court against 18 automakers [c41]. Worse, researchers estimate Dieselgate caused around 124,000 early deaths and €760 billion in economic damage across the UK and EU alone [c42].",
+      "leaves": "After 124,000 estimated early deaths and nearly two million lawsuits, will governments keep prosecuting carmakers criminally—and how long can a secret test mode really survive?"
+    },
+    {
+      "name": "The Slip That Lied",
+      "opens": "After 124,000 estimated early deaths and nearly two million lawsuits, will governments keep prosecuting carmakers criminally—and how long can a secret test mode really survive?",
+      "guess": "After a scandal this deadly and expensive, criminal Clean Air Act prosecutions for defeat devices are permanently locked in.",
+      "really": "Even with another 81,000 premature deaths and €430 billion projected by 2040 [c42], in January 2026 the US Justice Department announces it will no longer pursue criminal Clean Air Act charges over alleged defeat-device involvement [c43]. That leaves the answer clear: secret code beat the lab for roughly nine years at VW [c10, c17] and up to 19 years at Hino [c38]—until portable road sensors turned that green PASS smog slip from the first scene into proof of a lie whose human bill outlives the cars.",
+      "leaves": ""
+    }
+  ]
+}

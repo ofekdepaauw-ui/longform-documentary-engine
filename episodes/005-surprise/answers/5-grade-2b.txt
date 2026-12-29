@@ -1,0 +1,92 @@
+{
+  "scores": {
+    "opening hook": 6,
+    "storytelling": 6,
+    "retention": 5,
+    "originality": 5,
+    "factual accuracy": 6,
+    "clarity": 7,
+    "emotion": 5,
+    "pacing": 5,
+    "visual potential": 6,
+    "monetization suitability": 7
+  },
+  "unsupported": [
+    {
+      "words": "So your very first shortcut fails almost immediately.",
+      "why": "Claims [c1] and [c2] only show the EPA ordered automakers to stop using the temperature switches and fined VW in 1973; they do not prove when the switches were installed or that they failed immediately."
+    },
+    {
+      "words": "Score check: your mechanical trick is caught in 1973 the moment regulators look under the hood.",
+      "why": "Neither [c1] nor [c2] proves the switches were caught the moment regulators looked under the hood."
+    },
+    {
+      "words": "In 2011, the European Commission's Joint Research Centre reported that on-road diesel nitrogen oxide emissions averaged far above lab levels.",
+      "why": "Claim [c13] only gives average on-road NOx emissions (0.93 ± 0.39 g/km overall and 0.62 ± 0.19 g/km for Euro 5); it does not cite lab levels or make this comparison."
+    },
+    {
+      "words": "Because of that confession, the penalties spiral. Volkswagen announced plans to spend €16.2 billion, or US$18.32 billion, and agreed to pay up to $14.7 billion to settle US civil charges.",
+      "why": "Claim [c24] places both the €16.2 billion spending plan (April 2016) and the $14.7 billion civil settlement (June 2016) months before Volkswagen's January 2017 criminal guilty plea in [c25], so they could not have been caused by that confession."
+    },
+    {
+      "words": "With crude temperature switches under the hood in 1973, regulators caught them in the open air during initial inspections.",
+      "why": "Claims [c1] and [c2] do not state that the switches were caught in the open air or during initial inspections."
+    },
+    {
+      "words": "With sophisticated code detecting every vibration of the testing bay, Volkswagen kept the secret from around 2006 until September 2015.",
+      "why": "Claims [c14] and [c19] specify acceleration sensors, non-rotating wheels, steering wheel movement, barometric pressure, engine run time, and wheel speeds—not every vibration of the testing bay—and [c18] places the software in model year 2009–2015 cars."
+    }
+  ],
+  "fixes": [
+    {
+      "words": "In 1995, regulators ordered General Motors to recall 470,000 model year 1991 through 1995 Cadillacs and pay an US$11 million fine.",
+      "problem": "Skip check: from Section 2 through Section 7, the script drops 'you' for stretches up to 276 words (1.9 'you' per 100 words vs 5.3–6.9 in breakouts) and reads like a generic chronological list of EPA fines and Dieselgate facts any fraud channel could post.",
+      "do": "Keep the viewer inside the cheat's perspective in every era—focus on how each test loophole worked, keep a running year-count scoreboard, and raise 'you' density above 5 per 100 words with more causal 'but/so/because' openings."
+    },
+    {
+      "words": "At first, you attempt to contain the blast. But within days of the EPA notice, Volkswagen's stock loses a third of its value.",
+      "problem": "Skip check: Sections 5 and 6 derail the 'how long can you fake a smog test?' premise for two full chapters of stock drops, corporate timelines, and German court dates jumping from 2015 to 2026 and back to 2018.",
+      "do": "Cut Sections 5 and 6 down to 3–4 tight sentences explaining why the executive cover story collapsed after the confession, then move straight to the longer industry streaks."
+    },
+    {
+      "words": "I'm Tally. I count how long shortcuts survive, and regulators love lifting the hood.",
+      "problem": "Skip check: breaking the hook mid-beat with a self-intro kills tension right after the 11-million-car reveal.",
+      "do": "Cut this interruption completely and stay inside the workbench setup."
+    },
+    {
+      "words": "Because of that confession, the penalties spiral. Volkswagen announced plans to spend €16.2 billion, or US$18.32 billion, and agreed to pay up to $14.7 billion to settle US civil charges.",
+      "problem": "Factual and chronological error: the 2016 settlements in [c24] happened before the January 2017 criminal confession in [c25].",
+      "do": "Place the April and June 2016 financial provisions and civil settlement before the January 2017 criminal plea and the April 2017 $2.8 billion fine."
+    },
+    {
+      "words": "On open asphalt, drivers get the performance they want. In Consumer Reports' testing, a 2011 Jetta went from 9.9 to 10.5 seconds to 60 mph and dropped from 50 to 46 mpg.",
+      "problem": "Skip check and clarity failure: promising drivers 'get the performance they want' right before numbers that got slower and less fuel-efficient makes no sense, because [c20] does not specify what changed between the two measurements.",
+      "do": "Cut the Consumer Reports numbers and stick to what [c10] proves: the engine traded compliant NOx for lower fuel consumption on the road."
+    },
+    {
+      "words": "In 2007, Volkswagen canceled its licensing deal for BlueTec and chose to use its own pollution control technology. In reality, the system failed to deliver low fuel use alongside legal nitrogen oxide output. So around 2006, Volkswagen programmed engine computers",
+      "problem": "Saying 'In 2007... So around 2006...' reverses time and confuses the cause-and-effect chain.",
+      "do": "Reorder chronologically: explain that around 2006 the engine couldn't pass NOx rules with low fuel use so engineers wrote the cheat code, and in 2007 VW canceled BlueTec to rely on its own system."
+    },
+    {
+      "words": "In 2011, the European Commission's Joint Research Centre reported that on-road diesel nitrogen oxide emissions averaged far above lab levels. By 2013, the research center warned",
+      "problem": "Skip check: opening the catch chapter with two dry EU institutional report summaries (plus an unsupported lab comparison) stalls momentum.",
+      "do": "Open Section 4 with the independent testers strapping a Japanese sniffer into a trunk on California highways [c15], mention the 2013 sensor warning [c14] briefly as an ignored clue, and remove the unsupported lab comparison from [c13]."
+    },
+    {
+      "words": "Score check: falsified emissions data reaching back to at least October 2003 before the August 2022 expulsion.",
+      "problem": "Gives away the longest streak (~19 years) in Section 7 before the final 15%, leaving Section 8 as a repetitive recap of Sections 1–7.",
+      "do": "Hold back the final Hino streak length and the January 2026 DOJ criminal policy reversal [c43] until the last 15%, and cut Section 8's recap of 1973, 1995, and 2006."
+    },
+    {
+      "words": "So your very first shortcut fails almost immediately.",
+      "problem": "Unsupported by [c1] and [c2], which never say how long the switches ran before the 1973 EPA order and VW fine.",
+      "do": "Replace with what [c1] and [c2] support: physical switches under the hood were exposed, and by 1973 the EPA ordered four major automakers to remove them and fined VW $120,000."
+    },
+    {
+      "words": "Look back at that crisp green pass slip sitting on your desk. You can fold it, file it away, and pretend the test never lies. The paper makes it look spotless, right until you take the car out on the open road—where the air remembers every single mile.",
+      "problem": "Soft, generic closing metaphor that dulls the impact of the 2026 DOJ reversal [c43] and the 124,000 estimated early deaths [c42].",
+      "do": "End sharply on the contrast between the green pass slip, the human toll [c42], and the January 2026 DOJ announcement dropping criminal defeat-device prosecutions [c43]—leaving the viewer with the real answer to how long someone can get away with it now."
+    }
+  ]
+}

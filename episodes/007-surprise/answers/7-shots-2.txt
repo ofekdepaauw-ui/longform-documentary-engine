@@ -1,0 +1,32 @@
+{
+  "shots": [
+    {
+      "line": 15,
+      "kind": "file",
+      "name": "Error Account",
+      "stamp": "SUSPICIOUS",
+      "hit": "auditor"
+    },
+    {
+      "line": 16,
+      "kind": "free",
+      "items": [
+        {
+          "what": "you",
+          "shapes": [
+            ["rect", 200, 200, 50, 150, "#FF0000"],
+            ["oval", 200, 100, 40, 40, "#FFCCAA"]
+          ],
+          "x": 200,
+          "y": 800,
+          "size": 1,
+          "move": "shake",
+          "text": "Doubling down",
+          "at": "double"
+        }
+      ],
+      "note": "The spiral begins",
+      "hit": "double"
+    }
+  ]
+}

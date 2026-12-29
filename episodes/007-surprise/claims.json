@@ -1,0 +1,250 @@
+[
+ {
+  "id": "c1",
+  "kind": "press",
+  "claim": "Nick Leeson's unauthorized trading caused the collapse of Barings Bank in 1995.",
+  "quote": "Nicholas William Leeson (born 25 February 1967) is an English former derivatives trader whose fraudulent, unauthorised and speculative trades resulted in the 1995 collapse of Barings Bank, the United Kingdom's oldest existing merchant bank.",
+  "url": "https://en.wikipedia.org/wiki/Nick_Leeson",
+  "title": "Wikipedia: Nick Leeson"
+ },
+ {
+  "id": "c2",
+  "kind": "press",
+  "claim": "In Singapore, Leeson was put in charge of both the trading and the record-keeping departments.",
+  "quote": "Barings had held a seat on SIMEX for some time but did not activate it until Leeson, appointed general manager, was sent to head both front office and back office operations.",
+  "url": "https://en.wikipedia.org/wiki/Nick_Leeson",
+  "title": "Wikipedia: Nick Leeson"
+ },
+ {
+  "id": "c3",
+  "kind": "press",
+  "claim": "Leeson used the bank's error accounts to conceal his losses.",
+  "quote": "Leeson used one of Barings' error accounts (accounts used to correct mistakes made in trading) to hide his losses.",
+  "url": "https://en.wikipedia.org/wiki/Nick_Leeson",
+  "title": "Wikipedia: Nick Leeson"
+ },
+ {
+  "id": "c4",
+  "kind": "press",
+  "claim": "Leeson first used the account to hide a £20,000 loss caused by a junior employee's mistake.",
+  "quote": "He later stated that this account was first used to hide an error made by a subordinate who had been assigned to buy twenty futures contracts for Fuji Bank but sold them instead, costing Barings £20,000.",
+  "url": "https://en.wikipedia.org/wiki/Nick_Leeson",
+  "title": "Wikipedia: Nick Leeson"
+ },
+ {
+  "id": "c5",
+  "kind": "press",
+  "claim": "Leeson followed a strategy where he doubled his bets after every loss to try and win the money back.",
+  "quote": "Leeson had followed a \"doubling\" strategy: every time he lost money, he would bet double the amount that was lost to recoup the amount.",
+  "url": "https://en.wikipedia.org/wiki/Nick_Leeson",
+  "title": "Wikipedia: Nick Leeson"
+ },
+ {
+  "id": "c6",
+  "kind": "press",
+  "claim": "Before fleeing Singapore, Leeson left a handwritten apology.",
+  "quote": "Leeson left a note reading, \"I'm sorry\" and fled Singapore on 23 February.",
+  "url": "https://en.wikipedia.org/wiki/Nick_Leeson",
+  "title": "Wikipedia: Nick Leeson"
+ },
+ {
+  "id": "c7",
+  "kind": "press",
+  "claim": "Total losses at Barings reached £827 million, which was double the capital the bank had for trading.",
+  "quote": "Losses eventually reached £827 million (US$1.4 billion), twice Barings' available trading capital.",
+  "url": "https://en.wikipedia.org/wiki/Nick_Leeson",
+  "title": "Wikipedia: Nick Leeson"
+ },
+ {
+  "id": "c9",
+  "kind": "press",
+  "claim": "Jérôme Kerviel worked in the bank's compliance department before he became a trader.",
+  "quote": "Kerviel joined the middle office of the bank Société Générale (SocGen) in the summer of 2000, working in its compliance department.",
+  "url": "https://en.wikipedia.org/wiki/J%C3%A9r%C3%B4me_Kerviel",
+  "title": "Wikipedia: Jérôme Kerviel"
+ },
+ {
+  "id": "c10",
+  "kind": "press",
+  "claim": "Kerviel's unauthorized trades resulted in a loss of €4.9 billion for Société Générale.",
+  "quote": "Jérôme Kerviel (French pronunciation: [ʒeʁom kɛʁvjɛl]; born 11 January 1977) is a French trader who was convicted and imprisoned in the 2008 Société Générale trading loss for breach of trust, forgery and unauthorized use of the bank's computers, resulting in losses valued at €4.9 billion.",
+  "url": "https://en.wikipedia.org/wiki/J%C3%A9r%C3%B4me_Kerviel",
+  "title": "Wikipedia: Jérôme Kerviel"
+ },
+ {
+  "id": "c11",
+  "kind": "press",
+  "claim": "Bank officials say Kerviel closed trades within a few days to avoid triggering internal alarms.",
+  "quote": "Officials say Kerviel was careful to close the trades in just two or three days, just before the trades' timed controls would trigger notice from the bank's internal control system, and Kerviel would then shift those older positions to newly initiated trades.",
+  "url": "https://en.wikipedia.org/wiki/J%C3%A9r%C3%B4me_Kerviel",
+  "title": "Wikipedia: Jérôme Kerviel"
+ },
+ {
+  "id": "c12",
+  "kind": "press",
+  "claim": "The bank's chairman described Kerviel's hidden trade pattern as being like a mutating virus.",
+  "quote": "Executive Chairman Daniel Bouton describes the pattern as like \"a mutating virus\", in which hundreds of thousands of trades were hidden behind offsetting faked hedge trades.",
+  "url": "https://en.wikipedia.org/wiki/J%C3%A9r%C3%B4me_Kerviel",
+  "title": "Wikipedia: Jérôme Kerviel"
+ },
+ {
+  "id": "c13",
+  "kind": "press",
+  "claim": "According to the BBC, Kerviel had hidden profits of €1.4 billion at the start of 2008.",
+  "quote": "According to the BBC, Kerviel generated €1.4 billion in hidden profits at the beginning of 2008.",
+  "url": "https://en.wikipedia.org/wiki/J%C3%A9r%C3%B4me_Kerviel",
+  "title": "Wikipedia: Jérôme Kerviel"
+ },
+ {
+  "id": "c14",
+  "kind": "press",
+  "claim": "A court ordered Kerviel to pay back the full $6.7 billion that was lost.",
+  "quote": "On 5 October, he was found guilty and sentenced to five years of prison, with two years suspended, full restitution of the $6.7 billion which was lost, and a permanent ban from working in financial services.",
+  "url": "https://en.wikipedia.org/wiki/J%C3%A9r%C3%B4me_Kerviel",
+  "title": "Wikipedia: Jérôme Kerviel"
+ },
+ {
+  "id": "c15",
+  "kind": "press",
+  "claim": "Kweku Adoboli spent two years working in the bank's back office before moving to a trading desk.",
+  "quote": "After working for two years as a trading analyst in the bank's back office, he was promoted to a Delta One trading desk.",
+  "url": "https://en.wikipedia.org/wiki/Kweku_Adoboli",
+  "title": "Wikipedia: Kweku Adoboli"
+ },
+ {
+  "id": "c16",
+  "kind": "press",
+  "claim": "Prosecutors say Adoboli's experience in the back office taught him exactly which events would trigger the bank's alarms.",
+  "quote": "He became intimately aware of how the bank's accounting controls worked and would have seen their strengths and weaknesses. He would have known what events triggered the alarms and how to avoid this happening",
+  "url": "https://www.theguardian.com/business/2012/sep/14/ubs-trader-adoboli-7bn-court",
+  "title": "UBS trader 'risked the very existence of the bank', court told | Crime | The Guardian"
+ },
+ {
+  "id": "c17",
+  "kind": "press",
+  "claim": "Adoboli's unauthorized trades cost UBS $2.2 billion.",
+  "quote": "On 14 September 2011, he wrote an email to his manager admitting the false trades, which cost the bank US$2.2 billion (£1.4 billion) and wiped off US$4.5 billion (£2.7 billion) from its share price.",
+  "url": "https://en.wikipedia.org/wiki/Kweku_Adoboli",
+  "title": "Wikipedia: Kweku Adoboli"
+ },
+ {
+  "id": "c18",
+  "kind": "press",
+  "claim": "When Adoboli was arrested, a police officer had to explain to the booking sergeant how many zeros are in a billion.",
+  "quote": "If Adoboli did not yet realise the scale of his predicament, it might have dawned on him when another officer had to tell the custody sergeant filling out the relevant forms how many zeros there are in a billion.",
+  "url": "https://www.theguardian.com/business/2012/nov/20/kweku-adoboli-gilded-life-star-trader-ghana",
+  "title": "How Kweku Adoboli's gilded life came crashing down | Kweku Adoboli | The Guardian"
+ },
+ {
+  "id": "c19",
+  "kind": "press",
+  "claim": "Adoboli sent an email from his home account admitting to the hidden trades and the mess he had caused.",
+  "quote": "In the email, read to the court, Adoboli said he had tried to suppress losses from \"off book\" trades, a number of which were, he warned, still \"live\".",
+  "url": "https://www.theguardian.com/business/2012/sep/14/ubs-trader-adoboli-7bn-court",
+  "title": "UBS trader 'risked the very existence of the bank', court told | Crime | The Guardian"
+ },
+ {
+  "id": "c20",
+  "kind": "press",
+  "claim": "Adoboli exceeded the bank's $100 million daily trading limit for employees.",
+  "quote": "He exceeded the bank's per-employee daily trading limit of US$100 million, and failed to hedge his trades against risk.",
+  "url": "https://en.wikipedia.org/wiki/Kweku_Adoboli",
+  "title": "Wikipedia: Kweku Adoboli"
+ },
+ {
+  "id": "c21",
+  "kind": "press",
+  "claim": "Adoboli lost around £100,000 of his own money through personal spread betting accounts.",
+  "quote": "He also used his personal funds on two spread betting accounts, IG Index and City Index, where he lost around £100,000.",
+  "url": "https://en.wikipedia.org/wiki/Kweku_Adoboli",
+  "title": "Wikipedia: Kweku Adoboli"
+ },
+ {
+  "id": "c22",
+  "kind": "press",
+  "claim": "Adoboli was found guilty of fraud and sentenced to seven years in prison.",
+  "quote": "On the morning of 20 November 2012, a jury at Southwark Crown Court unanimously found him guilty on one count of fraud. Later that day, after receiving an instruction allowing for a majority decision with a single vote against, the jury found him guilty of a second count of fraud.",
+  "url": "https://en.wikipedia.org/wiki/Kweku_Adoboli",
+  "title": "Wikipedia: Kweku Adoboli"
+ },
+ {
+  "id": "c23",
+  "kind": "press",
+  "claim": "After his prison term, Adoboli was deported to Ghana in November 2018.",
+  "quote": "Adoboli was deported to his native Ghana on 14 November 2018 after his appeals against deportation were turned down.",
+  "url": "https://en.wikipedia.org/wiki/Kweku_Adoboli",
+  "title": "Wikipedia: Kweku Adoboli"
+ },
+ {
+  "id": "c27",
+  "kind": "press",
+  "claim": "In 2023, Leeson became an investigator of financial misconduct for a corporate intelligence firm.",
+  "quote": "Since 2023, he has been a private investigator dealing with cases of financial misconduct.",
+  "url": "https://en.wikipedia.org/wiki/Nick_Leeson",
+  "title": "Wikipedia: Nick Leeson"
+ },
+ {
+  "id": "c28",
+  "kind": "press",
+  "claim": "Since his release, Adoboli has given talks to banking professionals on how to avoid the mistakes he made.",
+  "quote": "After his release he gave many talks to students, financial traders and others in the banking industry on operating ethically and avoiding the mistakes he made.",
+  "url": "https://en.wikipedia.org/wiki/Kweku_Adoboli",
+  "title": "Wikipedia: Kweku Adoboli"
+ },
+ {
+  "id": "c30",
+  "kind": "press",
+  "claim": "Kerviel's lawyers argued that Société Générale's management brought the loss upon themselves.",
+  "quote": "Kerviel's lawyers, Elisabeth Meyer and Christian Charrière-Bournazel, said that SocGen's managers \"brought the loss on themselves\"; accused them of wanting to \"raise a smokescreen to divert public attention from far more substantial losses in the last few months\".",
+  "url": "https://en.wikipedia.org/wiki/J%C3%A9r%C3%B4me_Kerviel",
+  "title": "Wikipedia: Jérôme Kerviel"
+ },
+ {
+  "id": "c32",
+  "kind": "press",
+  "claim": "Leeson survived colon cancer that he was diagnosed with while serving his prison sentence.",
+  "quote": "Leeson was released in July 1999 for good behaviour, and having been diagnosed with colon cancer, which he survived despite grim forecasts, after serving at least two-thirds of his sentence (four years and four months).",
+  "url": "https://en.wikipedia.org/wiki/Nick_Leeson",
+  "title": "Wikipedia: Nick Leeson"
+ },
+ {
+  "id": "c33",
+  "kind": "press",
+  "claim": "In 1992, Leeson received a £130,000 bonus on top of his £50,000 salary for making large profits.",
+  "quote": "He earned a bonus of £130,000 on his salary of £50,000 for that year.",
+  "url": "https://en.wikipedia.org/wiki/Nick_Leeson",
+  "title": "Wikipedia: Nick Leeson"
+ },
+ {
+  "id": "c34",
+  "kind": "press",
+  "claim": "In his confession email, Adoboli stated he took full responsibility for the shit storm that would follow.",
+  "quote": "“I take full responsibility for my actions and the shit storm that will now ensue,” the email ended.",
+  "url": "https://www.theguardian.com/business/2012/nov/20/kweku-adoboli-gilded-life-star-trader-ghana",
+  "title": "How Kweku Adoboli's gilded life came crashing down | Kweku Adoboli | The Guardian"
+ },
+ {
+  "id": "c35",
+  "kind": "press",
+  "claim": "Kerviel had expected a bonus of €600,000 for his performance in 2007.",
+  "quote": "He had hoped for a €600,000 bonus for 2007 and would have received at least half that amount.",
+  "url": "https://en.wikipedia.org/wiki/J%C3%A9r%C3%B4me_Kerviel",
+  "title": "Wikipedia: Jérôme Kerviel"
+ },
+ {
+  "id": "c37",
+  "kind": "press",
+  "claim": "Société Générale says Kerviel began making small fictitious trades in late 2006 before they increased in size.",
+  "quote": "SocGen states that Kerviel was assigned to arbitrage discrepancies between equity derivatives and cash equity prices, and \"began creating the fictitious trades in late 2006 and early 2007, but that these transactions were relatively small. The fake trading increased in frequency, and in size\".",
+  "url": "https://en.wikipedia.org/wiki/J%C3%A9r%C3%B4me_Kerviel",
+  "title": "Wikipedia: Jérôme Kerviel"
+ },
+ {
+  "id": "c38",
+  "kind": "press",
+  "claim": "Prosecutors compared Adoboli's method to a martingale system where a gambler doubles their bet after losing.",
+  "quote": "Adoboli's reckless manner was like that of a \"martingale\" gambler, a reckless system of betting in which a loss on a position is followed up by a double-sized punt on the same outcome, on the assumption it will eventually recoup losses.",
+  "url": "https://www.theguardian.com/business/2012/sep/14/ubs-trader-adoboli-7bn-court",
+  "title": "UBS trader 'risked the very existence of the bank', court told | Crime | The Guardian"
+ }
+]

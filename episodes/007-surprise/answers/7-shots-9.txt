@@ -1,0 +1,105 @@
+{
+  "shots": [
+    {
+      "line": 84,
+      "kind": "night",
+      "note": "London street, midnight",
+      "hit": "arrest"
+    },
+    {
+      "line": 85,
+      "kind": "people",
+      "people": [
+        "clerk",
+        "inspector"
+      ],
+      "names": [
+        "Sergeant",
+        "Officer"
+      ],
+      "speaker": "inspector",
+      "say": "How many zeros in a billion?",
+      "hit": "billion"
+    },
+    {
+      "line": 86,
+      "kind": "number",
+      "value": "1,000,000,000",
+      "hit": "nine"
+    },
+    {
+      "line": 86,
+      "word": "mistake",
+      "kind": "thing",
+      "object": "envelope",
+      "note": "The original error slip",
+      "hit": "mistake"
+    },
+    {
+      "line": 87,
+      "kind": "building",
+      "name": "Global Bank",
+      "look": "bank",
+      "action": "shake",
+      "note": "System upgrade",
+      "hit": "alarms"
+    },
+    {
+      "line": 88,
+      "kind": "screen",
+      "title": "Trading Terminal",
+      "rows": [
+        {
+          "text": "Unexpected Error Found",
+          "at": "error"
+        }
+      ],
+      "hit": "error"
+    },
+    {
+      "line": 89,
+      "kind": "free",
+      "items": [
+        {
+          "what": "you",
+          "shapes": [
+            [
+              "rect",
+              200,
+              200,
+              100,
+              200,
+              "#ff0000"
+            ]
+          ],
+          "x": 200,
+          "y": 700,
+          "size": 1,
+          "move": "left",
+          "text": "Math awaits",
+          "at": "waiting"
+        },
+        {
+          "what": "envelope",
+          "shapes": [
+            [
+              "rect",
+              100,
+              100,
+              50,
+              30,
+              "#ffff00"
+            ]
+          ],
+          "x": 100,
+          "y": 800,
+          "size": 0.5,
+          "move": "float",
+          "at": "person"
+        }
+      ],
+      "note": "The trap is set",
+      "hit": "person"
+    }
+  ]
+}

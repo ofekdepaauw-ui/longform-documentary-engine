@@ -1,0 +1,20 @@
+{
+  "shots": [
+    {
+      "line": 75,
+      "kind": "compare",
+      "left": {
+        "value": "2.2 Billion",
+        "label": "Losses",
+        "size": 2,
+        "at": "billion"
+      },
+      "right": {
+        "value": "4.5 Billion",
+        "label": "Market Value Wipe",
+        "size": 4,
+        "at": "billion"
+      }
+    }
+  ]
+}

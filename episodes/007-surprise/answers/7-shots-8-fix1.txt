@@ -1,0 +1,96 @@
+{
+  "shots": [
+    {
+      "line": 69,
+      "kind": "question",
+      "text": "Could You Hide a Bad Bet Inside a Giant Bank?"
+    },
+    {
+      "line": 70,
+      "kind": "night",
+      "note": "The weight of the secret",
+      "hit": "forever"
+    },
+    {
+      "line": 71,
+      "kind": "free",
+      "items": [
+        {
+          "what": "you",
+          "shapes": [
+            ["rect", 200, 200, 100, 200, "#ff0000"],
+            ["oval", 200, 100, 50, 50, "#ffaaaa"]
+          ],
+          "x": 200,
+          "y": 600,
+          "size": 1,
+          "move": "stand"
+        },
+        {
+          "what": "phone",
+          "shapes": [
+            ["rect", 300, 700, 50, 80, "#00ff00"]
+          ],
+          "x": 300,
+          "y": 700,
+          "size": 0.5,
+          "move": "pop"
+        }
+      ],
+      "hit": "laptop"
+    },
+    {
+      "line": 72,
+      "kind": "document",
+      "title": "Confession Email",
+      "lines": [
+        {
+          "text": "Admitting to off-book losses",
+          "at": "losses"
+        }
+      ],
+      "stamp": "URGENT",
+      "hit": "trades"
+    },
+    {
+      "line": 73,
+      "kind": "score",
+      "label": "Total Hidden Loss",
+      "before": "0",
+      "after": "2.2B",
+      "hit": "ensue"
+    },
+    {
+      "line": 74,
+      "kind": "people",
+      "people": ["you", "inspector"],
+      "names": ["You", "Inspector"],
+      "speaker": "you",
+      "say": "Here is the map.",
+      "hit": "map"
+    },
+    {
+      "line": 75,
+      "kind": "compare",
+      "left": {
+        "value": "2.2B",
+        "label": "Bank Loss",
+        "size": 2,
+        "at": "billion"
+      },
+      "right": {
+        "value": "4.5B",
+        "label": "Stock Drop",
+        "size": 4,
+        "at": "share"
+      }
+    },
+    {
+      "line": 76,
+      "kind": "thing",
+      "object": "envelope",
+      "note": "Mistake slip found",
+      "hit": "breathe"
+    }
+  ]
+}

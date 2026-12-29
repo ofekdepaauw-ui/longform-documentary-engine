@@ -1,0 +1,83 @@
+{
+  "shots": [
+    {
+      "line": 62,
+      "kind": "compare",
+      "left": {
+        "value": "1x",
+        "label": "Loss",
+        "size": 20,
+        "at": "loss"
+      },
+      "right": {
+        "value": "2x",
+        "label": "Double",
+        "size": 40,
+        "at": "double-sized"
+      }
+    },
+    {
+      "line": 63,
+      "word": "personal",
+      "kind": "money",
+      "from": "you",
+      "to": "bank",
+      "fromName": "You",
+      "toName": "Spread Bet",
+      "amount": "£100,000",
+      "hit": "funds"
+    },
+    {
+      "line": 64,
+      "word": "floor,",
+      "kind": "building",
+      "name": "Trading Floor",
+      "look": "office",
+      "action": "rise",
+      "note": "Infinitely bigger",
+      "hit": "floor,"
+    },
+    {
+      "line": 65,
+      "word": "completely",
+      "kind": "screen",
+      "title": "Abstract Data",
+      "rows": [
+        {
+          "text": "Data Only",
+          "at": "abstract"
+        }
+      ]
+    },
+    {
+      "line": 66,
+      "word": "trades",
+      "kind": "score",
+      "label": "Total Hidden Loss",
+      "before": "$0B",
+      "after": "$2.2B",
+      "hit": "trades"
+    },
+    {
+      "line": 67,
+      "word": "manager",
+      "kind": "people",
+      "place": "street",
+      "people": [
+        "you",
+        "boss"
+      ],
+      "speaker": "boss",
+      "say": "Fine afternoon.",
+      "hit": "manager"
+    },
+    {
+      "line": 68,
+      "word": "win;",
+      "kind": "thing",
+      "object": "envelope",
+      "note": "Paper mistake slip",
+      "hit": "win;"
+    }
+  ]
+}

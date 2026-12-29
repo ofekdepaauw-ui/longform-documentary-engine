@@ -1,0 +1,86 @@
+{
+  "shots": [
+    {
+      "line": 54,
+      "kind": "world",
+      "places": [
+        {
+          "text": "Global Scandal",
+          "at": "scandals"
+        }
+      ]
+    },
+    {
+      "line": 55,
+      "kind": "number",
+      "value": "100",
+      "label": "Million Daily Limit",
+      "hit": "hundred"
+    },
+    {
+      "line": 56,
+      "kind": "free",
+      "items": [
+        {
+          "what": "cabinet",
+          "shapes": [
+            ["rect", 150, 150, 100, 250, "#888888"],
+            ["rect", 160, 170, 80, 40, "#cccccc"],
+            ["rect", 160, 220, 80, 40, "#cccccc"],
+            ["rect", 160, 270, 80, 40, "#cccccc"],
+            ["rect", 160, 320, 80, 40, "#cccccc"]
+          ],
+          "x": 200,
+          "y": 200,
+          "size": 0.5,
+          "move": "pop",
+          "text": "Bank Nervous System",
+          "at": "blueprint"
+        }
+      ]
+    },
+    {
+      "line": 57,
+      "kind": "file",
+      "name": "Employee File",
+      "sub": "Trading Analyst",
+      "stamp": "PROMOTED",
+      "hit": "promotion"
+    },
+    {
+      "line": 58,
+      "kind": "question",
+      "text": "Where is the magic?"
+    },
+    {
+      "line": 59,
+      "kind": "building",
+      "name": "Back Office",
+      "look": "office",
+      "action": "shake",
+      "note": "Accounting Controls",
+      "hit": "accounting"
+    },
+    {
+      "line": 60,
+      "kind": "people",
+      "people": [
+        "you"
+      ],
+      "names": [
+        "Kweku"
+      ],
+      "speaker": "you",
+      "say": "I found every blind spot.",
+      "hit": "spot"
+    },
+    {
+      "line": 61,
+      "kind": "score",
+      "label": "Total Hidden Loss",
+      "before": "0",
+      "after": "100M+",
+      "hit": "bets"
+    }
+  ]
+}

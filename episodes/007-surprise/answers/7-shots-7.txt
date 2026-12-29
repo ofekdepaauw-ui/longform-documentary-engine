@@ -1,0 +1,37 @@
+{
+  "shots": [
+    {
+      "line": 62,
+      "kind": "free",
+      "items": [
+        {
+          "what": "you",
+          "shapes": [
+            ["rect", 200, 200, 100, 250, "#FF0000"],
+            ["oval", 200, 100, 50, 50, "#FFDAB9"]
+          ],
+          "x": 960,
+          "y": 600,
+          "size": 1,
+          "move": "shake",
+          "text": "Martingale",
+          "at": "martingale"
+        },
+        {
+          "what": "money",
+          "shapes": [
+            ["oval", 100, 100, 40, 40, "#FFD700"]
+          ],
+          "x": 1200,
+          "y": 800,
+          "size": 1,
+          "move": "drop",
+          "text": "Double",
+          "at": "double-sized"
+        }
+      ],
+      "note": "The martingale trap",
+      "hit": "martingale"
+    }
+  ]
+}

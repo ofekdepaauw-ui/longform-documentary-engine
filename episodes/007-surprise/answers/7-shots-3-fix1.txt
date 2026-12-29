@@ -1,0 +1,91 @@
+{
+  "shots": [
+    {
+      "line": 24,
+      "kind": "world",
+      "places": [
+        {"text": "London", "at": "collapsed"},
+        {"text": "Tokyo", "at": "planet"},
+        {"text": "New York", "at": "investors"}
+      ]
+    },
+    {
+      "line": 25,
+      "kind": "building",
+      "name": "Global Bank",
+      "look": "bank",
+      "action": "rise",
+      "note": "New alarms installed",
+      "hit": "automated"
+    },
+    {
+      "line": 26,
+      "kind": "question",
+      "text": "How would you do it today?"
+    },
+    {
+      "line": 27,
+      "kind": "screen",
+      "title": "Digital Alarms",
+      "rows": [
+        {"text": "Tripwire active", "at": "exact"},
+        {"text": "Monitoring feed", "at": "digital"}
+      ]
+    },
+    {
+      "line": 28,
+      "kind": "thing",
+      "object": "cabinet",
+      "note": "Compliance department",
+      "hit": "compliance"
+    },
+    {
+      "line": 29,
+      "kind": "dates",
+      "dates": [
+        {
+          "top": "Summer",
+          "num": "2000",
+          "note": "Joined middle office",
+          "at": "2000"
+        }
+      ]
+    },
+    {
+      "line": 30,
+      "kind": "people",
+      "place": "room",
+      "people": ["you", "banker"],
+      "names": ["You", "Colleague"],
+      "speaker": "banker",
+      "say": "Watching the traders.",
+      "hit": "department"
+    },
+    {
+      "line": 31,
+      "kind": "file",
+      "name": "Audit Log",
+      "sub": "Tripwires and Checks",
+      "stamp": "STUDIED",
+      "hit": "tripwire"
+    },
+    {
+      "line": 32,
+      "kind": "money",
+      "from": "banker",
+      "to": "you",
+      "fromName": "SocGen",
+      "toName": "Arbitrageur",
+      "amount": "1,000,000",
+      "hit": "arbitrage"
+    },
+    {
+      "line": 33,
+      "kind": "score",
+      "label": "Total Hidden Loss",
+      "before": "0",
+      "after": "10,000",
+      "hit": "fictitious"
+    }
+  ]
+}

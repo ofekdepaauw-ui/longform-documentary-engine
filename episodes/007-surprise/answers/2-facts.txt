@@ -1,0 +1,224 @@
+{
+  "facts": [
+    {
+      "source": "s2",
+      "claim": "Nick Leeson's unauthorized trading caused the collapse of Barings Bank in 1995.",
+      "quote": "Nicholas William Leeson (born 25 February 1967) is an English former derivatives trader whose fraudulent, unauthorised and speculative trades resulted in the 1995 collapse of Barings Bank, the United Kingdom's oldest existing merchant bank."
+    },
+    {
+      "source": "s2",
+      "claim": "In Singapore, Leeson was put in charge of both the trading and the record-keeping departments.",
+      "quote": "Barings had held a seat on SIMEX for some time but did not activate it until Leeson, appointed general manager, was sent to head both front office and back office operations."
+    },
+    {
+      "source": "s2",
+      "claim": "Leeson used the bank's error accounts to conceal his losses.",
+      "quote": "Leeson used one of Barings' error accounts (accounts used to correct mistakes made in trading) to hide his losses."
+    },
+    {
+      "source": "s2",
+      "claim": "Leeson first used the account to hide a £20,000 loss caused by a junior employee's mistake.",
+      "quote": "He later stated that this account was first used to hide an error made by a subordinate who had been assigned to buy twenty futures contracts for Fuji Bank but sold them instead, costing Barings £20,000."
+    },
+    {
+      "source": "s2",
+      "claim": "Leeson followed a strategy where he doubled his bets after every loss to try and win the money back.",
+      "quote": "Leeson had followed a \"doubling\" strategy: every time he lost money, he would bet double the amount that was lost to recoup the amount."
+    },
+    {
+      "source": "s2",
+      "claim": "Before fleeing Singapore, Leeson left a handwritten apology.",
+      "quote": "Leeson left a note reading, \"I'm sorry\" and fled Singapore on 23 February."
+    },
+    {
+      "source": "s2",
+      "claim": "Total losses at Barings reached £827 million, which was double the capital the bank had for trading.",
+      "quote": "Losses eventually reached £827 million (US$1.4 billion), twice Barings' available trading capital."
+    },
+    {
+      "source": "s8",
+      "claim": "A trading jacket believed to belong to Leeson was sold for £21,000.",
+      "quote": "A trading jacket that was purportedly worn by rogue trader Nick Leeson was sold for £21,000 today."
+    },
+    {
+      "source": "s4",
+      "claim": "Jérôme Kerviel worked in the bank's compliance department before he became a trader.",
+      "quote": "Kerviel joined the middle office of the bank Société Générale (SocGen) in the summer of 2000, working in its compliance department."
+    },
+    {
+      "source": "s4",
+      "claim": "Kerviel's unauthorized trades resulted in a loss of €4.9 billion for Société Générale.",
+      "quote": "Jérôme Kerviel (French pronunciation: [ʒeʁom kɛʁvjɛl]; born 11 January 1977) is a French trader who was convicted and imprisoned in the 2008 Société Générale trading loss for breach of trust, forgery and unauthorized use of the bank's computers, resulting in losses valued at €4.9 billion."
+    },
+    {
+      "source": "s4",
+      "claim": "Bank officials say Kerviel closed trades within a few days to avoid triggering internal alarms.",
+      "quote": "Officials say Kerviel was careful to close the trades in just two or three days, just before the trades' timed controls would trigger notice from the bank's internal control system, and Kerviel would then shift those older positions to newly initiated trades."
+    },
+    {
+      "source": "s4",
+      "claim": "The bank's chairman described Kerviel's hidden trade pattern as being like a mutating virus.",
+      "quote": "Executive Chairman Daniel Bouton describes the pattern as like \"a mutating virus\", in which hundreds of thousands of trades were hidden behind offsetting faked hedge trades."
+    },
+    {
+      "source": "s4",
+      "claim": "Kerviel is accused of making unauthorized trades that totaled nearly €50 billion, exceeding the bank's entire market value.",
+      "quote": "Bank officials claim that throughout 2007, he had been trading profitably in anticipation of falling market prices; however, they have accused him of exceeding his authority to engage in unauthorized trades totaling as much as €49.9 billion, a figure far higher than the bank's total market capitalization."
+    },
+    {
+      "source": "s4",
+      "claim": "According to the BBC, Kerviel had hidden profits of €1.4 billion at the start of 2008.",
+      "quote": "According to the BBC, Kerviel generated €1.4 billion in hidden profits at the beginning of 2008."
+    },
+    {
+      "source": "s4",
+      "claim": "A court ordered Kerviel to pay back the full $6.7 billion that was lost.",
+      "quote": "On 5 October, he was found guilty and sentenced to five years of prison, with two years suspended, full restitution of the $6.7 billion which was lost, and a permanent ban from working in financial services."
+    },
+    {
+      "source": "s6",
+      "claim": "Kweku Adoboli spent two years working in the bank's back office before moving to a trading desk.",
+      "quote": "After working for two years as a trading analyst in the bank's back office, he was promoted to a Delta One trading desk."
+    },
+    {
+      "source": "s18",
+      "claim": "Prosecutors say Adoboli's experience in the back office taught him exactly which events would trigger the bank's alarms.",
+      "quote": "He became intimately aware of how the bank's accounting controls worked and would have seen their strengths and weaknesses. He would have known what events triggered the alarms and how to avoid this happening"
+    },
+    {
+      "source": "s6",
+      "claim": "Adoboli's unauthorized trades cost UBS $2.2 billion.",
+      "quote": "On 14 September 2011, he wrote an email to his manager admitting the false trades, which cost the bank US$2.2 billion (£1.4 billion) and wiped off US$4.5 billion (£2.7 billion) from its share price."
+    },
+    {
+      "source": "s17",
+      "claim": "When Adoboli was arrested, a police officer had to explain to the booking sergeant how many zeros are in a billion.",
+      "quote": "If Adoboli did not yet realise the scale of his predicament, it might have dawned on him when another officer had to tell the custody sergeant filling out the relevant forms how many zeros there are in a billion."
+    },
+    {
+      "source": "s18",
+      "claim": "Adoboli sent an email from his home account admitting to the hidden trades and the mess he had caused.",
+      "quote": "In the email, read to the court, Adoboli said he had tried to suppress losses from \"off book\" trades, a number of which were, he warned, still \"live\"."
+    },
+    {
+      "source": "s6",
+      "claim": "Adoboli exceeded the bank's $100 million daily trading limit for employees.",
+      "quote": "He exceeded the bank's per-employee daily trading limit of US$100 million, and failed to hedge his trades against risk."
+    },
+    {
+      "source": "s6",
+      "claim": "Adoboli lost around £100,000 of his own money through personal spread betting accounts.",
+      "quote": "He also used his personal funds on two spread betting accounts, IG Index and City Index, where he lost around £100,000."
+    },
+    {
+      "source": "s6",
+      "claim": "Adoboli was found guilty of fraud and sentenced to seven years in prison.",
+      "quote": "On the morning of 20 November 2012, a jury at Southwark Crown Court unanimously found him guilty on one count of fraud. Later that day, after receiving an instruction allowing for a majority decision with a single vote against, the jury found him guilty of a second count of fraud."
+    },
+    {
+      "source": "s6",
+      "claim": "After his prison term, Adoboli was deported to Ghana in November 2018.",
+      "quote": "Adoboli was deported to his native Ghana on 14 November 2018 after his appeals against deportation were turned down."
+    },
+    {
+      "source": "s11",
+      "claim": "Robbers who tunneled into a Société Générale vault in 1976 left a message saying they acted without weapons or violence.",
+      "quote": "Inside they left a message on the wall: “Sans arme, sans violence et sans haine” (Without weapons, without violence and without hate)."
+    },
+    {
+      "source": "s11",
+      "claim": "The 1976 robbers spent weeks in the sewers using rubber rafts and installing electrical cables to reach the bank.",
+      "quote": "The team spent weeks preparing the robbery, using rubber rafts in the sewers to access the spot where they dug their eight-metre (26-foot) tunnel, installing hundreds of metres of electrical cables to provide lights."
+    },
+    {
+      "source": "s1",
+      "claim": "In 1802, Barings helped finance the Louisiana Purchase, which doubled the size of the United States.",
+      "quote": "Then, in 1802, Barings and Hope & Co. were called on to facilitate the largest land purchase in history: the Louisiana Purchase, which doubled the size of the United States."
+    },
+    {
+      "source": "s9",
+      "claim": "Leeson now makes a living as an after-dinner speaker, earning enough from two events a month to maintain his lifestyle.",
+      "quote": "“It’s quite lucrative. Two events a month is enough to keep me in the manner to which I’m accustomed,” he says."
+    },
+    {
+      "source": "s2",
+      "claim": "In 2023, Leeson became an investigator of financial misconduct for a corporate intelligence firm.",
+      "quote": "Since 2023, he has been a private investigator dealing with cases of financial misconduct."
+    },
+    {
+      "source": "s6",
+      "claim": "Since his release, Adoboli has given talks to banking professionals on how to avoid the mistakes he made.",
+      "quote": "After his release he gave many talks to students, financial traders and others in the banking industry on operating ethically and avoiding the mistakes he made."
+    },
+    {
+      "source": "s4",
+      "claim": "The governor of the Bank of France called Kerviel a computer genius.",
+      "quote": "Christian Noyer, governor of the Bank of France, has described Kerviel as a \"computer genius\"; however, sources within Société Générale described Kerviel as \"not a star\"."
+    },
+    {
+      "source": "s4",
+      "claim": "Kerviel's lawyers argued that Société Générale's management brought the loss upon themselves.",
+      "quote": "Kerviel's lawyers, Elisabeth Meyer and Christian Charrière-Bournazel, said that SocGen's managers \"brought the loss on themselves\"; accused them of wanting to \"raise a smokescreen to divert public attention from far more substantial losses in the last few months\"."
+    },
+    {
+      "source": "s15",
+      "claim": "A security guard at UBS caught the bank shredding documents related to its wartime dealings in 1997.",
+      "quote": "During regular rounds at the main Union Bank of Switzerland office in Zurich, security guard Christoph Meili, 29, peeked into the shredding room. There he saw two carts full of documents waiting to be destroyed."
+    },
+    {
+      "source": "s18",
+      "claim": "At one point, Kweku Adoboli's unhedged trades reached a total liability of almost $12 billion.",
+      "quote": "However, she added, at one point the scale of Adoboli's liabilities to the bank through vast trades, which were not properly hedged to mitigate the risk, reached almost $12 billion."
+    },
+    {
+      "source": "s9",
+      "claim": "While in prison, Leeson was locked up 23 hours a day and slept on an uneven floor.",
+      "quote": "You’re locked up 23 hours a day; you sleep on a rough, uneven floor; everybody else is a Triad gang member."
+    },
+    {
+      "source": "s2",
+      "claim": "Leeson survived colon cancer that he was diagnosed with while serving his prison sentence.",
+      "quote": "Leeson was released in July 1999 for good behaviour, and having been diagnosed with colon cancer, which he survived despite grim forecasts, after serving at least two-thirds of his sentence (four years and four months)."
+    },
+    {
+      "source": "s2",
+      "claim": "In 1992, Leeson received a £130,000 bonus on top of his £50,000 salary for making large profits.",
+      "quote": "He earned a bonus of £130,000 on his salary of £50,000 for that year."
+    },
+    {
+      "source": "s17",
+      "claim": "In his confession email, Adoboli stated he took full responsibility for the shit storm that would follow.",
+      "quote": "“I take full responsibility for my actions and the shit storm that will now ensue,” the email ended."
+    },
+    {
+      "source": "s4",
+      "claim": "Kerviel had expected a bonus of €600,000 for his performance in 2007.",
+      "quote": "He had hoped for a €600,000 bonus for 2007 and would have received at least half that amount."
+    },
+    {
+      "source": "s1",
+      "claim": "By 1818, Barings was considered the sixth great power in Europe.",
+      "quote": "By 1818, Barings was called \"the sixth great European power\", after England, France, Prussia, Austria and Russia."
+    },
+    {
+      "source": "s4",
+      "claim": "Société Générale says Kerviel began making small fictitious trades in late 2006 before they increased in size.",
+      "quote": "SocGen states that Kerviel was assigned to arbitrage discrepancies between equity derivatives and cash equity prices, and \"began creating the fictitious trades in late 2006 and early 2007, but that these transactions were relatively small. The fake trading increased in frequency, and in size\"."
+    },
+    {
+      "source": "s18",
+      "claim": "Prosecutors compared Adoboli's method to a martingale system where a gambler doubles their bet after losing.",
+      "quote": "Adoboli's reckless manner was like that of a \"martingale\" gambler, a reckless system of betting in which a loss on a position is followed up by a double-sized punt on the same outcome, on the assumption it will eventually recoup losses."
+    },
+    {
+      "source": "s1",
+      "claim": "In 1806, Barings moved to 8 Bishopsgate and remained there until the company collapsed.",
+      "quote": "In 1806, the company relocated to 8 Bishopsgate, where it stayed for the remaining life of the company."
+    },
+    {
+      "source": "s6",
+      "claim": "Kweku Adoboli lived in Israel, Syria, and Iraq before he moved to the United Kingdom as a child.",
+      "quote": "He spent his early years in Israel, Syria and Iraq, before moving to the United Kingdom in 1991."
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "shots": [
+    {
+      "line": 15,
+      "kind": "file",
+      "name": "Error Account",
+      "stamp": "SUSPICIOUS",
+      "hit": "auditor"
+    },
+    {
+      "line": 16,
+      "kind": "free",
+      "items": [
+        {
+          "what": "you",
+          "shapes": [
+            ["rect", 200, 200, 50, 150, "#FF0000"],
+            ["oval", 200, 100, 40, 40, "#FFCCAA"]
+          ],
+          "x": 200,
+          "y": 800,
+          "size": 1,
+          "move": "shake",
+          "text": "Doubling down",
+          "at": "double"
+        }
+      ],
+      "note": "The spiral begins",
+      "hit": "double"
+    },
+    {
+      "line": 17,
+      "kind": "compare",
+      "left": {
+        "value": "£20k",
+        "label": "Start",
+        "size": 20,
+        "at": "twenty"
+      },
+      "right": {
+        "value": "£40k",
+        "label": "Against you",
+        "size": 40,
+        "at": "forty"
+      }
+    },
+    {
+      "line": 18,
+      "kind": "question",
+      "text": "Can one win wipe the slate?"
+    },
+    {
+      "line": 19,
+      "kind": "building",
+      "name": "Barings",
+      "look": "office",
+      "action": "shake",
+      "note": "Landslide",
+      "hit": "landslide"
+    },
+    {
+      "line": 20,
+      "kind": "number",
+      "value": "£827M",
+      "label": "Total losses",
+      "hit": "eight"
+    },
+    {
+      "line": 21,
+      "kind": "court",
+      "verdict": "SNAP",
+      "note": "Math breaks",
+      "hit": "snaps"
+    },
+    {
+      "line": 22,
+      "kind": "dates",
+      "dates": [
+        {
+          "top": "FEB",
+          "num": "23",
+          "note": "No way out",
+          "at": "twenty-third"
+        }
+      ]
+    },
+    {
+      "line": 23,
+      "kind": "document",
+      "title": "I'm sorry",
+      "lines": [
+        {
+          "text": "Fled Singapore",
+          "at": "Singapore"
+        }
+      ],
+      "stamp": "RUIN",
+      "hit": "collapsed"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "shots": [
+    {
+      "line": 77,
+      "kind": "question",
+      "text": "Could you hide a bad bet inside a giant bank?"
+    },
+    {
+      "line": 78,
+      "word": "months",
+      "kind": "number",
+      "value": "several years",
+      "label": "time you can hide it",
+      "hit": "years"
+    },
+    {
+      "line": 79,
+      "word": "math",
+      "kind": "document",
+      "title": "OFFICIAL BOOKS",
+      "lines": [
+        {
+          "text": "The underlying math becomes your master",
+          "at": "math"
+        }
+      ],
+      "stamp": "TRAPPED",
+      "hit": "math"
+    },
+    {
+      "line": 80,
+      "word": "Singapore",
+      "kind": "world",
+      "places": [
+        {
+          "text": "Singapore",
+          "at": "Singapore"
+        }
+      ]
+    },
+    {
+      "line": 81,
+      "word": "France",
+      "kind": "world",
+      "places": [
+        {
+          "text": "France",
+          "at": "France"
+        }
+      ]
+    },
+    {
+      "line": 82,
+      "word": "seven",
+      "kind": "number",
+      "value": "7 years",
+      "label": "prison sentence",
+      "hit": "seven"
+    },
+    {
+      "line": 83,
+      "word": "mistake",
+      "kind": "thing",
+      "object": "envelope",
+      "note": "Small mistake",
+      "hit": "mistake"
+    },
+    {
+      "line": 84,
+      "kind": "night",
+      "note": "Night of the UBS arrest",
+      "hit": "arrest"
+    },
+    {
+      "line": 85,
+      "kind": "people",
+      "people": [
+        "clerk",
+        "inspector"
+      ],
+      "names": [
+        "Sergeant",
+        "Officer"
+      ],
+      "speaker": "inspector",
+      "say": "How many zeros?",
+      "hit": "zeros"
+    },
+    {
+      "line": 86,
+      "word": "slip",
+      "kind": "thing",
+      "object": "envelope",
+      "note": "Paper mistake slip",
+      "hit": "slip"
+    },
+    {
+      "line": 87,
+      "kind": " building",
+      "name": "UBS Bank",
+      "look": "bank",
+      "action": "rise",
+      "note": "New alarms",
+      "hit": "alarms"
+    },
+    {
+      "line": 88,
+      "word": "drawer",
+      "kind": "screen",
+      "title": "Error Terminal",
+      "rows": [
+        {
+          "text": "Unexpected error found",
+          "at": "error"
+        }
+      ],
+      "hit": "error"
+    },
+    {
+      "line": 89,
+      "word": "math",
+      "kind": "free",
+      "items": [
+        {
+          "what": "you",
+          "shapes": [
+            [
+              "rect",
+              200,
+              200,
+              100,
+              200,
+              "#ff0000"
+            ]
+          ],
+          "x": 200,
+          "y": 700,
+          "size": 1,
+          "move": "left",
+          "text": "Waiting",
+          "at": "waiting"
+        }
+      ],
+      "note": "The math waits",
+      "hit": "waiting"
+    }
+  ]
+}

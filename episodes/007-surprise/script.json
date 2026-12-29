@@ -1,0 +1,1107 @@
+[
+ {
+  "text": "Could you hide a twenty-thousand-pound mistake inside the United Kingdom's oldest existing merchant bank?",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c1",
+   "c4"
+  ]
+ },
+ {
+  "text": "You are sitting at a trading desk in Singapore, staring down at a physical mistake slip as a subordinate assigned to buy twenty futures contracts sold them instead.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c1",
+   "c4"
+  ]
+ },
+ {
+  "text": "It feels like trying to sweep a crack in a diamond completely out of sight.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c2"
+  ]
+ },
+ {
+  "text": "But you look around your office and notice something deeply unusual about how the institution operates.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c2"
+  ]
+ },
+ {
+  "text": "Usually, the person who executes the trades and the person who audits the records are two completely different people.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c2"
+  ]
+ },
+ {
+  "text": "Here, Barings appointed you as general manager to head both front office and back office operations simultaneously.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c2"
+  ]
+ },
+ {
+  "text": "I’m Tally.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c4"
+  ]
+ },
+ {
+  "text": "I count things for a living, and I can tell you that when one single person holds both sets of keys, the locks themselves stop mattering.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c4"
+  ]
+ },
+ {
+  "text": "That single paper slip sitting right on your wooden desk represents an immediate twenty-thousand-pound hole in the company ledgers.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c4"
+  ]
+ },
+ {
+  "text": "You decide right then that you do not want to report the error up the chain of command.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c3",
+   "c3"
+  ]
+ },
+ {
+  "text": "So you take that paper slip and use one of Barings' error accounts, which are normally strictly designated to correct genuine mistakes made during normal trading, to hide your losses.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c3",
+   "c3"
+  ]
+ },
+ {
+  "text": "Instead of sending the record over to London, you tuck it safely away where no one else is currently looking.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c3",
+   "c3"
+  ]
+ },
+ {
+  "text": "The next morning, the sun rises, the global financial markets open for business, and the world hasn't ended at all.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 1,
+  "source": [
+   "c33"
+  ]
+ },
+ {
+  "text": "In fact, Barings pays you a generous one-hundred-and-thirty-thousand-pound bonus on top of your standard fifty-thousand-pound salary for making large reported profits.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 1,
+  "source": [
+   "c33"
+  ]
+ },
+ {
+  "text": "You quickly realize that as long as you control the books yourself, a financial loss isn't real until you choose to say it is.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 1,
+  "source": [
+   "c33"
+  ]
+ },
+ {
+  "text": "Now you have a new problem. That initial twenty thousand pounds sits in the error account, and an auditor might wander past.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": [
+   "c5"
+  ]
+ },
+ {
+  "text": "You trade to get out, following a strategy where every time you lost money, you would bet double the amount that was lost to try and recoup the sum.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": [
+   "c5"
+  ]
+ },
+ {
+  "text": "The massive global market moves stubbornly against you. The twenty thousand becomes forty thousand. The forty thousand quickly becomes eighty thousand.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "It’s pure gambler’s logic at work—if you keep doubling down on every trade, you only need to win once to clear everything away and wipe the slate clean.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "You look at the terminal and realize you are no longer acting as a professional trader; you are simply a person desperately trying to outrun an incoming landslide.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 2,
+  "source": [
+   "c7"
+  ]
+ },
+ {
+  "text": "By early nineteen ninety-five, total losses eventually reached an astonishing eight hundred and twenty-seven million pounds, which was twice Barings' entire available trading capital.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 2,
+  "source": [
+   "c7"
+  ]
+ },
+ {
+  "text": "The math finally snaps under the unbearable weight.",
+  "mood": "fear",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "wide",
+  "section": 2,
+  "source": [
+   "c6",
+   "c1"
+  ]
+ },
+ {
+  "text": "On February twenty-third, you look at the figures and realize there is no win big enough or fast enough to save you from ruin.",
+  "mood": "fear",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "wide",
+  "section": 2,
+  "source": [
+   "c6",
+   "c1"
+  ]
+ },
+ {
+  "text": "You leave a handwritten note reading \"I'm sorry\" and fled Singapore. You have just collapsed Barings Bank through fraudulent, unauthorised and speculative trades.",
+  "mood": "fear",
+  "rate": 13,
+  "gain": -1,
+  "pause": 1.1,
+  "pick": "wide",
+  "section": 2,
+  "source": [
+   "c6",
+   "c1"
+  ]
+ },
+ {
+  "text": "After Barings collapsed in spectacular fashion, every major bank across the entire planet promised their investors that it would never, ever happen again.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "They strictly split the traders from the bookkeepers. They installed modern automated alarms across every terminal.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "So how would you manage to do it today if you tried?",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "If you want to hide a bad bet in the modern era, you have to know exactly how the digital alarm system works.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "You start right inside compliance.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "In the summer of 2000, you join the middle office of Société Générale, working directly in its compliance department.",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c9",
+   "c9"
+  ],
+  "say": "In the summer of two thousand, you join the middle office of Société Générale, working directly in its compliance department."
+ },
+ {
+  "text": "Your daily job is compliance—operating inside the very department that is ostensibly meant to catch people exactly like you.",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c9",
+   "c9"
+  ]
+ },
+ {
+  "text": "You spend years learning every single digital tripwire and every human review check that the bank uses to flag suspicious trading activity.",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c9",
+   "c9"
+  ]
+ },
+ {
+  "text": "When you finally transition to become a trader assigned to arbitrage discrepancies, you aren't guessing at all.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 3,
+  "source": [
+   "c37"
+  ]
+ },
+ {
+  "text": "In late 2006 and early 2007, you begin creating fictitious trades that are relatively small in size at first before steadily increasing in scale.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 1.1,
+  "pick": "wide",
+  "section": 3,
+  "source": [
+   "c37"
+  ],
+  "say": "In late two thousand and six and early two thousand and seven, you begin creating fictitious trades that are relatively small in size at first before steadily increasing in scale."
+ },
+ {
+  "text": "The bank operates an automated system that checks every single trade after a few days have passed.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c11",
+   "c11"
+  ]
+ },
+ {
+  "text": "Officials say you are extremely careful to close the trades in just two or three days, right before the timed controls can trigger formal notice from the bank's internal control system.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c11",
+   "c11"
+  ]
+ },
+ {
+  "text": "You then shift those older positions straight into newly initiated trades. You are living your life entirely on a ticking timer.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c11",
+   "c11"
+  ]
+ },
+ {
+  "text": "It is like being a waiter where plates explode if they stay on the table too long.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": []
+ },
+ {
+  "text": "You shift older positions into new ones to keep the illusion alive.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": []
+ },
+ {
+  "text": "You move so fast that you don't feel like a criminal; you feel like an exhausted accountant trying to survive the afternoon.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": []
+ },
+ {
+  "text": "Executive Chairman Daniel Bouton describes the entire hidden pattern as being like a mutating virus, in which hundreds of thousands of individual trades were hidden securely behind offsetting faked hedge trades.",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c12",
+   "c12"
+  ]
+ },
+ {
+  "text": "You aren't just hiding one simple bad bet anymore. You are hiding a towering mountain of fake hedge trades to keep the illusion upright.",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c12",
+   "c12"
+  ]
+ },
+ {
+  "text": "Then, the absolute impossible happens on your screens. You actually win big.",
+  "mood": "shock",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c13",
+   "c35"
+  ]
+ },
+ {
+  "text": "According to the BBC, you generated one point four billion euros in hidden profits at the very beginning of 2008.",
+  "mood": "shock",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c13",
+   "c35"
+  ],
+  "say": "According to the B B C, you generated one point four billion euros in hidden profits at the very beginning of two thousand and eight."
+ },
+ {
+  "text": "You suddenly have access to more money than you could ever possibly spend, and you had naturally hoped for a six-hundred-thousand-euro bonus for your stellar performance in 2007.",
+  "mood": "shock",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c13",
+   "c35"
+  ],
+  "say": "You suddenly have access to more money than you could ever possibly spend, and you had naturally hoped for a six-hundred-thousand-euro bonus for your stellar performance in two thousand and seven."
+ },
+ {
+  "text": "But this is the brutal flip of the trap. You suddenly realize you can never actually walk away from the terminal.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 5,
+  "source": [
+   "c13"
+  ]
+ },
+ {
+  "text": "To claim that massive profit in the real world, you would have to explain precisely where it came from.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 5,
+  "source": [
+   "c13"
+  ]
+ },
+ {
+  "text": "You would have to show the bank executives the mutating virus of fake trades you used to get there.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 5,
+  "source": [
+   "c13"
+  ]
+ },
+ {
+  "text": "You are a paper billionaire, but you are entirely a prisoner of your own secret.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 5,
+  "source": [
+   "c13"
+  ]
+ },
+ {
+  "text": "You keep the dangerous trades open on the system, desperately hoping the market profit grows even larger, but the financial market inevitably turns against you.",
+  "mood": "fear",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c10"
+  ]
+ },
+ {
+  "text": "The hidden positions result in catastrophic losses valued at four point nine billion euros, directly leading to your criminal conviction for breach of trust, forgery and unauthorized use of computers.",
+  "mood": "fear",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c10"
+  ]
+ },
+ {
+  "text": "A court sentences you to prison.",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 5,
+  "source": [
+   "c14",
+   "c30"
+  ]
+ },
+ {
+  "text": "The judge gives five years with two years suspended, orders full restitution of the lost funds, and issues a permanent ban.",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 5,
+  "source": [
+   "c14",
+   "c30"
+  ]
+ },
+ {
+  "text": "Your defense lawyers argue that the bank's managers brought the loss upon themselves.",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 5,
+  "source": [
+   "c14",
+   "c30"
+  ]
+ },
+ {
+  "text": "After two massive global financial scandals, international banks install even tighter risk limits.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c20"
+  ]
+ },
+ {
+  "text": "At UBS, they give you a strict per-employee daily trading limit of one hundred million dollars. They have state-of-the-art software tracking everything.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c20"
+  ],
+  "say": "At U B S, they give you a strict per-employee daily trading limit of one hundred million dollars. They have state-of-the-art software tracking everything."
+ },
+ {
+  "text": "To beat this kind of oversight, you need an architectural blueprint of the bank's entire internal nervous system.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c20"
+  ]
+ },
+ {
+  "text": "You spend two full years working as a trading analyst in the bank's back office before you finally secure a promotion to a Delta One trading desk.",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 6,
+  "source": [
+   "c15",
+   "c16"
+  ]
+ },
+ {
+  "text": "This is where the real magic happens.",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 6,
+  "source": [
+   "c15",
+   "c16"
+  ]
+ },
+ {
+  "text": "You become intimately aware of how the bank's accounting controls actually work, knowing precisely what specific events triggered the alarms and how to completely avoid this from happening.",
+  "mood": "cold",
+  "rate": 12,
+  "gain": -1,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 6,
+  "source": [
+   "c15",
+   "c16"
+  ]
+ },
+ {
+  "text": "Prosecutors point out that this period was your ultimate training ground. You find every single blind spot hidden deep within the accounting controls.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c16",
+   "c20"
+  ]
+ },
+ {
+  "text": "You move to the Delta One trading desk and begin placing massive, completely unhedged bets, far exceeding your authorized one-hundred-million-dollar daily limit.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 1.1,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c16",
+   "c20"
+  ]
+ },
+ {
+  "text": "Prosecutors compared your reckless manner to a martingale gambler, following a system where a loss is followed by a double-sized punt on the same outcome.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c38",
+   "c21"
+  ]
+ },
+ {
+  "text": "You use personal funds on two spread betting accounts, losing around one hundred thousand pounds of your own money.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c38",
+   "c21"
+  ]
+ },
+ {
+  "text": "At work on the trading floor, the numbers are infinitely bigger.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c17"
+  ]
+ },
+ {
+  "text": "You have completely stopped thinking of them as real money and started thinking of them merely as abstract data points that need to be managed.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c17"
+  ]
+ },
+ {
+  "text": "But the underlying data is screaming out loud, as hidden off-book trades cost the bank two point two billion dollars and wiped off four point five billion dollars from its share price.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c17"
+  ]
+ },
+ {
+  "text": "You walk past your manager every day knowing you set fire to the building before smoke reached the lobby.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "You don't try to win; you just want to exist through another afternoon.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "The most terrifying thing about financial fraud isn't actually being caught by a smart computer program.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 8,
+  "source": [
+   "c19"
+  ]
+ },
+ {
+  "text": "It is the creeping realization that the computer might never catch you at all, and you will be forced to live with the suffocating secret forever.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 8,
+  "source": [
+   "c19"
+  ]
+ },
+ {
+  "text": "You are sitting at home. You open your personal email account on your laptop and start typing a message to your manager.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 8,
+  "source": [
+   "c19"
+  ]
+ },
+ {
+  "text": "You formally admit that you tried to suppress losses stemming from off-book trades, a number of which you warn are still live.",
+  "mood": "sad",
+  "rate": 11,
+  "gain": -3,
+  "pause": 0.55,
+  "pick": "flat",
+  "section": 8,
+  "source": [
+   "c19",
+   "c34"
+  ]
+ },
+ {
+  "text": "You end the confessional email stating that you take full responsibility for your actions and for the absolute shit storm that will now ensue.",
+  "mood": "sad",
+  "rate": 11,
+  "gain": -3,
+  "pause": 0.55,
+  "pick": "flat",
+  "section": 8,
+  "source": [
+   "c19",
+   "c34"
+  ]
+ },
+ {
+  "text": "You don't wait for the police to come hunting for you; you hand them the exact map.",
+  "mood": "sad",
+  "rate": 11,
+  "gain": -3,
+  "pause": 0.55,
+  "pick": "flat",
+  "section": 8,
+  "source": [
+   "c19",
+   "c34"
+  ]
+ },
+ {
+  "text": "The secret is finally out in the open, ultimately costing the bank two point two billion dollars and wiping off four point five billion dollars from its total share price.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c17"
+  ]
+ },
+ {
+  "text": "For the first time in two long years, you can actually breathe.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 1.1,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c17"
+  ]
+ },
+ {
+  "text": "So, could you hide a bad bet inside a giant global bank?",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": [
+   "c32",
+   "c27"
+  ]
+ },
+ {
+  "text": "The answer is clearly yes—you can do it for months, or even for several years.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": [
+   "c32",
+   "c27"
+  ]
+ },
+ {
+  "text": "But you can never truly win it back in the end, because the exact moment you step off the official books, the underlying math becomes your master.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": [
+   "c32",
+   "c27"
+  ]
+ },
+ {
+  "text": "You end up like the rogue trader in Singapore, who survived colon cancer and later became a private investigator.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": [
+   "c32",
+   "c27"
+  ]
+ },
+ {
+  "text": "Or you end up like the trader in France who faced full restitution.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 9,
+  "source": [
+   "c22",
+   "c23",
+   "c28"
+  ]
+ },
+ {
+  "text": "Or the UBS trader found guilty of fraud, sentenced to seven years, deported to Ghana, and giving talks to bankers.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 9,
+  "source": [
+   "c22",
+   "c23",
+   "c28"
+  ],
+  "say": "Or the U B S trader found guilty of fraud, sentenced to seven years, deported to Ghana, and giving talks to bankers."
+ },
+ {
+  "text": "They all started with a small mistake they were too proud to admit.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 9,
+  "source": [
+   "c22",
+   "c23",
+   "c28"
+  ]
+ },
+ {
+  "text": "There is a story from the night of the UBS arrest.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": [
+   "c18",
+   "c4",
+   "c6"
+  ],
+  "say": "There is a story from the night of the U B S arrest."
+ },
+ {
+  "text": "When police processed the trader, an officer had to explain to the custody sergeant how many zeros are in a billion.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": [
+   "c18",
+   "c4",
+   "c6"
+  ]
+ },
+ {
+  "text": "It is nine zeros. Nine zeros that all grew outward from a single physical paper mistake slip.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": [
+   "c18",
+   "c4",
+   "c6"
+  ]
+ },
+ {
+  "text": "The major international banks have updated their computer software yet again. They have installed brand-new timers and sophisticated alarms.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "But somewhere right now, someone is looking at a small, unexpected error on a screen and reaching out a hand toward a drawer.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "The math is just patiently waiting for the next person who thinks they can outrun it.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 1.6,
+  "pick": "flat",
+  "section": 9,
+  "source": []
+ }
+]

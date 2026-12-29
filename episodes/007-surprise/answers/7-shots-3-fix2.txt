@@ -1,0 +1,107 @@
+{
+  "shots": [
+    {
+      "line": 24,
+      "kind": "world",
+      "places": [
+        {"text": "London", "at": "collapsed"},
+        {"text": "Tokyo", "at": "planet"},
+        {"text": "New York", "at": "investors"}
+      ]
+    },
+    {
+      "line": 25,
+      "kind": "building",
+      "name": "Global Bank",
+      "look": "bank",
+      "action": "rise",
+      "note": "New alarms installed",
+      "hit": "automated"
+    },
+    {
+      "line": 26,
+      "kind": "question",
+      "text": "How would you do it today?"
+    },
+    {
+      "line": 27,
+      "kind": "screen",
+      "title": "Digital Alarms",
+      "rows": [
+        {"text": "Tripwire active", "at": "exact"},
+        {"text": "Monitoring feed", "at": "digital"}
+      ]
+    },
+    {
+      "line": 28,
+      "kind": "thing",
+      "object": "cabinet",
+      "note": "Compliance department",
+      "hit": "compliance"
+    },
+    {
+      "line": 29,
+      "kind": "dates",
+      "dates": [
+        {
+          "top": "Summer",
+          "num": "2000",
+          "note": "Joined middle office",
+          "at": "2000"
+        }
+      ]
+    },
+    {
+      "line": 30,
+      "kind": "people",
+      "place": "room",
+      "people": ["you", "banker"],
+      "names": ["You", "Colleague"],
+      "speaker": "banker",
+      "say": "Watching the traders.",
+      "hit": "department"
+    },
+    {
+      "line": 31,
+      "kind": "file",
+      "name": "Audit Log",
+      "sub": "Tripwires and Checks",
+      "stamp": "STUDIED",
+      "hit": "tripwire"
+    },
+    {
+      "line": 32,
+      "kind": "free",
+      "note": "Arbitrage glasses",
+      "hit": "arbitrage",
+      "items": [
+        {
+          "what": "you",
+          "x": 960,
+          "y": 600,
+          "size": 1.5,
+          "turn": 0,
+          "move": "pop",
+          "shapes": [
+            ["rect", 200, 200, 100, 100, "#ff0000"],
+            ["rect", 160, 180, 80, 40, "#333333"],
+            ["rect", 260, 180, 80, 40, "#333333"]
+          ],
+          "text": "Trader",
+          "at": "arbitrage"
+        }
+      ]
+    },
+    {
+      "line": 33,
+      "kind": "document",
+      "title": "Fictitious Trade",
+      "lines": [
+        {"text": "Small trade entry", "at": "fictitious"},
+        {"text": "Scale increasing", "at": "increasing"}
+      ],
+      "stamp": "HIDDEN",
+      "hit": "fictitious"
+    }
+  ]
+}

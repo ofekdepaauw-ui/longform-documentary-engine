@@ -1,0 +1,35 @@
+{
+  "thumbnails": [
+    {
+      "scene": "eyes",
+      "words": ["NO", "EXIT"],
+      "why": "Shows the psychological trap of the rogue trader who cannot walk away from the terminal without exposing the fraud, drawing from the high-performing tension outliers."
+    },
+    {
+      "scene": "prop",
+      "words": ["9", "ZEROS"],
+      "shapes": [
+        ["rect", 0, 0, 400, 400, "#0d0d0d"],
+        ["rect", 50, 150, 300, 100, "#1E6FFF"],
+        ["text", "9 000 000 000", 70, 210, 36, "#e2e2e2"],
+        ["line", [[50, 150], [350, 250]], 4, "#E1251B"]
+      ],
+      "why": "Focuses on the sheer scale of the hidden losses using a stark, clean object representation on our default dark background."
+    },
+    {
+      "scene": "prop",
+      "words": ["FALSE", "BOOKS"],
+      "shapes": [
+        ["rect", 0, 0, 400, 400, "#0d0d0d"],
+        ["rect", 80, 80, 240, 240, "#8A8F98"],
+        ["rect", 100, 100, 200, 200, "#e2e2e2"],
+        ["line", [[120, 140], [280, 140]], 6, "#E1251B"],
+        ["line", [[120, 180], [280, 180]], 6, "#0d0d0d"],
+        ["line", [[120, 220], [220, 220]], 6, "#0d0d0d"]
+      ],
+      "why": "Depicts a tampered ledger slip close up, instantly communicating the core mechanism of the documentary without text duplication."
+    }
+  ],
+  "intro": "When a single person controls both trading and auditing, a small error doesn't have to be reported. Three rogue traders explain how they hid billions inside giant banks until the math finally snapped.",
+  "invented": "You are a trader at a desk in Singapore or London, deciding whether to confess to a minor mistake or hide it in an error account."
+}

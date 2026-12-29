@@ -1,0 +1,2156 @@
+[
+ {
+  "object": "envelope",
+  "note": "A twenty-thousand-pound error",
+  "hit": [
+   0,
+   "mistake"
+  ],
+  "kind": "thing",
+  "at": [
+   0,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 7,
+  "place": "street",
+  "src": "Wikipedia: Nick Leeson",
+  "wipe": 1,
+  "first": 1
+ },
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": [
+     [
+      "rect",
+      200,
+      200,
+      100,
+      150,
+      "#ff0000"
+     ],
+     [
+      "oval",
+      200,
+      120,
+      40,
+      40,
+      "#ffaaaa"
+     ]
+    ],
+    "x": 200,
+    "y": 500,
+    "size": 1,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": null,
+    "arm": 0
+   },
+   {
+    "what": "envelope",
+    "shapes": [
+     [
+      "rect",
+      50,
+      50,
+      100,
+      70,
+      "#ffffcc"
+     ],
+     [
+      "poly",
+      [
+       [
+        50,
+        50
+       ],
+       [
+        100,
+        85
+       ],
+       [
+        150,
+        50
+       ]
+      ],
+      "#eeeeaa"
+     ]
+    ],
+    "x": 250,
+    "y": 600,
+    "size": 0.5,
+    "turn": 0,
+    "move": "drop",
+    "text": "ERROR",
+    "at": [
+     1,
+     "slip"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Sitting at the trading desk",
+  "hit": [
+   1,
+   "slip"
+  ],
+  "kind": "free",
+  "at": [
+   1,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 10,
+  "place": "room"
+ },
+ {
+  "text": "How do you hide a crack in a diamond?",
+  "kind": "question",
+  "at": [
+   2,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 13,
+  "place": "street",
+  "src": "Wikipedia: Nick Leeson"
+ },
+ {
+  "name": "Barings Bank",
+  "look": "bank",
+  "action": "shake",
+  "note": "Something is unusual",
+  "hit": [
+   3,
+   "operates"
+  ],
+  "kind": "building",
+  "at": [
+   3,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 16,
+  "place": "room",
+  "src": "Wikipedia: Nick Leeson"
+ },
+ {
+  "left": {
+   "value": "1",
+   "label": "Traders",
+   "size": 1,
+   "at": [
+    4,
+    "different"
+   ]
+  },
+  "right": {
+   "value": "1",
+   "label": "Auditors",
+   "size": 1,
+   "at": [
+    4,
+    "people"
+   ]
+  },
+  "kind": "compare",
+  "at": [
+   4,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 20,
+  "place": "street"
+ },
+ {
+  "title": "General Manager Appointment",
+  "lines": [
+   {
+    "text": "Head of Front Office",
+    "at": [
+     5,
+     "head"
+    ]
+   },
+   {
+    "text": "Head of Back Office",
+    "at": [
+     5,
+     "simultaneously"
+    ]
+   }
+  ],
+  "stamp": "APPROVED",
+  "hit": [
+   5,
+   "simultaneously"
+  ],
+  "kind": "document",
+  "at": [
+   5,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 23,
+  "place": "room",
+  "src": "Wikipedia: Nick Leeson"
+ },
+ {
+  "notes": [
+   {
+    "text": "Tally the detective",
+    "at": [
+     6,
+     "tally"
+    ]
+   }
+  ],
+  "kind": "tally",
+  "at": [
+   6,
+   ""
+  ],
+  "mood": "warm",
+  "seed": 26,
+  "place": "street",
+  "src": "Wikipedia: Nick Leeson"
+ },
+ {
+  "items": [
+   {
+    "what": "thing",
+    "shapes": [
+     [
+      "rect",
+      150,
+      200,
+      100,
+      20,
+      "#cccccc"
+     ],
+     [
+      "oval",
+      170,
+      250,
+      20,
+      20,
+      "#ffcc00"
+     ]
+    ],
+    "x": 200,
+    "y": 200,
+    "size": 1,
+    "turn": 0,
+    "move": "float",
+    "text": "KEYS",
+    "at": [
+     7,
+     "keys"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "When keys are held by one",
+  "hit": [
+   7,
+   "keys"
+  ],
+  "kind": "free",
+  "at": [
+   7,
+   ""
+  ],
+  "mood": "warm",
+  "seed": 29,
+  "place": "room"
+ },
+ {
+  "value": "£20,000",
+  "label": "Hole in the company ledgers",
+  "hit": [
+   8,
+   "twenty-thousand-pound"
+  ],
+  "kind": "number",
+  "at": [
+   8,
+   ""
+  ],
+  "mood": "warm",
+  "seed": 33,
+  "place": "street",
+  "src": "Wikipedia: Nick Leeson"
+ },
+ {
+  "label": "Total Hidden Loss",
+  "after": "£20,000",
+  "hit": [
+   9,
+   "error"
+  ],
+  "kind": "score",
+  "at": [
+   9,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 36,
+  "place": "room",
+  "src": "Wikipedia: Nick Leeson"
+ },
+ {
+  "name": "Error Accounts",
+  "sub": "Designated for trades",
+  "stamp": "SECRET",
+  "hit": [
+   10,
+   "hide"
+  ],
+  "kind": "file",
+  "at": [
+   10,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 39,
+  "place": "street",
+  "src": "Wikipedia: Nick Leeson"
+ },
+ {
+  "object": "envelope",
+  "note": "Tucked away safely",
+  "hit": [
+   11,
+   "tuck"
+  ],
+  "kind": "thing",
+  "at": [
+   11,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 42,
+  "place": "room",
+  "src": "Wikipedia: Nick Leeson"
+ },
+ {
+  "note": "The world hasn't ended",
+  "hit": [
+   12,
+   "ended"
+  ],
+  "kind": "night",
+  "at": [
+   12,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 46,
+  "place": "street",
+  "src": "Wikipedia: Nick Leeson"
+ },
+ {
+  "from": "banker",
+  "to": "you",
+  "fromName": "Barings Bank",
+  "toName": "You",
+  "amount": "£130,000",
+  "hit": [
+   13,
+   "bonus"
+  ],
+  "kind": "money",
+  "at": [
+   13,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 49,
+  "place": "room"
+ },
+ {
+  "object": "envelope",
+  "note": "A paper mistake slip returns",
+  "kind": "thing",
+  "at": [
+   14,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 52,
+  "place": "street",
+  "src": "Wikipedia: Nick Leeson"
+ },
+ {
+  "name": "Error Account",
+  "stamp": "SUSPICIOUS",
+  "hit": [
+   15,
+   "auditor"
+  ],
+  "kind": "file",
+  "at": [
+   15,
+   ""
+  ],
+  "mood": "nervous",
+  "seed": 14,
+  "place": "room",
+  "src": "Wikipedia: Nick Leeson",
+  "wipe": 1
+ },
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": [
+     [
+      "rect",
+      200,
+      200,
+      50,
+      150,
+      "#FF0000"
+     ],
+     [
+      "oval",
+      200,
+      100,
+      40,
+      40,
+      "#FFCCAA"
+     ]
+    ],
+    "x": 200,
+    "y": 800,
+    "size": 1,
+    "turn": 0,
+    "move": "shake",
+    "text": "Doubling down",
+    "at": [
+     16,
+     "double"
+    ],
+    "arm": 1
+   }
+  ],
+  "note": "The spiral begins",
+  "hit": [
+   16,
+   "double"
+  ],
+  "kind": "free",
+  "at": [
+   16,
+   ""
+  ],
+  "mood": "nervous",
+  "seed": 17,
+  "place": "street"
+ },
+ {
+  "notes": [],
+  "kind": "tally",
+  "at": [
+   17,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 20,
+  "place": "room"
+ },
+ {
+  "text": "Can one win wipe the slate?",
+  "kind": "question",
+  "at": [
+   18,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 23,
+  "place": "street"
+ },
+ {
+  "name": "Barings",
+  "look": "office",
+  "action": "shake",
+  "note": "Landslide",
+  "hit": [
+   19,
+   "landslide"
+  ],
+  "kind": "building",
+  "at": [
+   19,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 27,
+  "place": "room",
+  "src": "Wikipedia: Nick Leeson"
+ },
+ {
+  "value": "£827M",
+  "label": "Total losses",
+  "hit": [
+   20,
+   "eight"
+  ],
+  "kind": "number",
+  "at": [
+   20,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 30,
+  "place": "street",
+  "src": "Wikipedia: Nick Leeson"
+ },
+ {
+  "verdict": "SNAP",
+  "note": "Math breaks",
+  "hit": [
+   21,
+   "snaps"
+  ],
+  "kind": "court",
+  "at": [
+   21,
+   ""
+  ],
+  "mood": "fear",
+  "seed": 33,
+  "place": "room",
+  "src": "Wikipedia: Nick Leeson"
+ },
+ {
+  "dates": [
+   {
+    "top": "FEB",
+    "num": "23",
+    "note": "No way out",
+    "at": [
+     22,
+     "twenty-third"
+    ]
+   }
+  ],
+  "kind": "dates",
+  "at": [
+   22,
+   ""
+  ],
+  "mood": "fear",
+  "seed": 36,
+  "place": "street",
+  "src": "Wikipedia: Nick Leeson"
+ },
+ {
+  "title": "I'm sorry",
+  "lines": [
+   {
+    "text": "Fled Singapore",
+    "at": [
+     23,
+     "singapore"
+    ]
+   }
+  ],
+  "stamp": "RUIN",
+  "hit": [
+   23,
+   "collapsed"
+  ],
+  "kind": "document",
+  "at": [
+   23,
+   ""
+  ],
+  "mood": "fear",
+  "seed": 40,
+  "place": "room",
+  "src": "Wikipedia: Nick Leeson"
+ },
+ {
+  "places": [
+   {
+    "text": "London",
+    "at": [
+     24,
+     "collapsed"
+    ]
+   },
+   {
+    "text": "Tokyo",
+    "at": [
+     24,
+     "planet"
+    ]
+   },
+   {
+    "text": "New York",
+    "at": [
+     24,
+     "investors"
+    ]
+   }
+  ],
+  "kind": "world",
+  "at": [
+   24,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 21,
+  "place": "street",
+  "wipe": 1
+ },
+ {
+  "name": "Global Bank",
+  "look": "bank",
+  "action": "rise",
+  "note": "New alarms installed",
+  "hit": [
+   25,
+   "automated"
+  ],
+  "kind": "building",
+  "at": [
+   25,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 24,
+  "place": "room"
+ },
+ {
+  "text": "How would you do it today?",
+  "kind": "question",
+  "at": [
+   26,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 27,
+  "place": "street"
+ },
+ {
+  "title": "Digital Alarms",
+  "rows": [
+   {
+    "text": "Tripwire active",
+    "at": [
+     27,
+     "exact"
+    ]
+   },
+   {
+    "text": "Monitoring feed",
+    "at": [
+     27,
+     "digital"
+    ]
+   }
+  ],
+  "kind": "screen",
+  "at": [
+   27,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 30,
+  "place": "room"
+ },
+ {
+  "object": "cabinet",
+  "note": "Compliance department",
+  "hit": [
+   28,
+   "compliance"
+  ],
+  "kind": "thing",
+  "at": [
+   28,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 34,
+  "place": "street"
+ },
+ {
+  "dates": [
+   {
+    "top": "Summer",
+    "num": "2000",
+    "note": "Joined middle office",
+    "at": [
+     29,
+     "2000"
+    ]
+   }
+  ],
+  "kind": "dates",
+  "at": [
+   29,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 37,
+  "place": "room",
+  "src": "Wikipedia: Jérôme Kerviel"
+ },
+ {
+  "people": [
+   "you",
+   "banker"
+  ],
+  "names": [
+   "You",
+   "Colleague"
+  ],
+  "speaker": "banker",
+  "say": "Watching the traders.",
+  "hit": [
+   30,
+   "department"
+  ],
+  "kind": "people",
+  "at": [
+   30,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 40,
+  "place": "room"
+ },
+ {
+  "name": "Audit Log",
+  "sub": "Tripwires and Checks",
+  "stamp": "STUDIED",
+  "hit": [
+   31,
+   "tripwire"
+  ],
+  "kind": "file",
+  "at": [
+   31,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 43,
+  "place": "room",
+  "src": "Wikipedia: Jérôme Kerviel"
+ },
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": [
+     [
+      "rect",
+      200,
+      200,
+      100,
+      100,
+      "#ff0000"
+     ],
+     [
+      "rect",
+      160,
+      180,
+      80,
+      40,
+      "#333333"
+     ],
+     [
+      "rect",
+      260,
+      180,
+      80,
+      40,
+      "#333333"
+     ]
+    ],
+    "x": 960,
+    "y": 600,
+    "size": 1.5,
+    "turn": 0,
+    "move": "pop",
+    "text": "Trader",
+    "at": [
+     32,
+     "arbitrage"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Arbitrage glasses",
+  "hit": [
+   32,
+   "arbitrage"
+  ],
+  "kind": "free",
+  "at": [
+   32,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 47,
+  "place": "street"
+ },
+ {
+  "title": "Fictitious Trade",
+  "lines": [
+   {
+    "text": "Small trade entry",
+    "at": [
+     33,
+     "fictitious"
+    ]
+   },
+   {
+    "text": "Scale increasing",
+    "at": [
+     33,
+     "increasing"
+    ]
+   }
+  ],
+  "stamp": "HIDDEN",
+  "hit": [
+   33,
+   "fictitious"
+  ],
+  "kind": "document",
+  "at": [
+   33,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 50,
+  "place": "room",
+  "src": "Wikipedia: Jérôme Kerviel"
+ },
+ {
+  "name": "Bank",
+  "look": "bank",
+  "action": "shake",
+  "note": "Automated scrutiny",
+  "hit": [
+   34,
+   "system"
+  ],
+  "kind": "building",
+  "at": [
+   34,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 28,
+  "place": "room",
+  "src": "Wikipedia: Jérôme Kerviel",
+  "wipe": 1
+ },
+ {
+  "dates": [
+   {
+    "top": "Timer",
+    "num": "3",
+    "note": "Controls triggered",
+    "at": [
+     35,
+     "days"
+    ]
+   }
+  ],
+  "kind": "dates",
+  "at": [
+   35,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 31,
+  "place": "street",
+  "src": "Wikipedia: Jérôme Kerviel"
+ },
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": null,
+    "x": 960,
+    "y": 700,
+    "size": 1,
+    "turn": 0,
+    "move": "pop",
+    "text": "Shifting",
+    "at": [
+     36,
+     "shift"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Moving positions forward",
+  "hit": [
+   36,
+   "shift"
+  ],
+  "kind": "free",
+  "at": [
+   36,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 34,
+  "place": "room"
+ },
+ {
+  "items": [
+   {
+    "what": "thing",
+    "shapes": null,
+    "x": 960,
+    "y": 700,
+    "size": 1,
+    "turn": 0,
+    "move": "pop",
+    "text": "Plate!",
+    "at": [
+     37,
+     "explode"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Exploding plates",
+  "hit": [
+   37,
+   "explode"
+  ],
+  "kind": "free",
+  "at": [
+   37,
+   ""
+  ],
+  "mood": "nervous",
+  "seed": 37,
+  "place": "street"
+ },
+ {
+  "name": "Positions",
+  "sub": "Older to new",
+  "stamp": "SHIFTD",
+  "hit": [
+   38,
+   "illusion"
+  ],
+  "kind": "file",
+  "at": [
+   38,
+   ""
+  ],
+  "mood": "nervous",
+  "seed": 41,
+  "place": "room"
+ },
+ {
+  "people": [
+   "you"
+  ],
+  "speaker": "you",
+  "say": "So tired",
+  "hit": [
+   39,
+   "survive"
+  ],
+  "kind": "people",
+  "at": [
+   39,
+   ""
+  ],
+  "mood": "nervous",
+  "seed": 44,
+  "place": "room"
+ },
+ {
+  "title": "Bouton Report",
+  "lines": [
+   {
+    "text": "Mutating virus pattern detected",
+    "at": [
+     40,
+     "virus"
+    ]
+   }
+  ],
+  "stamp": "HIDDEN",
+  "hit": [
+   40,
+   "virus"
+  ],
+  "kind": "document",
+  "at": [
+   40,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 47,
+  "place": "room",
+  "src": "Wikipedia: Jérôme Kerviel"
+ },
+ {
+  "left": {
+   "value": "1",
+   "label": "Bad bet",
+   "size": 1,
+   "at": [
+    41,
+    "anymore"
+   ]
+  },
+  "right": {
+   "value": "100K",
+   "label": "Fake hedges",
+   "size": 10,
+   "at": [
+    41,
+    "mountain"
+   ]
+  },
+  "kind": "compare",
+  "at": [
+   41,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 50,
+  "place": "street"
+ },
+ {
+  "title": "IMPOSSIBLE",
+  "rows": [
+   {
+    "text": "SCREENS FLASH GREEN",
+    "at": [
+     42,
+     "screens"
+    ]
+   },
+   {
+    "text": "YOU WIN BIG",
+    "at": [
+     42,
+     "win"
+    ]
+   }
+  ],
+  "kind": "screen",
+  "at": [
+   42,
+   ""
+  ],
+  "mood": "shock",
+  "seed": 35,
+  "place": "room",
+  "src": "Wikipedia: Jérôme Kerviel",
+  "wipe": 1
+ },
+ {
+  "left": {
+   "value": "1.4B",
+   "label": "BBC Profit",
+   "size": 140,
+   "at": [
+    43,
+    "billion"
+   ]
+  },
+  "right": {
+   "value": "2008",
+   "label": "Start Year",
+   "size": 200,
+   "at": [
+    43,
+    "2008"
+   ]
+  },
+  "kind": "compare",
+  "at": [
+   43,
+   ""
+  ],
+  "mood": "shock",
+  "seed": 38,
+  "place": "burst"
+ },
+ {
+  "from": "banker",
+  "to": "you",
+  "fromName": "Bank",
+  "toName": "You",
+  "amount": "600,000",
+  "hit": [
+   44,
+   "bonus"
+  ],
+  "kind": "money",
+  "at": [
+   44,
+   ""
+  ],
+  "mood": "shock",
+  "seed": 41,
+  "place": "room"
+ },
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": [
+     [
+      "rect",
+      200,
+      600,
+      120,
+      240,
+      "#e0322c"
+     ],
+     [
+      "oval",
+      200,
+      420,
+      60,
+      60,
+      "#ffcccc"
+     ]
+    ],
+    "x": 960,
+    "y": 600,
+    "size": 1,
+    "turn": 0,
+    "move": "shake",
+    "text": "STUCK",
+    "at": [
+     45,
+     "terminal"
+    ],
+    "arm": 1
+   }
+  ],
+  "note": "Glued to the chair",
+  "hit": [
+   45,
+   "terminal"
+  ],
+  "kind": "free",
+  "at": [
+   45,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 44,
+  "place": "room"
+ },
+ {
+  "title": "PROFIT AUDIT",
+  "lines": [
+   {
+    "text": "Where did it come from?",
+    "at": [
+     46,
+     "explain"
+    ]
+   },
+   {
+    "text": "Show the ledger.",
+    "at": [
+     46,
+     "world"
+    ]
+   }
+  ],
+  "stamp": "AUDIT",
+  "hit": [
+   46,
+   "explain"
+  ],
+  "kind": "document",
+  "at": [
+   46,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 48,
+  "place": "room",
+  "src": "Wikipedia: Jérôme Kerviel"
+ },
+ {
+  "object": "envelope",
+  "note": "Mutating virus",
+  "hit": [
+   47,
+   "virus"
+  ],
+  "kind": "thing",
+  "at": [
+   47,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 51,
+  "place": "room",
+  "src": "Wikipedia: Jérôme Kerviel"
+ },
+ {
+  "label": "Total Hidden Loss",
+  "before": "0",
+  "after": "1.4B",
+  "hit": [
+   48,
+   "billionaire"
+  ],
+  "kind": "score",
+  "at": [
+   48,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 54,
+  "place": "room",
+  "src": "Wikipedia: Jérôme Kerviel"
+ },
+ {
+  "title": "Market Turn",
+  "points": [
+   {
+    "value": "1.4B",
+    "label": "Jan",
+    "size": 40,
+    "at": [
+     49,
+     "system"
+    ]
+   },
+   {
+    "value": "-4.9B",
+    "label": "Fall",
+    "size": 180,
+    "at": [
+     49,
+     "turns"
+    ]
+   }
+  ],
+  "kind": "chart",
+  "at": [
+   49,
+   ""
+  ],
+  "mood": "fear",
+  "seed": 57,
+  "place": "burst"
+ },
+ {
+  "value": "4.9B",
+  "label": "Catastrophic Losses",
+  "hit": [
+   50,
+   "billion"
+  ],
+  "kind": "number",
+  "at": [
+   50,
+   ""
+  ],
+  "mood": "fear",
+  "seed": 61,
+  "place": "burst",
+  "src": "Wikipedia: Jérôme Kerviel"
+ },
+ {
+  "who": "you",
+  "sentence": "5 years",
+  "hit": [
+   51,
+   "prison"
+  ],
+  "kind": "prison",
+  "at": [
+   51,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 64,
+  "place": "room",
+  "src": "Wikipedia: Jérôme Kerviel"
+ },
+ {
+  "verdict": "GUILTY",
+  "note": "Ban & Restitution",
+  "hit": [
+   52,
+   "gives"
+  ],
+  "kind": "court",
+  "at": [
+   52,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 67,
+  "place": "room",
+  "src": "Wikipedia: Jérôme Kerviel"
+ },
+ {
+  "people": [
+   "lawyer",
+   "boss"
+  ],
+  "names": [
+   "Lawyers",
+   "Managers"
+  ],
+  "speaker": "lawyer",
+  "say": "They brought it on themselves!",
+  "hit": [
+   53,
+   "argue"
+  ],
+  "kind": "people",
+  "at": [
+   53,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 70,
+  "place": "room"
+ },
+ {
+  "places": [
+   {
+    "text": "Global Scandal",
+    "at": [
+     54,
+     "scandals"
+    ]
+   }
+  ],
+  "kind": "world",
+  "at": [
+   54,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 42,
+  "place": "room",
+  "wipe": 1
+ },
+ {
+  "value": "100",
+  "label": "Million Daily Limit",
+  "hit": [
+   55,
+   "hundred"
+  ],
+  "kind": "number",
+  "at": [
+   55,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 45,
+  "place": "street",
+  "src": "Wikipedia: Kweku Adoboli"
+ },
+ {
+  "items": [
+   {
+    "what": "cabinet",
+    "shapes": [
+     [
+      "rect",
+      150,
+      150,
+      100,
+      250,
+      "#888888"
+     ],
+     [
+      "rect",
+      160,
+      170,
+      80,
+      40,
+      "#cccccc"
+     ],
+     [
+      "rect",
+      160,
+      220,
+      80,
+      40,
+      "#cccccc"
+     ],
+     [
+      "rect",
+      160,
+      270,
+      80,
+      40,
+      "#cccccc"
+     ],
+     [
+      "rect",
+      160,
+      320,
+      80,
+      40,
+      "#cccccc"
+     ]
+    ],
+    "x": 200,
+    "y": 200,
+    "size": 0.5,
+    "turn": 0,
+    "move": "pop",
+    "text": "Bank Nervous System",
+    "at": [
+     56,
+     "blueprint"
+    ],
+    "arm": 0
+   }
+  ],
+  "kind": "free",
+  "at": [
+   56,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 48,
+  "place": "room"
+ },
+ {
+  "name": "Employee File",
+  "sub": "Trading Analyst",
+  "stamp": "PROMOTED",
+  "hit": [
+   57,
+   "promotion"
+  ],
+  "kind": "file",
+  "at": [
+   57,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 51,
+  "place": "street",
+  "src": "Wikipedia: Kweku Adoboli"
+ },
+ {
+  "text": "Where is the magic?",
+  "kind": "question",
+  "at": [
+   58,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 55,
+  "place": "room",
+  "src": "Wikipedia: Kweku Adoboli"
+ },
+ {
+  "name": "Back Office",
+  "look": "office",
+  "action": "shake",
+  "note": "Accounting Controls",
+  "hit": [
+   59,
+   "accounting"
+  ],
+  "kind": "building",
+  "at": [
+   59,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 58,
+  "place": "street",
+  "src": "Wikipedia: Kweku Adoboli"
+ },
+ {
+  "people": [
+   "you"
+  ],
+  "names": [
+   "Kweku"
+  ],
+  "speaker": "you",
+  "say": "I found every blind spot.",
+  "hit": [
+   60,
+   "spot"
+  ],
+  "kind": "people",
+  "at": [
+   60,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 61,
+  "place": "room"
+ },
+ {
+  "label": "Total Hidden Loss",
+  "before": "0",
+  "after": "100M+",
+  "hit": [
+   61,
+   "bets"
+  ],
+  "kind": "score",
+  "at": [
+   61,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 64,
+  "place": "street",
+  "src": "theguardian.com"
+ },
+ {
+  "left": {
+   "value": "1x",
+   "label": "Loss",
+   "size": 20,
+   "at": [
+    62,
+    "loss"
+   ]
+  },
+  "right": {
+   "value": "2x",
+   "label": "Double",
+   "size": 40,
+   "at": [
+    62,
+    "double-sized"
+   ]
+  },
+  "kind": "compare",
+  "at": [
+   62,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 49,
+  "place": "street",
+  "wipe": 1
+ },
+ {
+  "from": "you",
+  "to": "bank",
+  "fromName": "You",
+  "toName": "Spread Bet",
+  "amount": "£100,000",
+  "hit": [
+   63,
+   "funds"
+  ],
+  "kind": "money",
+  "at": [
+   63,
+   "personal"
+  ],
+  "mood": "tense",
+  "seed": 52,
+  "place": "room"
+ },
+ {
+  "name": "Trading Floor",
+  "look": "office",
+  "action": "rise",
+  "note": "Infinitely bigger",
+  "hit": [
+   64,
+   "floor"
+  ],
+  "kind": "building",
+  "at": [
+   64,
+   "floor"
+  ],
+  "mood": "nervous",
+  "seed": 55,
+  "place": "street",
+  "src": "Wikipedia: Kweku Adoboli"
+ },
+ {
+  "title": "Abstract Data",
+  "rows": [
+   {
+    "text": "Data Only",
+    "at": [
+     65,
+     "abstract"
+    ]
+   }
+  ],
+  "kind": "screen",
+  "at": [
+   65,
+   "completely"
+  ],
+  "mood": "nervous",
+  "seed": 58,
+  "place": "room",
+  "src": "Wikipedia: Kweku Adoboli"
+ },
+ {
+  "label": "Total Hidden Loss",
+  "before": "$0B",
+  "after": "$2.2B",
+  "hit": [
+   66,
+   "trades"
+  ],
+  "kind": "score",
+  "at": [
+   66,
+   "trades"
+  ],
+  "mood": "nervous",
+  "seed": 62,
+  "place": "street",
+  "src": "Wikipedia: Kweku Adoboli"
+ },
+ {
+  "people": [
+   "you",
+   "boss"
+  ],
+  "speaker": "boss",
+  "say": "Fine afternoon.",
+  "hit": [
+   67,
+   "manager"
+  ],
+  "kind": "people",
+  "at": [
+   67,
+   "manager"
+  ],
+  "mood": "grim",
+  "seed": 65,
+  "place": "street"
+ },
+ {
+  "object": "envelope",
+  "note": "Paper mistake slip",
+  "hit": [
+   68,
+   "win"
+  ],
+  "kind": "thing",
+  "at": [
+   68,
+   "win"
+  ],
+  "mood": "grim",
+  "seed": 68,
+  "place": "street"
+ },
+ {
+  "text": "Could You Hide a Bad Bet Inside a Giant Bank?",
+  "kind": "question",
+  "at": [
+   69,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 56,
+  "place": "room",
+  "src": "theguardian.com",
+  "wipe": 1
+ },
+ {
+  "note": "The weight of the secret",
+  "hit": [
+   70,
+   "forever"
+  ],
+  "kind": "night",
+  "at": [
+   70,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 59,
+  "place": "street",
+  "src": "theguardian.com"
+ },
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": [
+     [
+      "rect",
+      200,
+      200,
+      100,
+      200,
+      "#ff0000"
+     ],
+     [
+      "oval",
+      200,
+      100,
+      50,
+      50,
+      "#ffaaaa"
+     ]
+    ],
+    "x": 200,
+    "y": 600,
+    "size": 1,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": null,
+    "arm": 0
+   },
+   {
+    "what": "phone",
+    "shapes": [
+     [
+      "rect",
+      300,
+      700,
+      50,
+      80,
+      "#00ff00"
+     ]
+    ],
+    "x": 300,
+    "y": 700,
+    "size": 0.5,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": null,
+    "arm": 0
+   }
+  ],
+  "hit": [
+   71,
+   "laptop"
+  ],
+  "kind": "free",
+  "at": [
+   71,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 62,
+  "place": "room",
+  "src": "theguardian.com"
+ },
+ {
+  "title": "Confession Email",
+  "lines": [
+   {
+    "text": "Admitting to off-book losses",
+    "at": [
+     72,
+     "losses"
+    ]
+   }
+  ],
+  "stamp": "URGENT",
+  "hit": [
+   72,
+   "trades"
+  ],
+  "kind": "document",
+  "at": [
+   72,
+   ""
+  ],
+  "mood": "sad",
+  "seed": 65,
+  "place": "street",
+  "src": "theguardian.com"
+ },
+ {
+  "label": "Total Hidden Loss",
+  "before": "0",
+  "after": "2.2B",
+  "hit": [
+   73,
+   "ensue"
+  ],
+  "kind": "score",
+  "at": [
+   73,
+   ""
+  ],
+  "mood": "sad",
+  "seed": 69,
+  "place": "room",
+  "src": "theguardian.com"
+ },
+ {
+  "people": [
+   "you",
+   "inspector"
+  ],
+  "names": [
+   "You",
+   "Inspector"
+  ],
+  "speaker": "you",
+  "say": "Here is the map.",
+  "hit": [
+   74,
+   "map"
+  ],
+  "kind": "people",
+  "at": [
+   74,
+   ""
+  ],
+  "mood": "sad",
+  "seed": 72,
+  "place": "street"
+ },
+ {
+  "left": {
+   "value": "2.2B",
+   "label": "Bank Loss",
+   "size": 2,
+   "at": [
+    75,
+    "billion"
+   ]
+  },
+  "right": {
+   "value": "4.5B",
+   "label": "Stock Drop",
+   "size": 4,
+   "at": [
+    75,
+    "share"
+   ]
+  },
+  "kind": "compare",
+  "at": [
+   75,
+   ""
+  ],
+  "mood": "warm",
+  "seed": 75,
+  "place": "room"
+ },
+ {
+  "object": "envelope",
+  "note": "Mistake slip found",
+  "hit": [
+   76,
+   "breathe"
+  ],
+  "kind": "thing",
+  "at": [
+   76,
+   ""
+  ],
+  "mood": "warm",
+  "seed": 78,
+  "place": "street",
+  "src": "Wikipedia: Kweku Adoboli"
+ },
+ {
+  "text": "Could you hide a bad bet inside a giant bank?",
+  "kind": "question",
+  "at": [
+   77,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 63,
+  "place": "street",
+  "src": "Wikipedia: Nick Leeson",
+  "wipe": 1
+ },
+ {
+  "value": "several years",
+  "label": "time you can hide it",
+  "hit": [
+   78,
+   "years"
+  ],
+  "kind": "number",
+  "at": [
+   78,
+   "months"
+  ],
+  "mood": "curious",
+  "seed": 66,
+  "place": "room",
+  "src": "Wikipedia: Nick Leeson"
+ },
+ {
+  "title": "OFFICIAL BOOKS",
+  "lines": [
+   {
+    "text": "The underlying math becomes your master",
+    "at": [
+     79,
+     "math"
+    ]
+   }
+  ],
+  "stamp": "TRAPPED",
+  "hit": [
+   79,
+   "math"
+  ],
+  "kind": "document",
+  "at": [
+   79,
+   "math"
+  ],
+  "mood": "curious",
+  "seed": 69,
+  "place": "street",
+  "src": "Wikipedia: Nick Leeson"
+ },
+ {
+  "places": [
+   {
+    "text": "Singapore",
+    "at": [
+     80,
+     "singapore"
+    ]
+   }
+  ],
+  "kind": "world",
+  "at": [
+   80,
+   "singapore"
+  ],
+  "mood": "curious",
+  "seed": 72,
+  "place": "room"
+ },
+ {
+  "verdict": "RESTITUTION",
+  "note": "Facing full payment",
+  "hit": [
+   81,
+   "restitution"
+  ],
+  "kind": "court",
+  "at": [
+   81,
+   "france"
+  ],
+  "mood": "grim",
+  "seed": 76,
+  "place": "street",
+  "src": "Wikipedia: Kweku Adoboli"
+ },
+ {
+  "value": "7 years",
+  "label": "prison sentence",
+  "hit": [
+   82,
+   "seven"
+  ],
+  "kind": "number",
+  "at": [
+   82,
+   "seven"
+  ],
+  "mood": "grim",
+  "seed": 79,
+  "place": "room",
+  "src": "Wikipedia: Kweku Adoboli"
+ },
+ {
+  "object": "envelope",
+  "note": "Small mistake",
+  "hit": [
+   83,
+   "mistake"
+  ],
+  "kind": "thing",
+  "at": [
+   83,
+   "mistake"
+  ],
+  "mood": "grim",
+  "seed": 82,
+  "place": "street",
+  "src": "Wikipedia: Kweku Adoboli"
+ },
+ {
+  "note": "Night of the UBS arrest",
+  "hit": [
+   84,
+   "arrest"
+  ],
+  "kind": "night",
+  "at": [
+   84,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 85,
+  "place": "room",
+  "src": "theguardian.com"
+ },
+ {
+  "people": [
+   "clerk",
+   "inspector"
+  ],
+  "names": [
+   "Sergeant",
+   "Officer"
+  ],
+  "speaker": "inspector",
+  "say": "How many zeros?",
+  "hit": [
+   85,
+   "zeros"
+  ],
+  "kind": "people",
+  "at": [
+   85,
+   "zeros"
+  ],
+  "mood": "amused",
+  "seed": 89,
+  "place": "street"
+ },
+ {
+  "object": "envelope",
+  "note": "Paper mistake slip",
+  "hit": [
+   86,
+   "slip"
+  ],
+  "kind": "thing",
+  "at": [
+   86,
+   "slip"
+  ],
+  "mood": "amused",
+  "seed": 92,
+  "place": "room",
+  "src": "theguardian.com"
+ },
+ {
+  "name": "UBS Bank",
+  "look": "bank",
+  "action": "rise",
+  "note": "New alarms",
+  "kind": "building",
+  "at": [
+   87,
+   "software"
+  ],
+  "mood": "calm",
+  "seed": 95,
+  "place": "street"
+ },
+ {
+  "title": "Alarms System",
+  "rows": [
+   {
+    "text": "Brand new timers installed",
+    "at": [
+     87,
+     "timers"
+    ]
+   }
+  ],
+  "kind": "screen",
+  "at": [
+   87,
+   "timers"
+  ],
+  "mood": "calm",
+  "seed": 98,
+  "place": "room"
+ },
+ {
+  "title": "Error Terminal",
+  "rows": [
+   {
+    "text": "Unexpected error found",
+    "at": [
+     88,
+     "drawer"
+    ]
+   }
+  ],
+  "kind": "screen",
+  "at": [
+   88,
+   "drawer"
+  ],
+  "mood": "calm",
+  "seed": 102,
+  "place": "street"
+ },
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": [
+     [
+      "rect",
+      200,
+      200,
+      100,
+      200,
+      "#ff0000"
+     ]
+    ],
+    "x": 200,
+    "y": 700,
+    "size": 1,
+    "turn": 0,
+    "move": "left",
+    "text": "Waiting",
+    "at": [
+     89,
+     "waiting"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "The math waits",
+  "hit": [
+   89,
+   "waiting"
+  ],
+  "kind": "free",
+  "at": [
+   89,
+   "math"
+  ],
+  "mood": "calm",
+  "seed": 105,
+  "place": "room",
+  "last": 1
+ }
+]

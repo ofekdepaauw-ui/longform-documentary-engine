@@ -1,0 +1,177 @@
+{
+  "parts": [
+    {
+      "name": "The Unchecked Drawer",
+      "paragraphs": [
+        {
+          "mood": "sly",
+          "text": "You are sitting at a mahogany desk in Singapore, and you have just lost twenty thousand pounds of someone else's money. It is 1992, and you work for Barings Bank, a name so heavy with history it feels permanent. This is the bank that helped finance the Louisiana Purchase in 1802, literally doubling the size of the United States [c25]. By 1818, people were calling it the sixth great power of Europe, right alongside England and France [c36]."
+        },
+        {
+          "mood": "curious",
+          "text": "So, could you hide one bad bet inside a giant bank? It feels like trying to hide a scratch on a diamond. But you notice something strange about your office. Usually, the person who does the trading and the person who checks the books are two different people, specifically to stop them from conspiring. But here in Singapore, the bank has put you in charge of both the trading floor and the back-office record-keeping [c2]."
+        },
+        {
+          "mood": "warm",
+          "text": "I’m Tally. I count things for a living, and I can tell you that when one person holds both sets of keys, the locks stop mattering. You look at a single paper mistake slip on your desk. A junior employee was supposed to buy twenty futures contracts for a client, but they sold them instead [c4]. It’s a twenty-thousand-pound hole [c4]."
+        },
+        {
+          "mood": "amused",
+          "text": "You don't want to report it and look incompetent. So you remember account number 88888. It’s an error account, usually meant for tiny, temporary rounding mistakes [c3]. You take that paper slip, and instead of sending it to London, you tuck it into the 88888 account where no one is looking [c3]. Total Hidden Loss: £20,000."
+        },
+        {
+          "mood": "calm",
+          "text": "The next morning, the sun rises, the bank opens, and the world hasn't ended. In fact, Barings thinks you are doing such a good job that they pay you a one-hundred-and-thirty-thousand-pound bonus on top of your salary [c33]. You realize that as long as you control the books, a loss isn't real until you say it is."
+        }
+      ]
+    },
+    {
+      "name": "The Doubling Trap",
+      "paragraphs": [
+        {
+          "mood": "nervous",
+          "text": "Now you have a new problem. That twenty thousand pounds is still sitting in the 88888 account, and eventually, a curious auditor might wonder why the 'rounding error' account is the size of a luxury car. You decide to trade your way out. You use the bank’s own money to place bigger bets on the Japanese stock market, hoping a quick win will zero out the error [c5]."
+        },
+        {
+          "mood": "tense",
+          "text": "But the market moves against you. The twenty thousand becomes forty. The forty becomes eighty. You decide to follow a 'doubling' strategy: every time you lose, you bet twice as much as the last time [c5]. It’s a gambler’s logic—if you keep doubling, you only need to win once to clear everything. Total Hidden Loss: £2,000,000."
+        },
+        {
+          "mood": "grim",
+          "text": "You are no longer a trader; you are a person trying to outrun a landslide. By early 1995, the hole is no longer the size of a car. It is the size of the bank itself. The total losses hit eight-hundred-and-twenty-seven million pounds [c7]. That is exactly double the entire trading capital Barings has to its name [c7]."
+        },
+        {
+          "mood": "fear",
+          "text": "The math finally snaps. On February 23rd, you realize there is no win big enough to save you. You leave a handwritten note on your desk that simply says 'I'm sorry,' and you flee Singapore [c6]. You have just collapsed the oldest merchant bank in the United Kingdom, a company that lived for two hundred years and died because of one unchecked drawer [c1][c39]."
+        }
+      ]
+    },
+    {
+      "name": "Inside the Alarm Room",
+      "paragraphs": [
+        {
+          "mood": "curious",
+          "text": "After you broke Barings, every bank on earth promised it would never happen again. They split the traders from the bookkeepers. They installed automated alarms. So how would you do it today? If you want to hide a bad bet now, you have to know exactly how the alarm system works. You don't start on the trading floor. You start in compliance."
+        },
+        {
+          "mood": "dry",
+          "text": "In the summer of 2000, you join the middle office of Société Générale in France [c9]. Your job is compliance—the very department meant to catch people like you. You spend years learning every digital tripwire, every automated report, and every human check the bank uses to flag suspicious trades [c9]."
+        },
+        {
+          "mood": "sly",
+          "text": "When you finally become a trader, you aren't guessing. You know exactly where the cameras aren't looking. In late 2006, you start small, creating tiny fictitious trades to offset your real losses [c37]. You aren't just hiding a slip in a drawer; you are writing a fake story into the bank's computer that says your losses are actually covered by other profits. Total Hidden Loss: €1,000,000."
+        }
+      ]
+    },
+    {
+      "name": "The Three-Day Clock",
+      "paragraphs": [
+        {
+          "mood": "tense",
+          "text": "The bank has an automated system that checks every trade after a few days to make sure the money actually exists. If a trade stays open too long without being confirmed, an alarm triggers in the control room. You are now living on a timer. You have to close every fake trade within two or three days, just before the automated controls wake up [c11]."
+        },
+        {
+          "mood": "nervous",
+          "text": "It is like being a waiter in a restaurant where every plate will explode if it stays on the table for more than seventy-two hours. You are constantly shifting older positions into brand-new ones, weaving a web of hundreds of thousands of trades [c11]. You are moving so fast that you don't even have time to feel like a criminal; you just feel like a frantic accountant."
+        },
+        {
+          "mood": "cold",
+          "text": "The Executive Chairman of the bank, Daniel Bouton, will later describe your pattern as a 'mutating virus' [c12]. You aren't just hiding one bet anymore. You are hiding a mountain of fake hedge trades to mask the fact that you are gambling with the bank’s entire future [c12]. Total Hidden Loss: €500,000,000."
+        }
+      ]
+    },
+    {
+      "name": "The Billion-Euro Mirage",
+      "paragraphs": [
+        {
+          "mood": "shock",
+          "text": "Then, the impossible happens. You win. By the start of 2008, the market has moved in your favor so perfectly that your hidden positions are actually worth one-point-four billion euros in profit [c13]. You have done it. You have more money than you could ever spend, and you are expecting a six-hundred-thousand-euro bonus for your 'official' performance [c35]."
+        },
+        {
+          "mood": "grim",
+          "text": "But this is the flip. You realize you can't walk away. To claim that one-point-four billion in profit, you would have to explain where it came from. You would have to show the bank the 'mutating virus' of fake trades you used to get there. You are a billionaire on paper, but you are a prisoner of your own secret [c13]."
+        },
+        {
+          "mood": "fear",
+          "text": "You keep the trades open, hoping the profit grows even larger, but the market turns. The one-point-four billion profit vanishes and turns into a four-point-nine billion euro loss [c10]. The bank finally catches the discrepancy. They don't see a genius; they see a hole in their balance sheet the size of a small country's GDP."
+        },
+        {
+          "mood": "cold",
+          "text": "A court eventually sentences you to prison and orders you to pay back the full six-point-seven billion dollars lost [c14]. Your lawyers argue the bank's managers should have seen it coming, but the math doesn't care about blame [c30]. You are banned from the industry forever [c14]. Total Hidden Loss: €4,900,000,000."
+        }
+      ]
+    },
+    {
+      "name": "The Back-Office Blueprint",
+      "paragraphs": [
+        {
+          "mood": "curious",
+          "text": "After two global scandals, banks install even tighter limits. At UBS, they give you a strict one-hundred-million-dollar daily trading limit [c20]. They have state-of-the-art software. To beat this, you need more than just compliance knowledge. You need a blueprint of the bank's entire nervous system."
+        },
+        {
+          "mood": "dry",
+          "text": "You spend two years working as a trading analyst in the back office of UBS before you ever touch a trading desk [c15]. This is where the magic happens. While everyone else is focused on making money, you are studying the plumbing. You learn exactly which events trigger the bank's alarms and, more importantly, which ones don't [c16]."
+        },
+        {
+          "mood": "sly",
+          "text": "Prosecutors will later say this was your training ground [c16]. You find the blind spots in the accounting controls. You realize that if you enter a trade a certain way, the system assumes it’s low-risk and looks the other way. You move to the Delta One trading desk and begin placing massive, unhedged bets, far exceeding your hundred-million-dollar limit [c20]. Total Hidden Loss: $150,000,000."
+        }
+      ]
+    },
+    {
+      "name": "The Martingale Spiral",
+      "paragraphs": [
+        {
+          "mood": "tense",
+          "text": "You are now playing a game called 'Martingale.' It is the same strategy from Barings: a reckless system where you double your bet after every loss because you assume you have to win eventually [c38]. You are so convinced of your own system that you even start gambling with your own money on the side, losing a hundred thousand pounds of your personal savings on spread betting accounts [c21]."
+        },
+        {
+          "mood": "nervous",
+          "text": "At work, the numbers are much bigger. You have stopped thinking of them as money and started thinking of them as data points to be managed. But the data is screaming. Your hidden hole has grown to two-point-two billion dollars [c17]. The bank’s share price is about to take a four-and-a-half billion dollar hit, and they don't even know it yet [c17]."
+        },
+        {
+          "mood": "grim",
+          "text": "You are living in a ghost world. You walk past your boss every day, knowing that you have effectively set fire to the building, but the smoke hasn't reached the lobby yet. You aren't trying to win anymore; you are just trying to find a way to exist in a world where you owe two billion dollars. Total Hidden Loss: $2,200,000,000."
+        }
+      ]
+    },
+    {
+      "name": "The Email From Home",
+      "paragraphs": [
+        {
+          "mood": "hushed",
+          "text": "The most terrifying thing isn't being caught by a computer. It is the realization that the computer might never catch you, and you will have to live with the secret forever. On September 14th, 2011, you are at home. You aren't at your desk. You open your personal email account and start typing to your manager [c19]."
+        },
+        {
+          "mood": "sad",
+          "text": "You admit to the false trades. You take full responsibility for what you call 'the shit storm that will now ensue' [c19][c34]. You explain that some of the bets are still live, still ticking like bombs inside the bank’s server [c19]. You don't wait for the police to find you; you hand them the map."
+        },
+        {
+          "mood": "warm",
+          "text": "The share price of UBS drops by billions of dollars the moment your email is processed [c17]. The secret is out, but for the first time in two years, you can breathe. The hiding is over, even if the consequences are just beginning. Total Hidden Loss: $2,200,000,000."
+        }
+      ]
+    },
+    {
+      "name": "Nine Zeros on Paper",
+      "paragraphs": [
+        {
+          "mood": "curious",
+          "text": "So, could you hide a bad bet inside a giant bank? The answer is yes—you can do it for months, even years. But you can never truly win it back, because the moment you step off the books, the math becomes your master. You end up like the trader in Singapore, who survived colon cancer in prison only to become an investigator of the very misconduct he invented [c32][c27]."
+        },
+        {
+          "mood": "grim",
+          "text": "Or like the trader in France, who was ordered to pay back billions he could never earn in a thousand lifetimes [c14]. Or the trader at UBS, who was sentenced to seven years, deported to Ghana, and now gives talks to bankers on how to be ethical [c22][c23][c28]. They all started with one small mistake they were too proud to admit."
+        },
+        {
+          "mood": "amused",
+          "text": "There is a story from the night of the UBS arrest. When the police were processing the trader, a young officer had to sit down with the booking sergeant and explain exactly how many zeros are in a billion [c18]. It’s nine, if you’re wondering. Nine zeros that all grew from a single paper mistake slip [c4][c6]."
+        },
+        {
+          "mood": "calm",
+          "text": "The banks have updated their software again. They have new timers and new alarms. But somewhere right now, someone is looking at a small error and reaching for a drawer. The math is just waiting for the next person who thinks they can outrun it."
+        }
+      ]
+    }
+  ]
+}

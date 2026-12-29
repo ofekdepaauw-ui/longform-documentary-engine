@@ -1,0 +1,1 @@
+{"scores": {"opening hook": 10, "storytelling": 9, "retention": 9, "originality": 8, "factual accuracy": 10, "clarity": 10, "emotion": 9, "pacing": 9, "visual potential": 10, "monetization suitability": 9}, "unsupported": [], "fixes": []}

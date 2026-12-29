@@ -1,0 +1,173 @@
+{
+  "shots": [
+    {
+      "line": 0,
+      "kind": "thing",
+      "object": "envelope",
+      "note": "A twenty-thousand-pound error",
+      "hit": "mistake"
+    },
+    {
+      "line": 1,
+      "kind": "free",
+      "items": [
+        {
+          "what": "you",
+          "shapes": [
+            ["rect", 200, 200, 100, 150, "#ff0000"],
+            ["oval", 200, 120, 40, 40, "#ffaaaa"]
+          ],
+          "x": 200,
+          "y": 500,
+          "size": 1,
+          "move": "pop"
+        },
+        {
+          "what": "envelope",
+          "shapes": [
+            ["rect", 50, 50, 100, 70, "#ffffcc"],
+            ["poly", [[50, 50], [100, 85], [150, 50]], "#eeeeaa"]
+          ],
+          "x": 250,
+          "y": 600,
+          "size": 0.5,
+          "move": "drop",
+          "text": "ERROR",
+          "at": "slip"
+        }
+      ],
+      "note": "Sitting at the trading desk",
+      "hit": "slip"
+    },
+    {
+      "line": 2,
+      "kind": "question",
+      "text": "How do you hide a crack in a diamond?"
+    },
+    {
+      "line": 3,
+      "kind": "building",
+      "name": "Barings Bank",
+      "look": "bank",
+      "action": "shake",
+      "note": "Something is unusual",
+      "hit": "operates"
+    },
+    {
+      "line": 4,
+      "kind": "compare",
+      "left": {
+        "value": "1",
+        "label": "Traders",
+        "size": 1,
+        "at": "different"
+      },
+      "right": {
+        "value": "1",
+        "label": "Auditors",
+        "size": 1,
+        "at": "people"
+      }
+    },
+    {
+      "line": 5,
+      "kind": "document",
+      "title": "General Manager Appointment",
+      "lines": [
+        {
+          "text": "Head of Front Office",
+          "at": "head"
+        },
+        {
+          "text": "Head of Back Office",
+          "at": "simultaneously"
+        }
+      ],
+      "stamp": "APPROVED",
+      "hit": "simultaneously"
+    },
+    {
+      "line": 6,
+      "kind": "tally",
+      "notes": [
+        {
+          "text": "Tally the detective",
+          "at": "Tally"
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "kind": "free",
+      "items": [
+        {
+          "what": "thing",
+          "shapes": [
+            ["rect", 150, 200, 100, 20, "#cccccc"],
+            ["oval", 170, 250, 20, 20, "#ffcc00"]
+          ],
+          "x": 200,
+          "y": 200,
+          "size": 1,
+          "move": "float",
+          "text": "KEYS",
+          "at": "keys"
+        }
+      ],
+      "note": "When keys are held by one",
+      "hit": "keys"
+    },
+    {
+      "line": 8,
+      "kind": "number",
+      "value": "£20,000",
+      "label": "Hole in the company ledgers",
+      "hit": "twenty-thousand-pound"
+    },
+    {
+      "line": 9,
+      "kind": "score",
+      "label": "Total Hidden Loss",
+      "after": "£20,000",
+      "hit": "error"
+    },
+    {
+      "line": 10,
+      "kind": "file",
+      "name": "Error Accounts",
+      "sub": "Designated for trades",
+      "stamp": "SECRET",
+      "hit": "hide"
+    },
+    {
+      "line": 11,
+      "kind": "thing",
+      "object": "envelope",
+      "note": "Tucked away safely",
+      "hit": "tuck"
+    },
+    {
+      "line": 12,
+      "kind": "night",
+      "note": "The world hasn't ended",
+      "hit": "ended"
+    },
+    {
+      "line": 13,
+      "kind": "money",
+      "from": "banker",
+      "to": "you",
+      "fromName": "Barings Bank",
+      "toName": "You",
+      "amount": "£130,000",
+      "hit": "bonus"
+    },
+    {
+      "line": 14,
+      "kind": "thing",
+      "object": "envelope",
+      "note": "A paper mistake slip returns",
+      "hit": "slip"
+    }
+  ]
+}

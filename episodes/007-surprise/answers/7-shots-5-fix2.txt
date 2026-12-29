@@ -1,0 +1,139 @@
+{
+  "shots": [
+    {
+      "line": 42,
+      "kind": "screen",
+      "place": "room",
+      "title": "IMPOSSIBLE",
+      "rows": [
+        {"text": "SCREENS FLASH GREEN", "at": "screens"},
+        {"text": "YOU WIN BIG", "at": "win"}
+      ]
+    },
+    {
+      "line": 43,
+      "kind": "compare",
+      "place": "burst",
+      "left": {
+        "value": "1.4B",
+        "label": "BBC Profit",
+        "size": 140,
+        "at": "billion"
+      },
+      "right": {
+        "value": "2008",
+        "label": "Start Year",
+        "size": 200,
+        "at": "2008"
+      }
+    },
+    {
+      "line": 44,
+      "kind": "money",
+      "place": "room",
+      "from": "banker",
+      "to": "you",
+      "fromName": "Bank",
+      "toName": "You",
+      "amount": "600,000",
+      "hit": "bonus"
+    },
+    {
+      "line": 45,
+      "kind": "free",
+      "place": "room",
+      "items": [
+        {
+          "what": "you",
+          "shapes": [
+            ["rect", 200, 600, 120, 240, "#e0322c"],
+            ["oval", 200, 420, 60, 60, "#ffcccc"],
+            ["rect", 150, 720, 220, 20, "#333333"]
+          ],
+          "x": 960,
+          "y": 600,
+          "size": 1,
+          "turn": 0,
+          "move": "shake",
+          "text": "STUCK",
+          "at": "terminal"
+        }
+      ],
+      "note": "Glued to the chair",
+      "hit": "terminal"
+    },
+    {
+      "line": 46,
+      "kind": "document",
+      "place": "room",
+      "title": "PROFIT AUDIT",
+      "lines": [
+        {"text": "Where did it come from?", "at": "explain"},
+        {"text": "Show the ledger.", "at": "world"}
+      ],
+      "stamp": "AUDIT",
+      "hit": "explain"
+    },
+    {
+      "line": 47,
+      "kind": "thing",
+      "place": "room",
+      "object": "envelope",
+      "note": "Mutating virus",
+      "hit": "virus"
+    },
+    {
+      "line": 48,
+      "kind": "score",
+      "place": "room",
+      "label": "Total Hidden Loss",
+      "before": "0",
+      "after": "1.4B",
+      "hit": "billionaire"
+    },
+    {
+      "line": 49,
+      "kind": "chart",
+      "place": "burst",
+      "title": "Market Turn",
+      "points": [
+        {"value": "1.4B", "label": "Jan", "size": 40, "at": "system"},
+        {"value": "-4.9B", "label": "Fall", "size": 180, "at": "turns"}
+      ]
+    },
+    {
+      "line": 50,
+      "kind": "number",
+      "place": "burst",
+      "value": "4.9B",
+      "label": "Catastrophic Losses",
+      "hit": "billion"
+    },
+    {
+      "line": 51,
+      "kind": "prison",
+      "place": "room",
+      "who": "you",
+      "sentence": "5 years",
+      "hit": "prison"
+    },
+    {
+      "line": 52,
+      "kind": "court",
+      "place": "room",
+      "verdict": "GUILTY",
+      "note": "Ban & Restitution",
+      "hit": "gives"
+    },
+    {
+      "line": 53,
+      "kind": "people",
+      "place": "room",
+      "people": ["lawyer", "boss"],
+      "names": ["Lawyers", "Managers"],
+      "speaker": "lawyer",
+      "say": "They brought it on themselves!",
+      "hit": "argue"
+    }
+  ]
+}

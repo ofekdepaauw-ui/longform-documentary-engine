@@ -1,0 +1,30 @@
+{
+  "shots": [
+    {
+      "line": 26,
+      "kind": "question",
+      "text": "How would you do it today?"
+    },
+    {
+      "line": 28,
+      "kind": "free",
+      "items": [
+        {
+          "what": "you",
+          "shapes": [
+            ["rect", 200, 200, 100, 300, "#FF0000"],
+            ["oval", 200, 100, 50, 50, "#FFCCCC"]
+          ],
+          "x": 200,
+          "y": 480,
+          "size": 1,
+          "move": "pop",
+          "text": "Compliance",
+          "at": "compliance"
+        }
+      ],
+      "note": "The belly of the beast",
+      "hit": "compliance"
+    }
+  ]
+}

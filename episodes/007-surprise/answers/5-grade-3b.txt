@@ -1,0 +1,27 @@
+{
+  "scores": {
+    "opening hook": 6,
+    "storytelling": 9,
+    "retention": 8,
+    "originality": 8,
+    "factual accuracy": 10,
+    "clarity": 9,
+    "emotion": 8,
+    "pacing": 9,
+    "visual potential": 9,
+    "monetization suitability": 9
+  },
+  "unsupported": [],
+  "fixes": [
+    {
+      "words": "Could you hide a twenty-thousand-pound mistake inside the United Kingdom's oldest existing merchant bank?",
+      "problem": "Opening hook sentence structure could immediately pull the viewer deeper into the physical situation faster to secure the maximum score.",
+      "do": "Refine the first sentence to anchor the viewer directly into the immediate sensory experience of staring at the paper slip."
+    },
+    {
+      "words": "You quickly realize that as long as you control the books yourself, a financial loss isn't real until you choose to say it is.",
+      "problem": "Minor pacing adjustment to maintain the relentless forward momentum of the second-person narrative.",
+      "do": "Tighten the phrasing to ensure seamless flow into the next section."
+    }
+  ]
+}

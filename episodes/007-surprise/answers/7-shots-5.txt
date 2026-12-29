@@ -1,0 +1,37 @@
+{
+  "shots": [
+    {
+      "line": 45,
+      "kind": "free",
+      "items": [
+        {
+          "what": "you",
+          "shapes": [
+            ["rect", 200, 200, 100, 200, "#ff0000"],
+            ["oval", 200, 100, 50, 50, "#ffcccc"]
+          ],
+          "x": 200,
+          "y": 200,
+          "size": 1,
+          "turn": 0,
+          "move": "shake",
+          "text": "TRAPPED",
+          "at": "terminal"
+        },
+        {
+          "what": "cabinet",
+          "shapes": [
+            ["rect", 600, 600, 300, 400, "#888888"]
+          ],
+          "x": 600,
+          "y": 600,
+          "size": 1,
+          "turn": 0,
+          "move": "float"
+        }
+      ],
+      "note": "The screen glows red",
+      "hit": "terminal"
+    }
+  ]
+}

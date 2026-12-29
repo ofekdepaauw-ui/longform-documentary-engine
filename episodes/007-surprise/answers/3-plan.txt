@@ -1,0 +1,115 @@
+{
+  "titles": [
+    {
+      "title": "Could You Hide a Bad Bet Inside a Giant Bank?",
+      "formula": "Could you..."
+    },
+    {
+      "title": "Could You Beat a Bank's Secret Alarm System?",
+      "formula": "Could you..."
+    },
+    {
+      "title": "How Long Could You Hide a $2.2B Bank Loss?",
+      "formula": "How long could you..."
+    },
+    {
+      "title": "How One £20,000 Mistake Ended a Giant Bank",
+      "formula": "How to"
+    },
+    {
+      "title": "£827 Million Hidden in One Unchecked Account",
+      "formula": "Number list"
+    },
+    {
+      "title": "You Try Hiding a Bad Bank Bet Until Bonus Day",
+      "formula": "I tried"
+    },
+    {
+      "title": "The Small Error Slip That Sank a Giant Bank",
+      "formula": "Mistakes"
+    },
+    {
+      "title": "Bank Alarms vs. the Insider Who Knew Them",
+      "formula": "Vs"
+    },
+    {
+      "title": "€4.9 Billion Lost in a 3-Day Bank Alarm Gap",
+      "formula": "Result + time"
+    },
+    {
+      "title": "Why Giant Banks Can't See Their Own Lost Billions",
+      "formula": "Warning"
+    }
+  ],
+  "title": "Could You Hide a Bad Bet Inside a Giant Bank?",
+  "big_question": "Could you hide one bad bet inside a giant bank long enough to win the money back before payday?",
+  "answer": "No—even if you control the books, beat the alarm timers, or reach €1.4 billion in hidden profits, doubling down on secret losses traps you until the math snaps and leaves behind ruined banks, billions in restitution, and prison.",
+  "score": "Total Hidden Loss",
+  "flip": "Between 50% and 65% (Part 5), the goal flips from hiding a loss until you win to realizing that even winning doesn't save you: BBC-reported €1.4 billion in hidden profits still couldn't be cashed out cleanly and turned into €4.9 billion in losses, showing that once you step off the books you can never stop.",
+  "small_object": "A single paper mistake slip",
+  "parts": [
+    {
+      "name": "The Unchecked Drawer",
+      "opens": "Could you hide a £20,000 mistake inside a historic bank without anyone noticing?",
+      "guess": "No—a giant bank that financed the Louisiana Purchase must have strict double-checks on every pound.",
+      "really": "In Singapore, Barings puts Nick Leeson in charge of both trading and record-keeping [c2], so a £20,000 mistake by a junior employee is quietly buried in an error account [c3][c4] while Barings pays Leeson a £130,000 bonus on top of his £50,000 salary [c33]—showing you how easy it looks on day one with a single paper mistake slip in a bank that helped double the size of the United States [c25].",
+      "leaves": "If you bury that £20,000 mistake in an unchecked error account, how do you actually win the money back before anyone looks inside?"
+    },
+    {
+      "name": "The Doubling Trap",
+      "opens": "Once the £20,000 loss is hidden in the error account, can you win it back by just betting bigger?",
+      "guess": "Yes—one lucky win wipes out the error and nobody ever finds out.",
+      "really": "Leeson follows a doubling strategy, betting double after every loss to try to recoup the money [c5]; losses hit £827 million, twice Barings' trading capital [c7], forcing him to flee Singapore with a handwritten 'I'm sorry' note [c6] and causing the 1995 collapse of the UK's oldest merchant bank [c1][c39].",
+      "leaves": "Barings collapsed because one man ran both trading and record-keeping [c2]—so once banks split those two jobs, how could anyone hide a loss again?"
+    },
+    {
+      "name": "Inside the Alarm Room",
+      "opens": "Now that banks separate traders from record-keepers, how do you get a losing trade past the new security team?",
+      "guess": "You have to sneak past strangers in another department or tamper with files after hours.",
+      "really": "Before becoming a trader, Jérôme Kerviel works in Société Générale's compliance department in the middle office [c9], learning the system from the inside; the bank says he starts creating small fictitious trades in late 2006 before scaling up in frequency and size [c37].",
+      "leaves": "Even if you learned the rules in compliance, automated alarms check trades after a few days—so how do you stop the clock from ringing?"
+    },
+    {
+      "name": "The Three-Day Clock",
+      "opens": "How do you stop a bank's timed alarm from catching a fake trade after a few days?",
+      "guess": "You erase the trade completely before the end of the workday.",
+      "really": "Bank officials say Kerviel closes trades within two or three days—just before timed controls trigger internal alarms—and shifts older positions into new ones [c11], weaving hundreds of thousands of trades behind offsetting faked hedge trades that Executive Chairman Daniel Bouton calls 'a mutating virus' [c12].",
+      "leaves": "If your three-day shifting trick actually builds a €1.4 billion hidden profit, do you finally win and walk away?"
+    },
+    {
+      "name": "The Billion-Euro Mirage",
+      "opens": "With €1.4 billion in hidden profits and a €600,000 bonus in sight, can you finally close the loop and walk away clean?",
+      "guess": "Yes—you pocket the massive win, close the fake hedges, and quit while you're ahead.",
+      "really": "Even though the BBC reports Kerviel had €1.4 billion in hidden profits at the start of 2008 [c13] while hoping for a €600,000 bonus [c35], the hidden positions stay trapped inside the mutating web of fake trades [c12] until Société Générale loses €4.9 billion [c10] and a court sentences him to prison and orders $6.7 billion in restitution [c14]—while his lawyers argue managers brought the loss on themselves [c30].",
+      "leaves": "After €4.9 billion vanishes, banks lock down fake hedge trades and timed gaps—so how does an insider at UBS still hide $2.2 billion three years later?"
+    },
+    {
+      "name": "The Back-Office Blueprint",
+      "opens": "With tighter alarms and a $100 million daily limit after two giant scandals, how can one trader still hide billions at UBS?",
+      "guess": "They uncover an unknown software bug that nobody at the bank realizes exists.",
+      "really": "Kweku Adoboli spends two years as a trading analyst in UBS's back office before moving to a trading desk [c15]; prosecutors say that back-office time taught him the accounting controls' weaknesses and exactly which events triggered the bank's alarms and how to avoid them [c16].",
+      "leaves": "Knowing which events trigger alarms lets you hide off-book trades—but when losses grow past the $100 million limit, how do you get back to zero?"
+    },
+    {
+      "name": "The Martingale Spiral",
+      "opens": "Once your hidden losses blow past the $100 million daily limit, can you double down like a gambler and win it back?",
+      "guess": "With giant bank money and no alarms going off, you can calmly wait for the market to bounce.",
+      "really": "Adoboli exceeds UBS's $100 million daily per-employee limit without hedging against risk [c20], and prosecutors compare his method to a 'martingale' gambler doubling down after every loss [c38]; he even loses around £100,000 of his own money on personal spread betting accounts [c21] as the hidden hole hits $2.2 billion [c17].",
+      "leaves": "Nobody at UBS triggered an alarm on the $2.2 billion hole—so if the bank still can't see it, what finally blows the secret open?"
+    },
+    {
+      "name": "The Email From Home",
+      "opens": "If the bank's alarms never caught the $2.2 billion in off-book trades, what finally forces the secret into the open?",
+      "guess": "A surprise outside inspector or a brilliant software alert finally catches the missing billions.",
+      "really": "With live off-book trades still running out of control, Adoboli writes an email from his home account on 14 September 2011 admitting the hidden trades and taking full responsibility for 'the shit storm that will now ensue' [c19][c34], wiping $4.5 billion off UBS's share price [c17].",
+      "leaves": "When you confess or flee before the alarms even catch you, what is left of the person who only wanted to hide one bad trade?"
+    },
+    {
+      "name": "Nine Zeros on Paper",
+      "opens": "Could you really hide a bad bet inside a giant bank long enough to win it back—and what happens when the numbers finally stop?",
+      "guess": "Even if you get caught, a white-collar trader gets a slap on the wrist and moves on.",
+      "really": "Leeson is locked up 23 hours a day and survives colon cancer before later becoming a financial-misconduct investigator and speaker [c26][c27][c31][c32], Kerviel faces a $6.7 billion restitution order and a permanent industry ban [c14], and Adoboli is convicted of fraud, sentenced to seven years, and deported to Ghana before later speaking on ethics [c22][c23][c28]—and at Adoboli's arrest, an officer has to explain to the booking sergeant how many zeros are in a billion [c18], bringing back that single paper mistake slip now stretched from £20,000 to nine zeros [c4][c6].",
+      "leaves": "With each bank fix only showing the next insider where the blind spot moved, which timing gap inside today's banks is still waiting to break?"
+    }
+  ]
+}

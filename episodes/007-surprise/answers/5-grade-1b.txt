@@ -1,0 +1,31 @@
+{
+  "scores": {
+    "opening hook": 6,
+    "storytelling": 8,
+    "retention": 7,
+    "originality": 8,
+    "factual accuracy": 9,
+    "clarity": 8,
+    "emotion": 7,
+    "pacing": 8,
+    "visual potential": 8,
+    "monetization suitability": 8
+  },
+  "unsupported": [
+    {
+      "words": "a junior employee was supposed to buy twenty futures contracts for a client, but they sold them instead",
+      "why": "The claim proof states they were assigned to buy twenty futures contracts for Fuji Bank but sold them instead, not necessarily a 'client'."
+    },
+    {
+      "words": "who survived colon cancer in prison only to become an investigator of the very misconduct he invented",
+      "why": "Leeson was released in 1999 and became an investigator in 2023; the phrasing compresses the timeline to imply it happened immediately in prison."
+    }
+  ],
+  "fixes": [
+    {
+      "words": "It is the nineties, and you work for Barings Bank, a name so heavy with history it feels permanent.",
+      "problem": "The opening hook uses second-person perspective ('You are sitting at a mahogany desk') but doesn't immediately place the viewer in the exact situation with a strong reveal, contrast, or proof within the very first sentence.",
+      "do": "Refine the opening sentence to immediately drop the viewer into the high-stakes financial disaster before explaining the context."
+    }
+  ]
+}

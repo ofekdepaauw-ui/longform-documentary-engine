@@ -1,0 +1,24 @@
+{
+ "mode": "ready-made",
+ "stages": {
+  "script": "done",
+  "lines": "done",
+  "thumbnail and description": "done",
+  "shot list": "done"
+ },
+ "asked": {
+  "8-package": "dca84bbee59d2e09",
+  "7-shots-1": "db4fa98038beaff4",
+  "7-shots-2": "2c8554661b979ec8",
+  "7-shots-3": "32315b94b843165b",
+  "7-shots-4": "4da0f0071600b465",
+  "7-shots-5": "afe533955ea5e263",
+  "7-shots-6": "e4dcfed1cd2348e4",
+  "7-shots-7": "f62f5f16a39267c4",
+  "7-shots-8": "4251fe9a44458082",
+  "7-shots-9": "8a36c22576c185c5"
+ },
+ "made": {
+  "scenes.js": "6396a81e6960637e"
+ }
+}

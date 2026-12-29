@@ -1,0 +1,1460 @@
+[
+ {
+  "text": "It's ten to twelve, and a goat is eating your runway.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "At noon, somebody's coming to buy this airport. And it isn't an airport. It's a field. You put up a windsock.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "So, could you sell an airport that doesn't exist?",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "A real one doesn't even sell that well. Spain built one.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c1",
+   "c1"
+  ]
+ },
+ {
+  "text": "It cost more than a billion euros, and it has one of the longest runways in Europe.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c1",
+   "c1"
+  ]
+ },
+ {
+  "text": "Then it went bankrupt, and in 2015 it was put up for auction. One company made a bid. Ten thousand euros.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c1",
+   "c1"
+  ],
+  "say": "Then it went bankrupt, and in twenty fifteen it was put up for auction. One company made a bid. Ten thousand euros."
+ },
+ {
+  "text": "The court said no, and later it went for 56 million. That's about a twentieth of what it cost.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c1",
+   "c1"
+  ],
+  "say": "The court said no, and later it went for fifty-six million. That's about a twentieth of what it cost."
+ },
+ {
+  "text": "But there's a famous story about a man in Nigeria, who got 242 million dollars out of a bank in Brazil, for an airport that wasn't there.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c2"
+  ],
+  "say": "But there's a famous story about a man in Nigeria, who got two hundred and forty-two million dollars out of a bank in Brazil, for an airport that wasn't there."
+ },
+ {
+  "text": "So the real one got 56 million euros, and the missing one got 242 million dollars.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": [
+   "c1",
+   "c2"
+  ],
+  "say": "So the real one got fifty-six million euros, and the missing one got two hundred and forty-two million dollars."
+ },
+ {
+  "text": "I'm Tally. I've brought you a departures board. You don't have any flights, so it shows what you've been paid. Nothing, so far.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "And you should know two things before noon. If this goes wrong, you go to prison.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "And I've read the charges in that Nigerian case. The famous story gets the airport wrong.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 1,
+  "source": []
+ },
+ {
+  "text": "You start with confidence. You put on a suit, and you print some very serious paper.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "A man called Victor Lustig did that in Paris in 1925. He had paper made with the seal of the French government.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": [
+   "c3"
+  ],
+  "say": "A man called Victor Lustig did that in Paris in nineteen twenty-five. He had paper made with the seal of the French government."
+ },
+ {
+  "text": "He took a room in a grand hotel, and he invited the biggest scrap metal dealers in the country.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": [
+   "c3"
+  ]
+ },
+ {
+  "text": "Then he told them the Eiffel Tower had to come down, and it was for sale.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": [
+   "c3"
+  ]
+ },
+ {
+  "text": "At least, that's how a Secret Service agent told it. But Lustig had one big advantage.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": [
+   "c3"
+  ]
+ },
+ {
+  "text": "If anybody had doubts, they could look out of the window, and there it was.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": [
+   "c3"
+  ]
+ },
+ {
+  "text": "So you show your buyer the paper. He loves the paper. And then he asks you something that nobody had to ask in Paris.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "Can I see it?",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "You both look out of the window. The goat looks back.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "It's a good suit, and it's very good paper. But you're going to have to do something about that window.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 1.1,
+  "pick": "wide",
+  "section": 2,
+  "source": []
+ },
+ {
+  "text": "In the 1820s, a Scottish soldier called Gregor MacGregor was in London, selling land in a country called Poyais. He had a flag.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": [
+   "c4"
+  ],
+  "say": "In the eighteen twenties, a Scottish soldier called Gregor MacGregor was in London, selling land in a country called Poyais. He had a flag."
+ },
+ {
+  "text": "He had maps. He even had Poyais money, printed in Scotland. The capital was said to have an opera house.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": [
+   "c4"
+  ]
+ },
+ {
+  "text": "And you could have a hundred acres for eleven pounds.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": [
+   "c4"
+  ]
+ },
+ {
+  "text": "There was no opera house. There was no capital, either. It was jungle.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": [
+   "c4"
+  ]
+ },
+ {
+  "text": "So you move your airport to an island. You make a brochure.",
+  "mood": "excited",
+  "rate": 15,
+  "gain": 1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "It has a lounge, and a pool, and a photo of somebody else's airport. And somebody sends you a deposit!",
+  "mood": "excited",
+  "rate": 15,
+  "gain": 1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "But if you sell people a place, then sooner or later, they go there.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "About 250 people sailed to Poyais. Most of them had put in their life savings.",
+  "mood": "sad",
+  "rate": 11,
+  "gain": -3,
+  "pause": 0.55,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c5"
+  ],
+  "say": "About two hundred and fifty people sailed to Poyais. Most of them had put in their life savings."
+ },
+ {
+  "text": "They were left on the coast, next to a jungle, and they got sick. Two out of three of them died.",
+  "mood": "sad",
+  "rate": 11,
+  "gain": -3,
+  "pause": 0.55,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c5"
+  ]
+ },
+ {
+  "text": "MacGregor was never found guilty of anything.",
+  "mood": "grim",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.5,
+  "pick": "flat",
+  "section": 3,
+  "source": [
+   "c5"
+  ]
+ },
+ {
+  "text": "So you send the deposit back, and you put the brochure in the bin.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "But your buyer still has his copy. He's booked a flight. He wants to know which terminal.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "So who on earth would pay for an airport, and never ask to see it?",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 1.1,
+  "pick": "wide",
+  "section": 3,
+  "source": []
+ },
+ {
+  "text": "In March 1995, somebody wrote to a man called Nelson Sakaguchi, at a bank in São Paulo, in Brazil.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c6"
+  ],
+  "say": "In March nineteen ninety-five, somebody wrote to a man called Nelson Sakaguchi, at a bank in São Paulo, in Brazil."
+ },
+ {
+  "text": "The writer said he worked for Nigeria's Ministry of Aviation, and it was about the airport in the capital, Abuja.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c6"
+  ]
+ },
+ {
+  "text": "Here's how the famous version goes.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c2"
+  ]
+ },
+ {
+  "text": "A con man dresses up as the head of Nigeria's central bank, and sells the banker an airport that doesn't exist.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c2"
+  ]
+ },
+ {
+  "text": "So before you copy him, I looked up the airport. And Abuja had one.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c7"
+  ]
+ },
+ {
+  "text": "The runway was built in 1982, thirteen years before the letter.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c7"
+  ],
+  "say": "The runway was built in nineteen eighty-two, thirteen years before the letter."
+ },
+ {
+  "text": "Then I read the summary of the court case, which the United Nations keeps online.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c6"
+  ]
+ },
+ {
+  "text": "And in there, the letter doesn't offer him an airport.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c6"
+  ]
+ },
+ {
+  "text": "It says that 39 million dollars from the airport contract has to be sent out of Nigeria.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c6"
+  ],
+  "say": "It says that thirty-nine million dollars from the airport contract has to be sent out of Nigeria."
+ },
+ {
+  "text": "And if he helps, he can keep 40 percent.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 4,
+  "source": [
+   "c6"
+  ],
+  "say": "And if he helps, he can keep forty percent."
+ },
+ {
+  "text": "So imagine that's you. That's more than fifteen million dollars, for having a bank account!",
+  "mood": "excited",
+  "rate": 15,
+  "gain": 1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c6"
+  ]
+ },
+ {
+  "text": "So the most famous fake airport in the world had a real runway. And in the court papers, nobody's selling it.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.6,
+  "pick": "wide",
+  "section": 4,
+  "source": []
+ },
+ {
+  "text": "But the money really went. The famous 242 million counts the interest. More than 190 million of it was cash, out of his bank.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c2",
+   "c6"
+  ],
+  "say": "But the money really went. The famous two hundred and forty-two million counts the interest. More than one hundred and ninety million of it was cash, out of his bank."
+ },
+ {
+  "text": "So what was he paying for?",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 1.1,
+  "pick": "wide",
+  "section": 4,
+  "source": [
+   "c2",
+   "c6"
+  ]
+ },
+ {
+  "text": "Try it on your own buyer. You ring him up, and you say, forget the airport.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 5,
+  "source": []
+ },
+ {
+  "text": "There's money coming out of it, and some of it is yours.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 5,
+  "source": []
+ },
+ {
+  "text": "And he forgets the airport! He's stopped looking out of the window. He's looking at you. He'd like to know when.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": []
+ },
+ {
+  "text": "There's just one small thing. The tax.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 5,
+  "source": []
+ },
+ {
+  "text": "Sakaguchi flew to London, and met the governor of Nigeria's central bank, and other important people. They were all impostors. A contract was signed.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c8",
+   "c6",
+   "c9"
+  ]
+ },
+ {
+  "text": "And in the charges, one payment is dated the second of May. It's 93,500 dollars, for taxes.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c8",
+   "c6",
+   "c9"
+  ],
+  "say": "And in the charges, one payment is dated the second of May. It's ninety-three thousand five hundred dollars, for taxes."
+ },
+ {
+  "text": "Next to fifteen million, that's a tip.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 5,
+  "source": []
+ },
+ {
+  "text": "Three weeks later, it's a fee. 750,000 dollars, and 31 cents.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c9"
+  ],
+  "say": "Three weeks later, it's a fee. seven hundred and fifty thousand dollars, and thirty-one cents."
+ },
+ {
+  "text": "I love the 31 cents. Anybody can make up 750,000. But 31 cents sounds like somebody checked.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c9"
+  ],
+  "say": "I love the thirty-one cents. Anybody can make up seven hundred and fifty thousand. But thirty-one cents sounds like somebody checked."
+ },
+ {
+  "text": "The next year, it's 6.7 million, for \"fluctuation charges\". I don't know what that is. I'd have paid it just to stop asking.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c10"
+  ],
+  "say": "The next year, it's six point seven million, for \"fluctuation charges\". I don't know what that is. I'd have paid it just to stop asking."
+ },
+ {
+  "text": "And then there's this one. 4.75 million dollars, because of a \"contradiction in the document submitted\". But the documents came from the con men.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 5,
+  "source": [
+   "c10",
+   "c10"
+  ],
+  "say": "And then there's this one. four point seven five million dollars, because of a \"contradiction in the document submitted\". But the documents came from the con men."
+ },
+ {
+  "text": "They were forged.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 5,
+  "source": [
+   "c10",
+   "c10"
+  ]
+ },
+ {
+  "text": "So it looks as if they charged him for a mistake in their own forgery.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 5,
+  "source": []
+ },
+ {
+  "text": "And as he paid, the amount that was coming kept going up. So he paid again.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 5,
+  "source": [
+   "c6"
+  ]
+ },
+ {
+  "text": "Put all the bills together, and it's more than 190 million dollars.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.6,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c6"
+  ],
+  "say": "Put all the bills together, and it's more than one hundred and ninety million dollars."
+ },
+ {
+  "text": "And the man paying them still hasn't got a single thing to show for it.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.6,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c6"
+  ]
+ },
+ {
+  "text": "But this was a senior banker. He knew what a bad deal looked like. So why didn't he just stop?",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 1.1,
+  "pick": "wide",
+  "section": 5,
+  "source": [
+   "c8"
+  ]
+ },
+ {
+  "text": "There's one way to find out. Give me the suit. You're the one with the wallet now.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "It's May. You've paid 93,500 dollars, and it wasn't your money. It was the bank's. And the phone rings, and there's one more fee.",
+  "mood": "nervous",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c9",
+   "c6"
+  ],
+  "say": "It's May. You've paid ninety-three thousand five hundred dollars, and it wasn't your money. It was the bank's. And the phone rings, and there's one more fee."
+ },
+ {
+  "text": "I can't see inside Sakaguchi's head. But I can put you in his seat. From here, you can stop whenever you like.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "Only, look at what stopping costs.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "If you stop, the money's gone. It's gone today, and you did it, and you have to walk down the corridor and tell somebody.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "But if you pay, then maybe it isn't gone. Maybe it's just late.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "So you're not buying an airport. You're not even buying fifteen million dollars any more. You're buying one more day of not being wrong.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "And tomorrow, that day costs more, because now you've got more to explain.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "So who's the salesman here? The man on the phone hardly has to talk. You do it for him. In the shower.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "At three in the morning.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "And it gets stranger. According to the journalist Misha Glenny, Sakaguchi also went to a priestess, for a ritual to protect him from fraudsters.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c11"
+  ]
+ },
+ {
+  "text": "It needed 120,000 white pigeons. It cost twenty million dollars.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c11"
+  ],
+  "say": "It needed one hundred and twenty thousand white pigeons. It cost twenty million dollars."
+ },
+ {
+  "text": "She said later that it hadn't worked, because she still needed 120,000 black ones.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c11"
+  ],
+  "say": "She said later that it hadn't worked, because she still needed one hundred and twenty thousand black ones."
+ },
+ {
+  "text": "You're thinking you'd have stopped. I'd like to think so too. But this comes in smaller sizes. It's a parcel, with a customs charge.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "It's a prize, with a release fee. It's a loan, but you pay the insurance first.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "In 2025, the FBI got 7,762 complaints from people who'd paid up front for something that never properly came.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c12"
+  ],
+  "say": "In twenty twenty five, the F B I got seven thousand seven hundred and sixty-two complaints from people who'd paid up front for something that never properly came."
+ },
+ {
+  "text": "Together, they lost 156 million dollars. That's about twenty thousand each.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 6,
+  "source": [
+   "c12"
+  ],
+  "say": "Together, they lost one hundred and fifty-six million dollars. That's about twenty thousand each."
+ },
+ {
+  "text": "I don't think anybody rang them up and asked for twenty thousand dollars. I think somebody asked for a small fee.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "So if you're never going to stop, somebody else has to stop you. All they have to do is look.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 1.1,
+  "pick": "flat",
+  "section": 6,
+  "source": []
+ },
+ {
+  "text": "Remember that the money isn't yours. The payments went out through the bank's branch in the Cayman Islands.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c6",
+   "c13"
+  ]
+ },
+ {
+  "text": "Then in 1997 a big Spanish bank, Santander, wanted to buy the whole business.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c6",
+   "c13"
+  ],
+  "say": "Then in nineteen ninety-seven a big Spanish bank, Santander, wanted to buy the whole business."
+ },
+ {
+  "text": "And the way it's been reported, at a meeting in December, one of its people asked about a very large sum.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c6",
+   "c13"
+  ]
+ },
+ {
+  "text": "Why was half of the bank's capital sitting in the Cayman Islands, with nobody watching it?",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c6",
+   "c13"
+  ]
+ },
+ {
+  "text": "Can I see it?",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.6,
+  "pick": "wide",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "That's what your buyer asked you, isn't it? In the field. And this time there wasn't even a goat.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 7,
+  "source": []
+ },
+ {
+  "text": "You'd stop now, wouldn't you? But look at the dates. The charges put that 4.75 million on the 20th of January, 1998.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c10"
+  ],
+  "say": "You'd stop now, wouldn't you? But look at the dates. The charges put that four point seven five million on the twentieth of January, nineteen ninety-eight."
+ },
+ {
+  "text": "That's a month after the meeting.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c10"
+  ]
+ },
+ {
+  "text": "If the charges are right, somebody had already asked to see the money, and he was still paying to release it.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c10"
+  ]
+ },
+ {
+  "text": "So the people who owned the bank had to fill the hole with their own money. By 2001, the bank had collapsed anyway.",
+  "mood": "sad",
+  "rate": 11,
+  "gain": -3,
+  "pause": 0.55,
+  "pick": "flat",
+  "section": 7,
+  "source": [
+   "c13"
+  ],
+  "say": "So the people who owned the bank had to fill the hole with their own money. By two thousand and one, the bank had collapsed anyway."
+ },
+ {
+  "text": "And your banker? He was arrested at an airport. A real one, in New York. He was sent to Switzerland, to face charges there.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c18"
+  ]
+ },
+ {
+  "text": "I couldn't find out how that ended.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c18"
+  ]
+ },
+ {
+  "text": "So that's what it costs to be the buyer. Do you want your old suit back? Because the seller has 190 million dollars.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 1.1,
+  "pick": "wide",
+  "section": 7,
+  "source": [
+   "c6"
+  ],
+  "say": "So that's what it costs to be the buyer. Do you want your old suit back? Because the seller has one hundred and ninety million dollars."
+ },
+ {
+  "text": "You're the seller again, and you're rich. And you've learned something about airports. People want to see what they're paying for.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 8,
+  "source": []
+ },
+ {
+  "text": "So this time, you buy things you can see.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 8,
+  "source": []
+ },
+ {
+  "text": "That's what the gang did.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 8,
+  "source": [
+   "c14"
+  ]
+ },
+ {
+  "text": "The man who'd played the governor was called Emmanuel Nwude, and they bought houses, and cars, and shares in real banks.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 8,
+  "source": [
+   "c14"
+  ]
+ },
+ {
+  "text": "And it was a mistake. Because if you can see it, so can a judge.",
+  "mood": "tense",
+  "rate": 13,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 8,
+  "source": []
+ },
+ {
+  "text": "Nobody could ever take that airport away from you. But they can take a house.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c15",
+   "c15",
+   "c16"
+  ]
+ },
+ {
+  "text": "In 2005, Sakaguchi flew to Lagos to give evidence, and the police brought dogs, to sniff the court for bombs.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c15",
+   "c15",
+   "c16"
+  ],
+  "say": "In two thousand and five, Sakaguchi flew to Lagos to give evidence, and the police brought dogs, to sniff the court for bombs."
+ },
+ {
+  "text": "In November, Nwude and the others who were left changed their plea to guilty. He was sentenced to 25 years.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c15",
+   "c15",
+   "c16"
+  ],
+  "say": "In November, Nwude and the others who were left changed their plea to guilty. He was sentenced to twenty-five years."
+ },
+ {
+  "text": "And the houses, the cars and the shares went to the victims.",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c15",
+   "c15",
+   "c16"
+  ]
+ },
+ {
+  "text": "So let's say you've done your time. He only served part of his. You're out. You've lost the lot.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c16"
+  ]
+ },
+ {
+  "text": "And there's one property in Lagos that used to be yours. All you'd need is some very serious paper.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c16"
+  ]
+ },
+ {
+  "text": "You know how to make paper. Would you leave it alone?",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 8,
+  "source": []
+ },
+ {
+  "text": "In March 2026, a judge sentenced Nwude again.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 8,
+  "source": [
+   "c17"
+  ],
+  "say": "In March twenty twenty six, a judge sentenced Nwude again."
+ },
+ {
+  "text": "One year in prison, together with two lawyers, for forging documents about a property that the court had already taken.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 8,
+  "source": [
+   "c17"
+  ]
+ },
+ {
+  "text": "So he's famous for an airport that, in the charges, he never sold.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c17"
+  ]
+ },
+ {
+  "text": "And thirty years later, he was convicted over a property that was really there.",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 1.1,
+  "pick": "wide",
+  "section": 8,
+  "source": [
+   "c17"
+  ]
+ },
+ {
+  "text": "So, could you sell an airport that doesn't exist?",
+  "mood": "curious",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "No. And as far as I can tell, nobody has. Somebody always asks to see it. Your buyer had a window.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "People sailed to Poyais, and found out. And in Brazil, somebody finally asked where the money was.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "But you could sell the last fee before the money comes. And then you could sell it again. That's what the banker bought.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.6,
+  "pick": "wide",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "It doesn't need a runway, there's nothing to look at, and the buyer does most of the selling himself.",
+  "mood": "dramatic",
+  "rate": 12,
+  "gain": 0,
+  "pause": 0.6,
+  "pick": "wide",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "It's noon. You're back in your field. Nobody came. The goat has finished the runway, and it's looking at the windsock.",
+  "mood": "warm",
+  "rate": 14,
+  "gain": 0,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "But there's a letter on the fence, and it's good news! It's from a ministry. They've heard about your airport.",
+  "mood": "excited",
+  "rate": 15,
+  "gain": 1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "They've found you a buyer, and the buyer will pay forty million dollars.",
+  "mood": "excited",
+  "rate": 15,
+  "gain": 1,
+  "pause": 0.35,
+  "pick": "wide",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "There's just a small fee, to release the paperwork. It's ninety-three dollars.",
+  "mood": "calm",
+  "rate": 14,
+  "gain": -1,
+  "pause": 0.35,
+  "pick": "flat",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "And you know what this is. You know exactly what this is. I've spent this whole film telling you.",
+  "mood": "hushed",
+  "rate": 12,
+  "gain": -3,
+  "pause": 0.4,
+  "pick": "flat",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "And thirty-one cents.",
+  "mood": "sly",
+  "rate": 13,
+  "gain": 0,
+  "pause": 0.45,
+  "pick": "wide",
+  "section": 9,
+  "source": []
+ },
+ {
+  "text": "So why are you looking for your wallet?",
+  "mood": "amused",
+  "rate": 14,
+  "gain": 0,
+  "pause": 1.6,
+  "pick": "wide",
+  "section": 9,
+  "source": []
+ }
+]

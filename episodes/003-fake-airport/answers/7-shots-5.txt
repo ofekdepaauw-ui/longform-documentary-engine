@@ -1,0 +1,231 @@
+{
+  "shots": [
+    {
+      "line": 49,
+      "kind": "phone",
+      "note": "A VERY LONG DISTANCE CALL",
+      "hit": "say"
+    },
+    {
+      "line": 51,
+      "word": "looking",
+      "kind": "people",
+      "people": [
+        "you",
+        "clerk"
+      ],
+      "names": [
+        "",
+        "Sakaguchi"
+      ],
+      "speaker": "clerk",
+      "say": "Show me the money!",
+      "hit": "looking"
+    },
+    {
+      "line": 52,
+      "kind": "free",
+      "items": [
+        {
+          "what": "piggybank",
+          "x": 960,
+          "y": 960,
+          "size": 1,
+          "turn": 0,
+          "move": "pop",
+          "at": "tax"
+        },
+        {
+          "what": "fly",
+          "shapes": [
+            [
+              "oval",
+              200,
+              200,
+              30,
+              15,
+              "#000000"
+            ],
+            [
+              "line",
+              [
+                [
+                  180,
+                  180
+                ],
+                [
+                  220,
+                  220
+                ]
+              ],
+              2,
+              "#000000"
+            ]
+          ],
+          "x": 960,
+          "y": 500,
+          "size": 1,
+          "turn": 0,
+          "move": "swing",
+          "at": "tax"
+        }
+      ],
+      "note": "One small tax...",
+      "hit": "tax"
+    },
+    {
+      "line": 53,
+      "kind": "world",
+      "places": [
+        {
+          "text": "London",
+          "at": "London"
+        },
+        {
+          "text": "Nigeria",
+          "at": "Nigeria"
+        }
+      ]
+    },
+    {
+      "line": 53,
+      "word": "contract",
+      "kind": "document",
+      "title": "OFFICIAL Payout Contract",
+      "lines": [
+        {
+          "text": "SUM: $39,000,000.00",
+          "at": "signed"
+        }
+      ],
+      "stamp": "FORGED",
+      "hit": "signed"
+    },
+    {
+      "line": 54,
+      "kind": "dates",
+      "dates": [
+        {
+          "top": "MAY",
+          "num": "2",
+          "note": "Payment for Taxes",
+          "at": "May"
+        }
+      ]
+    },
+    {
+      "line": 56,
+      "kind": "number",
+      "value": "$750,000.31",
+      "label": "THE PRECISE FEE",
+      "hit": "cents"
+    },
+    {
+      "line": 58,
+      "kind": "money",
+      "from": "clerk",
+      "to": "boss",
+      "fromName": "Sakaguchi",
+      "toName": "Con Man",
+      "amount": "$6.7 Million",
+      "hit": "paid"
+    },
+    {
+      "line": 61,
+      "kind": "free",
+      "items": [
+        {
+          "what": "inspector",
+          "x": 600,
+          "y": 960,
+          "size": 1,
+          "turn": 0,
+          "move": "pop",
+          "at": "forgery"
+        },
+        {
+          "what": "bad_doc",
+          "shapes": [
+            [
+              "rect",
+              200,
+              200,
+              300,
+              380,
+              "#ffffff"
+            ],
+            [
+              "text",
+              "FORGERY",
+              200,
+              100,
+              30,
+              "#000000"
+            ],
+            [
+              "line",
+              [
+                [
+                  50,
+                  150
+                ],
+                [
+                  350,
+                  250
+                ]
+              ],
+              10,
+              "#ff0000"
+            ]
+          ],
+          "x": 1200,
+          "y": 500,
+          "size": 1,
+          "turn": 10,
+          "move": "shake",
+          "at": "forgery"
+        }
+      ],
+      "note": "Charging for a mistake",
+      "hit": "forgery"
+    },
+    {
+      "line": 62,
+      "word": "amount",
+      "kind": "chart",
+      "title": "Cost vs Payout",
+      "points": [
+        {
+          "value": "$15.6M",
+          "label": "Promise",
+          "size": 15,
+          "at": "coming"
+        },
+        {
+          "value": "$190M",
+          "label": "Paid",
+          "size": 190,
+          "at": "again"
+        }
+      ]
+    },
+    {
+      "line": 63,
+      "kind": "score",
+      "label": "Total Loot Extracted",
+      "before": "$15,600,000",
+      "after": "$190,000,000",
+      "hit": "together"
+    },
+    {
+      "line": 65,
+      "kind": "tally",
+      "notes": [
+        {
+          "text": "Sunk Cost Fallacy",
+          "at": "stop"
+        }
+      ]
+    }
+  ]
+}

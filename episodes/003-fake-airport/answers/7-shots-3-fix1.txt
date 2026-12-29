@@ -1,0 +1,179 @@
+{
+  "shots": [
+    {
+      "line": 22,
+      "kind": "document",
+      "title": "GRANT OF POYAIS",
+      "lines": [
+        {
+          "text": "Gregor MacGregor, Cazique",
+          "at": "Gregor"
+        },
+        {
+          "text": "Territory of Poyais",
+          "at": "Poyais"
+        }
+      ],
+      "stamp": "OFFICIAL",
+      "hit": "soldier"
+    },
+    {
+      "line": 23,
+      "kind": "free",
+      "items": [
+        {
+          "what": "banknote",
+          "shapes": [
+            ["rect", 200, 200, 320, 180, "#2e7d32"],
+            ["rect", 200, 200, 290, 150, "#a5d6a7"],
+            ["oval", 200, 180, 50, 60, "#2e7d32"],
+            ["rect", 180, 255, 40, 8, "#2e7d32"]
+          ],
+          "x": 960,
+          "y": 540,
+          "size": 1.5,
+          "turn": 5,
+          "move": "grow",
+          "at": "money"
+        }
+      ],
+      "note": "Scottish-printed Poyais dollars",
+      "hit": "maps"
+    },
+    {
+      "line": 24,
+      "kind": "number",
+      "value": "£11",
+      "label": "for 100 acres",
+      "hit": "pounds"
+    },
+    {
+      "line": 25,
+      "kind": "tally",
+      "notes": [
+        {
+          "text": "Opera house: 0",
+          "at": "opera"
+        },
+        {
+          "text": "Capital city: 0",
+          "at": "capital"
+        }
+      ],
+      "hit": "house"
+    },
+    {
+      "line": 26,
+      "kind": "people",
+      "people": [
+        "you"
+      ],
+      "names": [
+        "You"
+      ],
+      "speaker": "you",
+      "say": "Look at this island!",
+      "hit": "brochure"
+    },
+    {
+      "line": 27,
+      "kind": "money",
+      "from": "customer",
+      "to": "you",
+      "fromName": "Buyer",
+      "toName": "You",
+      "amount": "Deposit",
+      "hit": "deposit"
+    },
+    {
+      "line": 28,
+      "kind": "world",
+      "places": [
+        {
+          "text": "London",
+          "at": "sell"
+        },
+        {
+          "text": "Mosquito Coast",
+          "at": "there"
+        }
+      ]
+    },
+    {
+      "line": 29,
+      "kind": "crowd",
+      "value": "250",
+      "label": "settlers sailing",
+      "hit": "sailed"
+    },
+    {
+      "line": 30,
+      "kind": "night",
+      "note": "The swamp of Central America",
+      "hit": "jungle"
+    },
+    {
+      "line": 30,
+      "word": "Two",
+      "kind": "compare",
+      "left": {
+        "value": "2/3",
+        "label": "died of disease",
+        "size": 66,
+        "at": "died"
+      },
+      "right": {
+        "value": "0",
+        "label": "found guilty",
+        "size": 1,
+        "at": "guilty"
+      }
+    },
+    {
+      "line": 32,
+      "kind": "thing",
+      "object": "envelope",
+      "note": "The deposit returned",
+      "hit": "send"
+    },
+    {
+      "line": 33,
+      "kind": "phone",
+      "note": "Buyer wants the terminal",
+      "hit": "terminal"
+    },
+    {
+      "line": 34,
+      "kind": "free",
+      "items": [
+        {
+          "what": "you",
+          "x": 1200,
+          "y": 960,
+          "size": 1,
+          "move": "shake",
+          "at": "pay"
+        },
+        {
+          "what": "goat",
+          "shapes": [
+            ["oval", 200, 200, 80, 60, "#ffffff"],
+            ["oval", 125, 175, 30, 45, "#ffffff"],
+            ["line", [[115, 145], [105, 110]], 4, "#000000"],
+            ["line", [[135, 145], [145, 110]], 4, "#000000"],
+            ["line", [[180, 245], [180, 310]], 6, "#000000"],
+            ["line", [[220, 245], [220, 310]], 6, "#000000"],
+            ["rect", 300, 250, 70, 50, "#8b4513"]
+          ],
+          "x": 600,
+          "y": 900,
+          "size": 1.4,
+          "move": "pop",
+          "at": "ask"
+        }
+      ],
+      "note": "The buyer arrives",
+      "hit": "earth"
+    }
+  ]
+}

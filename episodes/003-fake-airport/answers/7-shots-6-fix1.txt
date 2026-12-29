@@ -1,0 +1,198 @@
+{
+  "shots": [
+    {
+      "line": 66,
+      "kind": "money",
+      "from": "inspector",
+      "to": "you",
+      "fromName": "Inspector",
+      "toName": "You",
+      "amount": "Suit",
+      "hit": "wallet"
+    },
+    {
+      "line": 67,
+      "kind": "number",
+      "value": "93,500",
+      "label": "USD paid in May",
+      "hit": "93,500"
+    },
+    {
+      "line": 68,
+      "kind": "people",
+      "people": [
+        "inspector",
+        "you"
+      ],
+      "names": [
+        "Inspector",
+        "You"
+      ],
+      "speaker": "inspector",
+      "say": "Take a seat.",
+      "hit": "seat"
+    },
+    {
+      "line": 69,
+      "kind": "building",
+      "name": "Cost",
+      "look": "bank",
+      "action": "fall",
+      "note": "It only goes up",
+      "hit": "costs"
+    },
+    {
+      "line": 70,
+      "kind": "document",
+      "title": "Confession",
+      "lines": [
+        {
+          "text": "The money is gone today.",
+          "at": "gone"
+        }
+      ],
+      "stamp": "GUILTY",
+      "hit": "today"
+    },
+    {
+      "line": 71,
+      "kind": "dates",
+      "dates": [
+        {
+          "top": "MAY",
+          "num": "15",
+          "note": "Maybe just late",
+          "at": "late"
+        }
+      ]
+    },
+    {
+      "line": 72,
+      "kind": "number",
+      "value": "15,000,000",
+      "label": "USD not even buying",
+      "hit": "million"
+    },
+    {
+      "line": 73,
+      "kind": "file",
+      "name": "Tomorrow",
+      "sub": "More to explain",
+      "stamp": "OVERDUE",
+      "hit": "tomorrow"
+    },
+    {
+      "line": 74,
+      "kind": "free",
+      "items": [
+        {
+          "what": "you",
+          "shapes": [
+            ["rect", 200, 500, 100, 200, "#e0322c"],
+            ["oval", 200, 300, 50, 50, "#ffcccc"]
+          ],
+          "x": 200,
+          "y": 500,
+          "size": 1,
+          "move": "shake",
+          "text": "Why?",
+          "at": "shower"
+        }
+      ],
+      "note": "The salesman is in your head",
+      "hit": "shower"
+    },
+    {
+      "line": 75,
+      "kind": "night",
+      "note": "03:00 AM",
+      "hit": "morning"
+    },
+    {
+      "line": 76,
+      "kind": "people",
+      "people": [
+        "inspector"
+      ],
+      "names": [
+        "Priestess"
+      ],
+      "speaker": "inspector",
+      "say": "She wants pigeons.",
+      "hit": "priestess"
+    },
+    {
+      "line": 77,
+      "kind": "number",
+      "value": "20,000,000",
+      "label": "USD for pigeons",
+      "hit": "million"
+    },
+    {
+      "line": 78,
+      "kind": "free",
+      "items": [
+        {
+          "what": "thing",
+          "shapes": [
+            ["poly", [[600, 400], [700, 300], [800, 400]], "#ffffff"],
+            ["poly", [[600, 400], [700, 500], [800, 400]], "#111111"]
+          ],
+          "x": 700,
+          "y": 400,
+          "size": 1,
+          "move": "float",
+          "text": "120,000 more",
+          "at": "ones"
+        }
+      ],
+      "note": "The ritual never ends",
+      "hit": "ones"
+    },
+    {
+      "line": 79,
+      "kind": "thing",
+      "object": "envelope",
+      "note": "Customs charge",
+      "hit": "parcel"
+    },
+    {
+      "line": 80,
+      "kind": "thing",
+      "object": "coin",
+      "note": "Insurance first",
+      "hit": "loan"
+    },
+    {
+      "line": 81,
+      "kind": "number",
+      "value": "7,762",
+      "label": "FBI complaints in 2025",
+      "hit": "7,762"
+    },
+    {
+      "line": 82,
+      "kind": "number",
+      "value": "156,000,000",
+      "label": "USD lost together",
+      "hit": "million"
+    },
+    {
+      "line": 83,
+      "kind": "money",
+      "from": "customer",
+      "to": "boss",
+      "fromName": "Victim",
+      "toName": "Scammer",
+      "amount": "Small fee",
+      "hit": "fee"
+    },
+    {
+      "line": 84,
+      "kind": "court",
+      "verdict": "STOP",
+      "note": "Someone has to stop you",
+      "hit": "stop"
+    }
+  ]
+}

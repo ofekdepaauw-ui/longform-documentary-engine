@@ -1,0 +1,270 @@
+{
+  "shots": [
+    {
+      "line": 49,
+      "kind": "phone",
+      "note": "A LONG DISTANCE CALL",
+      "hit": "ring"
+    },
+    {
+      "line": 50,
+      "kind": "money",
+      "from": "you",
+      "to": "clerk",
+      "fromName": "YOU",
+      "toName": "Sakaguchi",
+      "amount": "PROMISED 40%",
+      "hit": "yours"
+    },
+    {
+      "line": 51,
+      "kind": "people",
+      "people": [
+        "clerk",
+        "you"
+      ],
+      "names": [
+        "Sakaguchi",
+        "YOU"
+      ],
+      "speaker": "clerk",
+      "say": "When do I get my forty percent?",
+      "hit": "window"
+    },
+    {
+      "line": 52,
+      "kind": "thing",
+      "object": "piggybank",
+      "note": "A SMALL TAX...",
+      "hit": "tax"
+    },
+    {
+      "line": 53,
+      "kind": "world",
+      "places": [
+        {
+          "text": "London",
+          "at": "London"
+        },
+        {
+          "text": "Nigeria's",
+          "at": "Nigeria's"
+        }
+      ]
+    },
+    {
+      "line": 53,
+      "word": "contract",
+      "kind": "document",
+      "title": "ABUJA AIRPORT CONTRACT",
+      "lines": [
+        {
+          "text": "SUM: $39,000,000",
+          "at": "signed"
+        }
+      ],
+      "stamp": "FORGED",
+      "hit": "signed"
+    },
+    {
+      "line": 54,
+      "kind": "dates",
+      "dates": [
+        {
+          "top": "MAY",
+          "num": "2",
+          "note": "TAX PAYMENT",
+          "at": "May"
+        }
+      ]
+    },
+    {
+      "line": 56,
+      "kind": "number",
+      "value": "$750,000.31",
+      "label": "A VERY PRECISE FEE",
+      "hit": "cents"
+    },
+    {
+      "line": 58,
+      "kind": "money",
+      "from": "clerk",
+      "to": "boss",
+      "fromName": "Sakaguchi",
+      "toName": "Con Man",
+      "amount": "$6.7 MILLION",
+      "hit": "paid"
+    },
+    {
+      "line": 59,
+      "kind": "free",
+      "items": [
+        {
+          "what": "boss",
+          "x": 600,
+          "y": 960,
+          "size": 1,
+          "turn": 0,
+          "move": "pop",
+          "at": "contradiction"
+        },
+        {
+          "what": "shapes",
+          "shapes": [
+            [
+              "rect",
+              200,
+              200,
+              300,
+              350,
+              "#ffffff"
+            ],
+            [
+              "poly",
+              [
+                [
+                  100,
+                  200
+                ],
+                [
+                  180,
+                  150
+                ],
+                [
+                  180,
+                  250
+                ]
+              ],
+              "#ff0000"
+            ],
+            [
+              "poly",
+              [
+                [
+                  300,
+                  200
+                ],
+                [
+                  220,
+                  150
+                ],
+                [
+                  220,
+                  250
+                ]
+              ],
+              "#0000ff"
+            ],
+            [
+              "text",
+              "CONTRADICTION",
+              200,
+              100,
+              25,
+              "#000000"
+            ]
+          ],
+          "x": 1200,
+          "y": 540,
+          "size": 1,
+          "turn": 0,
+          "move": "shake",
+          "at": "contradiction"
+        }
+      ],
+      "note": "A profitable mistake",
+      "hit": "contradiction"
+    },
+    {
+      "line": 61,
+      "kind": "question",
+      "text": "CHARGING FOR THEIR FORGERY?"
+    },
+    {
+      "line": 62,
+      "word": "amount",
+      "kind": "chart",
+      "title": "THE MOUNTING COST",
+      "points": [
+        {
+          "value": "15.6M",
+          "label": "PROMISE",
+          "size": 15,
+          "at": "coming"
+        },
+        {
+          "value": "190M",
+          "label": "TOTAL",
+          "size": 190,
+          "at": "again"
+        }
+      ]
+    },
+    {
+      "line": 63,
+      "kind": "score",
+      "label": "TOTAL PAID",
+      "before": "15.6M",
+      "after": "190M",
+      "hit": "together"
+    },
+    {
+      "line": 65,
+      "kind": "free",
+      "items": [
+        {
+          "what": "you",
+          "x": 600,
+          "y": 960,
+          "size": 1,
+          "turn": 0,
+          "move": "pop",
+          "at": "stop"
+        },
+        {
+          "what": "shapes",
+          "shapes": [
+            [
+              "rect",
+              200,
+              300,
+              20,
+              200,
+              "#555555"
+            ],
+            [
+              "poly",
+              [
+                [
+                  210,
+                  220
+                ],
+                [
+                  350,
+                  240
+                ],
+                [
+                  350,
+                  280
+                ],
+                [
+                  210,
+                  300
+                ]
+              ],
+              "#ff6600"
+            ]
+          ],
+          "x": 1200,
+          "y": 760,
+          "size": 1,
+          "turn": 0,
+          "move": "swing",
+          "at": "stop"
+        }
+      ],
+      "note": "Waiting for an airport",
+      "hit": "stop"
+    }
+  ]
+}

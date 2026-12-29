@@ -1,0 +1,78 @@
+{
+  "shots": [
+    {
+      "line": 74,
+      "kind": "free",
+      "items": [
+        {
+          "what": "you",
+          "shapes": [
+            ["rect", 200, 500, 100, 200, "#ff0000"],
+            ["oval", 200, 300, 50, 50, "#ffcccc"]
+          ],
+          "x": 200,
+          "y": 500,
+          "size": 1,
+          "move": "shake",
+          "text": "Why?",
+          "at": "you"
+        },
+        {
+          "what": "thing",
+          "shapes": [
+            ["rect", 800, 500, 150, 250, "#808080"]
+          ],
+          "x": 800,
+          "y": 500,
+          "size": 1,
+          "move": "pop",
+          "text": "Shower",
+          "at": "shower"
+        }
+      ],
+      "note": "The salesman is in your head",
+      "hit": "shower"
+    },
+    {
+      "line": 76,
+      "kind": "people",
+      "people": [
+        "inspector"
+      ],
+      "names": [
+        "Priestess"
+      ],
+      "speaker": "inspector",
+      "say": "She wants pigeons.",
+      "hit": "priestess"
+    },
+    {
+      "line": 77,
+      "kind": "number",
+      "value": "20,000,000",
+      "label": "USD for pigeons",
+      "hit": "dollars"
+    },
+    {
+      "line": 78,
+      "kind": "free",
+      "items": [
+        {
+          "what": "thing",
+          "shapes": [
+            ["poly", [[600, 400], [700, 300], [800, 400]], "#ffffff"],
+            ["poly", [[600, 400], [700, 500], [800, 400]], "#000000"]
+          ],
+          "x": 700,
+          "y": 400,
+          "size": 1,
+          "move": "float",
+          "text": "120,000 more",
+          "at": "ones"
+        }
+      ],
+      "note": "The ritual never ends",
+      "hit": "ones"
+    }
+  ]
+}

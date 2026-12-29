@@ -1,0 +1,4962 @@
+[
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": null,
+    "x": 480,
+    "y": 660,
+    "size": 1,
+    "turn": 0,
+    "move": "shake",
+    "text": "",
+    "at": [
+     0,
+     "ten"
+    ],
+    "arm": 1
+   },
+   {
+    "what": "goat",
+    "shapes": [
+     [
+      "oval",
+      200,
+      240,
+      90,
+      60,
+      "#F5F5DC"
+     ],
+     [
+      "oval",
+      130,
+      180,
+      40,
+      35,
+      "#F5F5DC"
+     ],
+     [
+      "poly",
+      [
+       [
+        120,
+        150
+       ],
+       [
+        105,
+        110
+       ],
+       [
+        135,
+        140
+       ]
+      ],
+      "#8B5A2B"
+     ],
+     [
+      "poly",
+      [
+       [
+        140,
+        150
+       ],
+       [
+        155,
+        110
+       ],
+       [
+        125,
+        140
+       ]
+      ],
+      "#8B5A2B"
+     ],
+     [
+      "oval",
+      115,
+      175,
+      6,
+      6,
+      "#1A1A1A"
+     ],
+     [
+      "poly",
+      [
+       [
+        100,
+        205
+       ],
+       [
+        90,
+        230
+       ],
+       [
+        115,
+        215
+       ]
+      ],
+      "#E8E8D0"
+     ],
+     [
+      "rect",
+      150,
+      290,
+      16,
+      70,
+      "#D2B48C"
+     ],
+     [
+      "rect",
+      175,
+      290,
+      16,
+      65,
+      "#C4A47C"
+     ],
+     [
+      "rect",
+      230,
+      290,
+      16,
+      70,
+      "#D2B48C"
+     ],
+     [
+      "rect",
+      255,
+      290,
+      16,
+      65,
+      "#C4A47C"
+     ],
+     [
+      "oval",
+      285,
+      220,
+      18,
+      12,
+      "#F5F5DC"
+     ],
+     [
+      "line",
+      [
+       [
+        80,
+        210
+       ],
+       [
+        115,
+        205
+       ]
+      ],
+      6,
+      "#4E9B3D"
+     ]
+    ],
+    "x": 1180,
+    "y": 740,
+    "size": 1,
+    "turn": 0,
+    "move": "swing",
+    "text": "",
+    "at": [
+     0,
+     "goat"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "windsock",
+    "shapes": [
+     [
+      "rect",
+      195,
+      100,
+      10,
+      280,
+      "#888888"
+     ],
+     [
+      "oval",
+      200,
+      100,
+      15,
+      6,
+      "#555555"
+     ],
+     [
+      "poly",
+      [
+       [
+        205,
+        95
+       ],
+       [
+        330,
+        115
+       ],
+       [
+        325,
+        165
+       ],
+       [
+        205,
+        145
+       ]
+      ],
+      "#FF5500"
+     ],
+     [
+      "poly",
+      [
+       [
+        240,
+        101
+       ],
+       [
+        275,
+        106
+       ],
+       [
+        273,
+        153
+       ],
+       [
+        238,
+        149
+       ]
+      ],
+      "#FFFFFF"
+     ],
+     [
+      "poly",
+      [
+       [
+        295,
+        110
+       ],
+       [
+        320,
+        113
+       ],
+       [
+        318,
+        163
+       ],
+       [
+        293,
+        159
+       ]
+      ],
+      "#FFFFFF"
+     ]
+    ],
+    "x": 1580,
+    "y": 620,
+    "size": 1,
+    "turn": 0,
+    "move": "float",
+    "text": "",
+    "at": [
+     0,
+     "runway"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Ten minutes to noon",
+  "hit": [
+   0,
+   "eating"
+  ],
+  "kind": "free",
+  "at": [
+   0,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 7,
+  "place": "street",
+  "wipe": 1,
+  "first": 1
+ },
+ {
+  "people": [
+   "you"
+  ],
+  "names": [
+   "You"
+  ],
+  "speaker": "you",
+  "say": "Welcome to my international hub!",
+  "hit": [
+   1,
+   "buy"
+  ],
+  "kind": "people",
+  "at": [
+   1,
+   ""
+  ],
+  "mood": "nervous",
+  "seed": 10,
+  "place": "room"
+ },
+ {
+  "text": "Could you sell an airport that doesn't exist?",
+  "kind": "question",
+  "at": [
+   2,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 13,
+  "place": "street"
+ },
+ {
+  "name": "Ciudad Real",
+  "look": "office",
+  "action": "stand",
+  "note": "Built for over a billion",
+  "hit": [
+   3,
+   "built"
+  ],
+  "kind": "building",
+  "at": [
+   3,
+   "spain"
+  ],
+  "mood": "curious",
+  "seed": 16,
+  "place": "room",
+  "src": "aljazeera.com"
+ },
+ {
+  "value": "€10,000",
+  "label": "Single auction bid in 2015",
+  "hit": [
+   5,
+   "thousand"
+  ],
+  "kind": "number",
+  "at": [
+   5,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 20,
+  "place": "street",
+  "src": "aljazeera.com"
+ },
+ {
+  "verdict": "SALE REJECTED",
+  "note": "Court rules bid too low",
+  "hit": [
+   6,
+   "court"
+  ],
+  "kind": "court",
+  "at": [
+   6,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 23,
+  "place": "room",
+  "src": "aljazeera.com"
+ },
+ {
+  "places": [
+   {
+    "text": "Nigeria",
+    "at": [
+     7,
+     "nigeria"
+    ]
+   }
+  ],
+  "kind": "world",
+  "at": [
+   7,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 26,
+  "place": "street"
+ },
+ {
+  "from": "banker",
+  "to": "customer",
+  "fromName": "Banco Noroeste",
+  "toName": "Emmanuel Nwude",
+  "amount": "$242M",
+  "hit": [
+   7,
+   "dollars"
+  ],
+  "kind": "money",
+  "at": [
+   7,
+   "who"
+  ],
+  "mood": "sly",
+  "seed": 29,
+  "place": "room"
+ },
+ {
+  "left": {
+   "value": "€56M",
+   "label": "Real airport (Spain)",
+   "size": 56,
+   "at": [
+    8,
+    "real"
+   ]
+  },
+  "right": {
+   "value": "$242M",
+   "label": "Fake airport (Nigeria)",
+   "size": 242,
+   "at": [
+    8,
+    "missing"
+   ]
+  },
+  "kind": "compare",
+  "at": [
+   8,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 33,
+  "place": "street"
+ },
+ {
+  "label": "Airport sales tally",
+  "after": "$0",
+  "hit": [
+   9,
+   "nothing"
+  ],
+  "kind": "score",
+  "at": [
+   9,
+   ""
+  ],
+  "mood": "warm",
+  "seed": 36,
+  "place": "room"
+ },
+ {
+  "who": "you",
+  "sentence": "Fraud",
+  "hit": [
+   10,
+   "prison"
+  ],
+  "kind": "prison",
+  "at": [
+   10,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 39,
+  "place": "street"
+ },
+ {
+  "name": "Abuja Court",
+  "sub": "Charges against E. Nwude",
+  "stamp": "EVIDENCE",
+  "hit": [
+   11,
+   "charges"
+  ],
+  "kind": "file",
+  "at": [
+   11,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 42,
+  "place": "room"
+ },
+ {
+  "title": "INTERNATIONAL AIRPORT",
+  "lines": [
+   {
+    "text": "RUNWAY DEVELOPMENT DEED",
+    "at": [
+     12,
+     "confidence"
+    ]
+   },
+   {
+    "text": "OFFICIAL LEASE & CONCESSION",
+    "at": [
+     12,
+     "print"
+    ]
+   }
+  ],
+  "stamp": "TOP SECRET",
+  "hit": [
+   12,
+   "suit"
+  ],
+  "kind": "document",
+  "at": [
+   12,
+   ""
+  ],
+  "mood": "warm",
+  "seed": 14,
+  "place": "room",
+  "wipe": 1
+ },
+ {
+  "dates": [
+   {
+    "top": "PARIS",
+    "num": "1925",
+    "note": "Ministry of Posts letterhead",
+    "at": [
+     13,
+     "1925"
+    ]
+   }
+  ],
+  "kind": "dates",
+  "at": [
+   13,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 17,
+  "place": "street",
+  "src": "smithsonianmag.com"
+ },
+ {
+  "people": [
+   "boss",
+   "customer"
+  ],
+  "names": [
+   "Victor Lustig",
+   "Scrap Dealer"
+  ],
+  "speaker": "boss",
+  "say": "A strictly confidential sale.",
+  "hit": [
+   14,
+   "invited"
+  ],
+  "kind": "people",
+  "at": [
+   14,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 20,
+  "place": "room"
+ },
+ {
+  "items": [
+   {
+    "what": "eiffel tower",
+    "shapes": [
+     [
+      "poly",
+      [
+       [
+        120,
+        380
+       ],
+       [
+        160,
+        240
+       ],
+       [
+        240,
+        240
+       ],
+       [
+        280,
+        380
+       ],
+       [
+        250,
+        380
+       ],
+       [
+        225,
+        260
+       ],
+       [
+        175,
+        260
+       ],
+       [
+        150,
+        380
+       ]
+      ],
+      "#3a3532"
+     ],
+     [
+      "rect",
+      200,
+      240,
+      140,
+      16,
+      "#4a4440"
+     ],
+     [
+      "poly",
+      [
+       [
+        165,
+        232
+       ],
+       [
+        180,
+        120
+       ],
+       [
+        220,
+        120
+       ],
+       [
+        235,
+        232
+       ]
+      ],
+      "#3a3532"
+     ],
+     [
+      "rect",
+      200,
+      120,
+      80,
+      12,
+      "#4a4440"
+     ],
+     [
+      "poly",
+      [
+       [
+        185,
+        114
+       ],
+       [
+        196,
+        20
+       ],
+       [
+        204,
+        20
+       ],
+       [
+        215,
+        114
+       ]
+      ],
+      "#3a3532"
+     ],
+     [
+      "line",
+      [
+       [
+        200,
+        20
+       ],
+       [
+        200,
+        5
+       ]
+      ],
+      3,
+      "#4a4440"
+     ],
+     [
+      "line",
+      [
+       [
+        160,
+        320
+       ],
+       [
+        240,
+        320
+       ]
+      ],
+      4,
+      "#2c2826"
+     ],
+     [
+      "line",
+      [
+       [
+        175,
+        180
+       ],
+       [
+        225,
+        180
+       ]
+      ],
+      3,
+      "#2c2826"
+     ]
+    ],
+    "x": 960,
+    "y": 540,
+    "size": 2.2,
+    "turn": 0,
+    "move": "grow",
+    "text": "",
+    "at": [
+     15,
+     "tower"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "for sale tag",
+    "shapes": [
+     [
+      "line",
+      [
+       [
+        200,
+        50
+       ],
+       [
+        200,
+        110
+       ]
+      ],
+      4,
+      "#d97706"
+     ],
+     [
+      "poly",
+      [
+       [
+        140,
+        110
+       ],
+       [
+        260,
+        110
+       ],
+       [
+        280,
+        150
+       ],
+       [
+        260,
+        330
+       ],
+       [
+        140,
+        330
+       ]
+      ],
+      "#ef4444"
+     ],
+     [
+      "oval",
+      200,
+      130,
+      12,
+      12,
+      "#ffffff"
+     ],
+     [
+      "text",
+      "FOR",
+      200,
+      210,
+      38,
+      "#ffffff"
+     ],
+     [
+      "text",
+      "SALE",
+      200,
+      280,
+      48,
+      "#ffffff"
+     ]
+    ],
+    "x": 1200,
+    "y": 520,
+    "size": 0.9,
+    "turn": -12,
+    "move": "swing",
+    "text": "",
+    "at": [
+     15,
+     "sale"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "The iron landmark on sale",
+  "hit": [
+   15,
+   "sale"
+  ],
+  "kind": "free",
+  "at": [
+   15,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 23,
+  "place": "street",
+  "src": "smithsonianmag.com"
+ },
+ {
+  "name": "CASE: LUSTIG",
+  "sub": "US Secret Service archives",
+  "stamp": "MEMOIRS",
+  "hit": [
+   16,
+   "agent"
+  ],
+  "kind": "file",
+  "at": [
+   16,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 27,
+  "place": "room",
+  "src": "smithsonianmag.com"
+ },
+ {
+  "notes": [
+   {
+    "text": "Doubts? Look outside.",
+    "at": [
+     17,
+     "doubts"
+    ]
+   },
+   {
+    "text": "Tower standing right there",
+    "at": [
+     17,
+     "window"
+    ]
+   }
+  ],
+  "kind": "tally",
+  "at": [
+   17,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 30,
+  "place": "street",
+  "src": "smithsonianmag.com"
+ },
+ {
+  "people": [
+   "you",
+   "customer"
+  ],
+  "names": [
+   "You",
+   "Buyer"
+  ],
+  "speaker": "customer",
+  "say": "Exquisite stationery. Truly.",
+  "hit": [
+   18,
+   "loves"
+  ],
+  "kind": "people",
+  "at": [
+   18,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 33,
+  "place": "room"
+ },
+ {
+  "text": "CAN I SEE IT?",
+  "kind": "question",
+  "at": [
+   18,
+   "and"
+  ],
+  "mood": "calm",
+  "seed": 36,
+  "place": "street"
+ },
+ {
+  "items": [
+   {
+    "what": "window frame",
+    "shapes": [
+     [
+      "rect",
+      200,
+      200,
+      380,
+      380,
+      "#1e293b"
+     ],
+     [
+      "rect",
+      110,
+      110,
+      160,
+      160,
+      "#93c5fd"
+     ],
+     [
+      "rect",
+      290,
+      110,
+      160,
+      160,
+      "#93c5fd"
+     ],
+     [
+      "rect",
+      110,
+      290,
+      160,
+      160,
+      "#86efac"
+     ],
+     [
+      "rect",
+      290,
+      290,
+      160,
+      160,
+      "#86efac"
+     ],
+     [
+      "line",
+      [
+       [
+        80,
+        160
+       ],
+       [
+        140,
+        70
+       ]
+      ],
+      4,
+      "#ffffff"
+     ],
+     [
+      "line",
+      [
+       [
+        260,
+        160
+       ],
+       [
+        320,
+        70
+       ]
+      ],
+      4,
+      "#ffffff"
+     ]
+    ],
+    "x": 960,
+    "y": 540,
+    "size": 2.2,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     20,
+     "window"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "goat",
+    "shapes": [
+     [
+      "poly",
+      [
+       [
+        140,
+        120
+       ],
+       [
+        260,
+        120
+       ],
+       [
+        240,
+        300
+       ],
+       [
+        160,
+        300
+       ]
+      ],
+      "#fef3c7"
+     ],
+     [
+      "poly",
+      [
+       [
+        140,
+        130
+       ],
+       [
+        60,
+        90
+       ],
+       [
+        130,
+        160
+       ]
+      ],
+      "#fef3c7"
+     ],
+     [
+      "poly",
+      [
+       [
+        260,
+        130
+       ],
+       [
+        340,
+        90
+       ],
+       [
+        270,
+        160
+       ]
+      ],
+      "#fef3c7"
+     ],
+     [
+      "poly",
+      [
+       [
+        160,
+        120
+       ],
+       [
+        130,
+        40
+       ],
+       [
+        175,
+        80
+       ]
+      ],
+      "#92400e"
+     ],
+     [
+      "poly",
+      [
+       [
+        240,
+        120
+       ],
+       [
+        270,
+        40
+       ],
+       [
+        225,
+        80
+       ]
+      ],
+      "#92400e"
+     ],
+     [
+      "oval",
+      200,
+      280,
+      45,
+      25,
+      "#fde68a"
+     ],
+     [
+      "oval",
+      165,
+      190,
+      14,
+      14,
+      "#ffffff"
+     ],
+     [
+      "rect",
+      165,
+      190,
+      16,
+      5,
+      "#000000"
+     ],
+     [
+      "oval",
+      235,
+      190,
+      14,
+      14,
+      "#ffffff"
+     ],
+     [
+      "rect",
+      235,
+      190,
+      16,
+      5,
+      "#000000"
+     ],
+     [
+      "poly",
+      [
+       [
+        180,
+        310
+       ],
+       [
+        220,
+        310
+       ],
+       [
+        200,
+        370
+       ]
+      ],
+      "#fef3c7"
+     ],
+     [
+      "line",
+      [
+       [
+        200,
+        290
+       ],
+       [
+        270,
+        270
+       ]
+      ],
+      6,
+      "#15803d"
+     ]
+    ],
+    "x": 960,
+    "y": 520,
+    "size": 1.5,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     20,
+     "goat"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Eye contact across the runway",
+  "hit": [
+   20,
+   "goat"
+  ],
+  "kind": "free",
+  "at": [
+   20,
+   ""
+  ],
+  "mood": "nervous",
+  "seed": 40,
+  "place": "room"
+ },
+ {
+  "object": "brick",
+  "note": "For the window",
+  "hit": [
+   21,
+   "window"
+  ],
+  "kind": "thing",
+  "at": [
+   21,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 43,
+  "place": "street"
+ },
+ {
+  "title": "GRANT OF POYAIS",
+  "lines": [
+   {
+    "text": "Gregor MacGregor, Cazique",
+    "at": [
+     22,
+     "gregor"
+    ]
+   },
+   {
+    "text": "Territory of Poyais",
+    "at": [
+     22,
+     "poyais"
+    ]
+   }
+  ],
+  "stamp": "OFFICIAL",
+  "hit": [
+   22,
+   "soldier"
+  ],
+  "kind": "document",
+  "at": [
+   22,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 21,
+  "place": "street",
+  "src": "history.com",
+  "wipe": 1
+ },
+ {
+  "items": [
+   {
+    "what": "banknote",
+    "shapes": [
+     [
+      "rect",
+      200,
+      200,
+      320,
+      180,
+      "#2e7d32"
+     ],
+     [
+      "rect",
+      200,
+      200,
+      290,
+      150,
+      "#a5d6a7"
+     ],
+     [
+      "oval",
+      200,
+      180,
+      50,
+      60,
+      "#2e7d32"
+     ],
+     [
+      "rect",
+      180,
+      255,
+      40,
+      8,
+      "#2e7d32"
+     ]
+    ],
+    "x": 960,
+    "y": 540,
+    "size": 1.5,
+    "turn": 5,
+    "move": "grow",
+    "text": "",
+    "at": [
+     23,
+     "money"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Scottish-printed Poyais dollars",
+  "hit": [
+   23,
+   "maps"
+  ],
+  "kind": "free",
+  "at": [
+   23,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 24,
+  "place": "room",
+  "src": "history.com"
+ },
+ {
+  "value": "£11",
+  "label": "for 100 acres",
+  "hit": [
+   24,
+   "pounds"
+  ],
+  "kind": "number",
+  "at": [
+   24,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 27,
+  "place": "street",
+  "src": "history.com"
+ },
+ {
+  "notes": [
+   {
+    "text": "Opera house: 0",
+    "at": [
+     25,
+     "opera"
+    ]
+   },
+   {
+    "text": "Capital city: 0",
+    "at": [
+     25,
+     "capital"
+    ]
+   }
+  ],
+  "kind": "tally",
+  "at": [
+   25,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 30,
+  "place": "room",
+  "src": "history.com"
+ },
+ {
+  "people": [
+   "you"
+  ],
+  "names": [
+   "You"
+  ],
+  "speaker": "you",
+  "say": "Look at this island!",
+  "hit": [
+   26,
+   "brochure"
+  ],
+  "kind": "people",
+  "at": [
+   26,
+   ""
+  ],
+  "mood": "excited",
+  "seed": 34,
+  "place": "street"
+ },
+ {
+  "from": "customer",
+  "to": "you",
+  "fromName": "Buyer",
+  "toName": "You",
+  "amount": "Deposit",
+  "hit": [
+   27,
+   "deposit"
+  ],
+  "kind": "money",
+  "at": [
+   27,
+   ""
+  ],
+  "mood": "excited",
+  "seed": 37,
+  "place": "room"
+ },
+ {
+  "places": [
+   {
+    "text": "London",
+    "at": [
+     28,
+     "sell"
+    ]
+   },
+   {
+    "text": "Mosquito Coast",
+    "at": [
+     28,
+     "there"
+    ]
+   }
+  ],
+  "kind": "world",
+  "at": [
+   28,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 40,
+  "place": "street"
+ },
+ {
+  "value": "250",
+  "label": "settlers sailing",
+  "hit": [
+   29,
+   "sailed"
+  ],
+  "kind": "crowd",
+  "at": [
+   29,
+   ""
+  ],
+  "mood": "sad",
+  "seed": 43,
+  "place": "room",
+  "src": "history.com"
+ },
+ {
+  "note": "The swamp of Central America",
+  "hit": [
+   30,
+   "jungle"
+  ],
+  "kind": "night",
+  "at": [
+   30,
+   ""
+  ],
+  "mood": "sad",
+  "seed": 47,
+  "place": "street",
+  "src": "history.com"
+ },
+ {
+  "left": {
+   "value": "2/3",
+   "label": "died of disease",
+   "size": 66,
+   "at": [
+    30,
+    "died"
+   ]
+  },
+  "right": {
+   "value": "0",
+   "label": "found guilty",
+   "size": 1,
+   "at": [
+    31,
+    "guilty"
+   ]
+  },
+  "kind": "compare",
+  "at": [
+   30,
+   "two"
+  ],
+  "mood": "sad",
+  "seed": 50,
+  "place": "room"
+ },
+ {
+  "object": "envelope",
+  "note": "The deposit returned",
+  "hit": [
+   32,
+   "send"
+  ],
+  "kind": "thing",
+  "at": [
+   32,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 53,
+  "place": "street"
+ },
+ {
+  "note": "Buyer wants the terminal",
+  "hit": [
+   33,
+   "terminal"
+  ],
+  "kind": "phone",
+  "at": [
+   33,
+   ""
+  ],
+  "mood": "nervous",
+  "seed": 56,
+  "place": "room"
+ },
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": null,
+    "x": 1200,
+    "y": 960,
+    "size": 1,
+    "turn": 0,
+    "move": "shake",
+    "text": "",
+    "at": [
+     34,
+     "pay"
+    ],
+    "arm": 1
+   },
+   {
+    "what": "goat",
+    "shapes": [
+     [
+      "oval",
+      200,
+      200,
+      80,
+      60,
+      "#ffffff"
+     ],
+     [
+      "oval",
+      125,
+      175,
+      30,
+      45,
+      "#ffffff"
+     ],
+     [
+      "line",
+      [
+       [
+        115,
+        145
+       ],
+       [
+        105,
+        110
+       ]
+      ],
+      4,
+      "#000000"
+     ],
+     [
+      "line",
+      [
+       [
+        135,
+        145
+       ],
+       [
+        145,
+        110
+       ]
+      ],
+      4,
+      "#000000"
+     ],
+     [
+      "line",
+      [
+       [
+        180,
+        245
+       ],
+       [
+        180,
+        310
+       ]
+      ],
+      6,
+      "#000000"
+     ],
+     [
+      "line",
+      [
+       [
+        220,
+        245
+       ],
+       [
+        220,
+        310
+       ]
+      ],
+      6,
+      "#000000"
+     ],
+     [
+      "rect",
+      300,
+      250,
+      70,
+      50,
+      "#8b4513"
+     ]
+    ],
+    "x": 600,
+    "y": 900,
+    "size": 1.4,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     34,
+     "ask"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "The buyer arrives",
+  "hit": [
+   34,
+   "earth"
+  ],
+  "kind": "free",
+  "at": [
+   34,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 60,
+  "place": "street"
+ },
+ {
+  "dates": [
+   {
+    "top": "MARCH",
+    "num": "1995",
+    "note": "A fateful proposal",
+    "at": [
+     35,
+     "march"
+    ]
+   }
+  ],
+  "kind": "dates",
+  "at": [
+   35,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 28,
+  "place": "room",
+  "src": "sherloc.unodc.org",
+  "wipe": 1
+ },
+ {
+  "places": [
+   {
+    "text": "São Paulo",
+    "at": [
+     35,
+     "paulo"
+    ]
+   },
+   {
+    "text": "Nigeria",
+    "at": [
+     35,
+     "brazil"
+    ]
+   }
+  ],
+  "kind": "world",
+  "at": [
+   35,
+   "nelson"
+  ],
+  "mood": "calm",
+  "seed": 31,
+  "place": "street"
+ },
+ {
+  "title": "OFFICIAL PROPOSAL",
+  "lines": [
+   {
+    "text": "Ministry of Aviation",
+    "at": [
+     36,
+     "ministry"
+    ]
+   },
+   {
+    "text": "Abuja Airport Contract",
+    "at": [
+     36,
+     "abuja"
+    ]
+   }
+  ],
+  "hit": [
+   36,
+   "aviation"
+  ],
+  "kind": "document",
+  "at": [
+   36,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 34,
+  "place": "room",
+  "src": "sherloc.unodc.org"
+ },
+ {
+  "notes": [
+   {
+    "text": "Urban Legend",
+    "at": [
+     37,
+     "famous"
+    ]
+   },
+   {
+    "text": "Court Reality",
+    "at": [
+     37,
+     "version"
+    ]
+   }
+  ],
+  "kind": "tally",
+  "at": [
+   37,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 37,
+  "place": "street",
+  "src": "businessday.ng"
+ },
+ {
+  "people": [
+   "boss",
+   "banker"
+  ],
+  "names": [
+   "Con Man",
+   "Sakaguchi"
+  ],
+  "speaker": "boss",
+  "say": "I am the Bank Governor, trust me.",
+  "hit": [
+   38,
+   "banker"
+  ],
+  "kind": "people",
+  "at": [
+   38,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 41,
+  "place": "room"
+ },
+ {
+  "name": "ABUJA INTL",
+  "look": "office",
+  "action": "stand",
+  "note": "A very real airport",
+  "hit": [
+   39,
+   "abuja"
+  ],
+  "kind": "building",
+  "at": [
+   39,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 44,
+  "place": "street",
+  "src": "graphic.com.gh"
+ },
+ {
+  "value": "13",
+  "label": "Years in existence",
+  "hit": [
+   40,
+   "thirteen"
+  ],
+  "kind": "number",
+  "at": [
+   40,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 47,
+  "place": "room",
+  "src": "graphic.com.gh"
+ },
+ {
+  "name": "UN REPORT",
+  "sub": "Legal Summary",
+  "stamp": "VERIFIED",
+  "hit": [
+   41,
+   "online"
+  ],
+  "kind": "file",
+  "at": [
+   41,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 50,
+  "place": "street",
+  "src": "sherloc.unodc.org"
+ },
+ {
+  "title": "Document Terms",
+  "rows": [
+   {
+    "text": "Contract: Abuja Airport",
+    "at": [
+     42,
+     "letter"
+    ]
+   },
+   {
+    "text": "Terms: No airport for sale",
+    "at": [
+     42,
+     "offer"
+    ]
+   }
+  ],
+  "kind": "screen",
+  "at": [
+   42,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 54,
+  "place": "room",
+  "src": "sherloc.unodc.org"
+ },
+ {
+  "from": "clerk",
+  "to": "banker",
+  "fromName": "Ministry",
+  "toName": "Sakaguchi",
+  "amount": "39 million",
+  "hit": [
+   43,
+   "dollars"
+  ],
+  "kind": "money",
+  "at": [
+   43,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 57,
+  "place": "street"
+ },
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": null,
+    "x": 400,
+    "y": 960,
+    "size": 1,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     44,
+     "helps"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "pie",
+    "shapes": [
+     [
+      "oval",
+      200,
+      200,
+      150,
+      75,
+      "#ffd700"
+     ],
+     [
+      "poly",
+      [
+       [
+        200,
+        200
+       ],
+       [
+        350,
+        150
+       ],
+       [
+        300,
+        300
+       ]
+      ],
+      "#ff4500"
+     ],
+     [
+      "text",
+      "40%",
+      250,
+      220,
+      40,
+      "#ffffff"
+     ]
+    ],
+    "x": 1000,
+    "y": 800,
+    "size": 1,
+    "turn": 0,
+    "move": "grow",
+    "text": "",
+    "at": [
+     44,
+     "percent"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "A very big slice of the pie",
+  "hit": [
+   44,
+   "keep"
+  ],
+  "kind": "free",
+  "at": [
+   44,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 60,
+  "place": "room",
+  "src": "sherloc.unodc.org"
+ },
+ {
+  "label": "Your Cut",
+  "before": "0",
+  "after": "$15.6M",
+  "hit": [
+   45,
+   "million"
+  ],
+  "kind": "score",
+  "at": [
+   45,
+   ""
+  ],
+  "mood": "excited",
+  "seed": 63,
+  "place": "street",
+  "src": "sherloc.unodc.org"
+ },
+ {
+  "left": {
+   "value": "0",
+   "label": "Fake Airports",
+   "size": 5,
+   "at": [
+    46,
+    "fake"
+   ]
+  },
+  "right": {
+   "value": "1",
+   "label": "Real Runway",
+   "size": 100,
+   "at": [
+    46,
+    "real"
+   ]
+  },
+  "kind": "compare",
+  "at": [
+   46,
+   ""
+  ],
+  "mood": "dramatic",
+  "seed": 67,
+  "place": "room"
+ },
+ {
+  "title": "The Total Drain",
+  "points": [
+   {
+    "value": "190M",
+    "label": "Cash",
+    "size": 190,
+    "at": [
+     47,
+     "cash"
+    ]
+   },
+   {
+    "value": "242M",
+    "label": "Total",
+    "size": 242,
+    "at": [
+     47,
+     "interest"
+    ]
+   }
+  ],
+  "kind": "chart",
+  "at": [
+   47,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 70,
+  "place": "street"
+ },
+ {
+  "items": [
+   {
+    "what": "banker",
+    "shapes": null,
+    "x": 400,
+    "y": 960,
+    "size": 1,
+    "turn": 0,
+    "move": "shake",
+    "text": "",
+    "at": [
+     48,
+     "paying"
+    ],
+    "arm": 1
+   },
+   {
+    "what": "ghost",
+    "shapes": [
+     [
+      "oval",
+      100,
+      200,
+      80,
+      40,
+      "#add8e6"
+     ],
+     [
+      "oval",
+      200,
+      200,
+      80,
+      40,
+      "#add8e6"
+     ],
+     [
+      "oval",
+      300,
+      200,
+      80,
+      40,
+      "#add8e6"
+     ],
+     [
+      "text",
+      "?",
+      200,
+      200,
+      100,
+      "#000000"
+     ]
+    ],
+    "x": 1100,
+    "y": 500,
+    "size": 1,
+    "turn": 0,
+    "move": "float",
+    "text": "",
+    "at": [
+     48,
+     "for"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Buying thin air",
+  "hit": [
+   48,
+   "for"
+  ],
+  "kind": "free",
+  "at": [
+   48,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 73,
+  "place": "room",
+  "src": "businessday.ng"
+ },
+ {
+  "note": "A LONG DISTANCE CALL",
+  "hit": [
+   49,
+   "ring"
+  ],
+  "kind": "phone",
+  "at": [
+   49,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 35,
+  "place": "street",
+  "wipe": 1
+ },
+ {
+  "from": "you",
+  "to": "clerk",
+  "fromName": "YOU",
+  "toName": "Sakaguchi",
+  "amount": "PROMISED 40%",
+  "hit": [
+   50,
+   "yours"
+  ],
+  "kind": "money",
+  "at": [
+   50,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 38,
+  "place": "room"
+ },
+ {
+  "people": [
+   "clerk",
+   "you"
+  ],
+  "names": [
+   "Sakaguchi",
+   "YOU"
+  ],
+  "speaker": "clerk",
+  "say": "When do I get my forty percent?",
+  "hit": [
+   51,
+   "window"
+  ],
+  "kind": "people",
+  "at": [
+   51,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 41,
+  "place": "street"
+ },
+ {
+  "object": "piggybank",
+  "note": "A SMALL TAX...",
+  "hit": [
+   52,
+   "tax"
+  ],
+  "kind": "thing",
+  "at": [
+   52,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 44,
+  "place": "room"
+ },
+ {
+  "places": [
+   {
+    "text": "London",
+    "at": [
+     53,
+     "london"
+    ]
+   },
+   {
+    "text": "Nigeria's",
+    "at": [
+     53,
+     "nigeria's"
+    ]
+   }
+  ],
+  "kind": "world",
+  "at": [
+   53,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 48,
+  "place": "street"
+ },
+ {
+  "title": "ABUJA AIRPORT CONTRACT",
+  "lines": [
+   {
+    "text": "CONTRACT SIGNED",
+    "at": [
+     53,
+     "signed"
+    ]
+   }
+  ],
+  "stamp": "FORGED",
+  "hit": [
+   53,
+   "signed"
+  ],
+  "kind": "document",
+  "at": [
+   53,
+   "contract"
+  ],
+  "mood": "curious",
+  "seed": 51,
+  "place": "room",
+  "src": "lrb.co.uk"
+ },
+ {
+  "dates": [
+   {
+    "top": "MAY",
+    "num": "2",
+    "note": "TAX PAYMENT",
+    "at": [
+     54,
+     "may"
+    ]
+   }
+  ],
+  "kind": "dates",
+  "at": [
+   54,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 54,
+  "place": "street",
+  "src": "lrb.co.uk"
+ },
+ {
+  "value": "$750,000.31",
+  "label": "A VERY PRECISE FEE",
+  "hit": [
+   56,
+   "cents"
+  ],
+  "kind": "number",
+  "at": [
+   56,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 57,
+  "place": "room",
+  "src": "sherloc.unodc.org"
+ },
+ {
+  "from": "clerk",
+  "to": "boss",
+  "fromName": "Sakaguchi",
+  "toName": "Con Man",
+  "amount": "$6.7 MILLION",
+  "hit": [
+   58,
+   "paid"
+  ],
+  "kind": "money",
+  "at": [
+   58,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 61,
+  "place": "street"
+ },
+ {
+  "items": [
+   {
+    "what": "boss",
+    "shapes": null,
+    "x": 600,
+    "y": 960,
+    "size": 1,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     59,
+     "contradiction"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "shapes",
+    "shapes": [
+     [
+      "rect",
+      200,
+      200,
+      300,
+      350,
+      "#ffffff"
+     ],
+     [
+      "poly",
+      [
+       [
+        100,
+        200
+       ],
+       [
+        180,
+        150
+       ],
+       [
+        180,
+        250
+       ]
+      ],
+      "#ff0000"
+     ],
+     [
+      "poly",
+      [
+       [
+        300,
+        200
+       ],
+       [
+        220,
+        150
+       ],
+       [
+        220,
+        250
+       ]
+      ],
+      "#0000ff"
+     ],
+     [
+      "text",
+      "CONTRADICTION",
+      200,
+      100,
+      25,
+      "#000000"
+     ]
+    ],
+    "x": 1200,
+    "y": 540,
+    "size": 1,
+    "turn": 0,
+    "move": "shake",
+    "text": "",
+    "at": [
+     59,
+     "contradiction"
+    ],
+    "arm": 1
+   }
+  ],
+  "note": "A profitable mistake",
+  "hit": [
+   59,
+   "contradiction"
+  ],
+  "kind": "free",
+  "at": [
+   59,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 64,
+  "place": "room",
+  "src": "sherloc.unodc.org"
+ },
+ {
+  "text": "CHARGING FOR THEIR FORGERY?",
+  "kind": "question",
+  "at": [
+   61,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 67,
+  "place": "street"
+ },
+ {
+  "title": "THE MOUNTING COST",
+  "points": [
+   {
+    "value": "15.6M",
+    "label": "PROMISE",
+    "size": 15,
+    "at": [
+     62,
+     "coming"
+    ]
+   },
+   {
+    "value": "190M",
+    "label": "TOTAL",
+    "size": 190,
+    "at": [
+     62,
+     "again"
+    ]
+   }
+  ],
+  "kind": "chart",
+  "at": [
+   62,
+   "amount"
+  ],
+  "mood": "calm",
+  "seed": 70,
+  "place": "room"
+ },
+ {
+  "label": "TOTAL PAID",
+  "before": "15.6M",
+  "after": "190M",
+  "hit": [
+   63,
+   "together"
+  ],
+  "kind": "score",
+  "at": [
+   63,
+   ""
+  ],
+  "mood": "dramatic",
+  "seed": 74,
+  "place": "street",
+  "src": "sherloc.unodc.org"
+ },
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": null,
+    "x": 600,
+    "y": 960,
+    "size": 1,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     65,
+     "stop"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "shapes",
+    "shapes": [
+     [
+      "rect",
+      200,
+      300,
+      20,
+      200,
+      "#555555"
+     ],
+     [
+      "poly",
+      [
+       [
+        210,
+        220
+       ],
+       [
+        350,
+        240
+       ],
+       [
+        350,
+        280
+       ],
+       [
+        210,
+        300
+       ]
+      ],
+      "#ff6600"
+     ]
+    ],
+    "x": 1200,
+    "y": 760,
+    "size": 1,
+    "turn": 0,
+    "move": "swing",
+    "text": "",
+    "at": [
+     65,
+     "stop"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Waiting for an airport",
+  "hit": [
+   65,
+   "stop"
+  ],
+  "kind": "free",
+  "at": [
+   65,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 77,
+  "place": "room",
+  "src": "lrb.co.uk"
+ },
+ {
+  "from": "inspector",
+  "to": "you",
+  "fromName": "Inspector",
+  "toName": "You",
+  "amount": "Suit",
+  "hit": [
+   66,
+   "wallet"
+  ],
+  "kind": "money",
+  "at": [
+   66,
+   ""
+  ],
+  "mood": "warm",
+  "seed": 42,
+  "place": "room",
+  "wipe": 1
+ },
+ {
+  "value": "93,500",
+  "label": "USD paid in May",
+  "hit": [
+   67,
+   "93,500"
+  ],
+  "kind": "number",
+  "at": [
+   67,
+   ""
+  ],
+  "mood": "nervous",
+  "seed": 45,
+  "place": "street",
+  "src": "sherloc.unodc.org"
+ },
+ {
+  "people": [
+   "inspector",
+   "you"
+  ],
+  "names": [
+   "Inspector",
+   "You"
+  ],
+  "speaker": "inspector",
+  "say": "Take a seat.",
+  "hit": [
+   68,
+   "seat"
+  ],
+  "kind": "people",
+  "at": [
+   68,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 48,
+  "place": "room"
+ },
+ {
+  "name": "Cost",
+  "look": "bank",
+  "action": "fall",
+  "note": "It only goes up",
+  "hit": [
+   69,
+   "costs"
+  ],
+  "kind": "building",
+  "at": [
+   69,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 51,
+  "place": "street"
+ },
+ {
+  "title": "Confession",
+  "lines": [
+   {
+    "text": "The money is gone.",
+    "at": [
+     70,
+     "gone"
+    ]
+   }
+  ],
+  "stamp": "GUILTY",
+  "hit": [
+   70,
+   "gone"
+  ],
+  "kind": "document",
+  "at": [
+   70,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 55,
+  "place": "room"
+ },
+ {
+  "notes": [
+   {
+    "text": "Not gone",
+    "at": [
+     71,
+     "maybe"
+    ]
+   }
+  ],
+  "kind": "tally",
+  "at": [
+   71,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 58,
+  "place": "street"
+ },
+ {
+  "notes": [],
+  "kind": "tally",
+  "at": [
+   72,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 61,
+  "place": "room"
+ },
+ {
+  "name": "Tomorrow",
+  "sub": "More to explain",
+  "stamp": "OVERDUE",
+  "hit": [
+   73,
+   "tomorrow"
+  ],
+  "kind": "file",
+  "at": [
+   73,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 64,
+  "place": "street"
+ },
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": [
+     [
+      "rect",
+      200,
+      500,
+      100,
+      200,
+      "#e0322c"
+     ],
+     [
+      "oval",
+      200,
+      300,
+      50,
+      50,
+      "#ffcccc"
+     ]
+    ],
+    "x": 200,
+    "y": 500,
+    "size": 1,
+    "turn": 0,
+    "move": "shake",
+    "text": "Shower",
+    "at": [
+     74,
+     "shower"
+    ],
+    "arm": 1
+   }
+  ],
+  "note": "The salesman is in your head",
+  "hit": [
+   74,
+   "shower"
+  ],
+  "kind": "free",
+  "at": [
+   74,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 68,
+  "place": "room"
+ },
+ {
+  "notes": [],
+  "kind": "tally",
+  "at": [
+   75,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 71,
+  "place": "street"
+ },
+ {
+  "people": [
+   "inspector"
+  ],
+  "names": [
+   "Priestess"
+  ],
+  "speaker": "inspector",
+  "say": "She wants pigeons.",
+  "hit": [
+   76,
+   "priestess"
+  ],
+  "kind": "people",
+  "at": [
+   76,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 74,
+  "place": "room"
+ },
+ {
+  "notes": [],
+  "kind": "tally",
+  "at": [
+   77,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 77,
+  "place": "street",
+  "src": "lrb.co.uk"
+ },
+ {
+  "items": [
+   {
+    "what": "thing",
+    "shapes": null,
+    "x": 700,
+    "y": 400,
+    "size": 1,
+    "turn": 0,
+    "move": "float",
+    "text": "More pigeons",
+    "at": [
+     78,
+     "ones"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "The ritual never ends",
+  "hit": [
+   78,
+   "ones"
+  ],
+  "kind": "free",
+  "at": [
+   78,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 81,
+  "place": "room"
+ },
+ {
+  "object": "envelope",
+  "note": "Customs charge",
+  "hit": [
+   79,
+   "parcel"
+  ],
+  "kind": "thing",
+  "at": [
+   79,
+   ""
+  ],
+  "mood": "warm",
+  "seed": 84,
+  "place": "street"
+ },
+ {
+  "label": "Fees paid",
+  "before": "0",
+  "after": "1",
+  "hit": [
+   80,
+   "insurance"
+  ],
+  "kind": "score",
+  "at": [
+   80,
+   ""
+  ],
+  "mood": "warm",
+  "seed": 87,
+  "place": "room"
+ },
+ {
+  "value": "7,762",
+  "label": "FBI complaints",
+  "hit": [
+   81,
+   "7,762"
+  ],
+  "kind": "number",
+  "at": [
+   81,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 90,
+  "place": "street",
+  "src": "uploads.finsidersbrasil.com.br"
+ },
+ {
+  "notes": [],
+  "kind": "tally",
+  "at": [
+   82,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 94,
+  "place": "room",
+  "src": "uploads.finsidersbrasil.com.br"
+ },
+ {
+  "from": "customer",
+  "to": "boss",
+  "fromName": "Victim",
+  "toName": "Scammer",
+  "amount": "Small fee",
+  "hit": [
+   83,
+   "fee"
+  ],
+  "kind": "money",
+  "at": [
+   83,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 97,
+  "place": "street"
+ },
+ {
+  "verdict": "STOP",
+  "note": "Someone has to stop you",
+  "hit": [
+   84,
+   "stop"
+  ],
+  "kind": "court",
+  "at": [
+   84,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 100,
+  "place": "room"
+ },
+ {
+  "name": "Cayman Islands",
+  "sub": "Offshore Accounts",
+  "stamp": "TRANSFER",
+  "hit": [
+   85,
+   "branch"
+  ],
+  "kind": "file",
+  "at": [
+   85,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 49,
+  "place": "street",
+  "src": "sherloc.unodc.org",
+  "wipe": 1
+ },
+ {
+  "name": "Santander",
+  "look": "bank",
+  "action": "rise",
+  "note": "Wants to buy",
+  "hit": [
+   86,
+   "santander"
+  ],
+  "kind": "building",
+  "at": [
+   86,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 52,
+  "place": "room",
+  "src": "sherloc.unodc.org"
+ },
+ {
+  "people": [
+   "banker",
+   "you"
+  ],
+  "speaker": "banker",
+  "say": "Where is the money?",
+  "hit": [
+   87,
+   "asked"
+  ],
+  "kind": "people",
+  "at": [
+   87,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 55,
+  "place": "street"
+ },
+ {
+  "text": "WHERE IS HALF THE CAPITAL?",
+  "kind": "question",
+  "at": [
+   88,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 58,
+  "place": "room",
+  "src": "sherloc.unodc.org"
+ },
+ {
+  "object": "envelope",
+  "note": "Empty",
+  "hit": [
+   89,
+   "see"
+  ],
+  "kind": "thing",
+  "at": [
+   89,
+   ""
+  ],
+  "mood": "dramatic",
+  "seed": 62,
+  "place": "street"
+ },
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": [
+     [
+      "oval",
+      200,
+      200,
+      50,
+      80,
+      "#ff0000"
+     ],
+     [
+      "rect",
+      180,
+      280,
+      40,
+      100,
+      "#0000ff"
+     ]
+    ],
+    "x": 120,
+    "y": 700,
+    "size": 1,
+    "turn": 0,
+    "move": "float",
+    "text": "It's a field",
+    "at": [
+     90,
+     "field"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "thing",
+    "shapes": [
+     [
+      "poly",
+      [
+       [
+        300,
+        300
+       ],
+       [
+        350,
+        350
+       ],
+       [
+        400,
+        300
+       ]
+      ],
+      "#a52a2a"
+     ]
+    ],
+    "x": 300,
+    "y": 800,
+    "size": 1,
+    "turn": 0,
+    "move": "shake",
+    "text": "No goat",
+    "at": [
+     90,
+     "goat"
+    ],
+    "arm": 1
+   }
+  ],
+  "hit": [
+   90,
+   "field"
+  ],
+  "kind": "free",
+  "at": [
+   90,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 65,
+  "place": "room"
+ },
+ {
+  "dates": [
+   {
+    "top": "Jan",
+    "num": "20",
+    "note": "Charges added",
+    "at": [
+     91,
+     "20th"
+    ]
+   }
+  ],
+  "kind": "dates",
+  "at": [
+   91,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 68,
+  "place": "street",
+  "src": "sherloc.unodc.org"
+ },
+ {
+  "value": "1",
+  "label": "Month after meeting",
+  "hit": [
+   92,
+   "month"
+  ],
+  "kind": "number",
+  "at": [
+   92,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 71,
+  "place": "room",
+  "src": "sherloc.unodc.org"
+ },
+ {
+  "from": "banker",
+  "to": "you",
+  "fromName": "Banker",
+  "toName": "You",
+  "hit": [
+   93,
+   "money"
+  ],
+  "kind": "money",
+  "at": [
+   93,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 75,
+  "place": "street"
+ },
+ {
+  "name": "Bank",
+  "look": "bank",
+  "action": "fall",
+  "note": "Collapse",
+  "hit": [
+   94,
+   "collapsed"
+  ],
+  "kind": "building",
+  "at": [
+   94,
+   ""
+  ],
+  "mood": "sad",
+  "seed": 78,
+  "place": "room",
+  "src": "en.wikipedia.org"
+ },
+ {
+  "who": "banker",
+  "sentence": "Arrested",
+  "hit": [
+   95,
+   "arrested"
+  ],
+  "kind": "prison",
+  "at": [
+   95,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 81,
+  "place": "street",
+  "src": "en.wikipedia.org"
+ },
+ {
+  "notes": [
+   {
+    "text": "Case closed?",
+    "at": [
+     96,
+     "ended"
+    ]
+   }
+  ],
+  "kind": "tally",
+  "at": [
+   96,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 84,
+  "place": "room",
+  "src": "en.wikipedia.org"
+ },
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": [
+     [
+      "rect",
+      200,
+      200,
+      150,
+      250,
+      "#e74c3c"
+     ]
+    ],
+    "x": 960,
+    "y": 700,
+    "size": 1.0,
+    "turn": 0,
+    "move": "pop",
+    "text": "rich",
+    "at": [
+     98,
+     "rich"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "You are rich again",
+  "hit": [
+   98,
+   "rich"
+  ],
+  "kind": "free",
+  "at": [
+   98,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 56,
+  "place": "street",
+  "wipe": 1
+ },
+ {
+  "object": "cabinet",
+  "note": "Visible things",
+  "hit": [
+   99,
+   "things"
+  ],
+  "kind": "thing",
+  "at": [
+   99,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 59,
+  "place": "street"
+ },
+ {
+  "value": "the gang",
+  "label": "did what they did",
+  "say": "We bought it all!",
+  "hit": [
+   100,
+   "did"
+  ],
+  "kind": "crowd",
+  "at": [
+   100,
+   "gang"
+  ],
+  "mood": "calm",
+  "seed": 62,
+  "place": "room",
+  "src": "sherloc.unodc.org"
+ },
+ {
+  "name": "Real Bank",
+  "look": "bank",
+  "action": "rise",
+  "note": "Shares bought",
+  "hit": [
+   101,
+   "shares"
+  ],
+  "kind": "building",
+  "at": [
+   101,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 65,
+  "place": "street",
+  "src": "sherloc.unodc.org"
+ },
+ {
+  "verdict": "Guilty",
+  "note": "The judge sees it",
+  "hit": [
+   102,
+   "judge"
+  ],
+  "kind": "court",
+  "at": [
+   102,
+   "judge"
+  ],
+  "mood": "tense",
+  "seed": 69,
+  "place": "room"
+ },
+ {
+  "name": "Seized House",
+  "look": "house",
+  "action": "fall",
+  "note": "Taken away",
+  "hit": [
+   103,
+   "house"
+  ],
+  "kind": "building",
+  "at": [
+   103,
+   "house"
+  ],
+  "mood": "curious",
+  "seed": 72,
+  "place": "street",
+  "src": "sherloc.unodc.org"
+ },
+ {
+  "items": [
+   {
+    "what": "dog",
+    "shapes": [
+     [
+      "oval",
+      200,
+      200,
+      80,
+      50,
+      "#f39c12"
+     ]
+    ],
+    "x": 960,
+    "y": 800,
+    "size": 0.8,
+    "turn": 0,
+    "move": "right",
+    "text": "sniff",
+    "at": [
+     104,
+     "dogs"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Sniffer dogs",
+  "hit": [
+   104,
+   "dogs"
+  ],
+  "kind": "free",
+  "at": [
+   104,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 75,
+  "place": "street"
+ },
+ {
+  "dates": [
+   {
+    "top": "Nov",
+    "num": "2005",
+    "note": "Guilty plea",
+    "at": [
+     105,
+     "guilty"
+    ]
+   }
+  ],
+  "kind": "dates",
+  "at": [
+   105,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 78,
+  "place": "street",
+  "src": "sherloc.unodc.org"
+ },
+ {
+  "from": "boss",
+  "to": "customer",
+  "fromName": "Nwude",
+  "toName": "Victims",
+  "amount": "All of it",
+  "hit": [
+   106,
+   "victims"
+  ],
+  "kind": "money",
+  "at": [
+   106,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 82,
+  "place": "room"
+ },
+ {
+  "label": "Years served",
+  "before": "25",
+  "after": "0",
+  "hit": [
+   107,
+   "lost"
+  ],
+  "kind": "score",
+  "at": [
+   107,
+   "lost"
+  ],
+  "mood": "warm",
+  "seed": 85,
+  "place": "street",
+  "src": "en.wikipedia.org"
+ },
+ {
+  "title": "Serious Paper",
+  "lines": [
+   {
+    "text": "Property in Lagos",
+    "at": [
+     108,
+     "lagos"
+    ]
+   },
+   {
+    "text": "For your eyes only",
+    "at": [
+     108,
+     "yours"
+    ]
+   }
+  ],
+  "stamp": "FALSE",
+  "hit": [
+   108,
+   "paper"
+  ],
+  "kind": "document",
+  "at": [
+   108,
+   ""
+  ],
+  "mood": "warm",
+  "seed": 88,
+  "place": "room",
+  "src": "en.wikipedia.org"
+ },
+ {
+  "text": "Would you leave it alone?",
+  "kind": "question",
+  "at": [
+   109,
+   "paper"
+  ],
+  "mood": "hushed",
+  "seed": 91,
+  "place": "street"
+ },
+ {
+  "dates": [
+   {
+    "top": "Mar",
+    "num": "2026",
+    "note": "Sentenced again",
+    "at": [
+     110,
+     "2026"
+    ]
+   }
+  ],
+  "kind": "dates",
+  "at": [
+   110,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 95,
+  "place": "room",
+  "src": "tvcnews.tv"
+ },
+ {
+  "who": "Nwude",
+  "sentence": "1 Year",
+  "hit": [
+   111,
+   "year"
+  ],
+  "kind": "prison",
+  "at": [
+   111,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 98,
+  "place": "street",
+  "src": "tvcnews.tv"
+ },
+ {
+  "items": [
+   {
+    "what": "money",
+    "shapes": [
+     [
+      "rect",
+      200,
+      200,
+      60,
+      40,
+      "#27ae60"
+     ]
+    ],
+    "x": 960,
+    "y": 500,
+    "size": 1.0,
+    "turn": 0,
+    "move": "spin",
+    "text": "never sold",
+    "at": [
+     112,
+     "sold"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "The phantom airport",
+  "hit": [
+   112,
+   "sold"
+  ],
+  "kind": "free",
+  "at": [
+   112,
+   "airport"
+  ],
+  "mood": "amused",
+  "seed": 101,
+  "place": "burst"
+ },
+ {
+  "object": "brick",
+  "note": "A real property",
+  "hit": [
+   113,
+   "really"
+  ],
+  "kind": "thing",
+  "at": [
+   113,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 104,
+  "place": "street",
+  "src": "tvcnews.tv"
+ },
+ {
+  "text": "Sell an airport that's fake?",
+  "kind": "question",
+  "at": [
+   114,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 63,
+  "place": "burst",
+  "wipe": 1
+ },
+ {
+  "people": [
+   "you",
+   "customer"
+  ],
+  "names": [
+   "You",
+   "Buyer"
+  ],
+  "speaker": "customer",
+  "say": "Wait. Where's the airport?",
+  "hit": [
+   115,
+   "asks"
+  ],
+  "kind": "people",
+  "at": [
+   115,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 66,
+  "place": "street"
+ },
+ {
+  "places": [
+   {
+    "text": "Poyais",
+    "at": [
+     116,
+     "poyais"
+    ]
+   },
+   {
+    "text": "Brazil",
+    "at": [
+     116,
+     "brazil"
+    ]
+   }
+  ],
+  "kind": "world",
+  "at": [
+   116,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 69,
+  "place": "street"
+ },
+ {
+  "from": "banker",
+  "to": "you",
+  "fromName": "The Banker",
+  "toName": "You",
+  "amount": "Last fee",
+  "hit": [
+   117,
+   "bought"
+  ],
+  "kind": "money",
+  "at": [
+   117,
+   ""
+  ],
+  "mood": "dramatic",
+  "seed": 72,
+  "place": "room"
+ },
+ {
+  "object": "box",
+  "note": "Nothing inside to see",
+  "hit": [
+   118,
+   "nothing"
+  ],
+  "kind": "thing",
+  "at": [
+   118,
+   ""
+  ],
+  "mood": "dramatic",
+  "seed": 76,
+  "place": "street"
+ },
+ {
+  "items": [
+   {
+    "what": "sun",
+    "shapes": [
+     [
+      "line",
+      [
+       [
+        200,
+        25
+       ],
+       [
+        200,
+        375
+       ]
+      ],
+      16,
+      "#FF922B"
+     ],
+     [
+      "line",
+      [
+       [
+        25,
+        200
+       ],
+       [
+        375,
+        200
+       ]
+      ],
+      16,
+      "#FF922B"
+     ],
+     [
+      "line",
+      [
+       [
+        76,
+        76
+       ],
+       [
+        324,
+        324
+       ]
+      ],
+      14,
+      "#FFD43B"
+     ],
+     [
+      "line",
+      [
+       [
+        324,
+        76
+       ],
+       [
+        76,
+        324
+       ]
+      ],
+      14,
+      "#FFD43B"
+     ],
+     [
+      "oval",
+      200,
+      200,
+      118,
+      118,
+      "#FF922B"
+     ],
+     [
+      "oval",
+      200,
+      200,
+      104,
+      104,
+      "#FFD43B"
+     ],
+     [
+      "oval",
+      200,
+      200,
+      82,
+      82,
+      "#FFF3BF"
+     ],
+     [
+      "line",
+      [
+       [
+        200,
+        200
+       ],
+       [
+        200,
+        148
+       ]
+      ],
+      10,
+      "#333333"
+     ],
+     [
+      "line",
+      [
+       [
+        200,
+        200
+       ],
+       [
+        200,
+        128
+       ]
+      ],
+      6,
+      "#E03131"
+     ],
+     [
+      "oval",
+      200,
+      200,
+      10,
+      10,
+      "#333333"
+     ],
+     [
+      "text",
+      "NOON",
+      200,
+      252,
+      32,
+      "#333333"
+     ]
+    ],
+    "x": 960,
+    "y": 200,
+    "size": 0.72,
+    "turn": 0,
+    "move": "rise",
+    "text": "",
+    "at": [
+     119,
+     "noon"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "runway",
+    "shapes": [
+     [
+      "oval",
+      200,
+      268,
+      195,
+      48,
+      "#74B816"
+     ],
+     [
+      "rect",
+      40,
+      210,
+      320,
+      68,
+      "#495057"
+     ],
+     [
+      "oval",
+      140,
+      215,
+      34,
+      26,
+      "#74B816"
+     ],
+     [
+      "oval",
+      350,
+      235,
+      34,
+      34,
+      "#74B816"
+     ],
+     [
+      "oval",
+      52,
+      225,
+      28,
+      24,
+      "#74B816"
+     ],
+     [
+      "rect",
+      88,
+      238,
+      44,
+      10,
+      "#FFFFFF"
+     ],
+     [
+      "rect",
+      210,
+      238,
+      52,
+      10,
+      "#FFFFFF"
+     ],
+     [
+      "rect",
+      286,
+      238,
+      34,
+      10,
+      "#FFFFFF"
+     ],
+     [
+      "oval",
+      115,
+      186,
+      9,
+      7,
+      "#495057"
+     ],
+     [
+      "oval",
+      170,
+      180,
+      8,
+      6,
+      "#343A40"
+     ],
+     [
+      "oval",
+      310,
+      192,
+      10,
+      6,
+      "#495057"
+     ],
+     [
+      "rect",
+      110,
+      295,
+      180,
+      44,
+      "#E9ECEF"
+     ],
+     [
+      "text",
+      "RUNWAY",
+      200,
+      327,
+      28,
+      "#343A40"
+     ]
+    ],
+    "x": 960,
+    "y": 905,
+    "size": 1.05,
+    "turn": 0,
+    "move": "shake",
+    "text": "",
+    "at": [
+     119,
+     "runway"
+    ],
+    "arm": 1
+   },
+   {
+    "what": "you",
+    "shapes": null,
+    "x": 430,
+    "y": 660,
+    "size": 1.0,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     119,
+     "field"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "goat",
+    "shapes": [
+     [
+      "rect",
+      105,
+      275,
+      26,
+      95,
+      "#CED4DA"
+     ],
+     [
+      "rect",
+      215,
+      275,
+      26,
+      95,
+      "#CED4DA"
+     ],
+     [
+      "poly",
+      [
+       [
+        86,
+        215
+       ],
+       [
+        52,
+        180
+       ],
+       [
+        72,
+        235
+       ]
+      ],
+      "#F1F3F5"
+     ],
+     [
+      "oval",
+      168,
+      238,
+      96,
+      60,
+      "#F8F9FA"
+     ],
+     [
+      "oval",
+      142,
+      226,
+      42,
+      30,
+      "#A67B5B"
+     ],
+     [
+      "rect",
+      128,
+      278,
+      28,
+      96,
+      "#F8F9FA"
+     ],
+     [
+      "rect",
+      234,
+      278,
+      28,
+      96,
+      "#F8F9FA"
+     ],
+     [
+      "rect",
+      103,
+      364,
+      30,
+      18,
+      "#3D3129"
+     ],
+     [
+      "rect",
+      126,
+      368,
+      30,
+      18,
+      "#3D3129"
+     ],
+     [
+      "rect",
+      213,
+      364,
+      30,
+      18,
+      "#3D3129"
+     ],
+     [
+      "rect",
+      232,
+      368,
+      30,
+      18,
+      "#3D3129"
+     ],
+     [
+      "poly",
+      [
+       [
+        220,
+        210
+       ],
+       [
+        275,
+        115
+       ],
+       [
+        318,
+        145
+       ],
+       [
+        255,
+        245
+       ]
+      ],
+      "#F8F9FA"
+     ],
+     [
+      "poly",
+      [
+       [
+        268,
+        118
+       ],
+       [
+        232,
+        68
+       ],
+       [
+        254,
+        60
+       ],
+       [
+        286,
+        108
+       ]
+      ],
+      "#868E96"
+     ],
+     [
+      "poly",
+      [
+       [
+        286,
+        112
+       ],
+       [
+        264,
+        58
+       ],
+       [
+        284,
+        56
+       ],
+       [
+        302,
+        108
+       ]
+      ],
+      "#6C757D"
+     ],
+     [
+      "oval",
+      305,
+      134,
+      54,
+      36,
+      "#F8F9FA"
+     ],
+     [
+      "poly",
+      [
+       [
+        268,
+        124
+       ],
+       [
+        228,
+        136
+       ],
+       [
+        262,
+        148
+       ]
+      ],
+      "#E9ECEF"
+     ],
+     [
+      "poly",
+      [
+       [
+        318,
+        162
+       ],
+       [
+        340,
+        206
+       ],
+       [
+        350,
+        156
+       ]
+      ],
+      "#A67B5B"
+     ],
+     [
+      "oval",
+      352,
+      130,
+      9,
+      8,
+      "#495057"
+     ],
+     [
+      "oval",
+      312,
+      118,
+      15,
+      15,
+      "#FFFFFF"
+     ],
+     [
+      "oval",
+      319,
+      112,
+      7,
+      7,
+      "#212529"
+     ],
+     [
+      "poly",
+      [
+       [
+        345,
+        146
+       ],
+       [
+        375,
+        140
+       ],
+       [
+        372,
+        158
+       ],
+       [
+        346,
+        154
+       ]
+      ],
+      "#495057"
+     ]
+    ],
+    "x": 960,
+    "y": 760,
+    "size": 0.95,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     119,
+     "goat"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "windsock",
+    "shapes": [
+     [
+      "oval",
+      120,
+      382,
+      58,
+      14,
+      "#74B816"
+     ],
+     [
+      "rect",
+      98,
+      358,
+      44,
+      24,
+      "#495057"
+     ],
+     [
+      "rect",
+      113,
+      44,
+      14,
+      320,
+      "#6C757D"
+     ],
+     [
+      "oval",
+      120,
+      42,
+      14,
+      14,
+      "#ADB5BD"
+     ],
+     [
+      "line",
+      [
+       [
+        120,
+        66
+       ],
+       [
+        168,
+        54
+       ]
+      ],
+      5,
+      "#495057"
+     ],
+     [
+      "line",
+      [
+       [
+        120,
+        104
+       ],
+       [
+        168,
+        126
+       ]
+      ],
+      5,
+      "#495057"
+     ],
+     [
+      "poly",
+      [
+       [
+        164,
+        52
+       ],
+       [
+        208,
+        60
+       ],
+       [
+        208,
+        128
+       ],
+       [
+        164,
+        132
+       ]
+      ],
+      "#FF6B00"
+     ],
+     [
+      "poly",
+      [
+       [
+        208,
+        60
+       ],
+       [
+        250,
+        68
+       ],
+       [
+        250,
+        124
+       ],
+       [
+        208,
+        128
+       ]
+      ],
+      "#FFFFFF"
+     ],
+     [
+      "poly",
+      [
+       [
+        250,
+        68
+       ],
+       [
+        292,
+        76
+       ],
+       [
+        292,
+        120
+       ],
+       [
+        250,
+        124
+       ]
+      ],
+      "#FF6B00"
+     ],
+     [
+      "poly",
+      [
+       [
+        292,
+        76
+       ],
+       [
+        330,
+        84
+       ],
+       [
+        330,
+        116
+       ],
+       [
+        292,
+        120
+       ]
+      ],
+      "#FFFFFF"
+     ],
+     [
+      "poly",
+      [
+       [
+        330,
+        84
+       ],
+       [
+        370,
+        92
+       ],
+       [
+        370,
+        112
+       ],
+       [
+        330,
+        116
+       ]
+      ],
+      "#FF6B00"
+     ],
+     [
+      "oval",
+      164,
+      92,
+      10,
+      40,
+      "#D9480F"
+     ]
+    ],
+    "x": 1470,
+    "y": 680,
+    "size": 1.4,
+    "turn": 0,
+    "move": "swing",
+    "text": "",
+    "at": [
+     119,
+     "windsock"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Noon. Nobody came.",
+  "hit": [
+   119,
+   "noon"
+  ],
+  "kind": "free",
+  "at": [
+   119,
+   ""
+  ],
+  "mood": "warm",
+  "seed": 79,
+  "place": "room"
+ },
+ {
+  "title": "MINISTRY LETTER",
+  "lines": [
+   {
+    "text": "Very good news for you!",
+    "at": [
+     120,
+     "good"
+    ]
+   },
+   {
+    "text": "From the Ministry",
+    "at": [
+     120,
+     "ministry"
+    ]
+   },
+   {
+    "text": "Re: Your Airport",
+    "at": [
+     120,
+     "airport"
+    ]
+   }
+  ],
+  "stamp": "OFFICIAL",
+  "hit": [
+   120,
+   "ministry"
+  ],
+  "kind": "document",
+  "at": [
+   120,
+   ""
+  ],
+  "mood": "excited",
+  "seed": 82,
+  "place": "street"
+ },
+ {
+  "value": "$40 million",
+  "label": "Offer for your airport",
+  "hit": [
+   121,
+   "forty"
+  ],
+  "kind": "number",
+  "at": [
+   121,
+   ""
+  ],
+  "mood": "excited",
+  "seed": 85,
+  "place": "burst"
+ },
+ {
+  "name": "RELEASE FEE",
+  "sub": "Paperwork fee",
+  "stamp": "PAY FIRST",
+  "hit": [
+   122,
+   "dollars"
+  ],
+  "kind": "file",
+  "at": [
+   122,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 89,
+  "place": "street"
+ },
+ {
+  "note": "You know this scam.",
+  "hit": [
+   123,
+   "exactly"
+  ],
+  "kind": "night",
+  "at": [
+   123,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 92,
+  "place": "room"
+ },
+ {
+  "items": [
+   {
+    "what": "price-tag",
+    "shapes": [
+     [
+      "line",
+      [
+       [
+        200,
+        0
+       ],
+       [
+        200,
+        105
+       ]
+      ],
+      8,
+      "#8D6E63"
+     ],
+     [
+      "poly",
+      [
+       [
+        140,
+        105
+       ],
+       [
+        260,
+        105
+       ],
+       [
+        335,
+        180
+       ],
+       [
+        335,
+        340
+       ],
+       [
+        65,
+        340
+       ],
+       [
+        65,
+        180
+       ]
+      ],
+      "#E03131"
+     ],
+     [
+      "rect",
+      88,
+      185,
+      224,
+      132,
+      "#FFF5F5"
+     ],
+     [
+      "oval",
+      200,
+      142,
+      22,
+      22,
+      "#FFD43B"
+     ],
+     [
+      "oval",
+      200,
+      142,
+      10,
+      10,
+      "#2B2D42"
+     ],
+     [
+      "text",
+      "TINY FEE",
+      200,
+      268,
+      42,
+      "#C92A2A"
+     ],
+     [
+      "text",
+      "PLUS CENTS",
+      200,
+      214,
+      24,
+      "#495057"
+     ]
+    ],
+    "x": 470,
+    "y": 290,
+    "size": 0.9,
+    "turn": -10,
+    "move": "drop",
+    "text": "",
+    "at": [
+     124,
+     "cents"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "bait",
+    "shapes": [
+     [
+      "line",
+      [
+       [
+        200,
+        0
+       ],
+       [
+        200,
+        175
+       ]
+      ],
+      6,
+      "#495057"
+     ],
+     [
+      "line",
+      [
+       [
+        200,
+        150
+       ],
+       [
+        200,
+        275
+       ]
+      ],
+      14,
+      "#ADB5BD"
+     ],
+     [
+      "line",
+      [
+       [
+        200,
+        275
+       ],
+       [
+        165,
+        315
+       ]
+      ],
+      14,
+      "#ADB5BD"
+     ],
+     [
+      "line",
+      [
+       [
+        165,
+        315
+       ],
+       [
+        120,
+        295
+       ]
+      ],
+      14,
+      "#ADB5BD"
+     ],
+     [
+      "line",
+      [
+       [
+        120,
+        295
+       ],
+       [
+        118,
+        248
+       ]
+      ],
+      14,
+      "#ADB5BD"
+     ],
+     [
+      "poly",
+      [
+       [
+        104,
+        256
+       ],
+       [
+        118,
+        225
+       ],
+       [
+        132,
+        256
+       ]
+      ],
+      "#ADB5BD"
+     ],
+     [
+      "rect",
+      142,
+      190,
+      196,
+      108,
+      "#FCC419"
+     ],
+     [
+      "rect",
+      154,
+      202,
+      172,
+      84,
+      "#FFF3BF"
+     ],
+     [
+      "text",
+      "$40M",
+      240,
+      256,
+      56,
+      "#2B8A3E"
+     ],
+     [
+      "poly",
+      [
+       [
+        326,
+        156
+       ],
+       [
+        334,
+        174
+       ],
+       [
+        352,
+        182
+       ],
+       [
+        334,
+        190
+       ],
+       [
+        326,
+        208
+       ],
+       [
+        318,
+        190
+       ],
+       [
+        300,
+        182
+       ],
+       [
+        318,
+        174
+       ]
+      ],
+      "#FFD43B"
+     ]
+    ],
+    "x": 1410,
+    "y": 310,
+    "size": 1.0,
+    "turn": 6,
+    "move": "swing",
+    "text": "",
+    "at": [
+     124,
+     "cents"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "you",
+    "shapes": null,
+    "x": 690,
+    "y": 660,
+    "size": 1.0,
+    "turn": 0,
+    "move": "right",
+    "text": "",
+    "at": [
+     125,
+     "looking"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "wallet",
+    "shapes": [
+     [
+      "poly",
+      [
+       [
+        95,
+        155
+       ],
+       [
+        215,
+        92
+       ],
+       [
+        252,
+        162
+       ],
+       [
+        132,
+        225
+       ]
+      ],
+      "#40C057"
+     ],
+     [
+      "poly",
+      [
+       [
+        165,
+        150
+       ],
+       [
+        285,
+        108
+       ],
+       [
+        315,
+        180
+       ],
+       [
+        195,
+        222
+       ]
+      ],
+      "#2F9E44"
+     ],
+     [
+      "oval",
+      208,
+      148,
+      22,
+      14,
+      "#B2F2BB"
+     ],
+     [
+      "text",
+      "$",
+      208,
+      158,
+      28,
+      "#1E6B2C"
+     ],
+     [
+      "rect",
+      62,
+      168,
+      276,
+      174,
+      "#5C3D2E"
+     ],
+     [
+      "rect",
+      54,
+      186,
+      292,
+      164,
+      "#8B5A2B"
+     ],
+     [
+      "line",
+      [
+       [
+        72,
+        202
+       ],
+       [
+        328,
+        202
+       ]
+      ],
+      4,
+      "#E9C46A"
+     ],
+     [
+      "line",
+      [
+       [
+        72,
+        334
+       ],
+       [
+        328,
+        334
+       ]
+      ],
+      4,
+      "#E9C46A"
+     ],
+     [
+      "rect",
+      262,
+      238,
+      94,
+      54,
+      "#6F4518"
+     ],
+     [
+      "oval",
+      290,
+      265,
+      14,
+      14,
+      "#FFD43B"
+     ],
+     [
+      "text",
+      "WALLET",
+      165,
+      278,
+      34,
+      "#F4D35E"
+     ]
+    ],
+    "x": 1290,
+    "y": 710,
+    "size": 0.98,
+    "turn": -8,
+    "move": "shake",
+    "text": "",
+    "at": [
+     125,
+     "wallet"
+    ],
+    "arm": 1
+   }
+  ],
+  "note": "Why are you reaching?",
+  "hit": [
+   125,
+   "wallet"
+  ],
+  "kind": "free",
+  "at": [
+   124,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 95,
+  "place": "street",
+  "last": 1
+ }
+]

@@ -1,0 +1,161 @@
+{
+  "shots": [
+    {
+      "line": 85,
+      "kind": "file",
+      "name": "Cayman Islands",
+      "sub": "Offshore Accounts",
+      "stamp": "TRANSFER",
+      "hit": "branch"
+    },
+    {
+      "line": 86,
+      "kind": "building",
+      "name": "Santander",
+      "look": "bank",
+      "action": "rise",
+      "note": "Wants to buy",
+      "hit": "Santander"
+    },
+    {
+      "line": 87,
+      "kind": "people",
+      "people": [
+        "banker",
+        "you"
+      ],
+      "speaker": "banker",
+      "say": "Where is the money?",
+      "hit": "asked"
+    },
+    {
+      "line": 88,
+      "kind": "question",
+      "text": "WHERE IS HALF THE CAPITAL?"
+    },
+    {
+      "line": 89,
+      "kind": "thing",
+      "object": "envelope",
+      "note": "Empty",
+      "hit": "see"
+    },
+    {
+      "line": 90,
+      "kind": "free",
+      "items": [
+        {
+          "what": "you",
+          "shapes": [
+            [
+              "oval",
+              200,
+              200,
+              50,
+              80,
+              "#ff0000"
+            ],
+            [
+              "rect",
+              180,
+              280,
+              40,
+              100,
+              "#0000ff"
+            ]
+          ],
+          "x": 100,
+          "y": 700,
+          "size": 1,
+          "move": "float",
+          "text": "It's a field",
+          "at": "field"
+        },
+        {
+          "what": "thing",
+          "shapes": [
+            [
+              "poly",
+              [
+                [
+                  300,
+                  300
+                ],
+                [
+                  350,
+                  350
+                ],
+                [
+                  400,
+                  300
+                ]
+              ],
+              "#a52a2a"
+            ]
+          ],
+          "x": 300,
+          "y": 800,
+          "size": 1,
+          "move": "shake",
+          "text": "No goat",
+          "at": "goat"
+        }
+      ],
+      "hit": "field"
+    },
+    {
+      "line": 91,
+      "kind": "dates",
+      "dates": [
+        {
+          "top": "Jan",
+          "num": "20",
+          "note": "Charges added",
+          "at": "20th"
+        }
+      ]
+    },
+    {
+      "line": 92,
+      "kind": "number",
+      "value": "1",
+      "label": "Month after meeting",
+      "hit": "month"
+    },
+    {
+      "line": 93,
+      "kind": "money",
+      "from": "banker",
+      "to": "you",
+      "fromName": "Banker",
+      "toName": "You",
+      "hit": "money"
+    },
+    {
+      "line": 94,
+      "kind": "building",
+      "name": "Bank",
+      "look": "bank",
+      "action": "fall",
+      "note": "Collapse",
+      "hit": "collapsed"
+    },
+    {
+      "line": 95,
+      "kind": "prison",
+      "who": "banker",
+      "sentence": "Arrested",
+      "hit": "arrested"
+    },
+    {
+      "line": 96,
+      "kind": "tally",
+      "notes": [
+        {
+          "text": "Case closed?",
+          "at": "ended"
+        }
+      ]
+    }
+  ]
+}

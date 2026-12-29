@@ -1,0 +1,277 @@
+{
+  "shots": [
+    {
+      "line": 35,
+      "kind": "dates",
+      "dates": [
+        {
+          "top": "MARCH",
+          "num": "1995",
+          "note": "A fateful proposal",
+          "at": "March"
+        }
+      ]
+    },
+    {
+      "line": 35,
+      "word": "Nelson",
+      "kind": "world",
+      "places": [
+        {
+          "text": "São Paulo",
+          "at": "Paulo"
+        },
+        {
+          "text": "Nigeria",
+          "at": "Brazil"
+        }
+      ]
+    },
+    {
+      "line": 36,
+      "kind": "document",
+      "title": "OFFICIAL PROPOSAL",
+      "lines": [
+        {
+          "text": "Ministry of Aviation",
+          "at": "Ministry"
+        },
+        {
+          "text": "Abuja Airport Contract",
+          "at": "Abuja"
+        }
+      ],
+      "hit": "Aviation"
+    },
+    {
+      "line": 37,
+      "kind": "tally",
+      "notes": [
+        {
+          "text": "Urban Legend",
+          "at": "famous"
+        },
+        {
+          "text": "Court Reality",
+          "at": "version"
+        }
+      ]
+    },
+    {
+      "line": 38,
+      "kind": "people",
+      "people": [
+        "boss",
+        "banker"
+      ],
+      "names": [
+        "Con Man",
+        "Sakaguchi"
+      ],
+      "speaker": "boss",
+      "say": "I am the Bank Governor, trust me.",
+      "hit": "banker"
+    },
+    {
+      "line": 39,
+      "kind": "building",
+      "name": "ABUJA INTL",
+      "look": "office",
+      "action": "stand",
+      "note": "A very real airport",
+      "hit": "Abuja"
+    },
+    {
+      "line": 40,
+      "kind": "number",
+      "value": "13",
+      "label": "Years in existence",
+      "hit": "thirteen"
+    },
+    {
+      "line": 41,
+      "kind": "file",
+      "name": "UN REPORT",
+      "sub": "Legal Summary",
+      "stamp": "VERIFIED",
+      "hit": "online"
+    },
+    {
+      "line": 42,
+      "kind": "screen",
+      "title": "Document Terms",
+      "rows": [
+        {
+          "text": "Contract: Abuja Airport",
+          "at": "letter"
+        },
+        {
+          "text": "Terms: No airport for sale",
+          "at": "offer"
+        }
+      ]
+    },
+    {
+      "line": 43,
+      "kind": "money",
+      "from": "clerk",
+      "to": "banker",
+      "fromName": "Ministry",
+      "toName": "Sakaguchi",
+      "amount": "39 million",
+      "hit": "dollars"
+    },
+    {
+      "line": 44,
+      "kind": "free",
+      "items": [
+        {
+          "what": "you",
+          "x": 400,
+          "y": 960,
+          "size": 1,
+          "move": "pop",
+          "at": "helps"
+        },
+        {
+          "what": "pie",
+          "shapes": [
+            [
+              "oval",
+              200,
+              200,
+              150,
+              75,
+              "#ffd700"
+            ],
+            [
+              "poly",
+              [
+                [200, 200],
+                [350, 150],
+                [300, 300]
+              ],
+              "#ff4500"
+            ],
+            [
+              "text",
+              "40%",
+              250,
+              220,
+              40,
+              "#ffffff"
+            ]
+          ],
+          "x": 1000,
+          "y": 800,
+          "size": 1,
+          "move": "grow",
+          "at": "percent"
+        }
+      ],
+      "note": "A very big slice of the pie",
+      "hit": "keep"
+    },
+    {
+      "line": 45,
+      "kind": "score",
+      "label": "Your Cut",
+      "before": "0",
+      "after": "$15.6M",
+      "hit": "million"
+    },
+    {
+      "line": 46,
+      "kind": "compare",
+      "left": {
+        "value": "0",
+        "label": "Fake Airports",
+        "size": 5,
+        "at": "fake"
+      },
+      "right": {
+        "value": "1",
+        "label": "Real Runway",
+        "size": 100,
+        "at": "real"
+      }
+    },
+    {
+      "line": 47,
+      "kind": "chart",
+      "title": "The Total Drain",
+      "points": [
+        {
+          "value": "190M",
+          "label": "Cash",
+          "size": 190,
+          "at": "cash"
+        },
+        {
+          "value": "242M",
+          "label": "Total",
+          "size": 242,
+          "at": "interest"
+        }
+      ]
+    },
+    {
+      "line": 48,
+      "kind": "free",
+      "items": [
+        {
+          "what": "banker",
+          "x": 400,
+          "y": 960,
+          "size": 1,
+          "move": "shake",
+          "at": "paying"
+        },
+        {
+          "what": "ghost",
+          "shapes": [
+            [
+              "oval",
+              100,
+              200,
+              80,
+              40,
+              "#add8e6"
+            ],
+            [
+              "oval",
+              200,
+              200,
+              80,
+              40,
+              "#add8e6"
+            ],
+            [
+              "oval",
+              300,
+              200,
+              80,
+              40,
+              "#add8e6"
+            ],
+            [
+              "text",
+              "?",
+              200,
+              200,
+              100,
+              "#000000"
+            ]
+          ],
+          "x": 1100,
+          "y": 500,
+          "size": 1,
+          "move": "float",
+          "at": "for"
+        }
+      ],
+      "note": "Buying thin air",
+      "hit": "for"
+    }
+  ]
+}

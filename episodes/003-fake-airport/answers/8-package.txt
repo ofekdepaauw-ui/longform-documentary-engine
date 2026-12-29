@@ -1,0 +1,42 @@
+{
+  "thumbnails": [
+    {
+      "scene": "prop",
+      "words": ["JUST", "FEES"],
+      "shapes": [
+        ["rect", 0, 0, 400, 400, "#0d0d0d"],
+        ["rect", 98, 322, 22, 78, "#8A8F98"],
+        ["rect", 280, 322, 22, 78, "#8A8F98"],
+        ["rect", 32, 76, 336, 248, "#8A8F98"],
+        ["rect", 44, 88, 312, 224, "#0d0d0d"],
+        ["rect", 44, 88, 312, 44, "#E1251B"],
+        ["text", "FLIGHTS", 130, 112, 24, "#e2e2e2"],
+        ["rect", 56, 146, 108, 66, "#8A8F98"],
+        ["rect", 59, 149, 102, 60, "#0d0d0d"],
+        ["text", "00", 96, 180, 36, "#E1251B"],
+        ["line", [[56, 179], [164, 179]], 2, "#8A8F98"],
+        ["rect", 176, 146, 168, 66, "#8A8F98"],
+        ["rect", 179, 149, 162, 60, "#0d0d0d"],
+        ["text", "NONE", 220, 180, 32, "#e2e2e2"],
+        ["line", [[176, 179], [344, 179]], 2, "#8A8F98"],
+        ["rect", 56, 226, 288, 72, "#FFD400"],
+        ["rect", 60, 230, 280, 64, "#0d0d0d"],
+        ["text", "$190M", 128, 256, 40, "#00B140"],
+        ["line", [[56, 262], [344, 262]], 2, "#8A8F98"]
+      ],
+      "why": "One close-up departures board on black showing zero flights alongside $190M pairs with 'JUST FEES' to ask how an empty airport took in millions, using the proven institutional-object-in-trouble angle."
+    },
+    {
+      "scene": "paid",
+      "words": ["STILL", "PAID"],
+      "why": "A banknote over an inspector's eyes plus 'STILL PAID' spotlights the real puzzle—why a senior banker kept sending fees even after the bank's missing capital was questioned—mirroring business-failure outliers with a two-word verdict."
+    },
+    {
+      "scene": "eyes",
+      "words": ["BOUGHT", "TIME"],
+      "why": "A nervous grinning figure watched from the dark paired with 'BOUGHT TIME' captures the sunk-cost trap of paying one more fee to avoid admitting a loss, creating an immediate curiosity gap without repeating the title."
+    }
+  ],
+  "intro": "A famous story says a man in Nigeria got 242 million dollars out of a bank in Brazil for an airport that didn't exist. The court papers tell a stranger story: the airport was already there, and nobody was selling it. Instead, a senior banker paid more than 190 million dollars in taxes and fees—one of them down to 31 cents—for money that never came.",
+  "invented": "The framing story about your field, the airport you try to sell, the goat, the windsock, your buyer, and the phone calls is invented."
+}

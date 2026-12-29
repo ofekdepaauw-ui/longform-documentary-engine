@@ -112,11 +112,11 @@ def outline(ep, plan, claims, minutes):
 {listed(claims)}
 
 {FAIR}
-Plan about {parts} parts for {minutes:g} minutes. Every part answers the question the last one left open and opens the next. Choose the number that keeps score on screen, and flip the view once, between 50% and 65%. Then write 10 titles by the rules and choose the best (at most 70 letters, the point in the first 50).{JSON}""" + '{"titles": [{"title": "...", "formula": "..."}], "title": "the best one", "big_question": "said aloud within 20 seconds", "answer": "given only in the last 15%", "score": "what is counted, 2 to 4 words", "flip": "...", "small_object": "the thing from the first scene that returns in the last", "parts": [{"name": "2 to 4 words", "opens": "the question", "guess": "what the viewer will guess", "really": "what really happens, with [c1] marks", "leaves": "the question left open"}]}'
+Plan about {parts} parts for {minutes:g} minutes. Every part answers the question the last one left open and opens the next. Choose the number that keeps score on screen, and flip the view once, between 50% and 65%. Then write 10 titles by the rules and choose the best (at most 60 letters, the point in the first 50).{JSON}""" + '{"titles": [{"title": "...", "formula": "..."}], "title": "the best one", "big_question": "said aloud within 20 seconds", "answer": "given only in the last 15%", "score": "what is counted, 2 to 4 words", "flip": "...", "small_object": "the thing from the first scene that returns in the last", "parts": [{"name": "2 to 4 words", "opens": "the question", "guess": "what the viewer will guess", "really": "what really happens, with [c1] marks", "leaves": "the question left open"}]}'
     def check(a):
         bad = [f"part {i + 1}: {k} is empty" for i, q in enumerate(a["parts"]) for k in ("name", "opens", "guess", "really", "leaves") if not q.get(k)]
         if abs(len(a["parts"]) - parts) > max(1, parts // 3): bad.append(f"{len(a['parts'])} parts; about {parts} fit in {minutes:g} minutes")
-        if not 8 <= len(a["title"]) <= 75: bad.append("the title must be 8 to 75 letters")
+        if not 8 <= len(a["title"]) <= 60: bad.append("the title must be 8 to 60 letters")
         return bad + [f"{k} is empty" for k in ("big_question", "answer", "score", "flip", "small_object") if not a.get(k)]
     a = ask(ep, "3-plan", p, check)
     save(ep / "titles.md", "\n".join(f"- {'**' if t['title'] == a['title'] else ''}{t['title']}{'**' if t['title'] == a['title'] else ''} ({t.get('formula', '')})" for t in a["titles"]) + f"\n\nChosen: {a['title']}\n")

@@ -1,0 +1,22 @@
+{
+  "scores": {
+    "opening hook": 8,
+    "storytelling": 8,
+    "retention": 8,
+    "originality": 8,
+    "factual accuracy": 10,
+    "clarity": 9,
+    "emotion": 8,
+    "pacing": 8,
+    "visual potential": 8,
+    "monetization suitability": 9
+  },
+  "unsupported": [],
+  "fixes": [
+    {
+      "words": "Wikipedia states a conviction of Beltracchi and Otto Schulte-Kellinghaus was released because the five-year fraud limit had expired.",
+      "problem": "Phrasing 'conviction was released' sounds slightly awkward in spoken dialogue.",
+      "do": "Rephrase to 'Wikipedia states police pursued Beltracchi and Otto Schulte-Kellinghaus, but the case was dropped because the five-year statute of limitations had expired.'"
+    }
+  ]
+}

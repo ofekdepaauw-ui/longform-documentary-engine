@@ -1,0 +1,141 @@
+{
+  "shots": [
+    {
+      "line": 22,
+      "kind": "free",
+      "items": [
+        {
+          "what": "you",
+          "x": 960,
+          "y": 660,
+          "size": 1,
+          "move": "shake",
+          "at": "refuse"
+        },
+        {
+          "what": "shapes",
+          "shapes": [
+            ["line", [[0, 960], [1920, 960]], 15, "#000000"]
+          ],
+          "x": 960,
+          "y": 540,
+          "size": 1,
+          "move": "pop",
+          "at": "still"
+        },
+        {
+          "what": "money",
+          "x": 200,
+          "y": 800,
+          "size": 1.5,
+          "move": "rise",
+          "at": "millions"
+        },
+        {
+          "what": "shapes",
+          "shapes": [
+            ["rect", 1600, 800, 20, 300, "#444444"],
+            ["rect", 1650, 800, 20, 300, "#444444"],
+            ["rect", 1700, 800, 20, 300, "#444444"]
+          ],
+          "x": 1650,
+          "y": 800,
+          "size": 1,
+          "move": "drop",
+          "at": "prison"
+        }
+      ],
+      "note": "Walking the thin legal line",
+      "hit": "sign"
+    },
+    {
+      "line": 24,
+      "kind": "court",
+      "verdict": "NOT A CRIME",
+      "note": "Style cannot be owned",
+      "hit": "forgery"
+    },
+    {
+      "line": 26,
+      "kind": "tally",
+      "notes": [
+        {
+          "text": "Common brushwork?",
+          "at": "similarities"
+        },
+        {
+          "text": "Same hand detected",
+          "at": "masters"
+        }
+      ]
+    },
+    {
+      "line": 27,
+      "kind": "phone",
+      "note": "Calling all museums",
+      "hit": "contacting"
+    },
+    {
+      "line": 29,
+      "kind": "money",
+      "from": "clerk",
+      "to": "you",
+      "fromName": "Middlemen",
+      "toName": "The Forger",
+      "amount": "$400/month",
+      "hit": "pay"
+    },
+    {
+      "line": 30,
+      "kind": "world",
+      "places": [
+        {
+          "text": "Ibiza Retreat",
+          "at": "sunny"
+        },
+        {
+          "text": "Art Markets",
+          "at": "showroom"
+        }
+      ]
+    },
+    {
+      "line": 31,
+      "kind": "score",
+      "label": "Total Estimated Sales",
+      "before": "$0",
+      "after": "$50,000,000",
+      "hit": "million"
+    },
+    {
+      "line": 32,
+      "kind": "free",
+      "items": [
+        {
+          "what": "you",
+          "x": 500,
+          "y": 660,
+          "size": 1,
+          "move": "left",
+          "at": "gamble"
+        },
+        {
+          "what": "shapes",
+          "shapes": [
+            ["rect", 1200, 500, 500, 600, "#EEDDCC"],
+            ["oval", 1200, 450, 150, 100, "#7700AA"],
+            ["poly", [[1100, 600], [1300, 600], [1200, 800]], "#00AA77"],
+            ["text", "UNKNOWN MASTER", 1000, 850, 40, "#000000"]
+          ],
+          "x": 1200,
+          "y": 500,
+          "size": 1,
+          "move": "grow",
+          "at": "invent"
+        }
+      ],
+      "note": "Painting a brand new 'History'",
+      "hit": "bolder"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "shots": [
+    {
+      "line": 0,
+      "kind": "free",
+      "items": [
+        {
+          "what": "you",
+          "x": 600,
+          "y": 660,
+          "size": 1,
+          "move": "pop",
+          "at": "standing"
+        },
+        {
+          "what": "giant_brush",
+          "shapes": [
+            ["rect", 0, 0, 40, 500, "#e0322c"],
+            ["poly", [[-60, -250], [60, -250], [0, -350]], "#ffcc00"],
+            ["oval", 0, -380, 15, 15, "#ff0000"]
+          ],
+          "x": 1200,
+          "y": 500,
+          "size": 1,
+          "turn": -15,
+          "move": "swing",
+          "at": "brush"
+        }
+      ],
+      "note": "A microscopic red speck",
+      "hit": "speck"
+    },
+    {
+      "line": 1,
+      "kind": "question",
+      "text": "COULD YOU SELL A FAKE FOR MILLIONS?"
+    },
+    {
+      "line": 2,
+      "kind": "people",
+      "people": ["you"],
+      "names": ["The Forger"],
+      "speaker": "you",
+      "say": "It still looks brand new!",
+      "hit": "refuses"
+    },
+    {
+      "line": 3,
+      "kind": "score",
+      "label": "Money buyers paid",
+      "after": "€0",
+      "hit": "score"
+    },
+    {
+      "line": 4,
+      "kind": "tally",
+      "notes": [
+        {
+          "text": "I count everything",
+          "at": "living"
+        },
+        {
+          "text": "Paint is evidence!",
+          "at": "alibi"
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "kind": "free",
+      "items": [
+        {
+          "what": "boss",
+          "x": 500,
+          "y": 660,
+          "size": 1,
+          "move": "pop",
+          "at": "amount"
+        },
+        {
+          "what": "plastic_soup",
+          "shapes": [
+            ["rect", 0, 0, 200, 150, "#ff9900"],
+            ["rect", -30, -100, 40, 80, "#33ccff"],
+            ["oval", -30, -140, 20, 10, "#33ccff"]
+          ],
+          "x": 1000,
+          "y": 800,
+          "size": 1,
+          "move": "shake",
+          "at": "plastic"
+        }
+      ],
+      "note": "The secret ingredient",
+      "hit": "dissolved"
+    },
+    {
+      "line": 8,
+      "kind": "news",
+      "headline": "THE BURLINGTON MAGAZINE",
+      "sub": "A New Masterpiece of Vermeer Discovered"
+    },
+    {
+      "line": 9,
+      "kind": "money",
+      "from": "banker",
+      "to": "you",
+      "fromName": "Rembrandt Society",
+      "toName": "Han van Meegeren",
+      "amount": "520,000 fl",
+      "hit": "guilders"
+    },
+    {
+      "line": 9,
+      "word": "donated",
+      "kind": "world",
+      "places": [
+        {
+          "text": "Rotterdam",
+          "at": "Rotterdam"
+        }
+      ]
+    },
+    {
+      "line": 10,
+      "kind": "score",
+      "label": "Money buyers paid",
+      "before": "€0",
+      "after": "€4,640,000",
+      "hit": "Score"
+    },
+    {
+      "line": 10,
+      "word": "mistake",
+      "kind": "building",
+      "name": "HAN'S HOUSE",
+      "look": "house",
+      "action": "shake",
+      "note": "Knock knock",
+      "hit": "door"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "scores": {
+    "opening hook": 6,
+    "storytelling": 6,
+    "retention": 5,
+    "originality": 5,
+    "factual accuracy": 7,
+    "clarity": 6,
+    "emotion": 5,
+    "pacing": 5,
+    "visual potential": 7,
+    "monetization suitability": 8
+  },
+  "unsupported": [
+    {
+      "words": "Putting his name on the sale landed him in a cell",
+      "why": "Conflates [c4] (Nazi paperwork listing van Meegeren's name) and [c5] (he was arrested for selling cultural property to the Nazis, then confessed the painting was a forgery and was convicted) with signing a painting, which is what the next sentence pivots to."
+    },
+    {
+      "words": "Wikipedia states a conviction of Beltracchi and Otto Schulte-Kellinghaus was released because the five-year fraud limit had expired.",
+      "why": "Repeats garbled wording from [c17] ('police convicted... the case was released'): police do not issue convictions and a conviction is not 'released'. Unprofessional and legally imprecise about living people."
+    },
+    {
+      "words": "he demanded more, allegedly getting checks of up to $7,000 per painting by February 2008.",
+      "why": "[c31] attributes 'demanded more money' to federal prosecutors' allegations; dropping 'allegedly' asserts that action as settled fact about Pei-Shen Qian, a living person who denies intending fraud ([c38])."
+    },
+    {
+      "words": "Berlin's Rathgen Research Laboratory confirmed both across seven paintings",
+      "why": "[c21] says the lab tested seven paintings and identified titanium dioxide white and phthalocyanine; it does not prove that both pigments appeared in all seven paintings."
+    },
+    {
+      "words": "One microscopic sample turned millions into evidence",
+      "why": "Overstates [c19] ('several samples'), [c21] (seven paintings tested with four methods), and [c34] ('Tests later showed')."
+    },
+    {
+      "words": "Yet you can never keep it safe forever.",
+      "why": "Rhetorical overclaim undermined by the script's own facts: [c26] says more than 300 Beltracchi fakes may still exist worldwide and [c37] says Pei-Shen Qian avoided prosecution by fleeing to China."
+    }
+  ],
+  "fixes": [
+    {
+      "words": "According to NPR... CBS News reported... Wikipedia states... reported by The Guardian... (whole script, 1.8 'you' per 100 words, 4% connector openings)",
+      "problem": "Reads like a flat journalism/Wikipedia roundup instead of a second-person simulation; longest stretch without 'you' hits 255 words and constant outlet name-drops cause viewers to skip.",
+      "do": "Cut outlet attributions from the narration (keep 'prosecutors allege' only where legally required for living people). Rewrite chapters in active 'you' heist beats aiming for 5-6 'you' per 100 words and open roughly a third of sentences on 'but/so/because/yet/then'."
+    },
+    {
+      "words": "You are standing over a wet canvas with a tiny speck of paint on your brush. You want somebody to pay millions for it... I'm Tally. I count things for a living, and wet oil paint is a terrible alibi.",
+      "problem": "Opening hook is capped at 6/10 because it has no hard proof of the stakes before Tally's flat intro stalls momentum, and 'tiny speck of paint on your brush' is awkward phrasing.",
+      "do": "Drop a jaw-dropping proof line in sentence 2-3 (e.g., selling tea-stained canvases through a 165-year-old Manhattan gallery for over $80 million), tighten Tally's intro to a single quick beat, and make the opening feel like a live heist."
+    },
+    {
+      "words": "So, could you sell a fake painting for millions?",
+      "problem": "The big question is literally answered 'yes' in Section 1 (€4,640,000), destroying suspense for the remaining 9 minutes.",
+      "do": "Reframe the central question in the opening from 'can you sell one?' to 'can you sell one for millions and actually keep the money?' Wait until Section 8 (the last 15%) to deliver the final verdict."
+    },
+    {
+      "words": "Our score starts at zero in money buyers paid... Score: €4,640,000... Our score climbs past $30 million... Score: more than $50 million... Our score just blasted past $80 million.",
+      "problem": "The scoreboard is broken: it mixes euros and dollars, confuses a single sale with lifetime totals of separate forgers, completely skips Beltracchi's $46M, and misleads the viewer about whether it is cumulative.",
+      "do": "Pick one currency (USD) and one clear rule—either a true running total of real-world fake art sales across the video (updating for Beltracchi too), or a 'best haul before getting caught' leaderboard."
+    },
+    {
+      "words": "In 1995, a lab check on a fake Johannes Molzhan found a pigment not produced until 1957.",
+      "problem": "Dropping this lab-pigment reveal in Section 4 spoils Section 6's big flip ('Instead, the paint speaks for itself') and makes Beltracchi look careless out of nowhere.",
+      "do": "Move the 1995 Molzhan test into Section 6 right before Campendonk as the warning shot that chemistry caught first and a limitation period buried."
+    },
+    {
+      "words": "Wikipedia states a conviction of Beltracchi and Otto Schulte-Kellinghaus was released because the five-year fraud limit had expired.",
+      "problem": "Citing Wikipedia aloud kills channel authority, and saying 'a conviction... was released' repeats imprecise legal wording from [c17] about living individuals.",
+      "do": "Cut this line unless backed by a primary court/news source; never say 'Wikipedia states' in voiceover."
+    },
+    {
+      "words": "Sections 4-7 (Campendonk, Kunsthaus Lempertz, Rathgen, multispectral imaging, micro X-ray fluorescence, microchemical spot tests, and Raman spectroscopy, De Sole, Lagrange, catalogue raisonné)",
+      "problem": "Ping-ponging between Beltracchi and Knoedler across four chapters piles up 20+ proper nouns and dry technical jargon that causes viewers to tune out.",
+      "do": "Group each trick cleanly without repeating gallery/forger setups, trim secondary names viewers do not need (e.g., Willem van der Vorm, Kunsthaus Lempertz, De Sole if tight on pacing), and compress the four lab techniques into plain English."
+    },
+    {
+      "words": "Putting his name on the sale landed him in a cell, so your next move seems obvious: drop the signature, and let somebody else do the talking.",
+      "problem": "Logically muddies van Meegeren's Nazi paperwork trail ([c4]) with signing a dead artist's name ([c8]).",
+      "do": "Separate the two steps clearly: van Meegeren got caught because paperwork tied his own name to the sale, so your next move is hiding behind dealers—while refusing to sign the master's name to stay outside legal forgery."
+    },
+    {
+      "words": "he demanded more, allegedly getting checks of up to $7,000... confirmed both across seven paintings",
+      "problem": "Drops prosecutor attribution for a living person who denies wrongdoing ([c31]/[c38]) and slightly overstates [c21].",
+      "do": "Revise to 'prosecutors allege he demanded more' and 'identified titanium white and phthalocyanine among seven tested paintings'."
+    },
+    {
+      "words": "Section 7 ('Who Pays The Bill') and Section 8 ('The Waiting Clue')",
+      "problem": "Section 7 reads like a flat verdict sheet and Section 8 recaps the exact same dollar totals ($30M, $50M, $46M, $80M), flattening the ending.",
+      "do": "Turn Section 7 into a sharp emotional contrast—who went to prison, who got 3 months, who fled to China, and the $7M buyer who kept the fake—then cut the duplicate stats in Section 8 and close straight on the haunting image of 300+ possible fakes still waiting for a hair-thin paint scrape."
+    }
+  ]
+}

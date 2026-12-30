@@ -1,0 +1,295 @@
+{
+  "shots": [
+    {
+      "line": 61,
+      "kind": "free",
+      "items": [
+        {
+          "what": "you",
+          "x": 600,
+          "y": 700,
+          "size": 1,
+          "turn": 0,
+          "move": "pop",
+          "at": "boards"
+        },
+        {
+          "what": "partner",
+          "x": 1300,
+          "y": 700,
+          "size": 1,
+          "turn": 0,
+          "move": "shake",
+          "at": "panicked"
+        },
+        {
+          "what": "thread",
+          "shapes": [
+            [
+              "line",
+              [
+                [
+                  0,
+                  960
+                ],
+                [
+                  1920,
+                  960
+                ]
+              ],
+              5,
+              "#000000"
+            ]
+          ],
+          "x": 960,
+          "y": 960,
+          "size": 1,
+          "turn": 0,
+          "move": "pop",
+          "at": "retreat"
+        }
+      ],
+      "note": "A very thin safety line",
+      "hit": "untouchable"
+    },
+    {
+      "line": 62,
+      "kind": "free",
+      "items": [
+        {
+          "what": "paint tube",
+          "shapes": [
+            [
+              "rect",
+              200,
+              200,
+              120,
+              300,
+              "#C0C0C0"
+            ],
+            [
+              "oval",
+              200,
+              50,
+              40,
+              20,
+              "#000000"
+            ],
+            [
+              "oval",
+              200,
+              180,
+              30,
+              15,
+              "#000000"
+            ],
+            [
+              "line",
+              [
+                [
+                  240,
+                  150
+                ],
+                [
+                  300,
+                  120
+                ]
+              ],
+              3,
+              "#FFFF00"
+            ],
+            [
+              "line",
+              [
+                [
+                  240,
+                  180
+                ],
+                [
+                  300,
+                  180
+                ]
+              ],
+              3,
+              "#FFFF00"
+            ]
+          ],
+          "x": 960,
+          "y": 600,
+          "size": 1,
+          "turn": 0,
+          "move": "swing",
+          "at": "speaks"
+        }
+      ],
+      "note": "The evidence finds its voice",
+      "hit": "itself"
+    },
+    {
+      "line": 63,
+      "word": "sold",
+      "kind": "score",
+      "label": "Total Forgery Sales",
+      "before": "$33.0M",
+      "after": "$36.1M",
+      "hit": "Malta"
+    },
+    {
+      "line": 64,
+      "kind": "free",
+      "items": [
+        {
+          "what": "calendar",
+          "shapes": [
+            [
+              "rect",
+              200,
+              200,
+              250,
+              300,
+              "#FFFFFF"
+            ],
+            [
+              "text",
+              "1914",
+              120,
+              200,
+              60,
+              "#000000"
+            ]
+          ],
+          "x": 800,
+          "y": 700,
+          "size": 1,
+          "turn": -10,
+          "move": "pop",
+          "at": "calendar"
+        },
+        {
+          "what": "hammer",
+          "shapes": [
+            [
+              "rect",
+              200,
+              80,
+              140,
+              80,
+              "#808080"
+            ],
+            [
+              "rect",
+              200,
+              200,
+              30,
+              180,
+              "#8B4513"
+            ]
+          ],
+          "x": 1200,
+          "y": 500,
+          "size": 1,
+          "turn": 45,
+          "move": "drop",
+          "at": "broke"
+        }
+      ],
+      "note": "Science smashes the timeline",
+      "hit": "found"
+    },
+    {
+      "line": 66,
+      "kind": "dates",
+      "dates": [
+        {
+          "top": "White",
+          "num": "1920",
+          "note": "Industrialized later",
+          "at": "1920s"
+        },
+        {
+          "top": "Green",
+          "num": "1928",
+          "note": "Discovered too late",
+          "at": "discovered"
+        },
+        {
+          "top": "Green",
+          "num": "1930",
+          "note": "Production start",
+          "at": "produced"
+        }
+      ]
+    },
+    {
+      "line": 67,
+      "kind": "tally",
+      "notes": [
+        {
+          "text": "7 fakes confirmed",
+          "at": "paintings"
+        },
+        {
+          "text": "X-ray imaging",
+          "at": "imaging"
+        }
+      ]
+    },
+    {
+      "line": 68,
+      "kind": "thing",
+      "object": "coin",
+      "note": "Sample < hair width",
+      "hit": "hair"
+    },
+    {
+      "line": 70,
+      "kind": "building",
+      "name": "Knoedler",
+      "look": "office",
+      "action": "fall",
+      "note": "Closed November 2011",
+      "hit": "closed"
+    },
+    {
+      "line": 71,
+      "kind": "money",
+      "from": "banker",
+      "to": "you",
+      "fromName": "Lagrange",
+      "toName": "Knoedler",
+      "amount": "$17,000,000",
+      "hit": "bought"
+    },
+    {
+      "line": 72,
+      "kind": "news",
+      "headline": "POLLOCK FAKE EXPOSED",
+      "sub": "Paint unavailable during artist's life"
+    },
+    {
+      "line": 73,
+      "word": "million",
+      "kind": "score",
+      "label": "Total Forgery Sales",
+      "before": "$53.1M",
+      "after": "$61.4M",
+      "hit": "million"
+    },
+    {
+      "line": 74,
+      "kind": "compare",
+      "left": {
+        "value": "1",
+        "label": "Paint Speck",
+        "size": 1,
+        "at": "microscopic"
+      },
+      "right": {
+        "value": "$61.4M",
+        "label": "Legal Evidence",
+        "size": 500,
+        "at": "evidence"
+      }
+    }
+  ]
+}

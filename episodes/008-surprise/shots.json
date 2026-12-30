@@ -1,0 +1,3467 @@
+[
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": null,
+    "x": 600,
+    "y": 660,
+    "size": 1,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     0,
+     "standing"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "giant_brush",
+    "shapes": [
+     [
+      "rect",
+      0,
+      0,
+      40,
+      500,
+      "#e0322c"
+     ]
+    ],
+    "x": 1200,
+    "y": 500,
+    "size": 1,
+    "turn": -15,
+    "move": "swing",
+    "text": "",
+    "at": [
+     0,
+     "brush"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "A microscopic red speck",
+  "hit": [
+   0,
+   "speck"
+  ],
+  "kind": "free",
+  "at": [
+   0,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 7,
+  "place": "street",
+  "wipe": 1,
+  "first": 1
+ },
+ {
+  "text": "COULD YOU SELL A FAKE FOR MILLIONS?",
+  "kind": "question",
+  "at": [
+   1,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 10,
+  "place": "room"
+ },
+ {
+  "people": [
+   "you"
+  ],
+  "names": [
+   "The Forger"
+  ],
+  "speaker": "you",
+  "say": "It still looks brand new!",
+  "hit": [
+   2,
+   "refuses"
+  ],
+  "kind": "people",
+  "at": [
+   2,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 13,
+  "place": "street"
+ },
+ {
+  "label": "Money buyers paid",
+  "after": "€0",
+  "hit": [
+   3,
+   "score"
+  ],
+  "kind": "score",
+  "at": [
+   3,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 16,
+  "place": "room"
+ },
+ {
+  "notes": [
+   {
+    "text": "I count everything",
+    "at": [
+     4,
+     "living"
+    ]
+   },
+   {
+    "text": "Paint is evidence!",
+    "at": [
+     4,
+     "alibi"
+    ]
+   }
+  ],
+  "kind": "tally",
+  "at": [
+   4,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 20,
+  "place": "street",
+  "src": "npr.org"
+ },
+ {
+  "items": [
+   {
+    "what": "boss",
+    "shapes": null,
+    "x": 500,
+    "y": 660,
+    "size": 1,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     6,
+     "amount"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "plastic_soup",
+    "shapes": [
+     [
+      "rect",
+      0,
+      0,
+      200,
+      150,
+      "#ff9900"
+     ],
+     [
+      "rect",
+      -30,
+      -100,
+      40,
+      80,
+      "#33ccff"
+     ],
+     [
+      "oval",
+      -30,
+      -140,
+      20,
+      10,
+      "#33ccff"
+     ]
+    ],
+    "x": 1000,
+    "y": 800,
+    "size": 1,
+    "turn": 0,
+    "move": "shake",
+    "text": "",
+    "at": [
+     6,
+     "plastic"
+    ],
+    "arm": 1
+   }
+  ],
+  "note": "The secret ingredient",
+  "hit": [
+   6,
+   "dissolved"
+  ],
+  "kind": "free",
+  "at": [
+   6,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 23,
+  "place": "room",
+  "src": "npr.org"
+ },
+ {
+  "headline": "THE BURLINGTON MAGAZINE",
+  "sub": "A New Masterpiece of Vermeer Discovered",
+  "kind": "news",
+  "at": [
+   8,
+   ""
+  ],
+  "mood": "excited",
+  "seed": 26,
+  "place": "street",
+  "src": "Wikipedia: Han van Meegeren"
+ },
+ {
+  "from": "banker",
+  "to": "you",
+  "fromName": "Rembrandt Society",
+  "toName": "Han van Meegeren",
+  "amount": "520,000 fl",
+  "hit": [
+   9,
+   "guilders"
+  ],
+  "kind": "money",
+  "at": [
+   9,
+   ""
+  ],
+  "mood": "excited",
+  "seed": 29,
+  "place": "room"
+ },
+ {
+  "places": [
+   {
+    "text": "Rotterdam",
+    "at": [
+     9,
+     "rotterdam"
+    ]
+   }
+  ],
+  "kind": "world",
+  "at": [
+   9,
+   "donated"
+  ],
+  "mood": "excited",
+  "seed": 33,
+  "place": "street"
+ },
+ {
+  "label": "Money buyers paid",
+  "before": "€0",
+  "after": "€4,640,000",
+  "hit": [
+   10,
+   "score"
+  ],
+  "kind": "score",
+  "at": [
+   10,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 36,
+  "place": "room",
+  "src": "Wikipedia: Han van Meegeren"
+ },
+ {
+  "name": "HAN'S HOUSE",
+  "look": "house",
+  "action": "shake",
+  "note": "Knock knock",
+  "hit": [
+   10,
+   "door"
+  ],
+  "kind": "building",
+  "at": [
+   10,
+   "mistake"
+  ],
+  "mood": "cold",
+  "seed": 39,
+  "place": "street",
+  "src": "Wikipedia: Han van Meegeren"
+ },
+ {
+  "items": [
+   {
+    "what": "fake painting",
+    "shapes": [
+     [
+      "rect",
+      30,
+      30,
+      340,
+      340,
+      "#D99B26"
+     ],
+     [
+      "rect",
+      50,
+      50,
+      300,
+      300,
+      "#F7C948"
+     ],
+     [
+      "rect",
+      75,
+      75,
+      250,
+      250,
+      "#FFF4D9"
+     ],
+     [
+      "rect",
+      75,
+      75,
+      250,
+      140,
+      "#4DA6FF"
+     ],
+     [
+      "oval",
+      200,
+      200,
+      65,
+      80,
+      "#E65C4F"
+     ],
+     [
+      "oval",
+      200,
+      130,
+      36,
+      42,
+      "#FFD1A6"
+     ],
+     [
+      "oval",
+      190,
+      125,
+      5,
+      5,
+      "#222222"
+     ],
+     [
+      "oval",
+      212,
+      125,
+      5,
+      5,
+      "#222222"
+     ],
+     [
+      "poly",
+      [
+       [
+        165,
+        110
+       ],
+       [
+        235,
+        110
+       ],
+       [
+        200,
+        75
+       ]
+      ],
+      "#2B59C3"
+     ],
+     [
+      "oval",
+      172,
+      148,
+      8,
+      8,
+      "#FFFFFF"
+     ],
+     [
+      "rect",
+      130,
+      340,
+      140,
+      34,
+      "#222222"
+     ],
+     [
+      "text",
+      "VERMEER?",
+      200,
+      363,
+      20,
+      "#FFD700"
+     ]
+    ],
+    "x": 620,
+    "y": 490,
+    "size": 1.35,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": null,
+    "arm": 0
+   },
+   {
+    "what": "inspector",
+    "shapes": null,
+    "x": 1380,
+    "y": 660,
+    "size": 1.0,
+    "turn": 0,
+    "move": "right",
+    "text": "",
+    "at": [
+     12,
+     "expert"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "magnifying glass",
+    "shapes": [
+     [
+      "rect",
+      185,
+      250,
+      30,
+      130,
+      "#6E3B1E"
+     ],
+     [
+      "rect",
+      185,
+      240,
+      30,
+      20,
+      "#F4B400"
+     ],
+     [
+      "oval",
+      200,
+      150,
+      105,
+      105,
+      "#F4B400"
+     ],
+     [
+      "oval",
+      200,
+      150,
+      82,
+      82,
+      "#B8E6FF"
+     ],
+     [
+      "line",
+      [
+       [
+        155,
+        115
+       ],
+       [
+        180,
+        95
+       ]
+      ],
+      10,
+      "#FFFFFF"
+     ],
+     [
+      "oval",
+      225,
+      180,
+      12,
+      12,
+      "#FFFFFF"
+     ]
+    ],
+    "x": 920,
+    "y": 610,
+    "size": 0.85,
+    "turn": -20,
+    "move": "swing",
+    "text": "",
+    "at": [
+     12,
+     "squinted"
+    ],
+    "arm": 0
+   }
+  ],
+  "hit": [
+   11,
+   "museum"
+  ],
+  "kind": "free",
+  "at": [
+   11,
+   ""
+  ],
+  "mood": "nervous",
+  "seed": 14,
+  "place": "room",
+  "wipe": 1
+ },
+ {
+  "notes": [
+   {
+    "text": "Not the eye",
+    "at": [
+     13,
+     "eye"
+    ]
+   },
+   {
+    "text": "The receipt",
+    "at": [
+     13,
+     "receipt"
+    ]
+   }
+  ],
+  "kind": "tally",
+  "at": [
+   12,
+   "called"
+  ],
+  "mood": "nervous",
+  "seed": 17,
+  "place": "room"
+ },
+ {
+  "title": "ART SALE RECORD",
+  "lines": [
+   {
+    "text": "Item: Supposed Vermeer",
+    "at": [
+     14,
+     "vermeer"
+    ]
+   },
+   {
+    "text": "Seller: van Meegeren",
+    "at": [
+     14,
+     "listed"
+    ]
+   }
+  ],
+  "stamp": "FILED",
+  "hit": [
+   14,
+   "name"
+  ],
+  "kind": "document",
+  "at": [
+   14,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 20,
+  "place": "books",
+  "src": "npr.org"
+ },
+ {
+  "name": "1945",
+  "look": "house",
+  "action": "shake",
+  "note": "Police at the door",
+  "hit": [
+   15,
+   "knocked"
+  ],
+  "kind": "building",
+  "at": [
+   15,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 23,
+  "place": "street",
+  "src": "npr.org"
+ },
+ {
+  "headline": "Forger confesses Vermeer is fake",
+  "sub": "Charged with postwar art sale",
+  "kind": "news",
+  "at": [
+   16,
+   ""
+  ],
+  "mood": "fear",
+  "seed": 27,
+  "place": "street",
+  "src": "Wikipedia: Han van Meegeren"
+ },
+ {
+  "who": "Forger",
+  "sentence": "1 year in prison",
+  "hit": [
+   17,
+   "prison"
+  ],
+  "kind": "prison",
+  "at": [
+   17,
+   ""
+  ],
+  "mood": "fear",
+  "seed": 30,
+  "place": "street",
+  "src": "Wikipedia: Han van Meegeren"
+ },
+ {
+  "note": "Died within two months",
+  "hit": [
+   18,
+   "died"
+  ],
+  "kind": "night",
+  "at": [
+   18,
+   ""
+  ],
+  "mood": "sad",
+  "seed": 33,
+  "place": "room",
+  "src": "Wikipedia: Han van Meegeren"
+ },
+ {
+  "from": "customer",
+  "to": "artist",
+  "fromName": "Buyers & Dutch gov.",
+  "toName": "van Meegeren",
+  "hit": [
+   19,
+   "buyers"
+  ],
+  "kind": "money",
+  "at": [
+   19,
+   ""
+  ],
+  "mood": "sad",
+  "seed": 36,
+  "place": "room"
+ },
+ {
+  "label": "Money buyers paid",
+  "after": "$30M+",
+  "hit": [
+   20,
+   "climbs"
+  ],
+  "kind": "score",
+  "at": [
+   19,
+   "out"
+  ],
+  "mood": "sad",
+  "seed": 40,
+  "place": "burst",
+  "src": "Wikipedia: Han van Meegeren"
+ },
+ {
+  "items": [
+   {
+    "what": "sale receipt",
+    "shapes": [
+     [
+      "rect",
+      60,
+      40,
+      280,
+      320,
+      "#FFF9E6"
+     ],
+     [
+      "rect",
+      60,
+      40,
+      280,
+      55,
+      "#E63946"
+     ],
+     [
+      "text",
+      "SOLD",
+      200,
+      78,
+      34,
+      "#FFFFFF"
+     ],
+     [
+      "line",
+      [
+       [
+        95,
+        145
+       ],
+       [
+        305,
+        145
+       ]
+      ],
+      6,
+      "#CBD5E1"
+     ],
+     [
+      "line",
+      [
+       [
+        95,
+        195
+       ],
+       [
+        305,
+        195
+       ]
+      ],
+      6,
+      "#CBD5E1"
+     ],
+     [
+      "rect",
+      85,
+      240,
+      230,
+      90,
+      "#FFE5E5"
+     ],
+     [
+      "line",
+      [
+       [
+        110,
+        295
+       ],
+       [
+        140,
+        260
+       ],
+       [
+        165,
+        300
+       ],
+       [
+        195,
+        265
+       ],
+       [
+        225,
+        295
+       ],
+       [
+        275,
+        275
+       ]
+      ],
+      8,
+      "#1D4ED8"
+     ]
+    ],
+    "x": 960,
+    "y": 540,
+    "size": 1.35,
+    "turn": -3,
+    "move": "pop",
+    "text": "",
+    "at": null,
+    "arm": 0
+   },
+   {
+    "what": "fountain pen",
+    "shapes": [
+     [
+      "poly",
+      [
+       [
+        175,
+        300
+       ],
+       [
+        225,
+        300
+       ],
+       [
+        200,
+        370
+       ]
+      ],
+      "#F4B400"
+     ],
+     [
+      "rect",
+      170,
+      80,
+      60,
+      220,
+      "#1D4ED8"
+     ],
+     [
+      "rect",
+      170,
+      140,
+      60,
+      18,
+      "#F4B400"
+     ],
+     [
+      "line",
+      [
+       [
+        200,
+        330
+       ],
+       [
+        200,
+        370
+       ]
+      ],
+      4,
+      "#111111"
+     ]
+    ],
+    "x": 1190,
+    "y": 610,
+    "size": 0.75,
+    "turn": 30,
+    "move": "left",
+    "text": "",
+    "at": [
+     21,
+     "name"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "jail bars",
+    "shapes": [
+     [
+      "rect",
+      40,
+      40,
+      320,
+      26,
+      "#2D3748"
+     ],
+     [
+      "rect",
+      40,
+      334,
+      320,
+      26,
+      "#2D3748"
+     ],
+     [
+      "rect",
+      60,
+      40,
+      22,
+      320,
+      "#4A5568"
+     ],
+     [
+      "rect",
+      140,
+      40,
+      22,
+      320,
+      "#4A5568"
+     ],
+     [
+      "rect",
+      238,
+      40,
+      22,
+      320,
+      "#4A5568"
+     ],
+     [
+      "rect",
+      318,
+      40,
+      22,
+      320,
+      "#4A5568"
+     ],
+     [
+      "rect",
+      160,
+      160,
+      80,
+      80,
+      "#F59E0B"
+     ],
+     [
+      "oval",
+      200,
+      160,
+      24,
+      28,
+      "#D97706"
+     ]
+    ],
+    "x": 960,
+    "y": 540,
+    "size": 1.45,
+    "turn": 0,
+    "move": "drop",
+    "text": "",
+    "at": [
+     21,
+     "cell"
+    ],
+    "arm": 0
+   }
+  ],
+  "hit": [
+   21,
+   "cell"
+  ],
+  "kind": "free",
+  "at": [
+   21,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 43,
+  "place": "room",
+  "src": "Wikipedia: Han van Meegeren"
+ },
+ {
+  "people": [
+   "you",
+   "dealer"
+  ],
+  "names": [
+   "You",
+   "Middleman"
+  ],
+  "speaker": "dealer",
+  "say": "Trust me, a genuine classic!",
+  "hit": [
+   21,
+   "talking"
+  ],
+  "kind": "people",
+  "at": [
+   21,
+   "so"
+  ],
+  "mood": "sly",
+  "seed": 46,
+  "place": "street"
+ },
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": null,
+    "x": 600,
+    "y": 660,
+    "size": 1,
+    "turn": 0,
+    "move": "shake",
+    "text": "",
+    "at": [
+     22,
+     "refuse"
+    ],
+    "arm": 1
+   },
+   {
+    "what": "shapes",
+    "shapes": [
+     [
+      "rect",
+      50,
+      50,
+      300,
+      300,
+      "#e0322c"
+     ],
+     [
+      "rect",
+      70,
+      70,
+      260,
+      220,
+      "#ffffff"
+     ],
+     [
+      "line",
+      [
+       [
+        100,
+        250
+       ],
+       [
+        300,
+        250
+       ]
+      ],
+      4,
+      "#000000"
+     ],
+     [
+      "text",
+      "NO SIGNATURE",
+      100,
+      200,
+      24,
+      "#e0322c"
+     ]
+    ],
+    "x": 1300,
+    "y": 540,
+    "size": 1,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     22,
+     "sign"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Refusing to sign the master's name",
+  "hit": [
+   22,
+   "refuse"
+  ],
+  "kind": "free",
+  "at": [
+   22,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 21,
+  "place": "street",
+  "wipe": 1
+ },
+ {
+  "verdict": "NOT A CRIME",
+  "note": "Style cannot be copyrighted",
+  "hit": [
+   24,
+   "forgery"
+  ],
+  "kind": "court",
+  "at": [
+   24,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 24,
+  "place": "room",
+  "src": "Wikipedia: Elmyr de Hory"
+ },
+ {
+  "name": "Elmyr de Hory",
+  "kind": "quote",
+  "at": [
+   25,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 27,
+  "place": "street"
+ },
+ {
+  "name": "Fogg Museum",
+  "sub": "3 drawings compared",
+  "stamp": "SUSPICIOUS",
+  "hit": [
+   26,
+   "curator"
+  ],
+  "kind": "file",
+  "at": [
+   26,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 30,
+  "place": "room",
+  "src": "Wikipedia: Elmyr de Hory"
+ },
+ {
+  "note": "Calling all galleries",
+  "hit": [
+   27,
+   "contacting"
+  ],
+  "kind": "phone",
+  "at": [
+   27,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 34,
+  "place": "street",
+  "src": "Wikipedia: Elmyr de Hory"
+ },
+ {
+  "from": "boss",
+  "to": "you",
+  "fromName": "Middlemen",
+  "toName": "The Forger",
+  "amount": "$400/month",
+  "hit": [
+   29,
+   "pay"
+  ],
+  "kind": "money",
+  "at": [
+   29,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 37,
+  "place": "room"
+ },
+ {
+  "places": [
+   {
+    "text": "Ibiza",
+    "at": [
+     30,
+     "sunny"
+    ]
+   },
+   {
+    "text": "Showrooms",
+    "at": [
+     30,
+     "showroom"
+    ]
+   }
+  ],
+  "kind": "world",
+  "at": [
+   30,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 40,
+  "place": "street"
+ },
+ {
+  "label": "Total Estimated Sales",
+  "before": "$0",
+  "after": ">$50M",
+  "hit": [
+   31,
+   "million"
+  ],
+  "kind": "score",
+  "at": [
+   31,
+   ""
+  ],
+  "mood": "dramatic",
+  "seed": 43,
+  "place": "room",
+  "src": "Wikipedia: Elmyr de Hory"
+ },
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": null,
+    "x": 400,
+    "y": 660,
+    "size": 1,
+    "turn": 0,
+    "move": "left",
+    "text": "",
+    "at": [
+     32,
+     "gamble"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "shapes",
+    "shapes": [
+     [
+      "rect",
+      20,
+      20,
+      360,
+      360,
+      "#4a2e1d"
+     ],
+     [
+      "rect",
+      40,
+      40,
+      320,
+      320,
+      "#f4e8c1"
+     ],
+     [
+      "oval",
+      200,
+      180,
+      100,
+      80,
+      "#3b5998"
+     ],
+     [
+      "poly",
+      [
+       [
+        100,
+        280
+       ],
+       [
+        300,
+        280
+       ],
+       [
+        200,
+        120
+       ]
+      ],
+      "#d9534f"
+     ],
+     [
+      "text",
+      "NEW MASTER",
+      110,
+      320,
+      28,
+      "#222222"
+     ]
+    ],
+    "x": 1300,
+    "y": 540,
+    "size": 1,
+    "turn": 0,
+    "move": "grow",
+    "text": "",
+    "at": [
+     32,
+     "invent"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Inventing unrecorded works",
+  "hit": [
+   32,
+   "bolder"
+  ],
+  "kind": "free",
+  "at": [
+   32,
+   ""
+  ],
+  "mood": "dramatic",
+  "seed": 47,
+  "place": "street",
+  "src": "Wikipedia: Elmyr de Hory"
+ },
+ {
+  "people": [
+   "you"
+  ],
+  "names": [
+   "You"
+  ],
+  "speaker": "you",
+  "say": "It's a lost masterpiece!",
+  "hit": [
+   33,
+   "lost"
+  ],
+  "kind": "people",
+  "at": [
+   33,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 28,
+  "place": "room",
+  "wipe": 1
+ },
+ {
+  "text": "WHERE ARE THE SPOTLESS RECORDS?",
+  "kind": "question",
+  "at": [
+   34,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 31,
+  "place": "street"
+ },
+ {
+  "headline": "BELTRACCHI CREATES NEW WORKS NOT COPIES",
+  "sub": "CBS News reports on master forger strategy",
+  "kind": "news",
+  "at": [
+   35,
+   ""
+  ],
+  "mood": "excited",
+  "seed": 34,
+  "place": "room",
+  "src": "cbsnews.com"
+ },
+ {
+  "name": "WERNER JÄGERS",
+  "sub": "1920s Flechtheim Collection",
+  "stamp": "PROVENANCE",
+  "hit": [
+   37,
+   "befriended"
+  ],
+  "kind": "file",
+  "at": [
+   37,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 37,
+  "place": "street",
+  "src": "Wikipedia: Wolfgang Beltracchi"
+ },
+ {
+  "items": [
+   {
+    "what": "shapes",
+    "shapes": [
+     [
+      "rect",
+      100,
+      100,
+      200,
+      200,
+      "#4a3c31"
+     ],
+     [
+      "rect",
+      120,
+      120,
+      160,
+      160,
+      "#d2b48c"
+     ]
+    ],
+    "x": 960,
+    "y": 960,
+    "size": 1,
+    "turn": 0,
+    "move": "drop",
+    "text": "HIDDEN IN WAR",
+    "at": [
+     38,
+     "war"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "False stash in Germany",
+  "hit": [
+   38,
+   "war"
+  ],
+  "kind": "free",
+  "at": [
+   38,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 41,
+  "place": "room"
+ },
+ {
+  "object": "box",
+  "note": "THE PROP KIT",
+  "hit": [
+   39,
+   "props"
+  ],
+  "kind": "thing",
+  "at": [
+   39,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 44,
+  "place": "street",
+  "src": "cbsnews.com"
+ },
+ {
+  "items": [
+   {
+    "what": "shapes",
+    "shapes": [
+     [
+      "rect",
+      200,
+      200,
+      300,
+      200,
+      "#d2b48c"
+     ],
+     [
+      "rect",
+      200,
+      200,
+      180,
+      100,
+      "#fff8dc"
+     ],
+     [
+      "oval",
+      220,
+      210,
+      40,
+      30,
+      "#8b5a2b"
+     ]
+    ],
+    "x": 960,
+    "y": 540,
+    "size": 1,
+    "turn": 0,
+    "move": "pop",
+    "text": "COFFEE AND TEA",
+    "at": [
+     40,
+     "tea"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Aging the fake labels",
+  "hit": [
+   40,
+   "stained"
+  ],
+  "kind": "free",
+  "at": [
+   40,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 47,
+  "place": "room"
+ },
+ {
+  "dates": [
+   {
+    "top": "VINTAGE",
+    "num": "1920",
+    "note": "Antique camera photo",
+    "at": [
+     41,
+     "camera"
+    ]
+   }
+  ],
+  "kind": "dates",
+  "at": [
+   41,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 50,
+  "place": "street",
+  "src": "cbsnews.com"
+ },
+ {
+  "from": "customer",
+  "to": "you",
+  "fromName": "Steve Martin",
+  "toName": "Beltracchi",
+  "hit": [
+   42,
+   "bought"
+  ],
+  "kind": "money",
+  "at": [
+   42,
+   ""
+  ],
+  "mood": "shock",
+  "seed": 54,
+  "place": "room"
+ },
+ {
+  "value": "1957",
+  "label": "YEAR PIGMENT WAS INVENTED",
+  "hit": [
+   43,
+   "1957"
+  ],
+  "kind": "number",
+  "at": [
+   43,
+   ""
+  ],
+  "mood": "shock",
+  "seed": 57,
+  "place": "street",
+  "src": "bbc.com"
+ },
+ {
+  "verdict": "RELEASED",
+  "note": "5-year limit expired",
+  "hit": [
+   44,
+   "expired"
+  ],
+  "kind": "court",
+  "at": [
+   44,
+   ""
+  ],
+  "mood": "shock",
+  "seed": 60,
+  "place": "room",
+  "src": "bbc.com"
+ },
+ {
+  "title": "REICH ARMY RECORD",
+  "lines": [
+   {
+    "text": "Werner Jägers",
+    "at": [
+     45,
+     "member"
+    ]
+   }
+  ],
+  "stamp": "NAZI PARTY",
+  "hit": [
+   45,
+   "soldier"
+  ],
+  "kind": "document",
+  "at": [
+   45,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 63,
+  "place": "street",
+  "src": "Wikipedia: Wolfgang Beltracchi"
+ },
+ {
+  "note": "The cover-up deepens",
+  "hit": [
+   46,
+   "brakes"
+  ],
+  "kind": "night",
+  "at": [
+   46,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 67,
+  "place": "room",
+  "src": "Wikipedia: Wolfgang Beltracchi"
+ },
+ {
+  "people": [
+   "you",
+   "clerk"
+  ],
+  "names": [
+   "You",
+   "Expert"
+  ],
+  "speaker": "clerk",
+  "say": "It looks genuine.",
+  "hit": [
+   47,
+   "checking"
+  ],
+  "kind": "people",
+  "at": [
+   47,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 35,
+  "place": "burst",
+  "wipe": 1
+ },
+ {
+  "headline": "AUTHENTICATION BOARDS SHUT DOWN",
+  "sub": "Legal risks cited by experts",
+  "kind": "news",
+  "at": [
+   48,
+   ""
+  ],
+  "mood": "shock",
+  "seed": 38,
+  "place": "room",
+  "src": "cbsnews.com"
+ },
+ {
+  "items": [
+   {
+    "what": "customer",
+    "shapes": null,
+    "x": 1400,
+    "y": 700,
+    "size": 1,
+    "turn": 0,
+    "move": "swing",
+    "text": "",
+    "at": [
+     50,
+     "owner"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "shapes",
+    "shapes": [
+     [
+      "rect",
+      200,
+      200,
+      300,
+      380,
+      "#5d4037"
+     ],
+     [
+      "rect",
+      200,
+      200,
+      260,
+      340,
+      "#d7ccc8"
+     ],
+     [
+      "oval",
+      200,
+      150,
+      50,
+      40,
+      "#212121"
+     ],
+     [
+      "text",
+      "$7M FAKE",
+      200,
+      350,
+      0.1,
+      "#e0322c"
+     ]
+    ],
+    "x": 600,
+    "y": 500,
+    "size": 1,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     50,
+     "fake"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Owner keeps $7M fake Ernst",
+  "hit": [
+   50,
+   "keep"
+  ],
+  "kind": "free",
+  "at": [
+   50,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 41,
+  "place": "street",
+  "src": "cbsnews.com"
+ },
+ {
+  "name": "Knoedler & Co.",
+  "look": "office",
+  "action": "stand",
+  "note": "165 years open",
+  "hit": [
+   52,
+   "galleries"
+  ],
+  "kind": "building",
+  "at": [
+   52,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 44,
+  "place": "room",
+  "src": "Wikipedia: Knoedler"
+ },
+ {
+  "items": [
+   {
+    "what": "box",
+    "shapes": null,
+    "x": 400,
+    "y": 800,
+    "size": 1,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     53,
+     "allegedly"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "shapes",
+    "shapes": [
+     [
+      "rect",
+      200,
+      200,
+      100,
+      140,
+      "#d2b48c"
+     ],
+     [
+      "line",
+      [
+       [
+        200,
+        130
+       ],
+       [
+        200,
+        50
+       ]
+      ],
+      4,
+      "#ffffff"
+     ],
+     [
+      "rect",
+      200,
+      40,
+      40,
+      40,
+      "#e0322c"
+     ],
+     [
+      "text",
+      "TEA",
+      200,
+      210,
+      0.1,
+      "#3e2723"
+     ]
+    ],
+    "x": 800,
+    "y": 400,
+    "size": 1,
+    "turn": 15,
+    "move": "fall",
+    "text": "",
+    "at": [
+     53,
+     "bags"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Newer canvases stained with tea",
+  "hit": [
+   53,
+   "tea"
+  ],
+  "kind": "free",
+  "at": [
+   53,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 48,
+  "place": "street",
+  "src": "Wikipedia: Knoedler"
+ },
+ {
+  "items": [
+   {
+    "what": "shapes",
+    "shapes": [
+     [
+      "rect",
+      200,
+      200,
+      100,
+      60,
+      "#212121"
+     ],
+     [
+      "rect",
+      160,
+      240,
+      30,
+      80,
+      "#212121"
+     ],
+     [
+      "oval",
+      250,
+      200,
+      20,
+      30,
+      "#ff4500"
+     ]
+    ],
+    "x": 500,
+    "y": 500,
+    "size": 1.2,
+    "turn": 0,
+    "move": "shake",
+    "text": "",
+    "at": [
+     54,
+     "dryer"
+    ],
+    "arm": 1
+   },
+   {
+    "what": "shapes",
+    "shapes": [
+     [
+      "oval",
+      200,
+      100,
+      100,
+      40,
+      "#90a4ae"
+     ],
+     [
+      "line",
+      [
+       [
+        180,
+        140
+       ],
+       [
+        170,
+        180
+       ]
+      ],
+      3,
+      "#bbdefb"
+     ],
+     [
+      "line",
+      [
+       [
+        220,
+        140
+       ],
+       [
+        210,
+        180
+       ]
+      ],
+      3,
+      "#bbdefb"
+     ]
+    ],
+    "x": 1400,
+    "y": 300,
+    "size": 1,
+    "turn": 0,
+    "move": "float",
+    "text": "",
+    "at": [
+     54,
+     "weather"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Blow dryers and rain aging fakes",
+  "hit": [
+   54,
+   "weather"
+  ],
+  "kind": "free",
+  "at": [
+   54,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 51,
+  "place": "room",
+  "src": "Wikipedia: Knoedler"
+ },
+ {
+  "from": "boss",
+  "to": "clerk",
+  "fromName": "Díaz",
+  "toName": "Qian",
+  "amount": "Hundreds",
+  "hit": [
+   55,
+   "hundred"
+  ],
+  "kind": "money",
+  "at": [
+   55,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 54,
+  "place": "street"
+ },
+ {
+  "left": {
+   "value": "Hundreds",
+   "label": "Original pay",
+   "size": 300,
+   "at": [
+    56,
+    "demanded"
+   ]
+  },
+  "right": {
+   "value": "$7,000",
+   "label": "2008 pay",
+   "size": 7000,
+   "at": [
+    56,
+    "$7,000"
+   ]
+  },
+  "kind": "compare",
+  "at": [
+   56,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 57,
+  "place": "room"
+ },
+ {
+  "label": "Money buyers paid",
+  "before": "$7M",
+  "after": "$80M",
+  "hit": [
+   58,
+   "resold"
+  ],
+  "kind": "score",
+  "at": [
+   58,
+   ""
+  ],
+  "mood": "dramatic",
+  "seed": 61,
+  "place": "street",
+  "src": "fbi.gov"
+ },
+ {
+  "title": "FEDERAL INDICTMENT",
+  "lines": [
+   {
+    "text": "Knoedler paid $20.7 million",
+    "at": [
+     59,
+     "paid"
+    ]
+   },
+   {
+    "text": "Knoedler profit: $43 million",
+    "at": [
+     59,
+     "profit"
+    ]
+   }
+  ],
+  "stamp": "ALLEGED",
+  "hit": [
+   59,
+   "indictment"
+  ],
+  "kind": "document",
+  "at": [
+   59,
+   ""
+  ],
+  "mood": "dramatic",
+  "seed": 64,
+  "place": "room",
+  "src": "fbi.gov"
+ },
+ {
+  "title": "Gallery 2 Ledger",
+  "rows": [
+   {
+    "text": "Purchase: $12.5M",
+    "at": [
+     59,
+     "bought"
+    ]
+   },
+   {
+    "text": "Resale Profit: $4.5M",
+    "at": [
+     59,
+     "second"
+    ]
+   }
+  ],
+  "kind": "screen",
+  "at": [
+   59,
+   "while"
+  ],
+  "mood": "dramatic",
+  "seed": 67,
+  "place": "street",
+  "src": "fbi.gov"
+ },
+ {
+  "notes": [
+   {
+    "text": "Prestige sells fakes",
+    "at": [
+     60,
+     "prestige"
+    ]
+   },
+   {
+    "text": "No boards left",
+    "at": [
+     60,
+     "boards"
+    ]
+   }
+  ],
+  "kind": "tally",
+  "at": [
+   60,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 70,
+  "place": "room",
+  "src": "fbi.gov"
+ },
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": null,
+    "x": 600,
+    "y": 700,
+    "size": 1,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     61,
+     "boards"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "partner",
+    "shapes": null,
+    "x": 1300,
+    "y": 700,
+    "size": 1,
+    "turn": 0,
+    "move": "shake",
+    "text": "",
+    "at": [
+     61,
+     "panicked"
+    ],
+    "arm": 1
+   },
+   {
+    "what": "wire",
+    "shapes": [
+     [
+      "rect",
+      0,
+      0,
+      400,
+      400,
+      "#ffffff"
+     ],
+     [
+      "line",
+      [
+       [
+        0,
+        200
+       ],
+       [
+        400,
+        200
+       ]
+      ],
+      10,
+      "#e0322c"
+     ],
+     [
+      "oval",
+      200,
+      200,
+      20,
+      20,
+      "#000000"
+     ],
+     [
+      "rect",
+      50,
+      50,
+      100,
+      100,
+      "#fcd116"
+     ]
+    ],
+    "x": 960,
+    "y": 960,
+    "size": 1,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     61,
+     "retreat"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "A very thin safety line",
+  "hit": [
+   61,
+   "untouchable"
+  ],
+  "kind": "free",
+  "at": [
+   61,
+   ""
+  ],
+  "mood": "nervous",
+  "seed": 42,
+  "place": "room",
+  "wipe": 1
+ },
+ {
+  "items": [
+   {
+    "what": "paint tube",
+    "shapes": [
+     [
+      "rect",
+      100,
+      100,
+      200,
+      250,
+      "#fcd116"
+     ],
+     [
+      "oval",
+      200,
+      80,
+      50,
+      30,
+      "#1e88e5"
+     ],
+     [
+      "rect",
+      175,
+      30,
+      50,
+      40,
+      "#000000"
+     ],
+     [
+      "line",
+      [
+       [
+        200,
+        350
+       ],
+       [
+        200,
+        390
+       ]
+      ],
+      12,
+      "#e0322c"
+     ]
+    ],
+    "x": 960,
+    "y": 600,
+    "size": 1,
+    "turn": 0,
+    "move": "swing",
+    "text": "",
+    "at": [
+     62,
+     "speaks"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "The evidence finds its voice",
+  "hit": [
+   62,
+   "itself"
+  ],
+  "kind": "free",
+  "at": [
+   62,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 45,
+  "place": "street"
+ },
+ {
+  "value": "€2.88 million",
+  "label": "Red Picture with Horses",
+  "hit": [
+   63,
+   "million"
+  ],
+  "kind": "number",
+  "at": [
+   63,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 48,
+  "place": "room",
+  "src": "Wikipedia: Wolfgang Beltracchi"
+ },
+ {
+  "title": "Forensic Paint Analysis",
+  "rows": [
+   {
+    "text": "Titanium Dioxide White",
+    "at": [
+     64,
+     "titanium"
+    ]
+   },
+   {
+    "text": "Phthalocyanine Green",
+    "at": [
+     64,
+     "phthalocyanine"
+    ]
+   }
+  ],
+  "kind": "screen",
+  "at": [
+   64,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 51,
+  "place": "street",
+  "src": "Wikipedia: Wolfgang Beltracchi"
+ },
+ {
+  "items": [
+   {
+    "what": "calendar",
+    "shapes": [
+     [
+      "rect",
+      50,
+      50,
+      300,
+      300,
+      "#ffffff"
+     ],
+     [
+      "rect",
+      50,
+      50,
+      300,
+      80,
+      "#e0322c"
+     ],
+     [
+      "text",
+      "1914",
+      110,
+      220,
+      50,
+      "#000000"
+     ],
+     [
+      "line",
+      [
+       [
+        50,
+        130
+       ],
+       [
+        350,
+        130
+       ]
+      ],
+      4,
+      "#000000"
+     ]
+    ],
+    "x": 800,
+    "y": 700,
+    "size": 1,
+    "turn": -10,
+    "move": "pop",
+    "text": "",
+    "at": [
+     65,
+     "calendar"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "hammer",
+    "shapes": [
+     [
+      "rect",
+      100,
+      50,
+      200,
+      80,
+      "#808080"
+     ],
+     [
+      "rect",
+      180,
+      130,
+      40,
+      220,
+      "#8b4513"
+     ],
+     [
+      "oval",
+      100,
+      90,
+      20,
+      40,
+      "#404040"
+     ],
+     [
+      "oval",
+      300,
+      90,
+      20,
+      40,
+      "#404040"
+     ]
+    ],
+    "x": 1200,
+    "y": 500,
+    "size": 1,
+    "turn": 45,
+    "move": "drop",
+    "text": "",
+    "at": [
+     65,
+     "broke"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Science smashes the timeline",
+  "hit": [
+   65,
+   "calendar"
+  ],
+  "kind": "free",
+  "at": [
+   65,
+   ""
+  ],
+  "mood": "excited",
+  "seed": 55,
+  "place": "room",
+  "src": "Wikipedia: Wolfgang Beltracchi"
+ },
+ {
+  "dates": [
+   {
+    "top": "White",
+    "num": "1920s",
+    "note": "Industrialized later",
+    "at": [
+     66,
+     "1920s"
+    ]
+   },
+   {
+    "top": "Green",
+    "num": "1928",
+    "note": "Discovered",
+    "at": [
+     66,
+     "discovered"
+    ]
+   },
+   {
+    "top": "Green",
+    "num": "1930s",
+    "note": "Produced",
+    "at": [
+     66,
+     "produced"
+    ]
+   }
+  ],
+  "kind": "dates",
+  "at": [
+   66,
+   ""
+  ],
+  "mood": "excited",
+  "seed": 58,
+  "place": "street",
+  "src": "Wikipedia: Wolfgang Beltracchi"
+ },
+ {
+  "notes": [
+   {
+    "text": "7 paintings tested",
+    "at": [
+     67,
+     "paintings"
+    ]
+   },
+   {
+    "text": "Multispectral imaging",
+    "at": [
+     67,
+     "imaging"
+    ]
+   }
+  ],
+  "kind": "tally",
+  "at": [
+   67,
+   ""
+  ],
+  "mood": "excited",
+  "seed": 61,
+  "place": "room",
+  "src": "Wikipedia: Wolfgang Beltracchi"
+ },
+ {
+  "object": "coin",
+  "note": "Sample < hair width",
+  "hit": [
+   68,
+   "hair"
+  ],
+  "kind": "thing",
+  "at": [
+   68,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 64,
+  "place": "street",
+  "src": "cbsnews.com"
+ },
+ {
+  "name": "Jamie Martin",
+  "kind": "quote",
+  "at": [
+   69,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 68,
+  "place": "room"
+ },
+ {
+  "name": "Knoedler",
+  "look": "office",
+  "action": "fall",
+  "note": "Closed November 2011",
+  "hit": [
+   70,
+   "closed"
+  ],
+  "kind": "building",
+  "at": [
+   70,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 71,
+  "place": "street",
+  "src": "Wikipedia: Knoedler"
+ },
+ {
+  "from": "customer",
+  "to": "you",
+  "fromName": "Pierre Lagrange",
+  "toName": "Knoedler Gallery",
+  "amount": "$17 million",
+  "hit": [
+   71,
+   "bought"
+  ],
+  "kind": "money",
+  "at": [
+   71,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 74,
+  "place": "room"
+ },
+ {
+  "headline": "POLLOCK PAINT UNAVAILABLE IN 1950",
+  "sub": "Pigment produced after artist death",
+  "kind": "news",
+  "at": [
+   72,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 77,
+  "place": "street",
+  "src": "Wikipedia: Knoedler"
+ },
+ {
+  "label": "Rothko Forgery Price",
+  "before": "$0",
+  "after": "$8.3M",
+  "hit": [
+   73,
+   "million"
+  ],
+  "kind": "score",
+  "at": [
+   73,
+   ""
+  ],
+  "mood": "sad",
+  "seed": 81,
+  "place": "room",
+  "src": "Wikipedia: Knoedler"
+ },
+ {
+  "left": {
+   "value": "1 speck",
+   "label": "Paint Sample",
+   "size": 1,
+   "at": [
+    74,
+    "microscopic"
+   ]
+  },
+  "right": {
+   "value": "Millions",
+   "label": "Evidence in Court",
+   "size": 500,
+   "at": [
+    74,
+    "evidence"
+   ]
+  },
+  "kind": "compare",
+  "at": [
+   74,
+   ""
+  ],
+  "mood": "sad",
+  "seed": 84,
+  "place": "street"
+ },
+ {
+  "object": "box",
+  "note": "Tidy ending?",
+  "hit": [
+   75,
+   "ending"
+  ],
+  "kind": "thing",
+  "at": [
+   75,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 49,
+  "place": "street",
+  "wipe": 1
+ },
+ {
+  "who": "fakers",
+  "sentence": "decades",
+  "hit": [
+   76,
+   "bars"
+  ],
+  "kind": "prison",
+  "at": [
+   76,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 52,
+  "place": "room",
+  "src": "Wikipedia: Wolfgang Beltracchi"
+ },
+ {
+  "verdict": "GUILTY",
+  "note": "Sentences handed out",
+  "hit": [
+   78,
+   "court"
+  ],
+  "kind": "court",
+  "at": [
+   78,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 55,
+  "place": "street",
+  "src": "Wikipedia: Wolfgang Beltracchi"
+ },
+ {
+  "left": {
+   "value": "36",
+   "label": "cited at trial",
+   "size": 36,
+   "at": [
+    80,
+    "cited"
+   ]
+  },
+  "right": {
+   "value": "300+",
+   "label": "believed to exist",
+   "size": 300,
+   "at": [
+    80,
+    "more"
+   ]
+  },
+  "kind": "compare",
+  "at": [
+   80,
+   ""
+  ],
+  "mood": "shock",
+  "seed": 58,
+  "place": "room"
+ },
+ {
+  "name": "KNOEDLER",
+  "look": "office",
+  "action": "fall",
+  "note": "Closed after 165 years",
+  "hit": [
+   81,
+   "closed"
+  ],
+  "kind": "building",
+  "at": [
+   81,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 62,
+  "place": "street",
+  "src": "Wikipedia: Knoedler"
+ },
+ {
+  "value": "$81 million",
+  "label": "ordered to pay victims",
+  "hit": [
+   82,
+   "$81"
+  ],
+  "kind": "number",
+  "at": [
+   82,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 65,
+  "place": "room",
+  "src": "Wikipedia: Knoedler"
+ },
+ {
+  "places": [
+   {
+    "text": "China",
+    "at": [
+     83,
+     "china"
+    ]
+   }
+  ],
+  "kind": "world",
+  "at": [
+   83,
+   ""
+  ],
+  "mood": "dramatic",
+  "seed": 68,
+  "place": "street"
+ },
+ {
+  "name": "Pei-Shen Qian",
+  "kind": "quote",
+  "at": [
+   84,
+   ""
+  ],
+  "mood": "dramatic",
+  "seed": 71,
+  "place": "room"
+ },
+ {
+  "items": [
+   {
+    "what": "easel",
+    "shapes": [
+     [
+      "rect",
+      180,
+      100,
+      40,
+      280,
+      "#8D6E63"
+     ],
+     [
+      "poly",
+      [
+       [
+        100,
+        380
+       ],
+       [
+        200,
+        50
+       ],
+       [
+        300,
+        380
+       ]
+      ],
+      "#A1887F"
+     ],
+     [
+      "rect",
+      80,
+      260,
+      240,
+      160,
+      "#E0E0E0"
+     ],
+     [
+      "oval",
+      200,
+      340,
+      30,
+      20,
+      "#FF5722"
+     ]
+    ],
+    "x": 960,
+    "y": 700,
+    "size": 1.2,
+    "turn": 0,
+    "move": "pop",
+    "text": "Just practicing!",
+    "at": [
+     85,
+     "intended"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "No bad intentions",
+  "hit": [
+   85,
+   "intended"
+  ],
+  "kind": "free",
+  "at": [
+   85,
+   ""
+  ],
+  "mood": "dramatic",
+  "seed": 75,
+  "place": "street"
+ },
+ {
+  "title": "UNSOLVED FAKES",
+  "rows": [
+   {
+    "text": "300+ paintings on walls",
+    "at": [
+     86,
+     "walls"
+    ]
+   },
+   {
+    "text": "Historic gallery closed",
+    "at": [
+     86,
+     "closed"
+    ]
+   },
+   {
+    "text": "Painter in Shanghai",
+    "at": [
+     86,
+     "shanghai"
+    ]
+   }
+  ],
+  "kind": "screen",
+  "at": [
+   86,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 78,
+  "place": "room",
+  "src": "cbsnews.com"
+ },
+ {
+  "text": "Which leaves the only question that actually matters.",
+  "kind": "question",
+  "at": [
+   87,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 81,
+  "place": "street",
+  "src": "cbsnews.com"
+ },
+ {
+  "notes": [
+   {
+    "text": "YES—FOR A WHILE",
+    "at": [
+     88,
+     "while"
+    ]
+   }
+  ],
+  "kind": "tally",
+  "at": [
+   88,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 56,
+  "place": "room",
+  "wipe": 1
+ },
+ {
+  "name": "Gallery",
+  "look": "office",
+  "action": "stand",
+  "note": "Boards backed off",
+  "hit": [
+   89,
+   "retreated"
+  ],
+  "kind": "building",
+  "at": [
+   89,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 59,
+  "place": "street",
+  "src": "cbsnews.com"
+ },
+ {
+  "title": "Fake painting schemes",
+  "points": [
+   {
+    "value": "$30M+",
+    "label": "van Meegeren",
+    "size": 30,
+    "at": [
+     89,
+     "$30"
+    ]
+   },
+   {
+    "value": "$50M+",
+    "label": "de Hory",
+    "size": 50,
+    "at": [
+     89,
+     "$50"
+    ]
+   },
+   {
+    "value": "$46M",
+    "label": "Beltracchi",
+    "size": 46,
+    "at": [
+     89,
+     "$46"
+    ]
+   },
+   {
+    "value": "$80M+",
+    "label": "Resales",
+    "size": 80,
+    "at": [
+     89,
+     "$80"
+    ]
+   }
+  ],
+  "kind": "chart",
+  "at": [
+   89,
+   "real"
+  ],
+  "mood": "cold",
+  "seed": 62,
+  "place": "room"
+ },
+ {
+  "note": "Never safe forever",
+  "hit": [
+   90,
+   "forever"
+  ],
+  "kind": "night",
+  "at": [
+   90,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 65,
+  "place": "street",
+  "src": "npr.org"
+ },
+ {
+  "name": "Police Files",
+  "sub": "van Meegeren & de Hory",
+  "stamp": "CAUGHT",
+  "hit": [
+   91,
+   "police"
+  ],
+  "kind": "file",
+  "at": [
+   91,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 69,
+  "place": "room",
+  "src": "npr.org"
+ },
+ {
+  "items": [
+   {
+    "what": "painting",
+    "shapes": [
+     [
+      "rect",
+      20,
+      20,
+      360,
+      360,
+      "#d4a017"
+     ],
+     [
+      "rect",
+      50,
+      50,
+      300,
+      300,
+      "#f5ecd7"
+     ],
+     [
+      "oval",
+      160,
+      210,
+      85,
+      110,
+      "#3b5998"
+     ],
+     [
+      "oval",
+      250,
+      175,
+      55,
+      70,
+      "#d9534f"
+     ],
+     [
+      "poly",
+      [
+       [
+        90,
+        290
+       ],
+       [
+        200,
+        120
+       ],
+       [
+        310,
+        290
+       ]
+      ],
+      "#e6b800"
+     ],
+     [
+      "oval",
+      225,
+      225,
+      18,
+      18,
+      "#00d95f"
+     ],
+     [
+      "text",
+      "1914?",
+      200,
+      330,
+      32,
+      "#222222"
+     ]
+    ],
+    "x": 760,
+    "y": 510,
+    "size": 1.45,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     92,
+     "pigments"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "lens",
+    "shapes": [
+     [
+      "line",
+      [
+       [
+        245,
+        245
+       ],
+       [
+        365,
+        365
+       ]
+      ],
+      34,
+      "#4a2e19"
+     ],
+     [
+      "oval",
+      170,
+      170,
+      120,
+      120,
+      "#2c3e50"
+     ],
+     [
+      "oval",
+      170,
+      170,
+      96,
+      96,
+      "#cdebf9"
+     ],
+     [
+      "oval",
+      170,
+      170,
+      22,
+      22,
+      "#00d95f"
+     ],
+     [
+      "oval",
+      135,
+      130,
+      22,
+      10,
+      "#ffffff"
+     ],
+     [
+      "text",
+      "MODERN!",
+      170,
+      242,
+      28,
+      "#b71c1c"
+     ]
+    ],
+    "x": 1180,
+    "y": 510,
+    "size": 1.15,
+    "turn": 0,
+    "move": "left",
+    "text": "",
+    "at": [
+     92,
+     "exposed"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Modern pigment gave it away",
+  "hit": [
+   92,
+   "pigments"
+  ],
+  "kind": "free",
+  "at": [
+   92,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 72,
+  "place": "street",
+  "src": "npr.org"
+ },
+ {
+  "value": "165",
+  "label": "Years of gallery trust",
+  "hit": [
+   93,
+   "165"
+  ],
+  "kind": "number",
+  "at": [
+   93,
+   ""
+  ],
+  "mood": "warm",
+  "seed": 75,
+  "place": "room",
+  "src": "Wikipedia: Knoedler"
+ },
+ {
+  "items": [
+   {
+    "what": "canvas",
+    "shapes": [
+     [
+      "rect",
+      40,
+      40,
+      320,
+      290,
+      "#7c5333"
+     ],
+     [
+      "rect",
+      60,
+      60,
+      280,
+      250,
+      "#f7f1e1"
+     ],
+     [
+      "oval",
+      200,
+      185,
+      22,
+      22,
+      "#ffe082"
+     ],
+     [
+      "oval",
+      200,
+      185,
+      8,
+      8,
+      "#d93025"
+     ],
+     [
+      "line",
+      [
+       [
+        200,
+        185
+       ],
+       [
+        275,
+        115
+       ]
+      ],
+      4,
+      "#333333"
+     ],
+     [
+      "text",
+      "SPECK",
+      295,
+      105,
+      28,
+      "#d93025"
+     ]
+    ],
+    "x": 960,
+    "y": 500,
+    "size": 1.5,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     94,
+     "speck"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "A tiny speck on canvas",
+  "hit": [
+   94,
+   "speck"
+  ],
+  "kind": "free",
+  "at": [
+   94,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 78,
+  "place": "street",
+  "src": "npr.org"
+ },
+ {
+  "title": "Van Meegeren's Trick",
+  "lines": [
+   {
+    "text": "Plastic dissolved in paint",
+    "at": [
+     95,
+     "trick"
+    ]
+   }
+  ],
+  "stamp": "HOAX",
+  "hit": [
+   95,
+   "hoax"
+  ],
+  "kind": "document",
+  "at": [
+   95,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 82,
+  "place": "room",
+  "src": "npr.org"
+ },
+ {
+  "items": [
+   {
+    "what": "hair",
+    "shapes": [
+     [
+      "rect",
+      40,
+      150,
+      320,
+      76,
+      "#5a3d2b"
+     ],
+     [
+      "line",
+      [
+       [
+        40,
+        175
+       ],
+       [
+        360,
+        175
+       ]
+      ],
+      4,
+      "#8a624a"
+     ],
+     [
+      "line",
+      [
+       [
+        30,
+        150
+       ],
+       [
+        30,
+        226
+       ]
+      ],
+      4,
+      "#222222"
+     ],
+     [
+      "text",
+      "1 HAIR WIDTH",
+      200,
+      128,
+      26,
+      "#222222"
+     ],
+     [
+      "oval",
+      200,
+      290,
+      16,
+      16,
+      "#e53935"
+     ],
+     [
+      "text",
+      "PAINT SPECK",
+      200,
+      338,
+      26,
+      "#e53935"
+     ]
+    ],
+    "x": 760,
+    "y": 500,
+    "size": 1.5,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     95,
+     "hair"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "blade",
+    "shapes": [
+     [
+      "rect",
+      170,
+      170,
+      190,
+      44,
+      "#455a64"
+     ],
+     [
+      "poly",
+      [
+       [
+        170,
+        174
+       ],
+       [
+        55,
+        195
+       ],
+       [
+        170,
+        210
+       ]
+      ],
+      "#cfd8dc"
+     ],
+     [
+      "poly",
+      [
+       [
+        95,
+        187
+       ],
+       [
+        55,
+        195
+       ],
+       [
+        95,
+        200
+       ]
+      ],
+      "#ffffff"
+     ],
+     [
+      "oval",
+      320,
+      192,
+      10,
+      10,
+      "#90a4ae"
+     ]
+    ],
+    "x": 1260,
+    "y": 610,
+    "size": 0.95,
+    "turn": 0,
+    "move": "left",
+    "text": "",
+    "at": [
+     95,
+     "scrapes"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Smaller than a human hair",
+  "hit": [
+   95,
+   "scrapes"
+  ],
+  "kind": "free",
+  "at": [
+   95,
+   "smaller"
+  ],
+  "mood": "hushed",
+  "seed": 85,
+  "place": "street",
+  "src": "npr.org",
+  "last": 1
+ }
+]

@@ -1,0 +1,35 @@
+{
+  "thumbnails": [
+    {
+      "scene": "prop",
+      "words": ["TOO", "NEW"],
+      "shapes": [
+        ["rect", 0, 0, 400, 400, "#0d0d0d"],
+        ["poly", [[56, 36], [346, 32], [342, 356], [52, 352]], "#FFD400"],
+        ["poly", [[74, 54], [328, 50], [324, 336], [70, 332]], "#8A8F98"],
+        ["poly", [[86, 66], [316, 62], [312, 320], [82, 316]], "#e2e2e2"],
+        ["poly", [[114, 118], [218, 98], [244, 184], [130, 206]], "#1E6FFF"],
+        ["oval", 224, 242, 56, 40, "#1E6FFF"],
+        ["line", [[108, 266], [178, 156], [282, 208]], 10, "#0d0d0d"],
+        ["line", [[130, 102], [268, 286]], 6, "#8A8F98"],
+        ["poly", [[204, 134], [256, 128], [248, 174], [198, 168]], "#0d0d0d"],
+        ["oval", 226, 151, 13, 13, "#E1251B"],
+        ["poly", [[234, 146], [318, 72], [326, 82], [242, 154]], "#e2e2e2"],
+        ["poly", [[314, 70], [374, 18], [386, 30], [324, 84]], "#8A8F98"]
+      ],
+      "why": "Best pick: a single close-up gold-framed painting on black with one glowing red paint scrape and TOO NEW creates an immediate curiosity gap about how a speck of modern pigment exposes a multi-million-dollar masterpiece."
+    },
+    {
+      "scene": "paid",
+      "words": ["NO", "CHECK"],
+      "why": "Borrows the blind-watchdog angle: an inspector with a banknote over his eyes plus NO CHECK explains how galleries kept selling fakes for millions after authentication boards shut down."
+    },
+    {
+      "scene": "eyes",
+      "words": ["IT", "WORKED"],
+      "why": "Uses a punchy two-word verdict like top business outliers alongside the nervous grinning figure and watching eyes to tease both the tens of millions made and the inevitable catch."
+    }
+  ],
+  "intro": "Forgers fooled art historians, dealers, and major galleries out of tens of millions of dollars, with one scheme passing $80 million in resales. From plastic mixed into oil paint to tea-stained canvases and staged family photos, the tricks kept working for years after authentication boards shut down. Yet paperwork, stylistic habits, or a single paint sample smaller than a human hair could still expose the entire hoax.",
+  "invented": "The second-person framing where Tally keeps score as you try to age, hide, and sell a fake masterpiece for millions is invented to connect the real historical cases."
+}

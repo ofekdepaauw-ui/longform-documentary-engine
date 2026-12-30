@@ -1,0 +1,222 @@
+[
+  {
+    "parts": [
+      {
+        "name": "The Plastic Trick",
+        "paragraphs": [
+          {
+            "mood": "sly",
+            "text": "You are standing over a wet canvas in a quiet room, wiping fresh oil paint from your fingers. You want a wealthy collector to hand over millions of dollars for it. But the first surprise hits before the surface dries: fresh paint refuses to look old."
+          },
+          {
+            "mood": "tense",
+            "text": "So, could you sell a fake painting for millions and actually keep the money? It seems easy enough when you look at the masterworks in a museum. You just need a steady hand and a bit of grime. Then you try to age your canvas, and the nightmare begins. You bake the oil, and the colors melt. You try to stain the surface, and the fibers burn. You need a way to make new paint hard and brittle enough to pass for three hundred years of history."
+          },
+          {
+            "mood": "hushed",
+            "text": "In a 165-year-old Manhattan gallery, tea-stained canvases baked with blow dryers would eventually get resold to victims for over $80 million. [c28] [c29] [c32] But when Han van Meegeren started, his experimental paints kept burning up. [c1] Because he was desperate, he hit on dissolving a small amount of plastic into the paint. [c1] That single chemical trick enabled his Vermeer hoax. [c1]"
+          },
+          {
+            "mood": "amused",
+            "text": "I'm Tally, and I track the numbers behind history's biggest frauds. Wet oil paint is a terrible alibi, and plastic is an even worse one if anyone looks too closely."
+          },
+          {
+            "mood": "excited",
+            "text": "At first, the scheme seems shockingly easy. In September 1937, art historian Abraham Bredius examined The Supper at Emmaus and praised it as the masterpiece of Johannes Vermeer of Delft. [c2] Because a world-class expert gave his blessing, the money followed. The Rembrandt Society bought it for 520,000 guilders—about €4,640,000 today—with help from shipowner Willem van der Vorm. [c3] They donated the canvas to a museum in Rotterdam, believing they had saved a piece of history. [c3]"
+          },
+          {
+            "mood": "cold",
+            "text": "Score: $0. You are waiting for the first big payout. But you have to realize that every dollar you take is a ticking clock. Buyers eventually lost more than $30 million to van Meegeren's fake masterpieces. [c6] Yet after World War II ended, the fatal mistake waiting at his front door had nothing to do with the quality of his brushwork. [c4]"
+          }
+        ]
+      },
+      {
+        "name": "The Paper Trap",
+        "paragraphs": [
+          {
+            "mood": "nervous",
+            "text": "You assume an alert curator with a magnifying glass is your biggest threat. You picture them squinting at a corner, spotting a sloppy stroke, and calling the police. But the first real trap isn't the eye. It is the receipt."
+          },
+          {
+            "mood": "grim",
+            "text": "Nazi paperwork for Hermann Göring's prized supposed Vermeer listed van Meegeren's name. [c4] When police rapped on his door in 1945, they weren't looking for a forger. They thought it was a routine matter of tracking down looted art. [c4] But you don't have a very convincing answer when the records link you directly to the highest levels of the Nazi regime. [c4]"
+          },
+          {
+            "mood": "fear",
+            "text": "Because he was arrested for selling cultural property to the Nazis, he faced a possible death penalty. [c5] So he chose the lesser of two evils. He confessed the painting was a forgery. [c5] He was convicted and sentenced to one year in prison, a trade he was willing to make to save his life. [c5]"
+          },
+          {
+            "mood": "sad",
+            "text": "Less than two months after sentencing, van Meegeren died after suffering two heart attacks. [c6] He had duped buyers out of more than $30 million. [c6] But his name was forever tied to the fraud. He was a hero to the public for a moment, yet he died a convicted criminal."
+          },
+          {
+            "mood": "cold",
+            "text": "Score: $30,000,000. [c6] You see the problem. Van Meegeren got caught because paperwork tied his own name to the sale. [c4] So your next move seems obvious. You must drop the signature, hide behind secret dealers, and let someone else do the talking."
+          }
+        ]
+      },
+      {
+        "name": "The Ibiza Loophole",
+        "paragraphs": [
+          {
+            "mood": "curious",
+            "text": "You still want tens of millions, but you want to dodge the cell. So you leave the canvas unsigned. You think that if you don't sign a name, you haven't committed a crime. And you are partially right."
+          },
+          {
+            "mood": "amused",
+            "text": "Painting in the style of an artist is not a crime. Only signing another artist's name makes it a forgery. [c8] Elmyr de Hory built a massive fortune on that legal gap. He always denied that he had ever signed another artist's name to his work. [c8] Because he stayed in the shadows, he felt safe."
+          },
+          {
+            "mood": "tense",
+            "text": "Yet your own hand leaves personal patterns that a signature cannot hide. At Harvard's Fogg Museum, an alert curator noticed stylistic similarities among three drawings. [c7] They were supposed to be by different masters, but they felt like they came from the same pen. [c7] He refused further offerings and began contacting other museums about a seller calling himself E. Raynal. [c7]"
+          },
+          {
+            "mood": "sly",
+            "text": "Because curators were finally comparing notes, you step even further behind middlemen. De Hory found dealers who agreed to sell his work and pay him a flat fee of $400 a month. [c9] He lived quietly on the Spanish island of Ibiza. [c9] It was a comfortable, risk-free life while the dealers took the public heat."
+          },
+          {
+            "mood": "cold",
+            "text": "That quiet setup kept the machine running for years. Estimates show de Hory's forgeries sold for more than $50 million in modern value. [c10] But the middlemen were the ones getting rich while you lived on a stipend. You realize that to reach the truly big numbers, you need a story that justifies a high price."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Score: $80,000,000. [c6] [c10] But when sharp curators recognize a recurring hand across famous names, how do you sell a painting no expert has ever seen? You quit copying existing art. You decide to invent history itself."
+          }
+        ]
+      },
+      {
+        "name": "Grandmother's Gallery",
+        "paragraphs": [
+          {
+            "mood": "curious",
+            "text": "If familiar masterworks draw suspicion, you stop copying. You paint brand-new canvases and claim they are lost masterpieces. You think that if there is no original to compare it to, you can't be caught. But you need more than a canvas. You need a ghost."
+          },
+          {
+            "mood": "excited",
+            "text": "Wolfgang Beltracchi did not copy existing artworks. Instead, he created new works he imagined famous artists might have painted. [c11] If an artist had a gap in their timeline, he filled it. If they had a 'lost' period, he found it. [c11]"
+          },
+          {
+            "mood": "sly",
+            "text": "To convince buyers, he fabricated a false family history. He claimed his wife’s grandfather, Werner Jägers, befriended a famous German-Jewish art dealer in the twenties. [c12] He said the grandfather bought a cache of paintings and hid them in Germany during the war. [c12] Because the dealer had gone into exile, the story sounded plausible."
+          },
+          {
+            "mood": "amused",
+            "text": "Then came the physical proof. They put fake labels from a real dealer on the backs of paintings. [c15] They stained them with coffee and tea to make them look old. [c15] Wolfgang even used an antique camera to create fake vintage photos. [c14] He photographed his wife, Helene, dressed as her own grandmother with the forged paintings hanging in the background. [c14]"
+          },
+          {
+            "mood": "shock",
+            "text": "The scheme reached the highest levels of the art world. Even actor Steve Martin bought and sold one of Beltracchi's forged paintings before it was exposed. [c25] Prosecutors later cited thirty-six of his fakes sold for forty-six million dollars. [c26] You are finally hitting the big leagues. Your fake paintings are hanging in the finest homes in the world."
+          },
+          {
+            "mood": "cold",
+            "text": "Score: $126,000,000. [c6] [c10] [c26] Yet Werner Jägers was only a teenager in the 1930s. He had been a Nazi Party member and a Reich army soldier. [c13] Because he was a teenager, he was too young to be a major art collector befriending elite dealers. [c13] With holes that massive in the story, why didn't the elite galleries catch it sooner?"
+          }
+        ]
+      },
+      {
+        "name": "Prestige For Sale",
+        "paragraphs": [
+          {
+            "mood": "calm",
+            "text": "You expect tough gatekeepers to scrutinize every detail before millions change hands. But you find that the industry is built on trust and fear. Art authentication boards have shut down across the world. [c27] Because of the immense legal risk of being sued by a billion-dollar collector, the experts have stopped giving opinions. [c27]"
+          },
+          {
+            "mood": "amused",
+            "text": "Even when fraud is exposed, some buyers would rather keep the lie. After a $7 million fake Max Ernst was uncovered, its owner decided to keep the painting anyway. [c23] Because admitting you were fooled is worse than owning a fake, the market keeps moving."
+          },
+          {
+            "mood": "tense",
+            "text": "Inside Manhattan gallery M. Knoedler & Co., prestige was for sale for 165 years. [c28] But behind the scenes, the methods were crude. Jose Carlos Bergantiños Díaz stained newer canvases with tea bags. [c32] He heated some works with a blow dryer and left others outside in the weather to age them. [c32] It was low-tech fraud for a high-price market."
+          },
+          {
+            "mood": "cold",
+            "text": "Federal prosecutors allege the painter, Pei-Shen Qian, was paid only several hundred dollars per forgery in the nineties. [c31] But after he saw one of his creations priced much higher in a Manhattan art show, he demanded more. [c31] Prosecutors allege he began receiving checks of up to $7,000 per painting by early 2008. [c31]"
+          },
+          {
+            "mood": "dramatic",
+            "text": "The profit margins were staggering. Glafira Rosales sold fakes to two prominent galleries for about $33.2 million. [c29] Those galleries then resold them to victims for more than $80 million. [c29] Indictments allege Knoedler made $43 million in profit on these forgeries. [c30] A second gallery made $4.5 million on fakes they bought for $12.5 million. [c30]"
+          },
+          {
+            "mood": "hushed",
+            "text": "Score: $206,000,000. [c6] [c10] [c26] [c29] You have reached the summit of the art world. You are making more money than the masters you are imitating ever dreamed of. But as you collect your checks, a new technology is waking up in the labs."
+          }
+        ]
+      },
+      {
+        "name": "The Chemical Flip",
+        "paragraphs": [
+          {
+            "mood": "nervous",
+            "text": "You think only a whistleblower can wreck your run. You trust your charisma and your dealers to keep the secret. But the paint has a memory that stretches back decades. Chemistry catches what the human eye misses, and it doesn't care about your stories."
+          },
+          {
+            "mood": "cold",
+            "text": "A warning shot was fired in 1995. Police pursued a case against Beltracchi after a scientific analysis of a fake Johannes Molzhan. [c16] It revealed a pigment that was not produced until 1957. [c16] But because the five-year limitation period for fraud had expired, the case was dropped. [c17] You got lucky. You had a fifteen-year head start before the world caught on."
+          },
+          {
+            "mood": "tense",
+            "text": "Beltracchi was finally caught because of a supposed 1914 Heinrich Campendonk. [c18] It sold for €2.88 million. [c18] Forensic analyst Nicholas Eastaugh tested the samples. He found titanium dioxide white in the preparation layer and phthalocyanine green on the back. [c19] Because those synthetic pigments did not exist in 1914, the timeline shattered. [c20]"
+          },
+          {
+            "mood": "excited",
+            "text": "Titanium white was not industrialized until after the 1920s. [c20] Phthalocyanine green was not even discovered until 1928. [c20] The Rathgen Research Laboratory examined seven paintings using multispectral imaging and X-ray fluorescence. [c21] They identified those modern pigments in the tested works, proving the fraud through science. [c21]"
+          },
+          {
+            "mood": "hushed",
+            "text": "You can't argue with a microscope. Forensic analyst Jamie Martin takes paint samples smaller than the width of a human hair. [c22] The Knoedler empire broke under the same pressure. The day before the gallery closed, a hedge-fund manager sued over a supposed Jackson Pollock he bought for $17 million. [c33] Tests showed the paint used was not available until years after Pollock died. [c34]"
+          },
+          {
+            "mood": "grim",
+            "text": "Then came more lawsuits. In 2012, Domenico De Sole and his wife claimed the gallery sold them a fake Mark Rothko for $8.3 million. [c35] The prestige of a century-old gallery couldn't hide the truth of the materials. Because you used modern paint on an old dream, the millions you collected are now evidence in a federal investigation."
+          }
+        ]
+      },
+      {
+        "name": "The Final Verdict",
+        "paragraphs": [
+          {
+            "mood": "curious",
+            "text": "Once the labs prove tens of millions in masterworks are fake, you expect everyone to go to prison. But the legal fallout is rarely clean. You find that some players vanish while others stay to face the music."
+          },
+          {
+            "mood": "cold",
+            "text": "In 2011, a German court sentenced Wolfgang Beltracchi to six years in jail. [c24] His wife Helene received four years, and their associate Otto received five. [c24] They were the faces of the scandal, yet they only served a fraction of the time their victims lost in money."
+          },
+          {
+            "mood": "shock",
+            "text": "The true scale of the fraud is still unknown. Prosecutors cited 36 Beltracchi fakes. [c26] But art historians believe and Beltracchi himself says that more than 300 of his fakes may still exist worldwide. [c26] They are hanging in galleries and private collections, waiting for a chemist to walk by."
+          },
+          {
+            "mood": "grim",
+            "text": "Knoedler closed in 2011 amid fraud lawsuits. [c28] Glafira Rosales served only three months in jail because she cooperated with the government. [c36] She was ordered to pay $81 million to victims, but the money is gone. [c36]"
+          },
+          {
+            "mood": "dramatic",
+            "text": "As for the painter, Pei-Shen Qian, he fled to China to avoid prosecution. [c37] In an interview in Shanghai, he called himself the victim of a very big misunderstanding. [c38] He claimed he never intended for his work to be passed off as genuine masterpieces. [c38] Because he is across the ocean, he remains out of reach of the law."
+          }
+        ]
+      },
+      {
+        "name": "The Waiting Clue",
+        "paragraphs": [
+          {
+            "mood": "calm",
+            "text": "So, could you sell a fake painting for millions and actually keep the money? You can cash those checks for years. You can live in a villa on Ibiza or a mansion in Germany. But you can never truly get away with it."
+          },
+          {
+            "mood": "cold",
+            "text": "Paperwork linked the police to van Meegeren. [c4] Stylistic habits tipped off curators to de Hory. [c7] Modern pigments exposed the work of Beltracchi and the inventory of Knoedler. [c19] [c29] [c34] Because you are human, you always leave a trace."
+          },
+          {
+            "mood": "warm",
+            "text": "You can fool a historian, hide behind a dealer, and ride the prestige of a gallery that has been open for 165 years. [c2] [c9] [c28] You can pretend to be a genius for as long as people want to believe the lie."
+          },
+          {
+            "mood": "hushed",
+            "text": "Still, it all comes back to that tiny speck of paint on the canvas. It was the trick that let van Meegeren begin his colossal hoax. [c1] Now it sits waiting on hundreds of unexamined walls for the day a chemist scrapes it away. [c26] [c22] Your millions are only safe until someone looks at a sample smaller than a human hair. [c22]"
+          }
+        ]
+      }
+    ]
+  }
+]

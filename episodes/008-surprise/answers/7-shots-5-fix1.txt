@@ -1,0 +1,336 @@
+{
+  "shots": [
+    {
+      "line": 47,
+      "kind": "people",
+      "place": "burst",
+      "people": [
+        "you",
+        "clerk"
+      ],
+      "names": [
+        "You",
+        "Expert"
+      ],
+      "speaker": "clerk",
+      "say": "It looks genuine.",
+      "hit": "checking"
+    },
+    {
+      "line": 48,
+      "kind": "news",
+      "headline": "AUTHENTICATION BOARDS SHUT DOWN",
+      "sub": "Legal risks cited by experts",
+      "hit": "risk"
+    },
+    {
+      "line": 50,
+      "kind": "free",
+      "items": [
+        {
+          "what": "customer",
+          "x": 1400,
+          "y": 700,
+          "size": 1,
+          "turn": 0,
+          "move": "swing",
+          "at": "owner"
+        },
+        {
+          "what": "shapes",
+          "shapes": [
+            [
+              "rect",
+              200,
+              200,
+              300,
+              380,
+              "#5d4037"
+            ],
+            [
+              "rect",
+              200,
+              200,
+              260,
+              340,
+              "#d7ccc8"
+            ],
+            [
+              "oval",
+              200,
+              150,
+              50,
+              40,
+              "#212121"
+            ],
+            [
+              "text",
+              "$7M FAKE",
+              200,
+              350,
+              0.1,
+              "#e0322c"
+            ]
+          ],
+          "x": 600,
+          "y": 500,
+          "size": 1,
+          "turn": 0,
+          "move": "pop",
+          "at": "fake"
+        }
+      ],
+      "note": "Owner keeps $7M fake Ernst",
+      "hit": "keep"
+    },
+    {
+      "line": 52,
+      "kind": "building",
+      "name": "Knoedler & Co.",
+      "look": "office",
+      "action": "stand",
+      "note": "165 years open",
+      "hit": "galleries"
+    },
+    {
+      "line": 53,
+      "kind": "free",
+      "items": [
+        {
+          "what": "box",
+          "x": 400,
+          "y": 800,
+          "size": 1,
+          "turn": 0,
+          "move": "pop",
+          "at": "allegedly"
+        },
+        {
+          "what": "shapes",
+          "shapes": [
+            [
+              "rect",
+              200,
+              200,
+              100,
+              140,
+              "#d2b48c"
+            ],
+            [
+              "line",
+              [
+                [
+                  200,
+                  130
+                ],
+                [
+                  200,
+                  50
+                ]
+              ],
+              4,
+              "#ffffff"
+            ],
+            [
+              "rect",
+              200,
+              40,
+              40,
+              40,
+              "#e0322c"
+            ],
+            [
+              "text",
+              "TEA",
+              200,
+              210,
+              0.1,
+              "#3e2723"
+            ]
+          ],
+          "x": 800,
+          "y": 400,
+          "size": 1,
+          "turn": 15,
+          "move": "fall",
+          "at": "bags"
+        }
+      ],
+      "note": "Newer canvases stained with tea",
+      "hit": "tea"
+    },
+    {
+      "line": 54,
+      "kind": "free",
+      "items": [
+        {
+          "what": "shapes",
+          "shapes": [
+            [
+              "rect",
+              200,
+              200,
+              100,
+              60,
+              "#212121"
+            ],
+            [
+              "rect",
+              160,
+              240,
+              30,
+              80,
+              "#212121"
+            ],
+            [
+              "oval",
+              250,
+              200,
+              20,
+              30,
+              "#ff4500"
+            ]
+          ],
+          "x": 500,
+          "y": 500,
+          "size": 1.2,
+          "turn": 0,
+          "move": "shake",
+          "at": "dryer"
+        },
+        {
+          "what": "shapes",
+          "shapes": [
+            [
+              "oval",
+              200,
+              100,
+              100,
+              40,
+              "#90a4ae"
+            ],
+            [
+              "line",
+              [
+                [
+                  180,
+                  140
+                ],
+                [
+                  170,
+                  180
+                ]
+              ],
+              3,
+              "#bbdefb"
+            ],
+            [
+              "line",
+              [
+                [
+                  220,
+                  140
+                ],
+                [
+                  210,
+                  180
+                ]
+              ],
+              3,
+              "#bbdefb"
+            ]
+          ],
+          "x": 1400,
+          "y": 300,
+          "size": 1,
+          "turn": 0,
+          "move": "float",
+          "at": "weather"
+        }
+      ],
+      "note": "Blow dryers and rain aging fakes",
+      "hit": "weather"
+    },
+    {
+      "line": 55,
+      "kind": "money",
+      "from": "boss",
+      "to": "clerk",
+      "fromName": "Díaz",
+      "toName": "Qian",
+      "amount": "Hundreds",
+      "hit": "hundred"
+    },
+    {
+      "line": 56,
+      "kind": "compare",
+      "left": {
+        "value": "Hundreds",
+        "label": "Original pay",
+        "size": 300,
+        "at": "demanded"
+      },
+      "right": {
+        "value": "$7,000",
+        "label": "2008 pay",
+        "size": 7000,
+        "at": "$7,000"
+      }
+    },
+    {
+      "line": 58,
+      "kind": "score",
+      "label": "Money buyers paid",
+      "before": "$7 million",
+      "after": "$80 million",
+      "hit": "resold"
+    },
+    {
+      "line": 59,
+      "kind": "document",
+      "title": "FEDERAL INDICTMENT",
+      "lines": [
+        {
+          "text": "Knoedler paid $20.7 million",
+          "at": "paid"
+        },
+        {
+          "text": "Knoedler profit: $43 million",
+          "at": "profit"
+        }
+      ],
+      "stamp": "ALLEGED",
+      "hit": "indictment"
+    },
+    {
+      "line": 59,
+      "word": "while",
+      "kind": "screen",
+      "title": "Gallery 2 Ledger",
+      "rows": [
+        {
+          "text": "Purchase: $12.5M",
+          "at": "bought"
+        },
+        {
+          "text": "Resale Profit: $4.5M",
+          "at": "million"
+        }
+      ]
+    },
+    {
+      "line": 60,
+      "kind": "tally",
+      "notes": [
+        {
+          "text": "Prestige sells fakes",
+          "at": "prestige"
+        },
+        {
+          "text": "No boards left",
+          "at": "boards"
+        }
+      ]
+    }
+  ]
+}

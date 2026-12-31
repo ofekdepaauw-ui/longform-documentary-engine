@@ -17,22 +17,31 @@
    memory=12GB
    swap=8GB
    processors=4
+   networkingMode=mirrored
    ```
-   Then run `wsl --shutdown` once in PowerShell. This leaves ~4 GB for Windows while giving Jett enough room to load smoothly.
+   Then run `wsl --shutdown` once in PowerShell. This leaves ~4 GB for Windows while giving Jett enough room to load smoothly, and lets Ubuntu reach Windows **Ollama** directly on `127.0.0.1:11434`.
 
 3. **Install the engine inside Ubuntu (once, ~8 GB disk):**
    ```bash
-   cd /mnt/c/path/to/longform-documentary-engine
+   cd ~/longform-documentary-engine
    bash setup.sh
    ```
-   *(Tip: cloning the repo inside Ubuntu's home folder `~/longform-documentary-engine` is faster than `/mnt/c/...` for heavy audio and video rendering.)*
+   *(Keeping the repo inside Ubuntu's home folder `~/longform-documentary-engine` avoids Windows permission issues and makes audio/video rendering noticeably faster.)*
 
-4. **Optional — set up Ultron's AI brain:**
+4. **Optional — set up Ultron's AI brain & live YouTube research:**
    - **Private & offline (default):** install [Ollama](https://ollama.com) on Windows or inside WSL, then run:
      ```bash
      ollama pull qwen2.5-coder:7b
      ```
-   - **Optional cloud toggle:** set `export GEMINI_API_KEY=...` in Ubuntu (free tier from Google AI Studio). Inside the Studio sidebar, you can switch between **Local Ollama** and **Gemini** anytime.
+   - **Gemini API key (recommended for storyboarding/packaging on 16 GB RAM):** save it once privately outside Git (never committed):
+     ```bash
+     read -rs -p "Paste Gemini API key: " K && echo "" && printf 'export GEMINI_API_KEY=%q\n' "$K" > ~/.studio_secrets && chmod 600 ~/.studio_secrets
+     ```
+     Both `launch-windows.bat` and `studio.sh` load `~/.studio_secrets` automatically. Inside the Studio sidebar, you can switch between **Local Ollama** and **Gemini** anytime.
+   - **Live YouTube Research & Growth scans (optional):**
+     ```bash
+     python3 -m pip install --break-system-packages yt-dlp
+     ```
 
 ## Daily use
 

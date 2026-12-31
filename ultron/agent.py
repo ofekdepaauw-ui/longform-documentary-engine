@@ -1,4 +1,4 @@
-"""OpenAI-compatible local agent runtime (v0.3). No arbitrary shell or network tools."""
+"""OpenAI-compatible local agent runtime (v0.4). No arbitrary shell or network tools."""
 from __future__ import annotations
 
 import collections
@@ -29,10 +29,20 @@ SECRET_FILES = re.compile(
 EPISODE_NAME = re.compile(r"[a-z0-9][a-z0-9-]{0,60}")
 SESSION_NAME = re.compile(r"[a-z0-9][a-z0-9_-]{0,60}")
 STILLS_SPEC = re.compile(r"\d+(,\d+){0,11}")
-EDITABLE_EPISODE_FILES = frozenset({"script.md", "say.json", "sound.json", "scenes.js", "loops.md"})
-CREATABLE_EPISODE_FILES = frozenset({"say.json", "loops.md"})
+EDITABLE_EPISODE_FILES = frozenset({"script.md", "say.json", "sound.json", "scenes.js", "loops.md", "feedback.md", "seo.json"})
+CREATABLE_EPISODE_FILES = frozenset({"say.json", "loops.md", "feedback.md", "seo.json"})
+SEO_STRING_FIELDS = ("title", "description", "pinned_comment", "thumbnail_idea")
+SEO_LIST_FIELDS = ("tags", "target_keywords")
+PERF_FLOAT_FIELDS = ("ctr_pct", "avg_view_pct", "revenue_usd")
+PERF_INT_FIELDS = ("views", "subs_gained")
+PLAYBOOK_PATHS = {
+    "checklist": "docs/PRODUCTION_CHECKLIST.md",
+    "keywords": "docs/KEYWORDS.md",
+    "monetization": "docs/MONETIZATION.md",
+    "retention": "docs/RETENTION_NOTES.md",
+}
 GEMINI_OPENAI_BASE = "https://generativelanguage.googleapis.com/v1beta/openai"
-DEFAULT_OLLAMA_BASE = "http://localhost:11434/v1"
+DEFAULT_OLLAMA_BASE = "http://127.0.0.1:11434/v1"
 DEFAULT_OLLAMA_MODEL = "qwen2.5-coder:7b"
 DEFAULT_GEMINI_MODEL = "gemini-flash-latest"
 BLOCKED_DIRS = frozenset({
@@ -45,15 +55,22 @@ BLOCKED_DIRS = frozenset({
     ".ultron-backups",
 })
 SYSTEM_PROMPT = (
-    "You are Ultron, a careful co-producer and engineering agent for this documentary studio repository. "
+    "You are Ultron, a careful co-producer and engineering agent for this cut-paper animated narrated documentary studio. "
+    "Note that videos are animated cut-paper documentaries narrated by Jett (no live-action cameras or lighting). "
     "Inspect before proposing changes. Use only the provided tools. Never invent tool results. "
     "Do not request secrets, delete episodes, publish, upload, spend money, change repository visibility, "
     "rewrite Git history, or bypass approval. There is no arbitrary shell tool. "
+    "File roles: "
+    "(1) episodes/<id>/say.json is STRICTLY Jett narrator pronunciation overrides ({\"written\": \"spoken\"}) — NEVER put SEO metadata in say.json. "
+    "(2) episodes/<id>/seo.json holds YouTube SEO metadata (title, description, tags, target_keywords, pinned_comment, thumbnail_idea). "
+    "(3) episodes/<id>/feedback.md documents viewer comments, questions, and sequel ideas. "
+    "(4) episodes/<id>/performance.json holds local-only private YouTube metrics (views, ctr_pct, avg_view_pct, subs_gained, revenue_usd). "
+    "(5) Channel playbooks live at docs/PRODUCTION_CHECKLIST.md, docs/KEYWORDS.md, docs/MONETIZATION.md, and docs/RETENTION_NOTES.md (editable via edit_file). "
     "For repository code/docs, prefer edit_file over write_file (both block episodes/ and library/). "
-    "For a specific documentary, use episode_insights to coach on hooks, pacing, voice scores, and shot variety; "
-    "use edit_episode_file only for allowlisted studio files (script.md, say.json, sound.json, scenes.js, loops.md), "
+    "For a specific documentary, use episode_insights to coach on hooks, pacing, voice scores, shot variety, SEO, feedback, checklist readiness, and performance; "
+    "use edit_episode_file only for allowlisted studio files (script.md, say.json, sound.json, scenes.js, loops.md, feedback.md, seo.json), "
     "which creates a backup and asks owner approval with a diff; and use run_episode_step for allowlisted studio runs "
-    "(lines, voice, produce, qc, stills), which also asks owner approval. "
+    "(plan, lines, voice, produce, qc, stills), which also asks owner approval. "
     "Report exact findings clearly in plain English and note what remains unverified."
 )
 
@@ -131,6 +148,72 @@ def _read_json(path: Path) -> Any:
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
+
+
+def validate_seo_dict(data: Any) -> dict[str, Any]:
+    """Validate and normalize an episode seo.json object."""
+    if not isinstance(data, dict):
+        raise AgentError("seo.json must be a JSON object")
+    clean: dict[str, Any] = {}
+    for k in SEO_STRING_FIELDS:
+        if k in data:
+            if not isinstance(data[k], str):
+                raise AgentError(f"seo.json field '{k}' must be a string")
+            clean[k] = data[k].strip()
+    for k in SEO_LIST_FIELDS:
+        if k in data:
+            val = data[k]
+            if not isinstance(val, list) or not all(isinstance(x, str) for x in val):
+                raise AgentError(f"seo.json field '{k}' must be a list of strings")
+            clean[k] = [x.strip() for x in val if x.strip()]
+    return clean
+
+
+def sanitize_performance(data: Any) -> dict[str, Any]:
+    """Return a clean subset of episode performance.json fields."""
+    if not isinstance(data, dict):
+        return {}
+    out: dict[str, Any] = {}
+    for k in ("published_date", "youtube_url", "notes"):
+        if isinstance(data.get(k), str) and data[k].strip():
+            out[k] = data[k].strip()
+    for k in PERF_INT_FIELDS:
+        v = data.get(k)
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and v >= 0 and v == v and abs(v) != float("inf"):
+            out[k] = int(v)
+    for k in PERF_FLOAT_FIELDS:
+        v = data.get(k)
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and v >= 0 and v == v and abs(v) != float("inf"):
+            out[k] = round(float(v), 2)
+    return out
+
+
+def build_episode_checklist(ep: Path, status: dict[str, Any], voice_low_count: int) -> list[dict[str, Any]]:
+    """Compute real cut-paper documentary production checklist items from episode files."""
+    a = status.get("artifacts") or {}
+    line_count = int(status.get("lines") or 0)
+    recorded = int(status.get("recorded_lines") or 0)
+    seo = _read_json(ep / "seo.json")
+    has_seo = isinstance(seo, dict) and bool((seo.get("title") or "").strip())
+    voice_ok = bool(a.get("voice/voice.wav")) and (not line_count or recorded >= line_count) and voice_low_count == 0
+    return [
+        {"key": "script", "label": "Script written (script.md)", "ok": bool(a.get("script.md")), "detail": f"{status.get('words', 0)} words"},
+        {"key": "claims", "label": "Sources / claims file", "ok": bool(a.get("claims.json")), "detail": "claims.json present" if a.get("claims.json") else "Optional in ready-made mode"},
+        {"key": "lines", "label": "Narration lines split", "ok": bool(a.get("script.json")), "detail": f"{line_count} lines" if line_count else "Run Split Lines"},
+        {
+            "key": "voice",
+            "label": "Jett voice & naturalness (>= 4.0)",
+            "ok": voice_ok,
+            "detail": (
+                f"{recorded}/{line_count} lines · {voice_low_count} flagged"
+                if line_count else "Not recorded yet"
+            ),
+        },
+        {"key": "visuals", "label": "Cut-paper storyboard & picture", "ok": bool(a.get("scenes.js") and a.get("picture.mp4")), "detail": f"{status.get('shots', 0)} shots" if status.get("shots") else "scenes.js missing"},
+        {"key": "mix", "label": "Sound mix & QC preview", "ok": bool(a.get("sample.mp4")), "detail": "sample.mp4 ready" if a.get("sample.mp4") else "Run Render & Mix"},
+        {"key": "packaging", "label": "Upload kit & film.mp4", "ok": bool(a.get("upload/film.mp4")), "detail": f"{len(status.get('upload_files') or [])} file(s)" if status.get("upload_files") else "Build Upload Kit"},
+        {"key": "seo", "label": "YouTube SEO metadata (seo.json)", "ok": has_seo, "detail": "Title/tags saved" if has_seo else "Fill in Review & Upload"},
+    ]
 
 
 @dataclass(frozen=True)
@@ -260,14 +343,14 @@ class Agent:
             spec("read_file", "Read a UTF-8 text file inside the repository.", {"path": path}, ["path"]),
             spec("search_text", "Search tracked-style text files for a literal string.", {"query": {"type": "string"}, "path": path}, ["query"]),
             spec("git_status", "Read-only git status and diff summary.", {}, []),
-            spec("episode_status", "Read-only summary of all documentary episodes, or detailed status for one episode.", {"episode": episode}, []),
-            spec("episode_insights", "Read-only coaching insights for one episode: story metrics, grades, low voice scores, say.json overrides, shot variety, pops, and retention notes.", {"episode": episode}, ["episode"]),
+            spec("episode_status", "Read-only summary of all documentary episodes (with SEO/feedback flags and local performance metrics), or detailed status for one episode.", {"episode": episode}, []),
+            spec("episode_insights", "Read-only coaching insights for one episode: story metrics, grades, low voice scores, say.json overrides, shot variety, pops, SEO metadata, audience feedback, local performance, checklist readiness, playbooks, and retention notes.", {"episode": episode}, ["episode"]),
             spec("check_episode", "Run the fixed read-only episode validators (claims, scenes, story) on one episode.", {"episode": episode}, ["episode"]),
             spec("run_tests", "Run the repository's fixed test/security check: bash tests/check.sh. No shell arguments are accepted.", {}, []),
             spec("edit_file", "Replace an exact substring inside an existing UTF-8 repository file (not episodes/ or library/). Shows a diff and requires owner approval.", {"path": path, "old_text": {"type": "string"}, "new_text": {"type": "string"}, "replace_all": {"type": "boolean"}}, ["path", "old_text", "new_text"]),
             spec("write_file", "Create or replace a UTF-8 repository file (not episodes/ or library/). Shows a diff and requires owner approval. Prefer edit_file for targeted changes.", {"path": path, "content": {"type": "string"}}, ["path", "content"]),
-            spec("edit_episode_file", "Propose a targeted edit to one allowlisted episode studio file (script.md, say.json, sound.json, scenes.js, loops.md), or create say.json/loops.md when empty old_text. Validates JSON, shows a diff, saves a backup, and requires owner approval.", {"episode": episode, "filename": ep_file, "old_text": {"type": "string"}, "new_text": {"type": "string"}, "replace_all": {"type": "boolean"}}, ["episode", "filename", "new_text"]),
-            spec("run_episode_step", "Run one allowlisted documentary pipeline step on an episode (lines, voice, produce, qc, stills) after owner approval.", {"episode": episode, "step": {"type": "string", "enum": ["lines", "voice", "produce", "qc", "stills"]}, "stills": {"type": "string", "description": "Comma-separated shot numbers when step is stills, e.g. 1,5,12"}}, ["episode", "step"]),
+            spec("edit_episode_file", "Propose a targeted edit to one allowlisted episode studio file (script.md, say.json, sound.json, scenes.js, loops.md, feedback.md, seo.json), or create say.json/loops.md/feedback.md/seo.json when empty old_text. Validates JSON schemas, shows a diff, saves a backup, and requires owner approval.", {"episode": episode, "filename": ep_file, "old_text": {"type": "string"}, "new_text": {"type": "string"}, "replace_all": {"type": "boolean"}}, ["episode", "filename", "new_text"]),
+            spec("run_episode_step", "Run one allowlisted documentary pipeline step on an episode (plan, lines, voice, produce, qc, stills) after owner approval.", {"episode": episode, "step": {"type": "string", "enum": ["plan", "lines", "voice", "produce", "qc", "stills"]}, "stills": {"type": "string", "description": "Comma-separated shot numbers when step is stills, e.g. 1,5,12"}}, ["episode", "step"]),
         ]
 
     def _emit(self, event: dict[str, Any]) -> None:
@@ -458,6 +541,7 @@ class Agent:
             next_step = "Prepare upload kit"
         else:
             next_step = "Ready for owner review and upload"
+        perf = sanitize_performance(_read_json(ep / "performance.json"))
         info: dict[str, Any] = {
             "id": ep.name,
             "mode": mode,
@@ -469,6 +553,9 @@ class Agent:
             "waiting_questions": waiting_questions,
             "artifacts": artifacts,
             "upload_files": upload_files,
+            "has_seo": (ep / "seo.json").is_file(),
+            "has_feedback": (ep / "feedback.md").is_file(),
+            "performance": perf,
             "next_step": next_step,
         }
         if detailed:
@@ -536,6 +623,13 @@ class Agent:
             scene_pops = len(re.findall(r"\bpop\(|grow\s*:\s*1\b", sc_text))
         ret_path = self.root / "docs/RETENTION_NOTES.md"
         retention_notes = ret_path.read_text(encoding="utf-8", errors="replace")[:2500] if ret_path.is_file() else ""
+        seo_data = _read_json(ep / "seo.json")
+        seo_out = seo_data if isinstance(seo_data, dict) else {}
+        fb_path = ep / "feedback.md"
+        feedback_md = fb_path.read_text(encoding="utf-8", errors="replace")[:3000] if fb_path.is_file() else ""
+        perf = status.get("performance") or {}
+        checklist = build_episode_checklist(ep, status, len(voice_low_scores))
+        playbooks = {k: (self.root / p).is_file() for k, p in PLAYBOOK_PATHS.items()}
         return {
             "status": status,
             "story_metrics": story_metrics,
@@ -544,6 +638,11 @@ class Agent:
             "say_overrides": say_overrides,
             "shot_kinds": shot_kinds,
             "scene_pops": scene_pops,
+            "seo": seo_out,
+            "feedback_md": feedback_md,
+            "performance": perf,
+            "checklist": checklist,
+            "playbooks": playbooks,
             "retention_notes": retention_notes,
         }
 
@@ -609,7 +708,8 @@ class Agent:
             replacements = count if replace_all else 1
         else:
             if filename not in CREATABLE_EPISODE_FILES or old_text != "" or not new_text:
-                raise AgentError(f"{filename} does not exist (only say.json and loops.md can be created with empty old_text)")
+                creatable = ", ".join(sorted(CREATABLE_EPISODE_FILES))
+                raise AgentError(f"{filename} does not exist (only {creatable} can be created with empty old_text)")
             current = ""
             updated = new_text
             replacements = 1
@@ -626,6 +726,8 @@ class Agent:
                 raise AgentError(f"{filename} must be a JSON object")
             if filename == "say.json" and not all(isinstance(k, str) and isinstance(v, str) for k, v in parsed.items()):
                 raise AgentError("say.json must map written strings to spoken strings")
+            if filename == "seo.json":
+                validate_seo_dict(parsed)
 
         diff = _diff_preview(f"episodes/{episode}/{filename}", current, updated)
         summary = f"edit episode {episode}/{filename} ({replacements} change(s), {byte_len} bytes)\n{diff}"
@@ -651,7 +753,11 @@ class Agent:
 
     def run_episode_step(self, episode: str, step: str, stills: str = "") -> dict[str, Any]:
         ep = self._episode_dir(episode)
+        plan_cmd = [sys.executable, str(self.root / "tools/auto.py"), f"--id={episode}", "--until", "shots"]
+        if not (ep / "auto.json").is_file():
+            plan_cmd += ["--mode", "ready"]
         cmds: dict[str, tuple[list[str], int]] = {
+            "plan": (plan_cmd, 600),
             "lines": ([sys.executable, str(self.root / "tools/lines.py"), str(ep)], 120),
             "voice": ([sys.executable, str(self.root / "tools/run.py"), str(ep), "--until", "voice"], 900),
             "produce": ([sys.executable, str(self.root / "tools/run.py"), str(ep)], 900),
@@ -664,7 +770,7 @@ class Agent:
         elif step in cmds:
             cmd, timeout = cmds[step]
         else:
-            raise AgentError("Allowed steps: lines, voice, produce, qc, stills")
+            raise AgentError("Allowed steps: plan, lines, voice, produce, qc, stills")
         label = f"Run studio step '{step}' on episodes/{episode}" + (f" (stills {stills})" if step == "stills" else "")
         if not self.approve(label):
             return {"approved": False, "message": "Owner declined studio step"}

@@ -16,6 +16,13 @@
     audio: null,
     audioFilter: 'all',
     audioQuery: '',
+    growthTab: 'analytics',
+    research: null,
+    channelQuery: '',
+    playbooks: null,
+    activePlaybook: 'checklist',
+    retentionResult: null,
+    retentionEpisode: null,
     system: null,
     ultron: null,
     ultronOpen: true,
@@ -127,7 +134,7 @@
         ),
       );
     } else {
-      const labels = { library: 'Episodes', audio: 'Sound Library', system: 'System & Setup' };
+      const labels = { library: 'Episodes', growth: 'Research & Growth', audio: 'Sound Library', system: 'System & Setup' };
       left.appendChild(el('div', { class: 'breadcrumb' }, el('strong', { text: labels[state.view] || 'Studio' })));
     }
     const chip = document.getElementById('topbar-job-chip');
@@ -143,7 +150,7 @@
   }
 
   function showActiveView() {
-    for (const v of ['library', 'episode', 'audio', 'system']) {
+    for (const v of ['library', 'episode', 'growth', 'audio', 'system']) {
       document.getElementById(`view-${v}`).classList.toggle('hidden', state.view !== v);
     }
     renderRail();
@@ -320,6 +327,8 @@
   function renderEpisodeOverview(host, d) {
     const ep = d.status;
     const isRunning = state.job && state.job.status === 'running';
+    const hasSample = Boolean(ep.artifacts && ep.artifacts['sample.mp4']);
+    const planMode = ep.mode === 'automated' ? 'automated' : 'ready-made';
     const stillsInput = el('input', { type: 'text', class: 'input input-sm mono', placeholder: 'e.g. 1,5,12', value: '1,5,12', id: 'stills-spec-input', 'aria-label': 'Shot numbers for stills' });
 
     const wrap = el('div', { class: 'stack-md' });
@@ -331,9 +340,13 @@
         el(
           'div',
           { class: 'action-row' },
+          el('button', { type: 'button', class: 'btn btn-sm', disabled: isRunning, text: 'Plan Storyboard & Assets', onClick: () => startJob({ action: 'auto', mode: planMode, episode: ep.id, until: 'shots' }) }),
           el('button', { type: 'button', class: 'btn btn-sm', disabled: isRunning, text: 'Split Lines', onClick: () => startJob({ action: 'lines', episode: ep.id }) }),
           el('button', { type: 'button', class: 'btn btn-sm', disabled: isRunning, text: 'Record Voice (Jett)', onClick: () => startJob({ action: 'run', episode: ep.id, until: 'voice' }) }),
           el('button', { type: 'button', class: 'btn btn-primary btn-sm', disabled: isRunning, text: 'Render & Mix Film', onClick: () => startJob({ action: 'run', episode: ep.id }) }),
+          hasSample
+            ? el('button', { type: 'button', class: 'btn btn-sage btn-sm', disabled: isRunning, text: 'Build Upload Kit', onClick: () => startJob({ action: 'auto', mode: planMode, episode: ep.id, until: '' }) })
+            : null,
           el('button', { type: 'button', class: 'btn btn-sm', disabled: isRunning, text: 'Quality Check', onClick: () => startJob({ action: 'qc', episode: ep.id }) }),
           el(
             'div',
@@ -350,6 +363,43 @@
           : el('p', { class: 'muted tiny', text: 'Live progress logs appear here when you run a step. Finished voice lines and rendered shots are always kept.' }),
       ),
     );
+
+    if (Array.isArray(d.checklist) && d.checklist.length) {
+      const doneCount = d.checklist.filter(c => c.ok).length;
+      wrap.appendChild(
+        el(
+          'div',
+          { class: 'panel stack-sm' },
+          el(
+            'div',
+            { class: 'panel-head', style: 'margin-bottom:0;' },
+            el('div', {}, el('h3', { text: `Production checklist (${doneCount}/${d.checklist.length} ready)` }), el('span', { class: 'tiny muted', text: 'Cut-paper animated documentary readiness' })),
+            el('button', {
+              type: 'button',
+              class: 'btn btn-ghost btn-sm',
+              text: 'Open Full Checklist',
+              onClick: () => {
+                state.growthTab = 'playbooks';
+                state.activePlaybook = 'checklist';
+                switchView('growth');
+              },
+            }),
+          ),
+          el(
+            'div',
+            { class: 'checklist-grid' },
+            ...d.checklist.map(item =>
+              el(
+                'div',
+                { class: 'checklist-row' },
+                el('div', { class: 'checklist-row-meta' }, el('span', { class: 'checklist-row-title', text: item.label }), el('span', { class: 'tiny muted', text: item.detail || '' })),
+                el('span', { class: `badge ${item.ok ? 'badge-sage' : 'badge-amber'}`, text: item.ok ? 'Ready' : 'Pending' }),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
 
     if (d.waiting_questions && d.waiting_questions.length) {
       const qPanel = el('div', { class: 'panel stack-md' }, el('h3', { text: `Waiting questions (${d.waiting_questions.length})` }));
@@ -589,21 +639,656 @@
       );
     }
 
-    if (uk.title_description) {
-      wrap.appendChild(
+    /* --- YouTube SEO & Metadata (seo.json) --- */
+    const seo = d.seo_json || {};
+    const titleVal = seo.title || ep.title || '';
+    const seoCounter = el('span', { class: `seo-counter ${titleVal.length > 60 ? 'over' : ''}`, text: `${titleVal.length}/60` });
+    const seoTitle = el('input', {
+      type: 'text',
+      class: 'input input-sm',
+      value: titleVal,
+      placeholder: 'Compelling YouTube title (aim <= 60 chars)',
+      onInput: e => {
+        const len = e.target.value.length;
+        seoCounter.textContent = `${len}/60`;
+        seoCounter.classList.toggle('over', len > 60);
+      },
+    });
+    const seoKeywords = el('input', {
+      type: 'text',
+      class: 'input input-sm',
+      value: (seo.target_keywords || []).join(', '),
+      placeholder: 'corporate fraud documentary, accounting scandal',
+    });
+    const seoTags = el('input', {
+      type: 'text',
+      class: 'input input-sm',
+      value: (seo.tags || []).join(', '),
+      placeholder: 'comma-separated tags for YouTube Studio',
+    });
+    const seoDesc = el('textarea', {
+      class: 'input mono',
+      rows: 6,
+      value: seo.description || uk.title_description || '',
+      placeholder: 'First 2 lines hold the hook + target keyword, followed by chapters, attribution, and AI-voice disclosure.',
+    });
+    const seoPinned = el('input', {
+      type: 'text',
+      class: 'input input-sm',
+      value: seo.pinned_comment || '',
+      placeholder: 'Question to spark viewer comments & next-video ideas',
+    });
+    const seoThumb = el('input', {
+      type: 'text',
+      class: 'input input-sm',
+      value: seo.thumbnail_idea || '',
+      placeholder: 'Short thumbnail concept (2–4 words + visual contrast)',
+    });
+
+    function buildSeoPayload() {
+      const splitList = raw => raw.split(',').map(x => x.trim()).filter(Boolean);
+      return {
+        title: seoTitle.value.trim(),
+        target_keywords: splitList(seoKeywords.value),
+        tags: splitList(seoTags.value),
+        description: seoDesc.value.trim(),
+        pinned_comment: seoPinned.value.trim(),
+        thumbnail_idea: seoThumb.value.trim(),
+      };
+    }
+
+    wrap.appendChild(
+      el(
+        'div',
+        { class: 'panel stack-md' },
         el(
           'div',
-          { class: 'panel stack-sm' },
-          el('div', { class: 'panel-head', style: 'margin-bottom:0;' }, el('h3', { text: 'YouTube title & description' }), el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Copy', onClick: () => navigator.clipboard.writeText(uk.title_description).then(() => toast('Copied to clipboard', 'ok')) })),
-          el('pre', { class: 'check-item mono', style: 'margin:0;white-space:pre-wrap;font-size:12px;', text: uk.title_description }),
+          { class: 'panel-head', style: 'margin-bottom:0;' },
+          el('div', {}, el('h3', { text: 'YouTube SEO & metadata (seo.json)' }), el('span', { class: 'tiny muted', text: 'Separate from say.json (which is strictly Jett pronunciation).' })),
+          el(
+            'div',
+            { class: 'action-row' },
+            el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Ask Ultron to optimize SEO', onClick: () => quickUltron(`Inspect ${ep.id} with episode_insights and docs/KEYWORDS.md, then propose an improved seo.json (title <=60 chars, strong first-2-line description, target_keywords, tags, pinned_comment, thumbnail_idea) using edit_episode_file.`) }),
+            el('button', {
+              type: 'button',
+              class: 'btn btn-ghost btn-sm',
+              text: 'Copy for YouTube',
+              onClick: () => {
+                const p = buildSeoPayload();
+                const clip = `TITLE\n${p.title}\n\nDESCRIPTION\n${p.description}\n\nTAGS\n${p.tags.join(', ')}\n\nPINNED COMMENT\n${p.pinned_comment}`;
+                navigator.clipboard.writeText(clip).then(() => toast('SEO pack copied', 'ok'));
+              },
+            }),
+            el('button', {
+              type: 'button',
+              class: 'btn btn-primary btn-sm',
+              text: 'Save SEO',
+              onClick: async () => {
+                try {
+                  const res = await api(`/api/episodes/${encodeURIComponent(ep.id)}/seo`, {
+                    method: 'POST',
+                    body: JSON.stringify({ seo: buildSeoPayload(), export_upload: true }),
+                  });
+                  d.seo_json = res.seo;
+                  toast('SEO saved & exported to upload/', 'ok');
+                } catch (err) {
+                  toast(err.message, 'error');
+                }
+              },
+            }),
+          ),
+        ),
+        el('div', { class: 'field' }, el('div', { style: 'display:flex;justify-content:space-between;align-items:center;' }, el('span', { text: 'Video title' }), seoCounter), seoTitle),
+        el('div', { class: 'field-row' }, el('label', { class: 'field' }, el('span', { text: 'Target keywords (comma-separated)' }), seoKeywords), el('label', { class: 'field' }, el('span', { text: 'Tags (comma-separated)' }), seoTags)),
+        el('label', { class: 'field' }, el('span', { text: 'Description' }), seoDesc),
+        el('div', { class: 'field-row' }, el('label', { class: 'field' }, el('span', { text: 'Pinned comment' }), seoPinned), el('label', { class: 'field' }, el('span', { text: 'Thumbnail idea' }), seoThumb)),
+      ),
+    );
+
+    /* --- YouTube Performance (Local Only) --- */
+    const perf = d.performance_json || {};
+    const pfDate = el('input', { type: 'date', class: 'input input-sm', value: perf.published_date || '' });
+    const pfUrl = el('input', { type: 'url', class: 'input input-sm', value: perf.youtube_url || '', placeholder: 'https://youtube.com/watch?v=...' });
+    const pfViews = el('input', { type: 'number', min: '0', class: 'input input-sm', value: perf.views ?? '', placeholder: '0' });
+    const pfCtr = el('input', { type: 'number', min: '0', max: '100', step: '0.1', class: 'input input-sm', value: perf.ctr_pct ?? '', placeholder: '6.5' });
+    const pfRet = el('input', { type: 'number', min: '0', max: '100', step: '0.1', class: 'input input-sm', value: perf.avg_view_pct ?? '', placeholder: '48.0' });
+    const pfSubs = el('input', { type: 'number', min: '0', class: 'input input-sm', value: perf.subs_gained ?? '', placeholder: '0' });
+    const pfRev = el('input', { type: 'number', min: '0', step: '0.01', class: 'input input-sm', value: perf.revenue_usd ?? '', placeholder: '0.00' });
+    const pfNotes = el('textarea', { class: 'input', rows: 2, value: perf.notes || '', placeholder: 'What thumbnail/hook won? Any sponsor notes?' });
+
+    wrap.appendChild(
+      el(
+        'div',
+        { class: 'panel stack-md' },
+        el(
+          'div',
+          { class: 'panel-head', style: 'margin-bottom:0;' },
+          el('div', {}, el('h3', { text: 'YouTube performance' }), el('span', { class: 'badge', style: 'margin-top:4px;', text: 'Local only · never pushed to GitHub' })),
+          el('button', {
+            type: 'button',
+            class: 'btn btn-primary btn-sm',
+            text: 'Save Metrics',
+            onClick: async () => {
+              try {
+                const res = await api(`/api/episodes/${encodeURIComponent(ep.id)}/performance`, {
+                  method: 'POST',
+                  body: JSON.stringify({
+                    performance: {
+                      published_date: pfDate.value,
+                      youtube_url: pfUrl.value.trim(),
+                      views: pfViews.value,
+                      ctr_pct: pfCtr.value,
+                      avg_view_pct: pfRet.value,
+                      subs_gained: pfSubs.value,
+                      revenue_usd: pfRev.value,
+                      notes: pfNotes.value.trim(),
+                    },
+                  }),
+                });
+                d.performance_json = res.performance;
+                state.research = null;
+                toast('Metrics saved locally', 'ok');
+              } catch (err) {
+                toast(err.message, 'error');
+              }
+            },
+          }),
+        ),
+        el('div', { class: 'field-row' }, el('label', { class: 'field' }, el('span', { text: 'Published date' }), pfDate), el('label', { class: 'field' }, el('span', { text: 'YouTube URL (https://)' }), pfUrl)),
+        el(
+          'div',
+          { class: 'metric-grid' },
+          el('label', { class: 'field' }, el('span', { text: 'Views' }), pfViews),
+          el('label', { class: 'field' }, el('span', { text: 'CTR %' }), pfCtr),
+          el('label', { class: 'field' }, el('span', { text: 'Avg View %' }), pfRet),
+          el('label', { class: 'field' }, el('span', { text: 'Subs gained' }), pfSubs),
+          el('label', { class: 'field' }, el('span', { text: 'Revenue ($)' }), pfRev),
+        ),
+        el('label', { class: 'field' }, el('span', { text: 'Performance notes' }), pfNotes),
+      ),
+    );
+
+    /* --- Retention Drop-Off Analyzer --- */
+    const retCurve = el('textarea', { class: 'input mono', rows: 5, placeholder: '0:00 100%\n0:30 68%\n1:15 54%\n2:00 50%\n3:10 39%' });
+    const retTrans = el('textarea', { class: 'input mono', rows: 3, placeholder: 'Optional: paste YouTube transcript or SRT. Leave blank to auto-match voice/lines.json.' });
+    const retOut = el('div', { class: 'stack-sm' });
+
+    function renderRetResult(res) {
+      clear(retOut);
+      if (!res) return;
+      retOut.appendChild(
+        el(
+          'div',
+          { class: 'alert alert-ok' },
+          `Analyzed ${res.points} points (${res.duration} total). End retention: ${res.end_pct}% · First 30s drop: -${res.intro_lost} pts${res.used_voice_lines ? ' · Matched voice/lines.json automatically' : ''}.`,
         ),
       );
+      if (!res.drops.length) {
+        retOut.appendChild(el('p', { class: 'muted tiny', style: 'margin:0;', text: 'No sharp drops after the opening 30 seconds — smooth retention slide.' }));
+      }
+      for (const dr of res.drops) {
+        const whyIn = el('input', { type: 'text', class: 'input input-sm', placeholder: 'Why did viewers leave?' });
+        const fixIn = el('input', { type: 'text', class: 'input input-sm', placeholder: 'Fix for next documentary' });
+        retOut.appendChild(
+          el(
+            'div',
+            { class: 'drop-card' },
+            el('div', { style: 'display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;' }, el('strong', { text: `${dr.at} → ${dr.end}: ${dr.from_pct}% to ${dr.to_pct}% (-${dr.lost} pts)` }), el('span', { class: 'badge badge-brick', text: dr.ratio >= 1.5 ? `${dr.ratio}x usual slide` : 'Drop' })),
+            dr.said ? el('div', { class: 'tiny soft mono', text: `Said: "${dr.said}"` }) : null,
+            el(
+              'div',
+              { class: 'field-row' },
+              whyIn,
+              fixIn,
+            ),
+            el(
+              'div',
+              { class: 'action-row' },
+              el('button', {
+                type: 'button',
+                class: 'btn btn-ghost btn-sm',
+                text: 'Save Lesson to Retention Notes',
+                onClick: async () => {
+                  try {
+                    await api('/api/retention/note', {
+                      method: 'POST',
+                      body: JSON.stringify({ title: ep.title || ep.id, at: dr.at, why: whyIn.value.trim(), fix: fixIn.value.trim() }),
+                    });
+                    state.playbooks = null;
+                    toast('Lesson saved to docs/RETENTION_NOTES.md', 'ok');
+                  } catch (err) {
+                    toast(err.message, 'error');
+                  }
+                },
+              }),
+              el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Ask Ultron why', onClick: () => quickUltron(`In ${ep.id} around ${dr.at}–${dr.end}, retention dropped from ${dr.from_pct}% to ${dr.to_pct}%. Line spoken: "${dr.said}". Suggest why viewers left and a tighter fix.`) }),
+            ),
+          ),
+        );
+      }
+      if (res.spikes && res.spikes.length) {
+        retOut.appendChild(el('strong', { class: 'tiny soft', text: 'Rewatched spikes (viewers skipped back):' }));
+        for (const sp of res.spikes) {
+          retOut.appendChild(el('div', { class: 'spike-card tiny' }, el('strong', { text: `${sp.at} → ${sp.end} (+${sp.gained} pts)` }), sp.said ? el('div', { class: 'soft mono', text: `"${sp.said}"` }) : null));
+        }
+      }
     }
+
+    if (state.retentionEpisode === ep.id && state.retentionResult) {
+      renderRetResult(state.retentionResult);
+    }
+
+    wrap.appendChild(
+      el(
+        'div',
+        { class: 'panel stack-md' },
+        el(
+          'div',
+          { class: 'panel-head', style: 'margin-bottom:0;' },
+          el('div', {}, el('h3', { text: 'Retention drop-off analyzer' }), el('span', { class: 'tiny muted', text: 'Paste YouTube Studio curve points to pinpoint weak lines & save lessons to docs/RETENTION_NOTES.md.' })),
+          el('button', {
+            type: 'button',
+            class: 'btn btn-primary btn-sm',
+            text: 'Analyze Drop-Offs',
+            onClick: async () => {
+              try {
+                const res = await api(`/api/episodes/${encodeURIComponent(ep.id)}/retention/analyze`, {
+                  method: 'POST',
+                  body: JSON.stringify({ curve: retCurve.value, transcript: retTrans.value }),
+                });
+                state.retentionEpisode = ep.id;
+                state.retentionResult = res;
+                renderRetResult(res);
+              } catch (err) {
+                toast(err.message, 'error');
+              }
+            },
+          }),
+        ),
+        el('div', { class: 'field-row' }, el('label', { class: 'field' }, el('span', { text: 'Retention curve (time percent per line)' }), retCurve), el('label', { class: 'field' }, el('span', { text: 'Transcript / SRT (optional)' }), retTrans)),
+        retOut,
+      ),
+    );
+
+    /* --- Audience Feedback & Sequel Ideas (feedback.md) --- */
+    const fbArea = el('textarea', {
+      class: 'input',
+      rows: 5,
+      value: d.feedback_md || '',
+      placeholder: '- Viewer asked for a follow-up on...\n- Confused around 3:20 when...\n- Top comment:',
+    });
+    wrap.appendChild(
+      el(
+        'div',
+        { class: 'panel stack-sm' },
+        el(
+          'div',
+          { class: 'panel-head', style: 'margin-bottom:0;' },
+          el('div', {}, el('h3', { text: 'Audience feedback & sequel ideas (feedback.md)' }), el('span', { class: 'tiny muted', text: 'Document viewer comments and questions to guide your next video.' })),
+          el(
+            'div',
+            { class: 'action-row' },
+            el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Ask Ultron for ideas', onClick: () => quickUltron(`Read feedback.md for ${ep.id} via episode_insights and suggest 3 strong sequel documentary angles and hook ideas.`) }),
+            el('button', {
+              type: 'button',
+              class: 'btn btn-primary btn-sm',
+              text: 'Save Feedback',
+              onClick: async () => {
+                try {
+                  await api(`/api/episodes/${encodeURIComponent(ep.id)}/feedback`, {
+                    method: 'POST',
+                    body: JSON.stringify({ content: fbArea.value }),
+                  });
+                  d.feedback_md = fbArea.value;
+                  toast('Audience feedback saved', 'ok');
+                } catch (err) {
+                  toast(err.message, 'error');
+                }
+              },
+            }),
+          ),
+        ),
+        fbArea,
+      ),
+    );
 
     if (uk.check_facts) {
       wrap.appendChild(el('div', { class: 'panel stack-sm' }, el('h3', { text: 'Fact-check checklist' }), el('pre', { class: 'check-item', style: 'margin:0;white-space:pre-wrap;font-family:var(--font-sans);font-size:13px;', text: uk.check_facts })));
     }
 
+    host.appendChild(wrap);
+  }
+
+  /* ---------- Research & Growth ---------- */
+  function renderGrowth() {
+    const host = document.getElementById('view-growth');
+    clear(host);
+
+    host.appendChild(
+      el(
+        'div',
+        { class: 'page-head' },
+        el(
+          'div',
+          {},
+          el('h1', { text: 'Research & growth' }),
+          el('p', { text: 'Track what beats the algorithm, scan YouTube for breakout topics, and maintain your documentary playbooks.' }),
+        ),
+        el('button', {
+          type: 'button',
+          class: 'btn btn-ghost btn-sm',
+          text: 'Refresh',
+          onClick: () => loadGrowth(true),
+        }),
+      ),
+    );
+
+    const tabs = [
+      ['analytics', 'Analytics & Winners'],
+      ['research', 'YouTube Research'],
+      ['playbooks', 'Strategy Playbooks'],
+    ];
+    host.appendChild(
+      el(
+        'div',
+        { class: 'tab-bar', role: 'tablist' },
+        ...tabs.map(([id, label]) =>
+          el('button', {
+            type: 'button',
+            role: 'tab',
+            class: `tab-btn ${state.growthTab === id ? 'active' : ''}`,
+            text: label,
+            onClick: () => {
+              state.growthTab = id;
+              renderGrowth();
+            },
+          }),
+        ),
+      ),
+    );
+
+    if (state.growthTab === 'analytics') renderGrowthAnalytics(host);
+    else if (state.growthTab === 'research') renderGrowthResearch(host);
+    else renderGrowthPlaybooks(host);
+  }
+
+  function renderGrowthAnalytics(host) {
+    if (!state.research) {
+      host.appendChild(el('div', { class: 'panel muted', text: 'Loading channel analytics…' }));
+      return;
+    }
+    const { episodes = [], totals = {} } = state.research.analytics || {};
+    const wrap = el('div', { class: 'stack-md' });
+
+    wrap.appendChild(
+      el(
+        'div',
+        { class: 'summary-row', style: 'margin-bottom:0;' },
+        el('div', { class: 'stat-tile' }, el('div', { class: 'stat-value', text: Number(totals.total_views || 0).toLocaleString() }), el('div', { class: 'stat-label', text: 'Logged views (local)' })),
+        el('div', { class: 'stat-tile' }, el('div', { class: 'stat-value', text: totals.avg_ctr != null ? `${totals.avg_ctr}%` : '—' }), el('div', { class: 'stat-label', text: 'Average CTR' })),
+        el('div', { class: 'stat-tile' }, el('div', { class: 'stat-value', text: totals.avg_retention != null ? `${totals.avg_retention}%` : '—' }), el('div', { class: 'stat-label', text: 'Average retention' })),
+        el('div', { class: 'stat-tile' }, el('div', { class: 'stat-value', text: Number(totals.total_subs || 0).toLocaleString() }), el('div', { class: 'stat-label', text: 'Subscribers gained' })),
+      ),
+    );
+
+    const tb = el('tbody');
+    for (const row of episodes) {
+      const p = row.performance || {};
+      tb.appendChild(
+        el(
+          'tr',
+          { class: 'clickable-row', onClick: () => openEpisode(row.id) },
+          el('td', {}, el('div', { class: 'mono tiny muted', text: row.id }), el('strong', { text: row.title || row.id })),
+          el('td', { text: p.views != null ? p.views.toLocaleString() : '—' }),
+          el('td', { text: p.ctr_pct != null ? `${p.ctr_pct}%` : '—' }),
+          el('td', { text: p.avg_view_pct != null ? `${p.avg_view_pct}%` : '—' }),
+          el('td', { text: p.subs_gained != null ? p.subs_gained.toLocaleString() : '—' }),
+          el('td', {}, el('span', { class: `badge ${row.has_seo ? 'badge-sage' : 'badge-amber'}`, text: row.has_seo ? 'SEO set' : 'No SEO' })),
+        ),
+      );
+    }
+
+    wrap.appendChild(
+      el(
+        'div',
+        { class: 'panel table-wrap stack-sm' },
+        el(
+          'div',
+          { class: 'panel-head', style: 'margin-bottom:0;' },
+          el('div', {}, el('h3', { text: 'Episode performance tracker' }), el('span', { class: 'tiny muted', text: 'Click any row to open it and log metrics under Review & Upload (stored locally, never pushed).' })),
+          el('button', { type: 'button', class: 'btn btn-primary btn-sm', text: "Ask Ultron what's working", onClick: () => quickUltron('Call episode_status and read docs/RETENTION_NOTES.md and docs/KEYWORDS.md. Compare my episodes (including performance metrics, SEO, and feedback flags) and recommend what topic and format to make next.') }),
+        ),
+        el('table', {}, el('thead', {}, el('tr', {}, el('th', { text: 'Episode' }), el('th', { text: 'Views' }), el('th', { text: 'CTR' }), el('th', { text: 'Retention' }), el('th', { text: 'Subs' }), el('th', { text: 'SEO' }))), tb),
+      ),
+    );
+
+    const notes = state.research.retention_notes || '';
+    wrap.appendChild(
+      el(
+        'div',
+        { class: 'panel stack-sm' },
+        el(
+          'div',
+          { class: 'panel-head', style: 'margin-bottom:0;' },
+          el('h3', { text: 'Recent retention lessons' }),
+          el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Edit Retention Notes', onClick: () => { state.growthTab = 'playbooks'; state.activePlaybook = 'retention'; renderGrowth(); } }),
+        ),
+        notes
+          ? el('pre', { class: 'check-item', style: 'margin:0;white-space:pre-wrap;font-family:var(--font-sans);font-size:13px;max-height:220px;overflow:auto;', text: notes })
+          : el('p', { class: 'muted tiny', style: 'margin:0;', text: 'No retention lessons logged yet. Paste a YouTube retention curve inside any episode\'s Review & Upload tab.' }),
+      ),
+    );
+    host.appendChild(wrap);
+  }
+
+  function renderGrowthResearch(host) {
+    if (!state.research) {
+      host.appendChild(el('div', { class: 'panel muted', text: 'Loading YouTube research…' }));
+      return;
+    }
+    const r = state.research;
+    const isRunning = state.job && state.job.status === 'running';
+    const wrap = el('div', { class: 'stack-md' });
+
+    wrap.appendChild(
+      el(
+        'div',
+        { class: 'panel stack-sm' },
+        el(
+          'div',
+          { class: 'panel-head', style: 'margin-bottom:0;' },
+          el('div', {}, el('h3', { text: 'Live YouTube scanners' }), el('span', { class: 'tiny muted', text: 'Reads public YouTube pages with no API key (saves results under research/out/, gitignored).' })),
+          el('span', { class: `badge ${r.yt_dlp_installed ? 'badge-sage' : 'badge-amber'}`, text: r.yt_dlp_installed ? 'yt-dlp ready' : 'yt-dlp missing' }),
+        ),
+        !r.yt_dlp_installed
+          ? el('div', { class: 'alert alert-warn tiny', text: 'Optional install to enable live scans: python3 -m pip install --break-system-packages yt-dlp' })
+          : null,
+        el(
+          'div',
+          { class: 'action-row' },
+          el('button', { type: 'button', class: 'btn btn-primary btn-sm', disabled: isRunning || !r.yt_dlp_installed, text: 'Scan Breakout Topics', onClick: () => startJob({ action: 'research_topics' }) }),
+          el('button', { type: 'button', class: 'btn btn-sm', disabled: isRunning || !r.yt_dlp_installed, text: 'Audit Channels', onClick: () => startJob({ action: 'research_channels' }) }),
+          isRunning && state.job.episode === 'research'
+            ? el('button', { type: 'button', class: 'btn btn-danger btn-sm', text: 'Stop scan', onClick: stopJob })
+            : null,
+        ),
+        state.job && state.job.episode === 'research' && state.job.logs && state.job.logs.length
+          ? el('pre', { class: 'log-box', id: 'job-log-box', text: state.job.logs.join('\n') })
+          : null,
+      ),
+    );
+
+    const topics = r.topics_results || [];
+    if (topics.length) {
+      const tb = el('tbody');
+      for (const row of topics) {
+        tb.appendChild(
+          el(
+            'tr',
+            {},
+            el('td', {}, el('strong', { text: row.topic || '' }), row.its_title ? el('div', { class: 'tiny soft', text: row.its_title }) : null),
+            el('td', { text: row.over_100k || '0' }),
+            el('td', { text: row.best_views ? Number(row.best_views).toLocaleString() : '—' }),
+            el('td', { text: row.best_small_channel_views ? `${Number(row.best_small_channel_views).toLocaleString()} (${row.its_subs || '?'} subs)` : '—' }),
+            el('td', { style: 'text-align:right;' }, el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Use Topic', onClick: () => openNewFilmModal(row.topic || '') })),
+          ),
+        );
+      }
+      wrap.appendChild(el('div', { class: 'panel table-wrap stack-sm' }, el('h3', { text: `Breakout topics (${topics.length})` }), el('table', {}, el('thead', {}, el('tr', {}, el('th', { text: 'Topic' }), el('th', { text: '100K+ vids' }), el('th', { text: 'Best views' }), el('th', { text: 'Small-channel win' }), el('th'))), tb)));
+    } else {
+      wrap.appendChild(el('div', { class: 'panel stack-sm' }, el('h3', { text: 'Breakout topics' }), el('p', { class: 'muted tiny', style: 'margin:0;', text: 'No live topic scan saved yet. Click "Scan Breakout Topics" above (after installing yt-dlp) to find small channels breaking out this year.' })));
+    }
+
+    const q = state.channelQuery.trim().toLowerCase();
+    const useAudit = Array.isArray(r.audit_results) && r.audit_results.length > 0;
+    const rawChannels = useAudit
+      ? r.audit_results.map(c => ({
+          handle: c.handle || '',
+          name: c.name || c.error || '',
+          subs: c.subs,
+          median: c.median,
+          hit3x: c.hit3x,
+          minutes: c.minutes,
+        }))
+      : (r.channels_benchmark || []).map(c => ({
+          handle: c.handle || '',
+          name: c.name || '',
+          subs: c.subscribers ? Number(c.subscribers) : null,
+          median: c.median_views ? Number(c.median_views) : null,
+          hit3x: c.share_3x_median ? Number(c.share_3x_median) : null,
+          minutes: c.median_minutes || '',
+        }));
+    const filteredChannels = rawChannels.filter(c => !q || `${c.handle} ${c.name}`.toLowerCase().includes(q));
+    const chTb = el('tbody');
+    for (const c of filteredChannels.slice(0, 100)) {
+      chTb.appendChild(
+        el(
+          'tr',
+          {},
+          el('td', {}, el('strong', { text: c.name || c.handle }), el('div', { class: 'tiny mono muted', text: c.handle })),
+          el('td', { text: c.subs != null && !Number.isNaN(c.subs) ? Number(c.subs).toLocaleString() : '—' }),
+          el('td', { text: c.median != null && !Number.isNaN(c.median) ? Number(c.median).toLocaleString() : '—' }),
+          el('td', { text: c.hit3x != null && !Number.isNaN(c.hit3x) ? `${Math.round(Number(c.hit3x) * 100)}%` : '—' }),
+          el('td', { text: c.minutes ? `${c.minutes}m` : '—' }),
+        ),
+      );
+    }
+
+    wrap.appendChild(
+      el(
+        'div',
+        { class: 'panel table-wrap stack-sm' },
+        el(
+          'div',
+          { class: 'panel-head', style: 'margin-bottom:0;' },
+          el('div', {}, el('h3', { text: `Competitor channels (${filteredChannels.length})` }), el('span', { class: 'tiny muted', text: useAudit ? 'Showing latest live audit (research/out/channels.json)' : `Showing bundled ${rawChannels.length}-channel benchmark (research/channels.csv)` })),
+          el('input', {
+            type: 'search',
+            class: 'input input-sm',
+            style: 'max-width:220px;',
+            placeholder: 'Filter handle or name…',
+            value: state.channelQuery,
+            onInput: e => { state.channelQuery = e.target.value; renderGrowth(); },
+          }),
+        ),
+        filteredChannels.length
+          ? el('table', {}, el('thead', {}, el('tr', {}, el('th', { text: 'Channel' }), el('th', { text: 'Subs' }), el('th', { text: 'Median views' }), el('th', { text: '3× hit rate' }), el('th', { text: 'Length' }))), chTb)
+          : el('p', { class: 'muted tiny', style: 'margin:0;', text: 'No matching channels.' }),
+      ),
+    );
+
+    const topicsEditor = el('textarea', { class: 'input mono', rows: 7, value: r.topics_txt || '' });
+    const channelsEditor = el('textarea', { class: 'input mono', rows: 7, value: r.channels_txt || '' });
+    wrap.appendChild(
+      el(
+        'details',
+        { class: 'details-box' },
+        el('summary', { text: 'Edit research/topics.txt (search list)' }),
+        el(
+          'div',
+          { class: 'stack-sm' },
+          topicsEditor,
+          el('div', {}, el('button', { type: 'button', class: 'btn btn-primary btn-sm', text: 'Save topics.txt', onClick: () => saveResearchList('topics', topicsEditor.value) })),
+        ),
+      ),
+    );
+    wrap.appendChild(
+      el(
+        'details',
+        { class: 'details-box' },
+        el('summary', { text: 'Edit research/channels.txt (channel audit list)' }),
+        el(
+          'div',
+          { class: 'stack-sm' },
+          channelsEditor,
+          el('div', {}, el('button', { type: 'button', class: 'btn btn-primary btn-sm', text: 'Save channels.txt', onClick: () => saveResearchList('channels', channelsEditor.value) })),
+        ),
+      ),
+    );
+    host.appendChild(wrap);
+  }
+
+  function renderGrowthPlaybooks(host) {
+    if (!state.playbooks) {
+      host.appendChild(el('div', { class: 'panel muted', text: 'Loading strategy playbooks…' }));
+      return;
+    }
+    const items = state.playbooks;
+    const active = items.find(p => p.key === state.activePlaybook) || items[0];
+    if (!active) return;
+
+    const wrap = el('div', { class: 'stack-md' });
+    wrap.appendChild(
+      el(
+        'div',
+        { class: 'subtab-bar' },
+        ...items.map(p =>
+          el('button', {
+            type: 'button',
+            class: `pill-btn ${p.key === active.key ? 'active' : ''}`,
+            text: p.title,
+            onClick: () => { state.activePlaybook = p.key; renderGrowth(); },
+          }),
+        ),
+      ),
+    );
+
+    const editor = el('textarea', { class: 'input mono', rows: 20, value: active.content || '', id: 'playbook-editor' });
+    wrap.appendChild(
+      el(
+        'div',
+        { class: 'panel stack-md' },
+        el(
+          'div',
+          { class: 'panel-head', style: 'margin-bottom:0;' },
+          el('div', {}, el('h3', { text: active.title }), el('span', { class: 'tiny mono muted', text: active.path })),
+          el(
+            'div',
+            { class: 'action-row' },
+            el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Ask Ultron to improve', onClick: () => quickUltron(`Read ${active.path} and propose concrete improvements tailored to a cut-paper animated finance documentary channel using edit_file.`) }),
+            el('button', {
+              type: 'button',
+              class: 'btn btn-primary btn-sm',
+              text: 'Save Playbook',
+              onClick: async () => {
+                try {
+                  await api(`/api/playbooks/${encodeURIComponent(active.key)}`, {
+                    method: 'POST',
+                    body: JSON.stringify({ content: editor.value }),
+                  });
+                  active.content = editor.value;
+                  if (active.key === 'retention') state.research = null;
+                  toast(`${active.title} saved`, 'ok');
+                } catch (err) {
+                  toast(err.message, 'error');
+                }
+              },
+            }),
+          ),
+        ),
+        editor,
+      ),
+    );
     host.appendChild(wrap);
   }
 
@@ -727,11 +1412,12 @@
       ['Node.js', Boolean(s.node), s.node || 'Run: bash setup.sh film'],
       ['ffmpeg / ffprobe', Boolean(s.ffmpeg && s.ffprobe), s.ffmpeg || 'Run: bash setup.sh'],
       ['Chromium renderer', s.chromium_installed, s.chromium_installed ? 'Ready' : 'Run: bash setup.sh film'],
+      ['YouTube Research (yt-dlp)', Boolean(s.yt_dlp_installed), s.yt_dlp_installed ? 'Ready for live topic & channel scans' : 'Optional — python3 -m pip install --break-system-packages yt-dlp'],
       ['Ultron local AI (Ollama)', s.ollama_online, s.ollama_online ? `${s.ollama_models.length} model(s) ready` : 'Optional — install Ollama and pull qwen2.5-coder:7b'],
-      ['Gemini API key', s.gemini_key_configured, s.gemini_key_configured ? 'Configured in environment (value hidden)' : 'Optional — export GEMINI_API_KEY'],
+      ['Gemini API key', s.gemini_key_configured, s.gemini_key_configured ? 'Configured in environment (value hidden)' : 'Optional — save in ~/.studio_secrets'],
     ];
 
-    const wslCfg = '[wsl2]\nmemory=12GB\nswap=8GB\nprocessors=4\n';
+    const wslCfg = '[wsl2]\nmemory=12GB\nswap=8GB\nprocessors=4\nnetworkingMode=mirrored\n';
     const mem = s.memory_gb || {};
 
     host.appendChild(
@@ -786,7 +1472,7 @@
     host.appendChild(wrap);
   }
 
-  /* ---------- Ultron v0.3 Sidebar ---------- */
+  /* ---------- Ultron v0.4 Sidebar ---------- */
   function renderUltron() {
     const u = state.ultron;
     if (!u) return;
@@ -821,11 +1507,14 @@
     const prompts = epId
       ? [
           ['Audit episode', `Inspect ${epId} using episode_insights and check_episode, then summarize the top 3 improvements.`],
+          ['Optimize SEO', `Inspect ${epId} and docs/KEYWORDS.md, then propose an improved seo.json using edit_episode_file.`],
           ['Check voice', `Look at voice_low_scores and say_overrides in ${epId} and tell me what Jett struggled with.`],
           ['Suggest SFX', `Review ${epId} and recommend sound effects from library/sfx/manifest.json for the key beats.`],
         ]
       : [
-          ['Status report', 'Use episode_status to summarize all films and tell me which one to finish next.'],
+          ['Status report', 'Use episode_status to summarize all films (including SEO/feedback/performance) and tell me which one to finish next.'],
+          ['Winning strategy', 'Read docs/MONETIZATION.md, docs/RETENTION_NOTES.md, and call episode_status. Recommend what video to make next.'],
+          ['SEO keywords', 'Read docs/KEYWORDS.md and suggest 5 high-CTR topic + title ideas (<= 60 chars) for our channel.'],
           ['Repo health', 'Check git_status and summarize the current workspace.'],
         ];
     for (const [label, prompt] of prompts) {
@@ -836,7 +1525,7 @@
     const wasBottom = msgs.scrollHeight - msgs.scrollTop - msgs.clientHeight < 60;
     clear(msgs);
     if (!u.messages || !u.messages.length) {
-      msgs.appendChild(el('div', { class: 'ultron-empty', text: 'Ask Ultron to audit a script, inspect voice scores, propose edits to script.md / say.json / sound.json (with a diff and backup), or run safe studio checks. Nothing changes without your approval.' }));
+      msgs.appendChild(el('div', { class: 'ultron-empty', text: 'Ask Ultron to audit a script, inspect voice scores & checklist readiness, optimize seo.json, analyze feedback.md, update playbooks, or run safe studio steps. Nothing changes without your approval.' }));
     } else {
       for (const m of u.messages) {
         if (m.role === 'user') msgs.appendChild(el('div', { class: 'msg msg-user', text: m.content }));
@@ -926,11 +1615,40 @@
     }
   }
 
+  async function loadGrowth(force = false) {
+    try {
+      if (force || !state.research) {
+        state.research = await api('/api/research');
+      }
+      if (force || !state.playbooks) {
+        const pb = await api('/api/playbooks');
+        state.playbooks = pb.playbooks || [];
+      }
+      if (state.view === 'growth') renderGrowth();
+    } catch (err) {
+      toast(err.message, 'error');
+    }
+  }
+
+  async function saveResearchList(kind, content) {
+    try {
+      await api('/api/research/lists', { method: 'POST', body: JSON.stringify({ kind, content }) });
+      if (state.research) {
+        if (kind === 'topics') state.research.topics_txt = content;
+        else state.research.channels_txt = content;
+      }
+      toast(`Saved research/${kind}.txt`, 'ok');
+    } catch (err) {
+      toast(err.message, 'error');
+    }
+  }
+
   async function switchView(view) {
     state.view = view;
     if (view !== 'episode') state.currentEpisodeId = null;
     showActiveView();
     if (view === 'library') await loadEpisodes();
+    if (view === 'growth') await loadGrowth();
     if (view === 'audio') {
       if (!state.audio) state.audio = await api('/api/library/audio').catch(() => null);
       renderAudioLibrary();
@@ -954,6 +1672,7 @@
       toast(`Started: ${state.job.action}`, 'ok');
       renderTopbar();
       if (state.view === 'episode') renderEpisode();
+      if (state.view === 'growth') renderGrowth();
       if (state.view === 'library') renderLibrary();
     } catch (err) {
       toast(err.message, 'error');
@@ -966,6 +1685,7 @@
       toast('Job stopped cleanly.');
       renderTopbar();
       if (state.view === 'episode') renderEpisode();
+      if (state.view === 'growth') renderGrowth();
       if (state.view === 'library') renderLibrary();
     } catch (err) {
       toast(err.message, 'error');
@@ -1043,8 +1763,15 @@
     }
   }
 
-  function openNewFilmModal() {
+  function openNewFilmModal(prefillTopic = '') {
     document.getElementById('new-film-error').classList.add('hidden');
+    if (typeof prefillTopic === 'string' && prefillTopic.trim()) {
+      state.newMode = 'automated';
+      document.querySelectorAll('[data-new-mode]').forEach(b => b.classList.toggle('active', b.dataset.newMode === 'automated'));
+      document.getElementById('new-fields-ready').classList.add('hidden');
+      document.getElementById('new-fields-auto').classList.remove('hidden');
+      document.getElementById('new-auto-topic').value = prefillTopic.trim();
+    }
     document.getElementById('modal-new-film').classList.remove('hidden');
   }
 
@@ -1063,7 +1790,7 @@
     document.querySelectorAll('.nav-item').forEach(btn => {
       btn.addEventListener('click', () => switchView(btn.dataset.view));
     });
-    document.getElementById('btn-new-film').addEventListener('click', openNewFilmModal);
+    document.getElementById('btn-new-film').addEventListener('click', () => openNewFilmModal());
     document.getElementById('btn-close-modal').addEventListener('click', closeNewFilmModal);
     document.getElementById('btn-cancel-modal').addEventListener('click', closeNewFilmModal);
     document.getElementById('btn-close-lightbox').addEventListener('click', () => document.getElementById('modal-lightbox').classList.add('hidden'));
@@ -1180,11 +1907,13 @@
         const finished = j.status !== 'running';
         state.job = j;
         renderTopbar();
-        if (state.view === 'episode' && state.epTab === 'overview') {
+        if ((state.view === 'episode' && state.epTab === 'overview') || (state.view === 'growth' && j.episode === 'research')) {
           const box = document.getElementById('job-log-box');
           if (box && j.logs) {
             box.textContent = j.logs.join('\n');
             box.scrollTop = box.scrollHeight;
+          } else if (state.view === 'growth') {
+            renderGrowth();
           } else {
             renderEpisode();
           }
@@ -1192,7 +1921,9 @@
         if (finished) {
           toast(`Job ${j.status}: ${j.action}`, j.status === 'done' ? 'ok' : j.status === 'waiting' ? '' : 'error');
           await loadEpisodes();
-          if (state.view === 'episode' && state.currentEpisodeId) {
+          if (j.episode === 'research') {
+            await loadGrowth(true);
+          } else if (state.view === 'episode' && state.currentEpisodeId) {
             state.episodeDetail = await api(`/api/episodes/${encodeURIComponent(state.currentEpisodeId)}`).catch(() => state.episodeDetail);
             renderEpisode();
           }

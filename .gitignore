@@ -41,6 +41,8 @@ voice/voice.sha
 keys.json
 episodes/*/cues.json
 episodes/*/.ultron-backups/
+episodes/*/performance.json
+research/out/
 .ultron_sessions/
 brand/out/
 *.zip

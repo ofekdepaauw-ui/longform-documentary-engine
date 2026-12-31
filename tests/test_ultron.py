@@ -287,6 +287,76 @@ class UltronTools(unittest.TestCase):
         a2.clear_session()
         self.assertFalse((self.root / ".ultron_sessions/ep-001-demo.json").exists())
 
+    def test_v04_defaults_seo_feedback_insights_and_plan_step(self):
+        from ultron.agent import DEFAULT_OLLAMA_BASE
+
+        self.assertEqual(DEFAULT_OLLAMA_BASE, "http://127.0.0.1:11434/v1")
+
+        ep = self.root / "episodes/004-growth"
+        (ep / "voice").mkdir(parents=True)
+        (ep / "script.md").write_text("# Growth Film\n\n## 1. Hook\n\n*(curious)* Numbers tell stories.\n", encoding="utf-8")
+        (ep / "claims.json").write_text("[]", encoding="utf-8")
+        (ep / "performance.json").write_text(
+            json.dumps({"views": 1200, "ctr_pct": 6.4, "avg_view_pct": 48.2, "subs_gained": 42, "revenue_usd": 9.5}),
+            encoding="utf-8",
+        )
+        (self.root / "docs/PRODUCTION_CHECKLIST.md").write_text("# Checklist\n", encoding="utf-8")
+
+        # Invalid seo.json schema rejected before asking approval
+        self.approvals.clear()
+        with self.assertRaises(AgentError):
+            self.agent.edit_episode_file("004-growth", "seo.json", "", json.dumps({"title": 123}))
+        with self.assertRaises(AgentError):
+            self.agent.edit_episode_file("004-growth", "seo.json", "", json.dumps({"tags": "not-a-list"}))
+        self.assertEqual(self.approvals, [])
+
+        # Create seo.json and feedback.md
+        seo_doc = {
+            "title": "Why Banks Quietly Merged",
+            "description": "Hook line.",
+            "tags": ["documentary", "finance"],
+            "target_keywords": ["bank merger"],
+            "pinned_comment": "Which industry next?",
+            "thumbnail_idea": "FOUR LOGOS",
+        }
+        res_seo = self.agent.edit_episode_file("004-growth", "seo.json", "", json.dumps(seo_doc, indent=2) + "\n")
+        self.assertTrue(res_seo["approved"])
+        res_fb = self.agent.edit_episode_file("004-growth", "feedback.md", "", "## Viewer comments\n- Loved the map.\n")
+        self.assertTrue(res_fb["approved"])
+
+        # Edit seo.json creates backup
+        res_seo_edit = self.agent.edit_episode_file("004-growth", "seo.json", "Why Banks Quietly Merged", "How Four Banks Won")
+        self.assertTrue(res_seo_edit["approved"])
+        self.assertTrue((self.root / res_seo_edit["backup"]).is_file())
+
+        status = self.agent.episode_status("004-growth")
+        self.assertTrue(status["has_seo"])
+        self.assertTrue(status["has_feedback"])
+        self.assertEqual(status["performance"]["views"], 1200)
+        self.assertEqual(status["performance"]["ctr_pct"], 6.4)
+
+        ins = self.agent.episode_insights("004-growth")
+        self.assertEqual(ins["seo"]["title"], "How Four Banks Won")
+        self.assertIn("Loved the map.", ins["feedback_md"])
+        self.assertEqual(ins["performance"]["subs_gained"], 42)
+        self.assertIsInstance(ins["checklist"], list)
+        self.assertTrue(len(ins["checklist"]) > 0)
+        self.assertTrue(ins["playbooks"]["checklist"])
+
+        # run_episode_step("plan") passes --mode ready when auto.json is absent, omits it when present
+        tools_dir = self.root / "tools"
+        tools_dir.mkdir(exist_ok=True)
+        (tools_dir / "auto.py").write_text("import json, sys; print(json.dumps(sys.argv[1:]))\n", encoding="utf-8")
+        plan_ready = self.agent.run_episode_step("004-growth", "plan")
+        self.assertTrue(plan_ready["approved"])
+        self.assertEqual(plan_ready["returncode"], 0)
+        self.assertEqual(json.loads(plan_ready["output"]), ["--id=004-growth", "--until", "shots", "--mode", "ready"])
+
+        (ep / "auto.json").write_text("{}", encoding="utf-8")
+        plan_auto = self.agent.run_episode_step("004-growth", "plan")
+        self.assertTrue(plan_auto["approved"])
+        self.assertEqual(json.loads(plan_auto["output"]), ["--id=004-growth", "--until", "shots"])
+
 
 if __name__ == "__main__":
     unittest.main()

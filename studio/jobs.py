@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import collections
+import importlib.util
 import os
 import re
 import signal
@@ -52,40 +53,76 @@ class JobManager:
         if "NODE_PATH" not in env and (self.root / "node_modules").is_dir():
             env["NODE_PATH"] = str(self.root / "node_modules")
 
+        if action == "research_topics":
+            if importlib.util.find_spec("yt_dlp") is None:
+                raise JobError("Install yt-dlp first: python3 -m pip install --break-system-packages yt-dlp")
+            out_dir = self.root / "research/out"
+            out_dir.mkdir(parents=True, exist_ok=True)
+            formats = bool(spec.get("formats"))
+            src = self.root / ("research/formats.txt" if formats else "research/topics.txt")
+            dst = out_dir / ("formats.csv" if formats else "topics.csv")
+            cmd = [sys.executable, str(self.root / "research/topics.py"), str(src), str(dst)]
+            if formats:
+                cmd.append("formats")
+            return cmd, "research", "scan breakout formats" if formats else "scan breakout topics", env
+
+        if action == "research_channels":
+            if importlib.util.find_spec("yt_dlp") is None:
+                raise JobError("Install yt-dlp first: python3 -m pip install --break-system-packages yt-dlp")
+            out_dir = self.root / "research/out"
+            out_dir.mkdir(parents=True, exist_ok=True)
+            cmd = [
+                sys.executable,
+                str(self.root / "research/audit.py"),
+                str(self.root / "research/channels.txt"),
+                str(out_dir / "channels.json"),
+            ]
+            return cmd, "research", "audit competitor channels", env
+
         if action == "auto":
             mode = str(spec.get("mode") or "automated").strip().lower()
             if mode not in ("automated", "ready-made"):
                 raise JobError("Mode must be 'automated' or 'ready-made'.")
             cmd = [sys.executable, str(self.root / "tools/auto.py")]
             until = str(spec.get("until") or "").strip().lower()
-            if until == "shots":
-                cmd += ["--until", "shots"]
+            if until in ("shots", "voice", "script"):
+                cmd += ["--until", until]
             if mode == "ready-made":
                 if not ep_id:
                     raise JobError("Ready-made mode needs an episode ID.")
                 self._episode_dir(ep_id)
                 cmd += ["--mode", "ready", f"--id={ep_id}"]
-                topic = ""
-            else:
-                if ep_id:
-                    self._episode_dir(ep_id)
-                    cmd.append(f"--id={ep_id}")
-                try:
-                    minutes = max(1, min(int(spec.get("minutes") or 10), 60))
-                    rounds = max(1, min(int(spec.get("rounds") or 5), 15))
-                except (TypeError, ValueError) as exc:
-                    raise JobError("Minutes and rounds must be integers.") from exc
-                cmd += [f"--minutes={minutes}", f"--rounds={rounds}"]
-                links = " ".join(str(spec.get("links") or "").split())
-                if links:
-                    cmd.append(f"--links={links}")
-                if spec.get("accept"):
-                    cmd.append("--accept")
                 if spec.get("no_ai"):
                     cmd.append("--no-ai")
-                topic = str(spec.get("topic") or "").strip()
-            cmd += ["--", topic]
-            return cmd, ep_id or "new-film", f"auto ({mode})", env
+                label = "plan storyboard & assets" if until == "shots" else "build upload kit" if not until else f"auto ({until})"
+                return cmd, ep_id, label, env
+            if ep_id:
+                self._episode_dir(ep_id)
+                cmd.append(f"--id={ep_id}")
+            if not ep_id or spec.get("minutes") is not None:
+                try:
+                    minutes = max(1, min(int(spec.get("minutes") or 10), 60))
+                except (TypeError, ValueError) as exc:
+                    raise JobError("Minutes must be an integer.") from exc
+                cmd.append(f"--minutes={minutes}")
+            if not ep_id or spec.get("rounds") is not None:
+                try:
+                    rounds = max(1, min(int(spec.get("rounds") or 5), 15))
+                except (TypeError, ValueError) as exc:
+                    raise JobError("Rounds must be an integer.") from exc
+                cmd.append(f"--rounds={rounds}")
+            links = " ".join(str(spec.get("links") or "").split())
+            if links:
+                cmd.append(f"--links={links}")
+            if spec.get("accept"):
+                cmd.append("--accept")
+            if spec.get("no_ai"):
+                cmd.append("--no-ai")
+            topic = str(spec.get("topic") or "").strip()
+            if topic or not ep_id:
+                cmd += ["--", topic]
+            label = "plan storyboard & assets" if until == "shots" and ep_id else "build upload kit" if not until and ep_id else "auto (automated)"
+            return cmd, ep_id or "new-film", label, env
 
         ep = self._episode_dir(ep_id)
         if action == "run":

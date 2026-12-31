@@ -16,8 +16,8 @@ State: 28 Dec 2026, checked in the code. "Your script" means the text of a film 
 | **YouTube Studio**, through Claude in Chrome (skills yt-retention, yt-stats, yt-reply) | no | no | no; Claude sees your channel's numbers and comments, and replies are posted only after your yes | your own signed-in Chrome, no password asked | disconnect Claude in Chrome |
 | **Claude** | yes, what you work on | yes | what it looks at | your account | the no-Claude way |
 | **Google Drive** | no code here uses it | no | only if you or Claude put them there | your account | don't |
-| **Ultron (`ultron/`)** | only what it reads if switched to Gemini or a remote endpoint | only if switched to Gemini or a remote endpoint | no | `GEMINI_API_KEY` (when switched to Gemini) or `ULTRON_API_KEY` | keep default local Ollama (`http://localhost:11434/v1`) |
-| **Studio App (`studio/`)** | stays on this laptop (`127.0.0.1` only) | stays on this laptop | stays on this laptop | none (per-run CSRF token) | loopback-only; never accessible from other devices |
+| **Ultron (`ultron/`)** | only what it reads if using Gemini or a remote endpoint | only what it reads if using Gemini or a remote endpoint | no | `GEMINI_API_KEY` (auto-default when set) or `ULTRON_API_KEY` | switch to Local Ollama or unset `GEMINI_API_KEY` |
+| **Studio App (`studio/`)** | stays on this laptop unless you click **Render in Cloud** (`studio/cloud.py` runs `tools/gate.py` first and pushes safe text files only — never `performance.json`, `.ultron-backups`, secrets, or media) | triggers `research/topics.py` & `research/audit.py` (public YouTube pages) only when you click scan | stays on this laptop unless rendered via GitHub Actions Release | none (per-run CSRF token); optional `gh` login for Cloud Render | loopback-only (`127.0.0.1`); Cloud Render only runs when you click it |
 
 Made on this computer, sent nowhere: Jett's voice, the check of the recordings (Whisper, UTMOS), pictures, thumbnails, music and mix, quality checks. There is no paid provider, no picture, video or voice service, and no analytics in this repository.
 

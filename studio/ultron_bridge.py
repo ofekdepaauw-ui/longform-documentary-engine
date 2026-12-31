@@ -48,6 +48,11 @@ class UltronBridge:
         self._agent = self._make_agent(self._config, self._active_session)
 
     def _initial_config(self) -> AgentConfig:
+        if not os.getenv("ULTRON_PROVIDER", "").strip() and os.getenv("GEMINI_API_KEY", "").strip():
+            try:
+                return AgentConfig.for_provider("gemini")
+            except AgentError:
+                pass
         try:
             return AgentConfig.from_env()
         except AgentError:

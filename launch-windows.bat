@@ -26,7 +26,7 @@ set "STUDIO_URL=http://127.0.0.1:8765"
 powershell.exe -NoProfile -Command "try { $r = Invoke-WebRequest -UseBasicParsing -TimeoutSec 1 '%STUDIO_URL%/api/health'; if ($r.StatusCode -eq 200) { exit 0 } } catch {}; exit 1" >nul 2>nul
 if errorlevel 1 (
   echo Starting Documentary Studio locally inside WSL2...
-  start "Documentary Studio Server" /min wsl.exe bash -lc "cd '%WSL_ROOT%' && exec python3 -m studio --no-browser --port 8765"
+  start "Documentary Studio Server" /min wsl.exe bash -lc "cd '%WSL_ROOT%' && { [ -f ~/.studio_secrets ] && . ~/.studio_secrets || true; } && exec python3 -m studio --no-browser --port 8765"
   for /L %%N in (1,1,20) do (
     powershell.exe -NoProfile -Command "try { $r = Invoke-WebRequest -UseBasicParsing -TimeoutSec 1 '%STUDIO_URL%/api/health'; if ($r.StatusCode -eq 200) { exit 0 } } catch {}; exit 1" >nul 2>nul
     if not errorlevel 1 goto :open_app

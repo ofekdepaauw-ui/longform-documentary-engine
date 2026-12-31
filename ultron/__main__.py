@@ -34,7 +34,7 @@ def main() -> int:
         if args.prompt:
             print(agent.run(args.prompt))
             return 0
-        print(f"Ultron 0.3 | provider={agent.config.provider} | model={agent.config.model} | session={agent.session_id}")
+        print(f"Ultron 0.4 | provider={agent.config.provider} | model={agent.config.model} | session={agent.session_id}")
         print("Commands: /help, /episodes, /episode <id>, /insights <id>, /provider <ollama|gemini>, /history, /reset, /exit.")
         while True:
             try:
@@ -48,9 +48,9 @@ def main() -> int:
             if cmd == "/help":
                 print(
                     "Commands:\n"
-                    "  /episodes                  List documentary episodes and next steps\n"
+                    "  /episodes                  List documentary episodes, performance, and next steps\n"
                     "  /episode <id>              Switch persistent chat session to an episode\n"
-                    "  /insights <id>             Print story metrics, grades, and voice/shot insights\n"
+                    "  /insights <id>             Print story, voice, shot, SEO, feedback, and checklist insights\n"
                     "  /provider <ollama|gemini>  Switch model provider\n"
                     "  /history                   Show conversation turn/message count\n"
                     "  /reset                     Clear and delete active session memory\n"

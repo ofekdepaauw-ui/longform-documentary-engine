@@ -24,7 +24,9 @@ assert.deepStrictEqual(chunks('const a = 1;\nshot(x, {}, () => {\n  one\n});\nco
   const film = async (p, from, n, file, say) => { const part = file.replace(/\.mp4$/, '.part.mp4'), ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', part], { stdio: ['pipe', 'inherit', 'inherit'] }), done = new Promise((ok, no) => ff.on('close', c => c ? no(new Error('ffmpeg ' + c)) : ok()));
     ff.stdin.on('error', () => {});
     for (let f = 0; f < n; f++) { if (!ff.stdin.write(await shot(p, (from + f) / FPS))) await new Promise(r => ff.stdin.once('drain', r)); if (say && f % 90 === 0) console.log(`${f}/${n} ${((Date.now() - t0) / 1000).toFixed(0)}s`); } ff.stdin.end(); await done; fs.renameSync(part, file); };
-  const crew = async jobs => { const K = Math.max(1, Math.min(os.cpus().length, 8, jobs)); return [first, ...await Promise.all([...Array(K - 1)].map(open))]; };
+  const envWorkers = Number.parseInt(process.env.RENDER_WORKERS || '', 10);
+  const maxWorkers = Math.max(1, Math.min(8, Number.isFinite(envWorkers) && envWorkers > 0 ? envWorkers : os.cpus().length));
+  const crew = async jobs => { const K = Math.max(1, Math.min(maxWorkers, jobs)); return [first, ...await Promise.all([...Array(K - 1)].map(open))]; };
   const join = files => { const part = file.replace(/\.mp4$/, '.part.mp4'); try { fs.writeFileSync(list, files.map(s => `file '${s.replace(/'/g, "'\\''")}'`).join('\n')); execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', part]); fs.renameSync(part, file); } finally { if (fs.existsSync(list)) fs.unlinkSync(list); if (fs.existsSync(part)) fs.unlinkSync(part); } };
   if (process.argv.includes('--shots')) {
     const S = await first.p.evaluate(`(typeof SHOTS !== 'undefined' && SHOTS.length ? SHOTS.map(s => [s.at(), !!s.cfg.wipe]) : SCENES.map(s => [s[0](), false]))`), read = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), sha = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 16);

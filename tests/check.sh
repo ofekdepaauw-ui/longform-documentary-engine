@@ -12,15 +12,15 @@ run() { echo "== $1"; shift; "$@" || bad+=("$*"); }
 run "Tests" python3 -m unittest discover -s tests
 run "Keys in files" python3 tools/gate.py
 run "The key check itself" python3 tools/gate.py selftest
-run "Python compiles" python3 -m compileall -q tools engine research tests
-for f in engine/*.js tools/*.js library/*.js thumbs/*.js brand/*.js; do node --check "$f" || bad+=("$f"); done
-for f in setup.sh tests/check.sh .githooks/pre-commit; do bash -n "$f" || bad+=("$f"); done
+run "Python compiles" python3 -m compileall -q tools engine research tests ultron studio
+for f in engine/*.js tools/*.js library/*.js thumbs/*.js brand/*.js studio/static/*.js; do node --check "$f" || bad+=("$f"); done
+for f in setup.sh tests/check.sh tools/films.sh studio.sh .githooks/pre-commit; do bash -n "$f" || bad+=("$f"); done
 run "Code analysis" ruff check .
 run "Keys in the whole history" gitleaks git . --log-opts=--all --redact --no-banner
 audit() { pip-audit --progress-spinner off --disable-pip --no-deps "$@" 2>&1 | grep -v ^WARNING; return "${PIPESTATUS[0]}"; }
-for r in voice scorer film dev; do grep -v ' @ ' "requirements/$r.txt" > ".audit-$r.part"; done   # transformers is a pinned commit, which pip-audit can't look up
+trap 'rm -f .audit-*.part' EXIT
+for r in voice film dev; do grep -v ' @ ' "requirements/$r.txt" > ".audit-$r.part"; done   # transformers is a pinned commit, which pip-audit can't look up
 printf 'torch==2.16.0\ntorchaudio==2.11.1\n' >> .audit-voice.part
-for r in voice scorer film dev; do run "Known holes: requirements/$r.txt" audit -r ".audit-$r.part"; rm -f ".audit-$r.part"; done
-echo "== Known exception: torch 2.6.0 in ~/scorer has published holes and stays, see SECURITY_AUDIT.md"
+for r in voice film dev; do run "Known holes: requirements/$r.txt" audit -r ".audit-$r.part"; rm -f ".audit-$r.part"; done
 run "Known holes: Playwright" npm audit --package-lock-only --audit-level=moderate
 [ ${#bad[@]} = 0 ] && echo "ALL CHECKS PASSED" || { echo "FAILED:"; printf '  %s\n' "${bad[@]}"; exit 1; }

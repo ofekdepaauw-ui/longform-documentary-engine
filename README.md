@@ -18,6 +18,7 @@ After the script both go the same way: shot list, thumbnails, description, voice
 ## Setup
 
 - **On GitHub:** add the secret `GEMINI_API_KEY` ([how](docs/RUN_WITHOUT_CLAUDE.md)). Free, no card.
+- **Local laptop app (Windows 11 / Linux, zero GitHub Actions minutes):** run `bash studio.sh` (or double-click `launch-windows.bat` on Windows 11 with WSL2) — see [docs/LAPTOP_STUDIO.md](docs/LAPTOP_STUDIO.md).
 - **On your own computer:** Ubuntu 24.04, Debian 13 or Windows with WSL, Python 3.12 or newer, 16 GB of memory. Then:
 
       bash setup.sh
@@ -34,10 +35,12 @@ Versions are exact: `requirements/*.txt`, `package-lock.json`, the Node download
 
 | Where | What |
 |---|---|
+| `studio/` | Local Documentary Studio web app (`127.0.0.1` only), with `studio.sh` and `launch-windows.bat` |
 | `tools/auto.py` | the whole way for both modes; `tools/ready.py` reads your script, `tools/brain.py` asks the AI model, `tools/webfetch.py` is the only reader of web pages, `tools/episode.py` guards a film's folder |
 | `tools/run.py` | from `script.md` to a checked film; also used without `auto.py` |
 | `engine/` | voice, drawing, sound mix |
 | `library/` | pieces to draw with, music, effects, Tally |
+| `ultron/` | Ultron v0.3 permissioned co-producer & repository agent (Ollama by default, optional Gemini toggle) |
 | `episodes/<name>/` | one film each |
 | `docs/STORY_RULES.md` | how we choose topics, titles and thumbnails, and write scripts |
 

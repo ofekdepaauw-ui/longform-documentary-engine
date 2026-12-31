@@ -168,7 +168,7 @@ class Prepare(unittest.TestCase):
         md, w = ready.prepare("My film\n\n*(joyful)* Hi **you**, look at [this](http://x.y/z).\n\nNARRATOR: He left (pause) at once.\n\n- one thing\n- two things", "T"); self.assertIn("Hi you, look at this.", md); self.assertIn("\nHe left at once.\n", md); self.assertIn("one thing. two things.", md); self.assertNotIn("joyful", md); self.assertIn("unknown mood", " ".join(w))
         md, _ = ready.prepare("# T\n\nHello out there.\n\n# Two\ntext here\n\n### 7) Three\n\nmore text"); self.assertEqual(re.findall("^## .*", md, re.M), ["## 1. Part 1", "## 2. Two", "## 3. Three"])
         md, w = ready.prepare("# T\n\n" + "\n\n".join(["Word " * 50 + "end."] * 20)); self.assertGreater(md.count("\n## "), 2)
-        md, _ = ready.prepare(GOOD.replace("\n", "\r\n").replace("\r\n", "\n")); self.assertEqual(md, GOOD)
+        md, _ = ready.prepare(GOOD.replace("\n", "\r\n")); self.assertEqual(md, GOOD)
     def test_line_per_sentence(self): self.assertEqual(ready.prepare("# T\nOne here.\nTwo here.\n## End\nThree here.")[0], "# T\n\n## 1. Part 1\n\nOne here.\n\nTwo here.\n\n## 2. End\n\nThree here.\n")
     def test_hostile_text_is_quick(self):
         """Texts made to keep the text rules busy for hours (found in the self-attack of 28 Dec 2026: 90 seconds and more)."""
@@ -177,5 +177,66 @@ class Prepare(unittest.TestCase):
             with contextlib.suppress(ready.Bad): ready.prepare("# T\n\n" + t)
             self.assertLess(time.monotonic() - s, 5, t[:20])
     def test_windows_file(self): self.assertEqual(ready.decode(b"\xef\xbb\xbf" + GOOD.replace("\n", "\r\n").encode()), GOOD)
+    def test_year_paragraph_and_empty_mood_tag(self):
+        md, w = ready.prepare("# T\n\n## 1. A\n\n1998. Everything changed.\n\n*(calm)*\n\nDone.")
+        self.assertIn("1998. Everything changed.", md)
+        self.assertIn('mood tag "*(calm)*" had no words after it', w)
+
+
+class Regressions(Base):
+    def test_lines_spoken_edge_cases(self):
+        self.assertEqual(lines.spoken("$1.5B"), "One point five billion dollars")
+        self.assertEqual(lines.spoken("$500M"), "Five hundred million dollars")
+        self.assertEqual(lines.spoken("$40K"), "Forty thousand dollars")
+        self.assertEqual(lines.spoken("€1.9B"), "One point nine billion euros")
+        self.assertEqual(lines.spoken("The 2010s"), "The twenty tens")
+        self.assertEqual(lines.spoken("The 1910s"), "The nineteen tens")
+        self.assertEqual(lines.spoken("May 0"), "May zero")
+        self.assertEqual(lines.spoken("1,000,000,000,000"), "One trillion")
+        with self.assertRaises(AssertionError): lines.spoken("9" * 20)
+
+    def test_lines_cli_skips_blank_paragraphs_and_crlf(self):
+        ep = self.root / "episodes/010-blank"; ep.mkdir()
+        (ep / "script.md").write_bytes("# T\r\n\r\n## 1. A\r\n\r\n\r\nFirst line.\r\n\r\n\r\nSecond line.\r\n".encode())
+        with contextlib.redirect_stdout(io.StringIO()):
+            lines.main(str(ep))
+        data = json.loads((ep / "script.json").read_text())
+        self.assertEqual([x["text"] for x in data], ["First line.", "Second line."])
+
+    def test_build_rejects_bool_nan_and_zero_compare(self):
+        L = [{"text": "One two three.", "source": [], "mood": "calm"}]
+        _, b_bool = auto.build([{"kind": "tally", "line": True}], L, 0, 1, [], 0)
+        self.assertTrue(any("line must be" in x for x in b_bool))
+        s_nan, b_nan = auto.build([{"kind": "free", "line": 0, "items": [{"what": "coin", "x": float("nan"), "y": 500, "size": 1, "move": "pop"}]}], L, 0, 1, [], 0)
+        self.assertEqual(s_nan[0]["kind"], "tally"); self.assertTrue(any("must be a number" in x for x in b_nan))
+        s_cmp, b_cmp = auto.build([{"kind": "compare", "line": 0, "left": {"value": "0", "label": "a", "size": 0}, "right": {"value": "0", "label": "b", "size": 0}}], L, 0, 1, [], 0)
+        self.assertEqual(s_cmp[0]["kind"], "tally"); self.assertTrue(any("positive" in x for x in b_cmp))
+
+    def test_storyboard_uses_existing_fix2_without_key(self):
+        ep = self.root / "episodes/011-fix2"; (ep / "answers").mkdir(parents=True)
+        L = [{"text": "One two.", "source": [], "mood": "calm", "section": 1}]
+        (ep / "answers/7-shots-1.txt").write_text('{"shots": [{"kind": "bad", "line": 0}]}')
+        (ep / "answers/7-shots-1-fix1.txt").write_text('{"shots": [{"kind": "bad", "line": 0}]}')
+        (ep / "answers/7-shots-1-fix2.txt").write_text('{"shots": [{"kind": "phone", "line": 0}]}')
+        with mock.patch.object(auto, "ask", brain.ask), mock.patch.object(brain, "has_key", return_value=False), contextlib.redirect_stdout(io.StringIO()):
+            auto.storyboard(ep, {"title": "T", "score": "s", "small_object": "o"}, [], L)
+        shots = json.loads((ep / "shots.json").read_text())
+        self.assertEqual(shots[0]["kind"], "phone")
+
+    def test_publish_kit_non_sequential_sections(self):
+        ep = self.root / "episodes/012-secs"; ep.mkdir(); (ep / "voice").mkdir()
+        (ep / "script.md").write_text("# My Title\n\n## 1. First\n\nHello.\n\n## 3. Third\n\nWorld.\n")
+        (ep / "voice/lines.json").write_text(json.dumps([{"start": 0.0}, {"start": 12.0}]))
+        (ep / "sample.mp4").write_bytes(b"video"); (ep / "credits.txt").write_text("Music: test")
+        L = [{"section": 1}, {"section": 3}]
+        pack = {"thumbnails": [], "intro": "Intro.", "invented": ""}
+        auto.publish_kit(ep, {"title": "My Title"}, pack, L)
+        txt = (ep / "upload/title-and-description.txt").read_text()
+        self.assertIn("0:00 First\n0:12 Third", txt)
+
+    def test_story_measure_empty(self):
+        m = auto.story.measure("")
+        self.assertEqual(m["you per 100 words"], 0.0)
+        self.assertEqual(m["% sentences opening on but/so/because..."], 0)
 
 if __name__ == "__main__": unittest.main()

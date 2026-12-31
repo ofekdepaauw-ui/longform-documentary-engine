@@ -38,7 +38,7 @@ def read_curve(path):
     pts = []
     with open(path, encoding='utf-8-sig') as f:
         for line in f:
-            m = re.match(r'\s*([\d:.]+)\s*[,;\t ]\s*([\d.]+)\s*%?', line)
+            m = re.match(r'\s*([\d:.]+)\s*(?:[,;\t]\s*|\s+)([\d.]+)\s*%?', line)
             if m:
                 pts.append((secs(m.group(1)), float(m.group(2))))
     pts.sort()

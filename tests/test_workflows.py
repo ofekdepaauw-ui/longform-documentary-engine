@@ -1,5 +1,5 @@
 """The GitHub workflows: least rights, pinned actions, and nothing typed in the form is ever run as a command."""
-import os, re, subprocess, tempfile, unittest
+import json, os, re, subprocess, tempfile, unittest
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FLOWS = {f.name: f.read_text() for f in (ROOT / ".github/workflows").glob("*.yml")}
@@ -22,6 +22,14 @@ class Rules(unittest.TestCase):
         for name, t in FLOWS.items():
             uses = re.findall(r"uses: (.*)", t); self.assertTrue(uses, name)
             for u in uses: self.assertRegex(u, r"^actions/[\w/-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+", name)
+    def test_claude_marketplaces_are_pinned(self):
+        cfg = json.loads((ROOT / ".claude/settings.json").read_text(encoding="utf-8"))
+        markets = cfg["extraKnownMarketplaces"]
+        self.assertTrue(markets)
+        for name, entry in markets.items():
+            src = entry["source"]
+            if src.get("source") == "github":
+                self.assertRegex(src.get("ref", ""), r"^[0-9a-f]{40}$", name)
     def test_rights(self):
         for name, t in FLOWS.items():
             self.assertRegex(t, r"(?m)^permissions: \{ contents: read \}$", name); self.assertNotRegex(t, r"write-all|pull_request_target|workflow_run|self-hosted", name)
@@ -54,17 +62,19 @@ class Form(unittest.TestCase):
     def test_hostile(self):
         for evil in ("$(touch HACKED)", "`touch HACKED`", "x; touch HACKED", '"; touch HACKED; "', "a\ntouch HACKED", "--id=../../etc", "-h"):
             for field in ("TOPIC", "LINKS", "FILM", "MINUTES", "ROUNDS", "MODE"):
-                _, args, left, _ = self.run_step(**{field: evil}); self.assertNotIn("HACKED", left, (field, evil))
+                code, args, left, _ = self.run_step(**{field: evil}); self.assertNotIn("HACKED", left, (field, evil))
+                if field == "FILM": self.assertEqual(code, 1, evil)
                 if field == "TOPIC" and "\n" not in evil: self.assertEqual(args[args.index("--") + 1], evil)
+        self.assertEqual(self.run_step(MODE="ready-made", FILM="../docs")[0], 1)
 
 
 class Films(unittest.TestCase):
     """tools/films.sh against a repository that refuses every push to main, like ours does."""
     def test_save_and_continue(self):
         with tempfile.TemporaryDirectory() as d:
-            d = Path(d); env = {**os.environ, "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
-            def sh(cwd, *a, ok=True):
-                r = subprocess.run(a, cwd=cwd, env=env, capture_output=True, text=True)
+            d = Path(d); summary = d / "summary.md"; env = {**os.environ, "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+            def sh(cwd, *a, ok=True, extra_env=None):
+                r = subprocess.run(a, cwd=cwd, env={**env, **(extra_env or {})}, capture_output=True, text=True)
                 if ok: self.assertEqual(r.returncode, 0, r.stderr)
                 return r
             films = lambda cwd, *a, **k: sh(cwd, "bash", str(ROOT / "tools/films.sh"), *a, **k)
@@ -72,10 +82,19 @@ class Films(unittest.TestCase):
             sh(d, "git", "init", "-q", "--bare", "-b", "main", "origin"); sh(d, "git", "init", "-q", "-b", "main", "seed"); s = d / "seed"
             (s / "episodes/003-mine").mkdir(parents=True); (s / "episodes/003-mine/script.md").write_text("one"); sh(s, "git", "add", "-A"); sh(s, "git", "commit", "-qm", "1"); sh(s, "git", "push", "-q", str(d / "origin"), "main")
             hook = d / "origin/hooks/update"; hook.write_text('#!/bin/sh\n[ "$1" != refs/heads/main ]\n'); hook.chmod(0o755)
-            a = job("a"); films(a, "get"); (a / "episodes/005-new").mkdir(); (a / "episodes/005-new/script.md").write_text("new"); films(a, "save", "005-new"); films(a, "save", "005-new")
+            a = job("a"); r_a = films(a, "get"); self.assertNotIn("diverged", r_a.stderr)
+            (a / "episodes/005-new").mkdir(); (a / "episodes/005-new/script.md").write_text("new"); films(a, "save", "005-new"); films(a, "save", "005-new")
             hook.unlink(); (s / "episodes/003-mine/script.md").write_text("two"); sh(s, "git", "commit", "-qam", "2"); sh(s, "git", "push", "-q", str(d / "origin"), "main")
-            b = job("b"); films(b, "get"); self.assertEqual((b / "episodes/005-new/script.md").read_text(), "new"); self.assertEqual((b / "episodes/003-mine/script.md").read_text(), "two")
+            b = job("b"); r_b = films(b, "get", extra_env={"GITHUB_STEP_SUMMARY": str(summary)})
+            self.assertIn("003-mine", r_b.stderr); self.assertIn("diverged", r_b.stderr)
+            self.assertIn("003-mine", summary.read_text(encoding="utf-8"))
+            self.assertEqual((b / "episodes/005-new/script.md").read_text(), "new"); self.assertEqual((b / "episodes/003-mine/script.md").read_text(), "two")
             self.assertEqual(sh(b, "git", "show", "--name-only", "--format=", "FETCH_HEAD").stdout.split(), ["episodes/005-new/script.md"])   # how a pasted answer tells which film it is for
-            self.assertNotEqual(films(b, "save", "../x", ok=False).returncode, 0)
+            summary.write_text("", encoding="utf-8")
+            r_save = films(b, "save", "003-mine", extra_env={"GITHUB_STEP_SUMMARY": str(summary)})
+            self.assertIn("003-mine", r_save.stderr); self.assertIn("diverged", r_save.stderr)
+            self.assertIn("003-mine", summary.read_text(encoding="utf-8"))
+            for bad in ("../x", "-rf", "999-missing"):
+                self.assertNotEqual(films(b, "save", bad, ok=False).returncode, 0, bad)
 
 if __name__ == "__main__": unittest.main()

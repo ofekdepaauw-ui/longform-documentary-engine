@@ -50,6 +50,12 @@ jobs:
           ACCEPT: ${{ inputs.accept }}
         run: |
           [ "$GITHUB_EVENT_NAME" = push ] && FILM=$(git show --name-only --format= FETCH_HEAD | sed -nE 's#^episodes/([a-z0-9-]+)/answers/.*#\1#p' | head -1)
+          if [ -n "$FILM" ] && ! [[ "$FILM" =~ ^[a-z0-9][a-z0-9-]{0,60}$ ]]; then
+            if [ "$MODE" = ready-made ]; then
+              { echo "## Your script is not there yet"; echo "1. [Open this page]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/new/films?filename=episodes/010-my-film/script.md), change \`010-my-film\` to a name you like, paste your script and press **Commit changes**."; echo "2. Run this workflow again with **ready-made** and that name under \"film\"."; } >> "$GITHUB_STEP_SUMMARY"
+            fi
+            echo "Not a valid film folder name." >&2; exit 1
+          fi
           args=(--until shots "--rounds=${ROUNDS:-5}")
           if [ "$MODE" = ready-made ]; then
             if [ -z "$FILM" ] || [ ! -f "episodes/$FILM/script.md" ]; then
@@ -84,7 +90,9 @@ jobs:
         with: { ref: "${{ github.event_name == 'push' && github.event.repository.default_branch || github.ref_name }}", persist-credentials: false }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: films, path: films-branch, persist-credentials: false }
-      - run: rm -rf "episodes/$ID" && mv "films-branch/episodes/$ID" episodes/ && rm -rf films-branch   # exactly what the write job saved
+      - run: |
+          [[ "$ID" =~ ^[a-z0-9][a-z0-9-]{0,60}$ ]] || { echo "Invalid film ID" >&2; exit 1; }
+          rm -rf "episodes/$ID" && mv "films-branch/episodes/$ID" episodes/ && rm -rf films-branch   # exactly what the write job saved
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: { python-version: "3.13" }
       - name: Room for the voice model
@@ -92,12 +100,12 @@ jobs:
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet
           sudo fallocate -l 8G /mnt/more.swap && sudo chmod 600 /mnt/more.swap && sudo mkswap /mnt/more.swap && sudo swapon /mnt/more.swap || true
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with: { path: "~/.cache/huggingface\n~/.cache/utmos_cpu.jit", key: narrator-2 }
+        with: { path: "~/.cache/huggingface", key: narrator-3 }
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0   # lines recorded by an earlier try
         with: { path: "episodes/${{ env.ID }}/voice", key: "voice-${{ env.ID }}-${{ github.run_id }}-${{ github.run_attempt }}", restore-keys: "voice-${{ env.ID }}-" }
       - run: bash setup.sh voice
       - name: Jett reads the script
-        run: VOICE_PY=~/jett/bin/python SCORER_PY=~/scorer/bin/python python3 tools/run.py "episodes/$ID" --until voice
+        run: VOICE_PY=~/jett/bin/python python3 tools/run.py "episodes/$ID" --until voice
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: always()
         with: { path: "episodes/${{ env.ID }}/voice", key: "voice-${{ env.ID }}-${{ github.run_id }}-${{ github.run_attempt }}" }
@@ -115,7 +123,9 @@ jobs:
         with: { ref: "${{ github.event_name == 'push' && github.event.repository.default_branch || github.ref_name }}", persist-credentials: false }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: films, path: films-branch, persist-credentials: false }
-      - run: rm -rf "episodes/$ID" && mv "films-branch/episodes/$ID" episodes/ && rm -rf films-branch   # exactly what the write job saved
+      - run: |
+          [[ "$ID" =~ ^[a-z0-9][a-z0-9-]{0,60}$ ]] || { echo "Invalid film ID" >&2; exit 1; }
+          rm -rf "episodes/$ID" && mv "films-branch/episodes/$ID" episodes/ && rm -rf films-branch   # exactly what the write job saved
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: { python-version: "3.13" }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0

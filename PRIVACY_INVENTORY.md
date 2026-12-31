@@ -16,6 +16,8 @@ State: 28 Dec 2026, checked in the code. "Your script" means the text of a film 
 | **YouTube Studio**, through Claude in Chrome (skills yt-retention, yt-stats, yt-reply) | no | no | no; Claude sees your channel's numbers and comments, and replies are posted only after your yes | your own signed-in Chrome, no password asked | disconnect Claude in Chrome |
 | **Claude** | yes, what you work on | yes | what it looks at | your account | the no-Claude way |
 | **Google Drive** | no code here uses it | no | only if you or Claude put them there | your account | don't |
+| **Ultron (`ultron/`)** | only what it reads if switched to Gemini or a remote endpoint | only if switched to Gemini or a remote endpoint | no | `GEMINI_API_KEY` (when switched to Gemini) or `ULTRON_API_KEY` | keep default local Ollama (`http://localhost:11434/v1`) |
+| **Studio App (`studio/`)** | stays on this laptop (`127.0.0.1` only) | stays on this laptop | stays on this laptop | none (per-run CSRF token) | loopback-only; never accessible from other devices |
 
 Made on this computer, sent nowhere: Jett's voice, the check of the recordings (Whisper, UTMOS), pictures, thumbnails, music and mix, quality checks. There is no paid provider, no picture, video or voice service, and no analytics in this repository.
 

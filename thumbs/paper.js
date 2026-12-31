@@ -56,9 +56,11 @@ const glass = eyes => { const X = []; for (let r = 0; r < 4; r++) for (let k = 0
     + cut(p('M590 760L640 640L760 610L900 760Z', GREY_SUIT.suit) + p('M640 652L754 618L772 650L656 690Z', '#fff8ea')) + cut(p('M588 600Q612 560 668 566Q716 580 716 626Q700 668 648 668Q596 656 588 600Z', '#f0b48c') + line('M600 604L652 582M604 630L664 606', '#dd9a70', 9)); };
 
 // Shapes as in library/kit.js, drawn as paper: rect, oval, poly, line, text on a 400 x 400 sheet.
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const shape = ([k, ...v]) => k === 'rect' ? `<rect x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}" rx="5" fill="${v[4]}"/>` : k === 'oval' ? c(v[0], v[1], v[2], v[4], v[3]) : k === 'poly' ? p('M' + v[0].map(q => q.join(' ')).join('L') + 'Z', v[1]) : k === 'line' ? line('M' + v[0].map(q => q.join(' ')).join('L'), v[2], v[1]) : `<text x="${v[1]}" y="${v[2]}" font-family="Anton" font-size="${v[3]}" text-anchor="middle" fill="${v[4]}">${esc(v[0])}</text>`;
-const ownWords = () => OWN ? OWN.words.map((w, i) => text(esc(w), 965, ({ eyes: 425, know: 520 }[which] || 345) + i * ({ eyes: 220, know: 180 }[which] || 263), Math.min({ eyes: 215, know: 190 }[which] || 260, 560 / (w.length * .47)), i ? YELLOW : WHITE)).join('') : '';
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const hexOk = col => /^#[0-9a-fA-F]{6}$/.test(col) ? col : '#000000';
+const numOk = v => Number.isFinite(+v) ? +v : 0;
+const shape = ([k, ...v]) => k === 'rect' ? `<rect x="${numOk(v[0])}" y="${numOk(v[1])}" width="${Math.max(0, numOk(v[2]))}" height="${Math.max(0, numOk(v[3]))}" rx="5" fill="${hexOk(v[4])}"/>` : k === 'oval' ? c(numOk(v[0]), numOk(v[1]), Math.max(0, numOk(v[2])), hexOk(v[4]), Math.max(0, numOk(v[3]))) : k === 'poly' ? p('M' + v[0].map(q => `${numOk(q[0])} ${numOk(q[1])}`).join('L') + 'Z', hexOk(v[1])) : k === 'line' ? line('M' + v[0].map(q => `${numOk(q[0])} ${numOk(q[1])}`).join('L'), hexOk(v[2]), Math.max(0, numOk(v[1]))) : `<text x="${numOk(v[1])}" y="${numOk(v[2])}" font-family="Anton" font-size="${Math.max(1, numOk(v[3]))}" text-anchor="middle" fill="${hexOk(v[4])}">${esc(v[0])}</text>`;
+const ownWords = () => OWN ? OWN.words.map((w, i) => text(esc(w), 965, ({ eyes: 425, know: 520 }[which] || 345) + i * ({ eyes: 220, know: 180 }[which] || 263), Math.min({ eyes: 215, know: 190 }[which] || 260, 560 / (Math.max(1, String(w).length) * .47)), i ? YELLOW : WHITE)).join('') : '';
 
 const scenes = {
   prop: () => night(350, 360) + `<g transform="translate(40 40) rotate(-3) scale(1.6)">${cut(OWN.shapes.map(shape).join(''))}</g>`,
@@ -153,8 +155,15 @@ const scenes = {
   both: () => glass(true), both2: () => glass(cash),
 };
 (async () => {
-  const b = await chromium.launch(), g = await b.newPage({ viewport: { width: 1280, height: 720 } });
-  await g.setContent(`<style>@font-face{font-family:Anton;src:url(data:font/ttf;base64,${font})}@font-face{font-family:Hand;src:url(data:font/woff2;base64,${hand})}body{margin:0}</style><svg width="1280" height="720"><defs><filter id="cut" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .5 0 0 0 -.17" result="g"/><feComposite in="g" in2="SourceAlpha" operator="in" result="g2"/><feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="g2"/></feMerge><feDropShadow in="m" dx="5" dy="8" stdDeviation="6" flood-opacity=".5"/></filter><filter id="lift" x="-10%" y="-20%" width="120%" height="140%"><feDropShadow dx="6" dy="9" stdDeviation="7" flood-opacity=".6"/></filter></defs>${scenes[which]()}${ownWords()}</svg>`);
-  await g.evaluate(() => Promise.all(['Anton', 'Hand'].map(q => document.fonts.load('80px ' + q))).then(() => document.fonts.ready));
-  await g.screenshot({ path: out, type: 'jpeg', quality: 94 }); await b.close();
-})();
+  if (!Object.prototype.hasOwnProperty.call(scenes, which)) throw new Error('unknown thumbnail scene: ' + which);
+  if (which === 'prop' && (!OWN || !Array.isArray(OWN.shapes))) throw new Error('prop thumbnail requires shapes array');
+  const b = await chromium.launch();
+  try {
+    const g = await b.newPage({ viewport: { width: 1280, height: 720 } });
+    await g.setContent(`<style>@font-face{font-family:Anton;src:url(data:font/ttf;base64,${font})}@font-face{font-family:Hand;src:url(data:font/woff2;base64,${hand})}body{margin:0}</style><svg width="1280" height="720"><defs><filter id="cut" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .5 0 0 0 -.17" result="g"/><feComposite in="g" in2="SourceAlpha" operator="in" result="g2"/><feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="g2"/></feMerge><feDropShadow in="m" dx="5" dy="8" stdDeviation="6" flood-opacity=".5"/></filter><filter id="lift" x="-10%" y="-20%" width="120%" height="140%"><feDropShadow dx="6" dy="9" stdDeviation="7" flood-opacity=".6"/></filter></defs>${scenes[which]()}${ownWords()}</svg>`);
+    await g.evaluate(() => Promise.all(['Anton', 'Hand'].map(q => document.fonts.load('80px ' + q))).then(() => document.fonts.ready));
+    await g.screenshot({ path: out, type: 'jpeg', quality: 94 });
+  } finally {
+    await b.close();
+  }
+})().catch(e => { console.error(e); process.exit(1); });

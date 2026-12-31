@@ -16,7 +16,7 @@ KEYS = re.compile(r'AIza[0-9A-Za-z_-]{35}|GOCSPX-[0-9A-Za-z_-]{20,}|\b1//0[0-9A-
                   r'|\bhooks\.slack\.com/services/T\w+/B\w+/\w{20,}|\bdiscord(?:app)?\.com/api/webhooks/\d+/[\w-]{50,}|\b\d{8,10}:AA[0-9A-Za-z_-]{33}\b|\beyJ[0-9A-Za-z_-]{15,}\.eyJ[0-9A-Za-z_-]{15,}\.[0-9A-Za-z_-]{20,}|\b[a-z][a-z+]{2,12}://[^\s/:@"\'<>{}$]+:[^\s/@"\'<>{}$]{6,}@[\w.-]+'   # webhooks, Telegram, login tokens, addresses with a password
                   r'|(?i:(?:api[_-]?key|secret|token|passw(?:or)?d|authorization)["\']?\s*[:=]\s*["\']?(?:bearer\s+)?)(?=[0-9A-Za-z_\-/+]*\d)(?=[0-9A-Za-z_\-/+]*[A-Za-z])[0-9A-Za-z_\-/+]{32,}')   # anything long and random that is called a key
 HUGE = 25_000_000   # bytes: films and models belong in Drive or a release, not in git
-SECRET_FILES = re.compile(r'(^|/)(\.env(?!\.example$)([.-][\w.-]+)?|[^/]*\.(key|pem|p12|pfx|jks|keystore|kdbx|ppk)|id_(rsa|dsa|ecdsa|ed25519)|\.netrc|\.npmrc|\.pypirc|\.git-credentials|[^/]*cookies[^/]*\.(txt|json|sqlite)|credentials[^/]*(\.json)?|client_secret[^/]*\.json|service[-_]?account[^/]*\.json|token[^/]*\.(json|pickle))$', re.I)
+SECRET_FILES = re.compile(r'(^|/)(\.env(?!\.example$)([.-][\w.-]+)?|[^/]*\.(key|pem|p12|pfx|jks|keystore|kdbx|ppk)|id_(rsa|dsa|ecdsa|ed25519)(?!\.pub$)[\w.-]*|\.netrc|\.npmrc|\.pypirc|\.git-credentials|[^/]*cookies[^/]*\.(txt|json|sqlite)|credentials[^/]*(\.json)?|client_secret[^/]*\.json|service[-_]?account[^/]*\.json|token[^/]*\.(json|pickle))$', re.I)
 
 
 def files():
@@ -42,14 +42,16 @@ def problems(paths, content=from_disk):
         raw = content(f)
         if len(raw) > HUGE: bad.append(f'{f}: larger than {HUGE // 1_000_000} MB; films and models stay out of git'); continue
         if b'\0' in raw[:8000]: continue   # pictures, sound, fonts
-        for n, line in enumerate(raw.decode('utf-8', 'replace').split('\n'), 1):
+        for n, line in enumerate(raw.decode('utf-8', 'replace').splitlines(), 1):
             if KEYS.search(line): bad.append(f'{f}:{n}: looks like a key or token')
     return bad
 
 
 def hook():
     """Exit 2 tells Claude Code to block the tool call and shows the reason."""
-    cmd = (json.load(sys.stdin).get('tool_input') or {}).get('command') or ''
+    try: data = json.load(sys.stdin)
+    except (ValueError, TypeError): return 0
+    cmd = (data.get('tool_input') or {}).get('command') or '' if isinstance(data, dict) else ''
     if not re.search(r'\bgit\b[^|;&]*\b(commit|push)\b', cmd): return 0
     bad = problems(files())
     if bad: print('Blocked by tools/gate.py, remove these first:\n' + '\n'.join(bad[:20]), file=sys.stderr)
@@ -62,7 +64,8 @@ def selftest():
     assert not KEYS.search('AIza short') and not KEYS.search('sk_live') and not KEYS.search('YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}')
     for k in ('AKIA' + 'Q' * 16, 'xoxb-' + '1a' * 12, 'hf_' + 'a' * 34, 'sk-ant-api03-' + 'b' * 40, 'ya29.' + 'c' * 40, 'https://me:' + 'hunter2x' + '@host.example/a', 'API_KEY=' + 'a1' * 20, 'ghp_' + 'd' * 36): assert KEYS.search(k), k[:6]
     for k in ('GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}', 'x-goog-api-key: os.environ["GEMINI_API_KEY"]', 'sha256-' + 'a' * 64, 'https://example.org/a:b@c', 'the token of a page'): assert not KEYS.search(k), k
-    for f in ('.env.local', 'a/id_rsa', 'x.pem', 'youtube-cookies.txt', 'service-account.json', 'token.pickle', '.netrc'): assert SECRET_FILES.search(f), f
+    for f in ('.env.local', 'a/id_rsa', 'a/id_rsa_work', 'x.pem', 'youtube-cookies.txt', 'service-account.json', 'token.pickle', '.netrc'): assert SECRET_FILES.search(f), f
+    assert not SECRET_FILES.search('id_rsa.pub') and not SECRET_FILES.search('a/id_ed25519.pub')
     assert not SECRET_FILES.search('package-lock.json') and not SECRET_FILES.search('episodes/001-a/sources.json')
     assert SECRET_FILES.search('.env') and SECRET_FILES.search('a/client_secret_1.json') and not SECRET_FILES.search('.env.example') and not SECRET_FILES.search('tools/voice.py')
     print('gate selftest ok')

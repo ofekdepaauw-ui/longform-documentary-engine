@@ -40,8 +40,11 @@ def parse(url):
     if u.scheme not in ("http", "https"): raise Refused("only http and https are allowed")
     if u.username is not None or u.password is not None: raise Refused("no user name or password in an address")
     if not host: raise Refused("no host in the address")
-    try: host = host if ":" in host else host.rstrip(".").encode("idna").decode()
+    try:
+        host = host if ":" in host else host.rstrip(".").encode("idna").decode()
     except UnicodeError: raise Refused("not a valid host name") from None
+    host = host.rstrip(".")
+    if not host or "%" in host: raise Refused("no host in the address")
     usual = 443 if u.scheme == "https" else 80
     if port not in (None, usual): raise Refused("only the normal web ports are allowed")
     path = urllib.parse.quote(u.path or "/", safe="/%:=&~+!$,;'@()*") + ("?" + urllib.parse.quote(u.query, safe="/%:=&~+!$,;'@()*?[]|") if u.query else "")
@@ -63,18 +66,21 @@ def proxy(scheme, host):
     return (u.hostname, u.port or 80)
 
 
-def connect(scheme, host, port, ips):
+def connect(scheme, host, port, ips, timeout=STEP):
     """A connection to one of the checked addresses. The certificate must still belong to the host name."""
     via, error = proxy(scheme, host), None
     if via and scheme == "https":
-        c = http.client.HTTPSConnection(*via, timeout=STEP, context=ssl.create_default_context()); c.set_tunnel(host, port); c.connect(); return c, ""
-    if via: c = http.client.HTTPConnection(*via, timeout=STEP); c.connect(); return c, f"http://{host}"
+        c = http.client.HTTPSConnection(*via, timeout=timeout, context=ssl.create_default_context()); c.set_tunnel(host, port); c.connect(); return c, ""
+    if via: c = http.client.HTTPConnection(*via, timeout=timeout); c.connect(); return c, f"http://{host}"
     for ip in ips[:4]:
+        s = None
         try:
-            s = socket.create_connection((ip, port), timeout=STEP)
+            s = socket.create_connection((ip, port), timeout=timeout)
             if scheme == "https": s = ssl.create_default_context().wrap_socket(s, server_hostname=host)
-            c = http.client.HTTPConnection(host, port, timeout=STEP); c.sock = s; return c, ""
-        except OSError as e: error = e
+            c = http.client.HTTPConnection(host, port, timeout=timeout); c.sock = s; return c, ""
+        except OSError as e:
+            if s is not None: s.close()
+            error = e
     raise error or OSError("no address answers")
 
 
@@ -82,7 +88,7 @@ def once(url, until):
     """One request without following anything: (status, headers, body)."""
     scheme, host, port, path = parse(url); ips = checked(host, port); left = until - time.monotonic()
     if left <= 0: raise Refused("it took too long")
-    c, prefix = connect(scheme, host, port, ips); sock = c.sock
+    c, prefix = connect(scheme, host, port, ips, timeout=min(STEP, max(0.5, left))); sock = c.sock
     def cut():   # a server that drips one byte at a time never trips a socket timeout; this does
         try: sock.shutdown(socket.SHUT_RDWR)
         except OSError: pass
@@ -108,11 +114,15 @@ def fetch(url, tries=3):
                 status, head, body = once(here, until)
                 if status in (301, 302, 303, 307, 308) and head.get("Location"):
                     there = urllib.parse.urljoin(here, head["Location"].strip())
-                    if here.startswith("https:") and not there.startswith("https:"): raise Refused("a redirect to a less safe address")
+                    if urllib.parse.urlsplit(here).scheme.lower() == "https" and urllib.parse.urlsplit(there).scheme.lower() != "https": raise Refused("a redirect to a less safe address")
                     here = there; continue
                 break
             else: raise Refused("too many redirects")
-            if status == 200: return head.get_content_type().replace("application/xhtml+xml", "text/html"), body.decode("utf-8", "replace")
+            if status == 200:
+                charset = head.get_content_charset("utf-8")
+                try: text = body.decode(charset, "replace")
+                except LookupError: text = body.decode("utf-8", "replace")
+                return head.get_content_type().replace("application/xhtml+xml", "text/html"), text
             if status == 429 or status >= 500: after = head.get("Retry-After", ""); wait = min(60, int(after)) if after.isdigit() else 15 * (n + 1)
         except Refused as e:
             print(f"  not read ({e}): {shown(url)}", file=sys.stderr)

@@ -14,11 +14,11 @@ def spoken(md):
 def measure(text):
     words = text.split(); you = [i for i, w in enumerate(words) if re.match(r"\W*you", w, re.I)]
     said = [s for s in re.split(r"(?<=[.?!])\s+", text.strip()) if s]; marks = [-1, *you, len(words)]
-    return {"minutes": round(len(words) / 150, 1), "words before the first 'you'": you[0] if you else len(words), "you per 100 words": round(100 * len(you) / len(words), 1),
-            "longest stretch without you": max(b - a - 1 for a, b in zip(marks, marks[1:])), "% sentences opening on but/so/because...": round(100 * sum(bool(re.match(LINK, s, re.I)) for s in said) / len(said))}
+    return {"minutes": round(len(words) / 150, 1), "words before the first 'you'": you[0] if you else len(words), "you per 100 words": round(100 * len(you) / max(1, len(words)), 1),
+            "longest stretch without you": max(b - a - 1 for a, b in zip(marks, marks[1:])), "% sentences opening on but/so/because...": round(100 * sum(bool(re.match(LINK, s, re.I)) for s in said) / max(1, len(said)))}
 
 m = measure(spoken("# T\nnotes\n## 1. Room\n*(sly)* You pay. [c1] But they win.\n## 2. End\nSo who?"))
 assert list(m.values()) == [0.0, 0, 14.3, 6, 67], m
 
 if __name__ == "__main__":
-    for k, v in measure(spoken((Path(sys.argv[1]) / "script.md").read_text())).items(): print(f"{k:42} {v:>6}   breakout videos {REF[k]}")
+    for k, v in measure(spoken((Path(sys.argv[1]) / "script.md").read_text(encoding="utf-8-sig"))).items(): print(f"{k:42} {v:>6}   breakout videos {REF[k]}")

@@ -37,8 +37,11 @@ segs.txt
 run.json
 voice/old/
 voice/moving.json
+voice/voice.sha
 keys.json
 episodes/*/cues.json
+episodes/*/.ultron-backups/
+.ultron_sessions/
 brand/out/
 *.zip
 # the computer and the editor

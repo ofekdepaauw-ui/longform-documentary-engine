@@ -1,6 +1,6 @@
 """One film's folder: where it may be, how files are written, who works on it, and what is done. Used by auto.py and run.py.
 episode.json in the folder holds {"mode": "automated" | "ready-made", "stages": {name: state}, "made": {file: hash}}."""
-import contextlib, hashlib, json, os, re, shutil, subprocess, sys, time
+import contextlib, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 try: import fcntl
 except ImportError: fcntl = None   # Windows without WSL: no lock
@@ -30,11 +30,12 @@ def folder_of(path):
 
 def save(path, text):
     """The whole file or nothing: a run that breaks off never leaves half a file. A link is replaced, not written through."""
-    path = Path(path); path.parent.mkdir(exist_ok=True); part = path.with_name(f".{path.name}.{os.getpid()}.part")
+    path = Path(path); path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".part", dir=path.parent)
     try:
-        with open(part, "w", encoding="utf-8") as f: f.write(text); f.flush(); os.fsync(f.fileno())
-        os.replace(part, path)
-    finally: part.unlink(missing_ok=True)
+        with os.fdopen(fd, "w", encoding="utf-8") as f: f.write(text); f.flush(); os.fsync(f.fileno())
+        os.replace(tmp, path)
+    finally: Path(tmp).unlink(missing_ok=True)
 
 
 def notes(ep):
@@ -48,7 +49,7 @@ def note(ep, **more): save(ep / "episode.json", json.dumps({**notes(ep), **more}
 def made(ep, name, text):
     """Writes a file the machine makes, unless a person changed it since (or made it): their work is kept."""
     f, known, h = ep / name, notes(ep).get("made", {}), lambda t: hashlib.sha256(t.encode()).hexdigest()[:16]
-    if f.exists() and (now := f.read_text(encoding="utf-8")) != text and known.get(name) != h(now):
+    if f.exists() and (now := f.read_text(encoding="utf-8", errors="replace")) != text and known.get(name) != h(now):
         print(f"{name}: changed by hand, so it stays as it is. Move it away to get a new one."); return False
     save(f, text); note(ep, made={**known, name: h(text)}); return True
 
@@ -56,11 +57,13 @@ def made(ep, name, text):
 @contextlib.contextmanager
 def alone(ep):
     """Only one run works on a film at a time. A run started by this one passes; a lock never stays behind after a crash."""
-    if fcntl is None or os.environ.get("FILM_LOCK") == str(ep): yield; return
-    with open(ep / ".lock", "w") as f:
+    ep_key = str(ep.resolve())
+    if fcntl is None or os.environ.get("FILM_LOCK") == ep_key: yield; return
+    fd = os.open(ep / ".lock", os.O_CREAT | os.O_RDWR | getattr(os, "O_NOFOLLOW", 0), 0o600)
+    with os.fdopen(fd, "r+") as f:
         try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError: sys.exit(f"Another run is already working on {ep.name}. Wait for it, or stop it first.")
-        os.environ["FILM_LOCK"] = str(ep)
+        os.environ["FILM_LOCK"] = ep_key
         try: yield
         finally: del os.environ["FILM_LOCK"]
 

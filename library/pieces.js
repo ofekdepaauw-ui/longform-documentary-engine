@@ -1,5 +1,5 @@
 // Shared paper pieces, characters and the shot player. Every episode's scenes.js can use all of this.
-const T = i => WORDS[i].start, E = i => WORDS[i].end, said = (i, w) => { const f = WORDS[i].words.find(x => x[0].toLowerCase().replace(/^["“]+/, '').startsWith(w)); if (!f) console.error(`line ${i} has no word "${w}"`); return f ? f[1] : T(i); };
+const T = i => WORDS[i].start, E = i => WORDS[i].end, said = (i, w) => { const L = WORDS[i]; if (!L) return 0; const q = String(w || '').toLowerCase(), f = L.words.find(x => x[0].toLowerCase().replace(/^["“'‘(]+/, '').startsWith(q)); if (!f) console.error(`line ${i} has no word "${w}"`); return f ? f[1] : T(i); };
 const mouth = t => { for (const l of WORDS) if (t >= l.start - .02 && t <= l.end + .05) { if (l.env) return l.env[Math.floor((t - l.start) * 30)] || 0; return l.words.some(w => t >= w[1] && t < w[2] - .05) ? .35 + .4 * Math.abs(Math.sin(t * 17)) : 0; } return 0; };
 function towers(key, n, col, base, hi, lit, seed) {   // one row of buildings cut from a single sheet
   return sheet(key, 2900, 1100, (x) => { const r = rng(seed); let a = 0; while (a < 2900) { const w = 90 + r() * 170, h = hi * (.45 + r() * .55), y = base - h; x.fillStyle = col; x.fillRect(a, y, w + 2, 1100 - y); if (r() < .3) x.fillRect(a + w * .45, y - 60 - r() * 50, 6, 120); if (r() < .3) poly(x, [[a, y], [a + w / 2, y - 45], [a + w, y]], col);
@@ -35,7 +35,7 @@ const SHOTS = []; let OVER = [];
 const shot = (at, cfg, draw) => SHOTS.push({ at, cfg, draw }), over = f => OVER.push(f);
 function play(S, t) {
   let i = SHOTS.length - 1; while (i && t < SHOTS[i].at()) i--;
-  const { at, cfg: c, draw } = SHOTS[i], a = at(), b = i + 1 < SHOTS.length ? SHOTS[i + 1].at() : DURATION, k = clamp((t - a) / (b - a)), q = ease(k) * .5 + k * .5, m = (v, d) => v ? lerp(v[0], v[1], q) : d;
+  const { at, cfg: c, draw } = SHOTS[i], a = at(), b = i + 1 < SHOTS.length ? SHOTS[i + 1].at() : DURATION, k = b > a ? clamp((t - a) / (b - a)) : 1, q = ease(k) * .5 + k * .5, m = (v, d) => v ? lerp(v[0], v[1], q) : d;
   OVER = [];
   if (c.raw) draw(S, t, a, b, k);
   else {
@@ -55,7 +55,7 @@ function play(S, t) {
 const big = (t, s, when, px, py, size, col = '#ffd36b', { rot = 0, font = SLAB, end = 1e9, sub = '', subCol = PAL.paper, align = 'center', pop: grow = false } = {}) => { const k = grow ? pop(t, when, .32) * (1 - ramp(t, end, end + .25)) : arrive(t, when, .32, end, .25); if (t >= when && k > .01) over(x => { x.translate(px, py); x.rotate(rot); x.scale(k, k); x.shadowColor = 'rgba(3,10,16,.7)'; x.shadowBlur = 22; x.shadowOffsetY = 9; type(x, s, 0, size * .34, size, font, col, align); if (sub) type(x, sub, 0, size * .34 + 66, 46, TYPED, subCol, align); }); };
 /** kin: the narrator's own words appear as he says them. i = line, from / to = word positions. */
 const kin = (t, i, px, py, w, size, { from = 0, to = 1e9, font = TYPED, col = '#22333a', align = 'left', lead = 1.38, draw = over, quote = true } = {}) => draw(x => { x.font = `${size}px ${font}`; let cx = 0, cy = 0; const rows = [[]]; for (const [s0, a] of WORDS[i].words.slice(from, to)) { const s = quote ? s0 : s0.replace(/["“”]/g, ''), l = x.measureText(s + ' ').width; if (cx + l > w && cx) { cx = 0; rows.push([]); } rows[rows.length - 1].push([s, cx, a, l]); cx += l; }
-  rows.forEach((r, j) => { const l = r[r.length - 1], tot = l[1] + l[3], off = align === 'center' ? (w - tot) / 2 : 0; for (const [s, q, a] of r) if (t >= a - .06) { x.globalAlpha = ramp(t, a - .06, a + .1); type(x, s, px + off + q, py + j * size * lead + (1 - ramp(t, a - .06, a + .14)) * 12, size, font, col, 'left'); } }); x.globalAlpha = 1; });
+  rows.forEach((r, j) => { if (!r.length) return; const l = r[r.length - 1], tot = l[1] + l[3], off = align === 'center' ? (w - tot) / 2 : 0; for (const [s, q, a] of r) if (t >= a - .06) { x.globalAlpha = ramp(t, a - .06, a + .1); type(x, s, px + off + q, py + j * size * lead + (1 - ramp(t, a - .06, a + .14)) * 12, size, font, col, 'left'); } }); x.globalAlpha = 1; });
 /** A rubber stamp that hits the paper at `when`. */
 const stamped = (x, t, s, when, px, py, { size = 90, col = '#c22b3d', rot = -.1 } = {}) => { if (t < when) return; const k = 1 + 1.6 * (1 - ramp(t, when, when + .13, out)); x.save(); x.translate(px, py); x.rotate(rot); x.scale(k, k); x.globalAlpha *= clamp((t - when) * 14, 0, .92); x.font = `${size}px ${SLAB}`; const w = x.measureText(s).width / 2 + size * .42; x.strokeStyle = col; x.lineWidth = size * .09; x.beginPath(); x.roundRect(-w, -size * .82, w * 2, size * 1.5, size * .15); x.stroke(); type(x, s, 0, size * .32, size, SLAB, col); x.restore(); };
 

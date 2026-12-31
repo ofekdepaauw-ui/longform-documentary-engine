@@ -1,33 +1,209 @@
-"""Small OpenAI-compatible agent runtime. No arbitrary shell or network tools."""
+"""OpenAI-compatible local agent runtime (v0.3). No arbitrary shell or network tools."""
 from __future__ import annotations
 
+import collections
+import difflib
+import http.client
 import json
+import logging
 import os
+import re
 import subprocess
+import sys
 import tempfile
+import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
 
+SECRET_FILES = re.compile(
+    r"(^|/)(\.env(?!\.example$)([.-][\w.-]+)?|[^/]*\.(key|pem|p12|pfx|jks|keystore|kdbx|ppk)"
+    r"|id_(rsa|dsa|ecdsa|ed25519)(?!\.pub$)[\w.-]*|\.netrc|\.npmrc|\.pypirc|\.git-credentials"
+    r"|[^/]*cookies[^/]*\.(txt|json|sqlite)|credentials[^/]*(\.json)?|client_secret[^/]*\.json"
+    r"|service[-_]?account[^/]*\.json|token[^/]*\.(json|pickle))$",
+    re.I,
+)
+EPISODE_NAME = re.compile(r"[a-z0-9][a-z0-9-]{0,60}")
+SESSION_NAME = re.compile(r"[a-z0-9][a-z0-9_-]{0,60}")
+STILLS_SPEC = re.compile(r"\d+(,\d+){0,11}")
+EDITABLE_EPISODE_FILES = frozenset({"script.md", "say.json", "sound.json", "scenes.js", "loops.md"})
+CREATABLE_EPISODE_FILES = frozenset({"say.json", "loops.md"})
+GEMINI_OPENAI_BASE = "https://generativelanguage.googleapis.com/v1beta/openai"
+DEFAULT_OLLAMA_BASE = "http://localhost:11434/v1"
+DEFAULT_OLLAMA_MODEL = "qwen2.5-coder:7b"
+DEFAULT_GEMINI_MODEL = "gemini-flash-latest"
+BLOCKED_DIRS = frozenset({
+    ".git",
+    ".venv",
+    "node_modules",
+    "__pycache__",
+    ".pytest_cache",
+    ".ultron_sessions",
+    ".ultron-backups",
+})
+SYSTEM_PROMPT = (
+    "You are Ultron, a careful co-producer and engineering agent for this documentary studio repository. "
+    "Inspect before proposing changes. Use only the provided tools. Never invent tool results. "
+    "Do not request secrets, delete episodes, publish, upload, spend money, change repository visibility, "
+    "rewrite Git history, or bypass approval. There is no arbitrary shell tool. "
+    "For repository code/docs, prefer edit_file over write_file (both block episodes/ and library/). "
+    "For a specific documentary, use episode_insights to coach on hooks, pacing, voice scores, and shot variety; "
+    "use edit_episode_file only for allowlisted studio files (script.md, say.json, sound.json, scenes.js, loops.md), "
+    "which creates a backup and asks owner approval with a diff; and use run_episode_step for allowlisted studio runs "
+    "(lines, voice, produce, qc, stills), which also asks owner approval. "
+    "Report exact findings clearly in plain English and note what remains unverified."
+)
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+_opener = urllib.request.build_opener(_NoRedirect)
+
+
+def _validate_base_url(url: str) -> str:
+    if not isinstance(url, str) or not url or re.search(r"[\x00-\x20\x7f]", url):
+        raise AgentError("ULTRON_BASE_URL must be a clean http:// or https:// URL")
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.scheme not in ("http", "https") or not parsed.hostname:
+        raise AgentError("ULTRON_BASE_URL must use http:// or https:// with a valid hostname")
+    return url.rstrip("/")
+
+
+def list_ollama_models(base_url: str = DEFAULT_OLLAMA_BASE, timeout: float = 2.0) -> list[str]:
+    """Return sorted installed Ollama model names, or [] if Ollama is unreachable."""
+    try:
+        parsed = urllib.parse.urlsplit(_validate_base_url(base_url))
+        host = f"[{parsed.hostname}]" if parsed.hostname and ":" in parsed.hostname else (parsed.hostname or "localhost")
+        origin = f"{parsed.scheme}://{host}" + (f":{parsed.port}" if parsed.port else "")
+        req = urllib.request.Request(f"{origin}/api/tags", method="GET")
+        with _opener.open(req, timeout=timeout) as resp:
+            data = json.loads(resp.read(500_000))
+        models = data.get("models") if isinstance(data, dict) else []
+        if not isinstance(models, list):
+            return []
+        return sorted({str(m["name"]) for m in models if isinstance(m, dict) and m.get("name")})
+    except (AgentError, OSError, http.client.HTTPException, ValueError, TypeError):
+        return []
+
+
+def _diff_preview(path: str, old: str, new: str, max_lines: int = 80) -> str:
+    if old == new:
+        return "(no textual changes)"
+    lines = list(
+        difflib.unified_diff(
+            old.splitlines(),
+            new.splitlines(),
+            fromfile=f"a/{path}",
+            tofile=f"b/{path}",
+            lineterm="",
+        )
+    )
+    if len(lines) > max_lines:
+        extra = len(lines) - max_lines
+        lines = lines[:max_lines] + [f"... (+{extra} more lines)"]
+    return "\n".join(lines)
+
+
+def _atomic_write(target: Path, content: str) -> int:
+    byte_len = len(content.encode("utf-8"))
+    target.parent.mkdir(parents=True, exist_ok=True)
+    fd, temp_name = tempfile.mkstemp(prefix=f".{target.name}.", suffix=".tmp", dir=target.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="") as stream:
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temp_name, target)
+    finally:
+        if os.path.exists(temp_name):
+            os.unlink(temp_name)
+    return byte_len
+
+
+def _read_json(path: Path) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
 
 @dataclass(frozen=True)
 class AgentConfig:
-    base_url: str = "http://localhost:11434/v1"
-    model: str = "qwen2.5-coder:7b"
+    base_url: str = DEFAULT_OLLAMA_BASE
+    model: str = DEFAULT_OLLAMA_MODEL
     api_key: str = "ollama"
     timeout: int = 180
     max_turns: int = 12
+    provider: str = "ollama"
+
+    @classmethod
+    def for_provider(
+        cls,
+        provider: str,
+        *,
+        model: str = "",
+        base_url: str = "",
+        api_key: str = "",
+        timeout: int = 180,
+        max_turns: int = 12,
+    ) -> "AgentConfig":
+        kind = (provider or "ollama").strip().lower()
+        t = max(10, min(int(timeout), 600))
+        m = max(1, min(int(max_turns), 30))
+        if kind == "ollama":
+            return cls(
+                provider="ollama",
+                base_url=_validate_base_url(base_url or os.getenv("ULTRON_BASE_URL", DEFAULT_OLLAMA_BASE)),
+                model=(model or os.getenv("ULTRON_MODEL", DEFAULT_OLLAMA_MODEL)).strip() or DEFAULT_OLLAMA_MODEL,
+                api_key=api_key or "ollama",
+                timeout=t,
+                max_turns=m,
+            )
+        if kind == "gemini":
+            key = (api_key or os.getenv("GEMINI_API_KEY", "")).strip()
+            if not key:
+                raise AgentError("GEMINI_API_KEY is not set. Export GEMINI_API_KEY or switch Ultron back to Local Ollama.")
+            return cls(
+                provider="gemini",
+                base_url=GEMINI_OPENAI_BASE,
+                model=(model or os.getenv("GEMINI_MODEL", "") or DEFAULT_GEMINI_MODEL).strip(),
+                api_key=key,
+                timeout=t,
+                max_turns=m,
+            )
+        if kind == "custom":
+            url = _validate_base_url(base_url or os.getenv("ULTRON_BASE_URL", DEFAULT_OLLAMA_BASE))
+            return cls(
+                provider="custom",
+                base_url=url,
+                model=(model or os.getenv("ULTRON_MODEL", DEFAULT_OLLAMA_MODEL)).strip() or DEFAULT_OLLAMA_MODEL,
+                api_key=api_key or os.getenv("ULTRON_API_KEY", "ollama"),
+                timeout=t,
+                max_turns=m,
+            )
+        raise AgentError(f"Unsupported Ultron provider: {provider!r}. Choose ollama, gemini, or custom.")
 
     @classmethod
     def from_env(cls) -> "AgentConfig":
-        return cls(
-            base_url=os.getenv("ULTRON_BASE_URL", cls.base_url).rstrip("/"),
-            model=os.getenv("ULTRON_MODEL", cls.model),
-            api_key=os.getenv("ULTRON_API_KEY", "ollama"),
-            timeout=max(10, min(int(os.getenv("ULTRON_TIMEOUT", "180")), 600)),
-            max_turns=max(1, min(int(os.getenv("ULTRON_MAX_TURNS", "12")), 30)),
+        try:
+            timeout = int(os.getenv("ULTRON_TIMEOUT", "180"))
+            max_turns = int(os.getenv("ULTRON_MAX_TURNS", "12"))
+        except ValueError as exc:
+            raise AgentError("ULTRON_TIMEOUT and ULTRON_MAX_TURNS must be integers") from exc
+        provider = (os.getenv("ULTRON_PROVIDER") or "ollama").strip().lower()
+        return cls.for_provider(
+            provider,
+            model=os.getenv("ULTRON_MODEL", "") if provider != "gemini" else os.getenv("GEMINI_MODEL", ""),
+            base_url=os.getenv("ULTRON_BASE_URL", ""),
+            api_key=os.getenv("ULTRON_API_KEY", "") if provider != "gemini" else os.getenv("GEMINI_API_KEY", ""),
+            timeout=timeout,
+            max_turns=max_turns,
         )
 
 
@@ -44,19 +220,32 @@ class Agent:
         config: AgentConfig | None = None,
         approve: Callable[[str], bool] | None = None,
         output: Callable[[str], None] = print,
+        on_event: Callable[[dict[str, Any]], None] | None = None,
+        session_id: str | None = None,
     ) -> None:
         self.root = root.resolve()
         self.config = config or AgentConfig.from_env()
         self.approve = approve or (lambda summary: input(f"\nUltron requests approval: {summary}\nAllow? [y/N] ").strip().lower() == "y")
         self.output = output
+        self.on_event = on_event
+        self.session_id: str | None = None
+        self.history: list[dict[str, Any]] = []
         self.tools: dict[str, Callable[..., Any]] = {
             "list_files": self.list_files,
             "read_file": self.read_file,
             "search_text": self.search_text,
             "git_status": self.git_status,
+            "episode_status": self.episode_status,
+            "episode_insights": self.episode_insights,
+            "check_episode": self.check_episode,
             "run_tests": self.run_tests,
+            "edit_file": self.edit_file,
             "write_file": self.write_file,
+            "edit_episode_file": self.edit_episode_file,
+            "run_episode_step": self.run_episode_step,
         }
+        if session_id:
+            self.load_session(session_id)
 
     @staticmethod
     def tool_specs() -> list[dict[str, Any]]:
@@ -64,42 +253,106 @@ class Agent:
             return {"type": "function", "function": {"name": name, "description": description,
                     "parameters": {"type": "object", "properties": properties, "required": required, "additionalProperties": False}}}
         path = {"type": "string", "description": "Repository-relative path"}
+        episode = {"type": "string", "description": "Episode folder name inside episodes/, e.g. 001-big-four"}
+        ep_file = {"type": "string", "enum": sorted(EDITABLE_EPISODE_FILES), "description": "Allowlisted studio file inside the episode folder"}
         return [
             spec("list_files", "List repository files. Excludes Git internals and common generated directories.", {"path": path}, []),
             spec("read_file", "Read a UTF-8 text file inside the repository.", {"path": path}, ["path"]),
             spec("search_text", "Search tracked-style text files for a literal string.", {"query": {"type": "string"}, "path": path}, ["query"]),
             spec("git_status", "Read-only git status and diff summary.", {}, []),
+            spec("episode_status", "Read-only summary of all documentary episodes, or detailed status for one episode.", {"episode": episode}, []),
+            spec("episode_insights", "Read-only coaching insights for one episode: story metrics, grades, low voice scores, say.json overrides, shot variety, pops, and retention notes.", {"episode": episode}, ["episode"]),
+            spec("check_episode", "Run the fixed read-only episode validators (claims, scenes, story) on one episode.", {"episode": episode}, ["episode"]),
             spec("run_tests", "Run the repository's fixed test/security check: bash tests/check.sh. No shell arguments are accepted.", {}, []),
-            spec("write_file", "Create or replace a UTF-8 text file. Requires interactive owner approval every time. Never use for secrets or episode production data.", {"path": path, "content": {"type": "string"}}, ["path", "content"]),
+            spec("edit_file", "Replace an exact substring inside an existing UTF-8 repository file (not episodes/ or library/). Shows a diff and requires owner approval.", {"path": path, "old_text": {"type": "string"}, "new_text": {"type": "string"}, "replace_all": {"type": "boolean"}}, ["path", "old_text", "new_text"]),
+            spec("write_file", "Create or replace a UTF-8 repository file (not episodes/ or library/). Shows a diff and requires owner approval. Prefer edit_file for targeted changes.", {"path": path, "content": {"type": "string"}}, ["path", "content"]),
+            spec("edit_episode_file", "Propose a targeted edit to one allowlisted episode studio file (script.md, say.json, sound.json, scenes.js, loops.md), or create say.json/loops.md when empty old_text. Validates JSON, shows a diff, saves a backup, and requires owner approval.", {"episode": episode, "filename": ep_file, "old_text": {"type": "string"}, "new_text": {"type": "string"}, "replace_all": {"type": "boolean"}}, ["episode", "filename", "new_text"]),
+            spec("run_episode_step", "Run one allowlisted documentary pipeline step on an episode (lines, voice, produce, qc, stills) after owner approval.", {"episode": episode, "step": {"type": "string", "enum": ["lines", "voice", "produce", "qc", "stills"]}, "stills": {"type": "string", "description": "Comma-separated shot numbers when step is stills, e.g. 1,5,12"}}, ["episode", "step"]),
         ]
+
+    def _emit(self, event: dict[str, Any]) -> None:
+        if self.on_event is not None:
+            try:
+                self.on_event(event)
+            except Exception as exc:
+                logging.getLogger(__name__).debug("ultron event callback failed: %s", exc)
 
     def _path(self, relative: str, *, for_write: bool = False) -> Path:
         if not isinstance(relative, str) or not relative or "\x00" in relative:
             raise AgentError("Invalid repository path")
-        p = (self.root / relative).resolve()
+        raw = self.root / relative
+        p = raw.resolve()
         try:
-            p.relative_to(self.root)
+            rel_parts = p.relative_to(self.root).parts
         except ValueError as exc:
             raise AgentError("Path escapes the repository") from exc
         parts = Path(relative).parts
-        blocked = {".git", ".venv", "node_modules", "__pycache__"}
-        if any(part in blocked for part in parts):
+        if any(part in BLOCKED_DIRS for part in parts) or any(part in BLOCKED_DIRS for part in rel_parts):
             raise AgentError("Access to generated or Git-internal paths is blocked")
         name = p.name.lower()
-        if name in {".env", ".env.local", "id_rsa", "id_ed25519"} or any(x in name for x in ("secret", "credential", "token")) or p.suffix.lower() in {".pem", ".key", ".p12", ".pfx"}:
+        rel_posix = p.relative_to(self.root).as_posix()
+        if name != ".env.example" and (
+            SECRET_FILES.search(rel_posix)
+            or any(x in name for x in ("secret", "credential", "token"))
+        ):
             raise AgentError("Potentially sensitive files are blocked")
-        if for_write and ("episodes" in parts or "library" in parts):
-            raise AgentError("Ultron v0.1 cannot write episode or shared asset data")
+        if for_write:
+            if "episodes" in parts or "library" in parts or "episodes" in rel_parts or "library" in rel_parts:
+                raise AgentError("Ultron cannot write episode or shared asset data")
+            if raw.is_symlink():
+                raise AgentError("Refusing to write through a symlink")
+            if p.exists() and p.is_dir():
+                raise AgentError("Cannot overwrite a directory")
         return p
+
+    def _episode_dir(self, episode: str) -> Path:
+        if not isinstance(episode, str) or not EPISODE_NAME.fullmatch(episode):
+            raise AgentError("Invalid episode name")
+        ep_home = (self.root / "episodes").resolve()
+        raw = self.root / "episodes" / episode
+        if raw.is_symlink() or not raw.is_dir():
+            raise AgentError(f"Episode folder not found: {episode}")
+        p = raw.resolve()
+        if p.parent != ep_home:
+            raise AgentError("Episode path escapes episodes/")
+        return p
+
+    def _session_path(self, session_id: str) -> Path:
+        if not isinstance(session_id, str) or not SESSION_NAME.fullmatch(session_id):
+            raise AgentError("Invalid session name")
+        return self.root / ".ultron_sessions" / f"{session_id}.json"
+
+    def load_session(self, session_id: str) -> int:
+        target = self._session_path(session_id)
+        self.session_id = session_id
+        data = _read_json(target) if target.is_file() else None
+        if isinstance(data, list) and all(isinstance(m, dict) and "role" in m for m in data):
+            self.history = data
+        else:
+            self.history = []
+        return sum(1 for m in self.history if m.get("role") == "user")
+
+    def save_session(self, session_id: str | None = None) -> None:
+        sid = session_id or self.session_id
+        if not sid:
+            return
+        target = self._session_path(sid)
+        _atomic_write(target, json.dumps(self.history, ensure_ascii=False, indent=1))
+
+    def clear_session(self, session_id: str | None = None) -> None:
+        sid = session_id or self.session_id
+        self.history.clear()
+        if sid:
+            target = self._session_path(sid)
+            target.unlink(missing_ok=True)
 
     def list_files(self, path: str = ".") -> dict[str, Any]:
         base = self._path(path)
         if not base.is_dir():
             raise AgentError("Path is not a directory")
-        ignored = {".git", ".venv", "node_modules", "__pycache__", ".pytest_cache"}
         found: list[str] = []
         for current, dirs, files in os.walk(base):
-            dirs[:] = sorted(d for d in dirs if d not in ignored)
+            dirs[:] = sorted(d for d in dirs if d not in BLOCKED_DIRS)
             for filename in sorted(files):
                 full = Path(current) / filename
                 rel = full.relative_to(self.root).as_posix()
@@ -131,6 +384,11 @@ class Agent:
         matches: list[dict[str, Any]] = []
         for file in candidates:
             try:
+                if file.stat().st_size > 500_000:
+                    continue
+                with open(file, "rb") as stream:
+                    if b"\x00" in stream.read(8192):
+                        continue
                 for line_no, line in enumerate(file.read_text(encoding="utf-8").splitlines(), 1):
                     if query.casefold() in line.casefold():
                         matches.append({"path": file.relative_to(self.root).as_posix(), "line": line_no, "text": line[:500]})
@@ -147,6 +405,276 @@ class Agent:
             raise AgentError(status.stderr.strip() or "git status failed")
         return {"status": status.stdout[:12000], "diff_stat": diff.stdout[:12000]}
 
+    def _summarize_episode(self, ep: Path, *, detailed: bool = False) -> dict[str, Any]:
+        meta = _read_json(ep / "episode.json")
+        mode = meta.get("mode") if isinstance(meta, dict) else None
+        if not mode:
+            mode = "automated" if (ep / "auto.json").exists() else "manual"
+        md_path = ep / "script.md"
+        md = md_path.read_text(encoding="utf-8-sig", errors="replace") if md_path.is_file() else ""
+        title_match = re.search(r"^#\s+(.+)", md, re.M)
+        title = title_match.group(1).strip() if title_match else ""
+        body = md.split("\n## ", 1)[1] if "\n## " in md else ""
+        words = len(re.sub(r"\*\(\w+\)\* |\[c\d+\]|^## .*", " ", body, flags=re.M).split()) if body else 0
+        script_data = _read_json(ep / "script.json")
+        line_count = len(script_data) if isinstance(script_data, list) else 0
+        shots_data = _read_json(ep / "shots.json")
+        shot_count = len(shots_data) if isinstance(shots_data, list) else 0
+        voice_dir = ep / "voice"
+        recorded_lines = sum(1 for p in voice_dir.glob("[0-9]*.wav") if p.stem.isdigit()) if voice_dir.is_dir() else 0
+        ask_dir, ans_dir = ep / "ask", ep / "answers"
+        waiting_questions: list[str] = []
+        if ask_dir.is_dir():
+            for q in sorted(ask_dir.iterdir()):
+                if q.is_file() and q.suffix in (".md", ".txt") and not (ans_dir / f"{q.stem}.txt").exists():
+                    waiting_questions.append(q.name)
+        artifact_names = (
+            "script.md",
+            "claims.json",
+            "script.json",
+            "scenes.js",
+            "sound.json",
+            "voice/voice.wav",
+            "picture.mp4",
+            "sample.mp4",
+            "upload/film.mp4",
+        )
+        artifacts = {name: (ep / name).is_file() for name in artifact_names}
+        upload_dir = ep / "upload"
+        upload_files = sorted(p.name for p in upload_dir.iterdir() if p.is_file()) if upload_dir.is_dir() else []
+        if waiting_questions:
+            next_step = f"Answer {len(waiting_questions)} waiting question(s) in ask/"
+        elif not artifacts["script.md"]:
+            next_step = "Write or provide script.md"
+        elif not artifacts["script.json"]:
+            next_step = "Generate script.json with tools/lines.py"
+        elif not artifacts["voice/voice.wav"] or (line_count and recorded_lines < line_count):
+            next_step = "Record narration with tools/run.py --until voice"
+        elif not artifacts["scenes.js"] or not artifacts["sound.json"]:
+            next_step = "Write scenes.js and sound.json"
+        elif not artifacts["picture.mp4"] or not artifacts["sample.mp4"]:
+            next_step = "Render and mix with tools/run.py"
+        elif not artifacts["upload/film.mp4"]:
+            next_step = "Prepare upload kit"
+        else:
+            next_step = "Ready for owner review and upload"
+        info: dict[str, Any] = {
+            "id": ep.name,
+            "mode": mode,
+            "title": title,
+            "words": words,
+            "lines": line_count,
+            "shots": shot_count,
+            "recorded_lines": recorded_lines,
+            "waiting_questions": waiting_questions,
+            "artifacts": artifacts,
+            "upload_files": upload_files,
+            "next_step": next_step,
+        }
+        if detailed:
+            info["chapters"] = re.findall(r"^## \d+\.\s*(.+)", md, re.M)
+            grades = ep / "grades.md"
+            report = ep / "voice/report.txt"
+            info["grades_summary"] = grades.read_text(encoding="utf-8", errors="replace").splitlines()[-10:] if grades.is_file() else []
+            info["voice_report_tail"] = report.read_text(encoding="utf-8", errors="replace").splitlines()[-10:] if report.is_file() else []
+        return info
+
+    def episode_status(self, episode: str = "") -> dict[str, Any]:
+        if episode:
+            return self._summarize_episode(self._episode_dir(episode), detailed=True)
+        ep_root = self.root / "episodes"
+        if not ep_root.is_dir():
+            return {"episodes": []}
+        home = ep_root.resolve()
+        episodes: list[dict[str, Any]] = []
+        for entry in sorted(ep_root.iterdir()):
+            if entry.is_symlink() or not entry.is_dir() or not EPISODE_NAME.fullmatch(entry.name):
+                continue
+            if entry.resolve().parent != home:
+                continue
+            episodes.append(self._summarize_episode(entry, detailed=False))
+        return {"episodes": episodes}
+
+    def episode_insights(self, episode: str) -> dict[str, Any]:
+        ep = self._episode_dir(episode)
+        status = self._summarize_episode(ep, detailed=True)
+        story_metrics: dict[str, Any] = {}
+        md_path = ep / "script.md"
+        if md_path.is_file():
+            md = md_path.read_text(encoding="utf-8-sig", errors="replace")
+            tools_dir = str(self.root / "tools")
+            added = tools_dir not in sys.path
+            try:
+                if added:
+                    sys.path.insert(0, tools_dir)
+                import story
+                story_metrics = story.measure(story.spoken(md))
+            except Exception:
+                story_metrics = {}
+            finally:
+                if added and tools_dir in sys.path:
+                    sys.path.remove(tools_dir)
+        grades_path = ep / "grades.md"
+        grades_md = grades_path.read_text(encoding="utf-8", errors="replace").splitlines()[-40:] if grades_path.is_file() else []
+        voice_low_scores: list[str] = []
+        report_path = ep / "voice/report.txt"
+        if report_path.is_file():
+            for line in report_path.read_text(encoding="utf-8", errors="replace").splitlines():
+                m = re.search(r"natural\s+(\d+(?:\.\d+)?)", line)
+                if "FAILED" in line or (m and float(m.group(1)) < 4.0):
+                    voice_low_scores.append(line[:200])
+        say_data = _read_json(ep / "say.json")
+        say_overrides = say_data if isinstance(say_data, dict) else {}
+        shots_data = _read_json(ep / "shots.json")
+        shot_kinds: dict[str, int] = {}
+        if isinstance(shots_data, list):
+            shot_kinds = dict(collections.Counter(str(q.get("kind", "unknown")) for q in shots_data if isinstance(q, dict)).most_common())
+        scenes_path = ep / "scenes.js"
+        scene_pops = 0
+        if scenes_path.is_file():
+            sc_text = scenes_path.read_text(encoding="utf-8", errors="replace")
+            scene_pops = len(re.findall(r"\bpop\(|grow\s*:\s*1\b", sc_text))
+        ret_path = self.root / "docs/RETENTION_NOTES.md"
+        retention_notes = ret_path.read_text(encoding="utf-8", errors="replace")[:2500] if ret_path.is_file() else ""
+        return {
+            "status": status,
+            "story_metrics": story_metrics,
+            "grades_md": grades_md,
+            "voice_low_scores": voice_low_scores,
+            "say_overrides": say_overrides,
+            "shot_kinds": shot_kinds,
+            "scene_pops": scene_pops,
+            "retention_notes": retention_notes,
+        }
+
+    def check_episode(self, episode: str) -> dict[str, Any]:
+        ep = self._episode_dir(episode)
+        specs = [
+            ("claims", self.root / "tools/claims.py", (ep / "claims.json").is_file() and (ep / "script.md").is_file()),
+            ("scenes", self.root / "tools/check_scenes.py", (ep / "scenes.js").is_file() and (ep / "script.json").is_file()),
+            ("story", self.root / "tools/story.py", (ep / "script.md").is_file()),
+        ]
+        results: dict[str, Any] = {}
+        for name, script, applicable in specs:
+            if not applicable or not script.is_file():
+                continue
+            try:
+                proc = subprocess.run(
+                    [sys.executable, str(script), str(ep)],
+                    cwd=self.root,
+                    capture_output=True,
+                    text=True,
+                    timeout=60,
+                )
+                combined = (proc.stdout + ("\n" + proc.stderr if proc.stderr else "")).strip()[:8000]
+                results[name] = {"ok": proc.returncode == 0, "returncode": proc.returncode, "output": combined}
+            except subprocess.TimeoutExpired:
+                results[name] = {"ok": False, "returncode": 124, "output": f"{name} check timed out after 60 seconds"}
+        return {"episode": episode, "checks": results}
+
+    def edit_episode_file(
+        self,
+        episode: str,
+        filename: str,
+        old_text: str = "",
+        new_text: str = "",
+        replace_all: bool = False,
+    ) -> dict[str, Any]:
+        ep = self._episode_dir(episode)
+        if not isinstance(filename, str) or filename not in EDITABLE_EPISODE_FILES:
+            raise AgentError(f"Only these episode files can be edited: {', '.join(sorted(EDITABLE_EPISODE_FILES))}")
+        if not isinstance(old_text, str) or not isinstance(new_text, str):
+            raise AgentError("old_text and new_text must be strings")
+        target = ep / filename
+        if target.is_symlink():
+            raise AgentError("Refusing to edit a symlink inside episodes/")
+        existed = target.is_file()
+        if existed:
+            if target.stat().st_size > 500_000:
+                raise AgentError("File is larger than the 500 KB edit limit")
+            if not old_text:
+                raise AgentError("old_text must be non-empty when editing an existing file")
+            if old_text == new_text:
+                raise AgentError("old_text and new_text are identical")
+            try:
+                current = target.read_text(encoding="utf-8")
+            except UnicodeDecodeError as exc:
+                raise AgentError("File is not UTF-8 text") from exc
+            count = current.count(old_text)
+            if count == 0:
+                raise AgentError("old_text not found in file")
+            if count > 1 and not replace_all:
+                raise AgentError(f"old_text matched {count} times; pass more surrounding context or set replace_all=true")
+            updated = current.replace(old_text, new_text) if replace_all else current.replace(old_text, new_text, 1)
+            replacements = count if replace_all else 1
+        else:
+            if filename not in CREATABLE_EPISODE_FILES or old_text != "" or not new_text:
+                raise AgentError(f"{filename} does not exist (only say.json and loops.md can be created with empty old_text)")
+            current = ""
+            updated = new_text
+            replacements = 1
+
+        byte_len = len(updated.encode("utf-8"))
+        if byte_len > 500_000:
+            raise AgentError("Resulting file exceeds the 500 KB write limit")
+        if filename.endswith(".json"):
+            try:
+                parsed = json.loads(updated)
+            except ValueError as exc:
+                raise AgentError(f"Invalid JSON for {filename}: {exc}") from exc
+            if not isinstance(parsed, dict):
+                raise AgentError(f"{filename} must be a JSON object")
+            if filename == "say.json" and not all(isinstance(k, str) and isinstance(v, str) for k, v in parsed.items()):
+                raise AgentError("say.json must map written strings to spoken strings")
+
+        diff = _diff_preview(f"episodes/{episode}/{filename}", current, updated)
+        summary = f"edit episode {episode}/{filename} ({replacements} change(s), {byte_len} bytes)\n{diff}"
+        if not self.approve(summary):
+            return {"approved": False, "message": "Owner declined episode edit"}
+
+        backup_rel = ""
+        if existed:
+            backup_dir = ep / ".ultron-backups"
+            backup_dir.mkdir(parents=True, exist_ok=True)
+            backup_path = backup_dir / f"{filename}.{int(time.time())}.bak"
+            _atomic_write(backup_path, current)
+            backup_rel = backup_path.relative_to(self.root).as_posix()
+        _atomic_write(target, updated)
+        return {
+            "approved": True,
+            "episode": episode,
+            "filename": filename,
+            "replacements": replacements,
+            "bytes_written": byte_len,
+            "backup": backup_rel,
+        }
+
+    def run_episode_step(self, episode: str, step: str, stills: str = "") -> dict[str, Any]:
+        ep = self._episode_dir(episode)
+        cmds: dict[str, tuple[list[str], int]] = {
+            "lines": ([sys.executable, str(self.root / "tools/lines.py"), str(ep)], 120),
+            "voice": ([sys.executable, str(self.root / "tools/run.py"), str(ep), "--until", "voice"], 900),
+            "produce": ([sys.executable, str(self.root / "tools/run.py"), str(ep)], 900),
+            "qc": ([sys.executable, str(self.root / "tools/qc.py"), str(ep)], 300),
+        }
+        if step == "stills":
+            if not isinstance(stills, str) or not STILLS_SPEC.fullmatch(stills):
+                raise AgentError("stills must be 1 to 12 comma-separated shot numbers, e.g. 1,5,12")
+            cmd, timeout = (["node", str(self.root / "engine/render.js"), str(ep), "--stills", stills], 300)
+        elif step in cmds:
+            cmd, timeout = cmds[step]
+        else:
+            raise AgentError("Allowed steps: lines, voice, produce, qc, stills")
+        label = f"Run studio step '{step}' on episodes/{episode}" + (f" (stills {stills})" if step == "stills" else "")
+        if not self.approve(label):
+            return {"approved": False, "message": "Owner declined studio step"}
+        try:
+            proc = subprocess.run(cmd, cwd=self.root, capture_output=True, text=True, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            return {"approved": True, "step": step, "returncode": 124, "output": f"Studio step '{step}' timed out after {timeout} seconds"}
+        combined = (proc.stdout + ("\n" + proc.stderr if proc.stderr else "")).strip()
+        return {"approved": True, "step": step, "returncode": proc.returncode, "output": combined[-15000:]}
+
     def run_tests(self) -> dict[str, Any]:
         test_file = self.root / "tests" / "check.sh"
         if not test_file.is_file():
@@ -159,76 +687,140 @@ class Agent:
             return {"returncode": 124, "output": "Test command timed out after 15 minutes"}
         return {"returncode": result.returncode, "output": (result.stdout + "\n" + result.stderr)[-30000:]}
 
+    def edit_file(self, path: str, old_text: str, new_text: str, replace_all: bool = False) -> dict[str, Any]:
+        target = self._path(path, for_write=True)
+        if not target.is_file():
+            raise AgentError("File does not exist")
+        if target.stat().st_size > 500_000:
+            raise AgentError("File is larger than the 500 KB edit limit")
+        if not isinstance(old_text, str) or not old_text:
+            raise AgentError("old_text must be a non-empty string")
+        if not isinstance(new_text, str):
+            raise AgentError("new_text must be a string")
+        if old_text == new_text:
+            raise AgentError("old_text and new_text are identical")
+        try:
+            current = target.read_text(encoding="utf-8")
+        except UnicodeDecodeError as exc:
+            raise AgentError("File is not UTF-8 text") from exc
+        count = current.count(old_text)
+        if count == 0:
+            raise AgentError("old_text not found in file")
+        if count > 1 and not replace_all:
+            raise AgentError(f"old_text matched {count} times; pass more surrounding context or set replace_all=true")
+        updated = current.replace(old_text, new_text) if replace_all else current.replace(old_text, new_text, 1)
+        replacements = count if replace_all else 1
+        byte_len = len(updated.encode("utf-8"))
+        if byte_len > 500_000:
+            raise AgentError("Resulting file exceeds the 500 KB write limit")
+        diff = _diff_preview(path, current, updated)
+        summary = f"edit {path} ({replacements} replacement(s), {byte_len} bytes)\n{diff}"
+        if not self.approve(summary):
+            return {"approved": False, "message": "Owner declined file edit"}
+        _atomic_write(target, updated)
+        return {"approved": True, "path": path, "replacements": replacements, "bytes_written": byte_len}
+
     def write_file(self, path: str, content: str) -> dict[str, Any]:
         target = self._path(path, for_write=True)
-        if not isinstance(content, str) or len(content.encode("utf-8")) > 500_000:
+        if not isinstance(content, str):
             raise AgentError("Content must be UTF-8 text no larger than 500 KB")
-        summary = f"write {path} ({'replace existing file' if target.exists() else 'create new file'}, {len(content)} bytes)"
+        byte_len = len(content.encode("utf-8"))
+        if byte_len > 500_000:
+            raise AgentError("Content must be UTF-8 text no larger than 500 KB")
+        existed = target.exists()
+        old = target.read_text(encoding="utf-8", errors="replace") if existed else ""
+        diff = _diff_preview(path, old, content)
+        summary = f"write {path} ({'replace existing file' if existed else 'create new file'}, {byte_len} bytes)\n{diff}"
         if not self.approve(summary):
             return {"approved": False, "message": "Owner declined file write"}
-        target.parent.mkdir(parents=True, exist_ok=True)
-        fd, temp_name = tempfile.mkstemp(prefix=f".{target.name}.", suffix=".tmp", dir=target.parent)
-        try:
-            with os.fdopen(fd, "w", encoding="utf-8", newline="") as stream:
-                stream.write(content)
-                stream.flush()
-                os.fsync(stream.fileno())
-            os.replace(temp_name, target)
-        finally:
-            if os.path.exists(temp_name):
-                os.unlink(temp_name)
-        return {"approved": True, "path": path, "bytes_written": len(content.encode("utf-8"))}
+        _atomic_write(target, content)
+        return {"approved": True, "path": path, "bytes_written": byte_len}
+
+    def reset_history(self) -> None:
+        self.history.clear()
+
+    def _trim_history(self, max_chars: int = 120_000) -> None:
+        while len(json.dumps(self.history, ensure_ascii=False)) > max_chars:
+            user_indices = [i for i, m in enumerate(self.history) if i > 0 and m.get("role") == "user"]
+            if len(user_indices) <= 1:
+                break
+            del self.history[user_indices[0]:user_indices[1]]
+
+    def _scrub(self, text: str) -> str:
+        key = self.config.api_key
+        if key and key != "ollama":
+            return text.replace(key, "[REDACTED]")
+        return text
 
     def _request(self, messages: list[dict[str, Any]]) -> dict[str, Any]:
+        base = _validate_base_url(self.config.base_url)
         body = json.dumps({"model": self.config.model, "messages": messages, "tools": self.tool_specs(), "tool_choice": "auto", "temperature": 0.2}).encode()
-        req = urllib.request.Request(self.config.base_url + "/chat/completions", data=body,
+        req = urllib.request.Request(base + "/chat/completions", data=body,
             headers={"Content-Type": "application/json", "Authorization": f"Bearer {self.config.api_key}"})
         try:
-            with urllib.request.urlopen(req, timeout=self.config.timeout) as response:
+            with _opener.open(req, timeout=self.config.timeout) as response:
                 data = json.loads(response.read(8_000_000))
         except urllib.error.HTTPError as exc:
-            detail = exc.read(4000).decode("utf-8", errors="replace")
+            with exc:
+                detail = self._scrub(exc.read(4000).decode("utf-8", errors="replace"))
             raise AgentError(f"Model endpoint returned HTTP {exc.code}: {detail}") from exc
-        except (OSError, TimeoutError, json.JSONDecodeError) as exc:
-            raise AgentError(f"Could not reach model endpoint {self.config.base_url}: {exc}") from exc
+        except (OSError, http.client.HTTPException, TimeoutError, json.JSONDecodeError) as exc:
+            raise AgentError(f"Could not reach model endpoint {base}: {self._scrub(str(exc))}") from exc
         try:
             return data["choices"][0]["message"]
         except (KeyError, IndexError, TypeError) as exc:
             raise AgentError("Model endpoint returned an unsupported chat-completions response") from exc
 
-    def run(self, prompt: str) -> str:
+    def run(self, prompt: str, *, keep_history: bool = True) -> str:
         if not prompt.strip():
             raise AgentError("Prompt cannot be empty")
-        messages: list[dict[str, Any]] = [
-            {"role": "system", "content": (
-                "You are Ultron, a careful engineering agent for this repository. "
-                "Inspect before proposing changes. Use only the provided tools. Never invent tool results. "
-                "Do not request secrets, alter production episode data, publish, upload, spend money, "
-                "change repository visibility, rewrite Git history, or bypass approval. "
-                "File writes and test execution require owner approval. There is no arbitrary shell tool. "
-                "Prefer small, tested changes and report exactly what changed and what remains unverified."
-            )},
-            {"role": "user", "content": prompt},
-        ]
-        for _ in range(self.config.max_turns):
-            message = self._request(messages)
-            calls = message.get("tool_calls") or []
-            messages.append({"role": "assistant", "content": message.get("content"), **({"tool_calls": calls} if calls else {})})
-            if not calls:
-                return message.get("content") or "Ultron finished without a text response."
-            for call in calls:
-                fn = call.get("function", {})
-                name = fn.get("name")
-                call_id = call.get("id") or call.get("tool_call_id") or ""
-                try:
-                    if name not in self.tools:
-                        raise AgentError(f"Tool is not allowed: {name}")
-                    args = json.loads(fn.get("arguments") or "{}")
-                    if not isinstance(args, dict):
-                        raise AgentError("Tool arguments must be a JSON object")
-                    result = self.tools[name](**args)
-                    payload = json.dumps(result, ensure_ascii=False)
-                except Exception as exc:  # tool errors are returned to the model, not hidden
-                    payload = json.dumps({"error": f"{type(exc).__name__}: {str(exc)[:1000]}"})
-                messages.append({"role": "tool", "tool_call_id": call_id, "content": payload})
-        raise AgentError(f"Ultron reached its {self.config.max_turns}-turn limit")
+        prior = list(self.history)
+        if keep_history:
+            messages = list(self.history) if self.history else [{"role": "system", "content": SYSTEM_PROMPT}]
+        else:
+            messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+        messages.append({"role": "user", "content": prompt})
+        try:
+            for _ in range(self.config.max_turns):
+                message = self._request(messages)
+                calls = message.get("tool_calls") or []
+                messages.append({"role": "assistant", "content": message.get("content"), **({"tool_calls": calls} if calls else {})})
+                if not calls:
+                    if keep_history:
+                        self.history = messages
+                        self._trim_history()
+                        if self.session_id:
+                            self.save_session()
+                    return message.get("content") or "Ultron finished without a text response."
+                for call in calls:
+                    if not isinstance(call, dict) or not isinstance(call.get("function"), dict):
+                        messages.append({"role": "tool", "tool_call_id": "", "content": json.dumps({"error": "AgentError: Malformed tool call"})})
+                        continue
+                    fn = call["function"]
+                    name = fn.get("name")
+                    call_id = call.get("id") or call.get("tool_call_id") or ""
+                    ok = True
+                    args: dict[str, Any] = {}
+                    try:
+                        if name not in self.tools:
+                            raise AgentError(f"Tool is not allowed: {name}")
+                        raw_args = fn.get("arguments")
+                        if isinstance(raw_args, dict):
+                            args = raw_args
+                        else:
+                            args = json.loads(raw_args or "{}")
+                        if not isinstance(args, dict):
+                            raise AgentError("Tool arguments must be a JSON object")
+                        self._emit({"type": "tool_start", "tool": name, "args": args})
+                        result = self.tools[name](**args)
+                        payload = json.dumps(result, ensure_ascii=False)
+                    except Exception as exc:  # tool errors are returned to the model, not hidden
+                        ok = False
+                        payload = json.dumps({"error": f"{type(exc).__name__}: {str(exc)[:1000]}"})
+                    self._emit({"type": "tool_end", "tool": name or "unknown", "ok": ok})
+                    messages.append({"role": "tool", "tool_call_id": call_id, "content": payload})
+            raise AgentError(f"Ultron reached its {self.config.max_turns}-turn limit")
+        except Exception:
+            if keep_history:
+                self.history = prior
+            raise

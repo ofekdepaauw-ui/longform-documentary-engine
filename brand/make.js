@@ -3,7 +3,7 @@
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), assert = require('assert');
 const ROOT = path.resolve(__dirname, '..'), OUT = path.join(__dirname, 'out'), read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const swap = (s, a, b) => { assert(s.includes(a), `engine/stage.js no longer contains: ${a}`); return s.replace(a, b); };
-const NAME = (process.argv[2] || 'UNACCOUNTED').toUpperCase();
+const NAME = (process.argv[2] || 'UNACCOUNTED').trim().toUpperCase() || 'UNACCOUNTED';
 const font = [['Anton', 'anton'], ['Archivo', 'archivo-600'], ['Special Elite', '../../engine/fonts/special-elite']].map(([n, f]) => `@font-face{font-family:"${n}";src:url(data:font/woff2;base64,${fs.readFileSync(path.join(__dirname, 'fonts', f + '.woff2')).toString('base64')})}`).join('');
 (async () => {
   fs.mkdirSync(OUT, { recursive: true }); const b = await chromium.launch(), done = {};
@@ -17,7 +17,7 @@ const font = [['Anton', 'anton'], ['Archivo', 'archivo-600'], ['Special Elite', 
     fs.writeFileSync(path.join(OUT, name + (name === 'avatar' ? '.png' : '.jpg')), buf); done[name] = url;
     assert(buf.length < (name === 'banner' ? 6e6 : 15e6), name + ' is over YouTube\'s upload limit');
   }
-  const p = await b.newPage({ viewport: { width: 1300, height: 1010 } }), a = (s, bg) => `<img src="${done.avatar}" style="width:${s}px;height:${s}px;border-radius:50%;background:${bg}">`;
+  const p = await b.newPage({ viewport: { width: 1300, height: 1010 } }), a = (s, bg = 'transparent') => `<img src="${done.avatar}" style="width:${s}px;height:${s}px;border-radius:50%;background:${bg}">`;
   const crop = (w, h, sw, sh) => `<div style="width:${w}px;height:${h}px;overflow:hidden;position:relative;border-radius:10px"><img src="${done.banner}" style="position:absolute;width:${2560 * w / sw}px;left:${-(2560 - sw) / 2 * w / sw}px;top:${-(1440 - sh) / 2 * w / sw}px"></div>`;
   await p.setContent(`<body style="margin:0;padding:15px;background:#fff;display:grid;gap:12px;font:14px sans-serif">Computer<div>${crop(1240, 205, 2560, 423)}</div>Phone<div style="display:flex;gap:20px;align-items:center">${crop(390, 107, 1546, 423)}${[160, 98, 48, 32, 24].map(s => a(s)).join('')}<div style="background:#0f0f0f;padding:14px;display:flex;gap:14px">${[98, 48, 32, 24].map(s => a(s)).join('')}</div></div>TV<div>${crop(800, 450, 2560, 1440)}</div>`);
   await p.screenshot({ path: path.join(OUT, 'check.jpg'), quality: 90 }); await b.close();

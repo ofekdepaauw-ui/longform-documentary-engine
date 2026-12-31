@@ -186,6 +186,13 @@ class VoiceScore(unittest.TestCase):
         src = (ROOT / "engine/render.js").read_text(encoding="utf-8")
         self.assertIn("process.env.RENDER_WORKERS", src)
 
+    def test_cpu_whisper_pin_and_render_workers(self):
+        voice_src = (ROOT / "engine/voice.py").read_text(encoding="utf-8")
+        self.assertIn("device='cpu'", voice_src)
+        self.assertIn("ears = WhisperModel('small.en', **ears_kw)", voice_src)
+        render_src = (ROOT / "engine/render.js").read_text(encoding="utf-8")
+        self.assertIn("process.env.RENDER_WORKERS", render_src)
+
 
 
 class JsRuntime(unittest.TestCase):

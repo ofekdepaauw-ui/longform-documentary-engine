@@ -96,7 +96,13 @@ def main(ep, only=None):
         except (ValueError, RuntimeError):
             pass
     with open(f'{ROOT}/library/voice/jett.json', encoding='utf-8') as f: who = torch.tensor(json.load(f)['jett'])[None]
-    ears = WhisperModel('small.en', compute_type='int8', revision='d1d751a5f8271d482d14ca55d9e2deeebbae577f')
+    ears_kw = dict(device='cpu', compute_type='int8', revision='d1d751a5f8271d482d14ca55d9e2deeebbae577f')
+    if low_ram:
+        try:
+            ears_kw['cpu_threads'] = max(1, min(4, int(os.environ.get('VOICE_THREADS') or 2)))
+        except ValueError:
+            pass
+    ears = WhisperModel('small.en', **ears_kw)
     f0 = lambda x: (lambda f: f[f > 0])(parselmouth.Sound(x.astype(float), SR).to_pitch(pitch_floor=60, pitch_ceiling=500).selected_array['frequency'])
     def take(L, seed):
         torch.manual_seed(seed); say = re.sub(r'!$', '!! —', L.get('say', L['text']))

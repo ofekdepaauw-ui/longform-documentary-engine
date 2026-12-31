@@ -1,0 +1,11 @@
+[
+  {"line": 84, "kind": "phone", "note": "Cash check", "hit": "exists."},
+  {"line": 85, "kind": "compare", "left": {"value": "$2B", "label": "Claimed", "size": 2, "at": "liabilities,"}, "right": {"value": "$4B", "label": "Reality", "size": 4, "at": "that."}},
+  {"line": 86, "kind": "news", "headline": "€4 Billion Black Hole Discovered", "sub": "Parmalat begins unravelling in December"},
+  {"line": 87, "kind": "score", "label": "Hidden Gap ($)", "before": "2B", "after": "14.5B", "hit": "debt."},
+  {"line": 88, "kind": "building", "name": "Offshore", "look": "office", "action": "shake", "note": "Risk grows", "hit": "business."},
+  {"line": 89, "kind": "number", "value": "7x", "label": "Actual size of the hole", "hit": "investors."},
+  {"line": 90, "kind": "court", "verdict": "BANKRUPTCY", "note": "€14.5 billion in debt", "hit": "debt."},
+  {"line": 91, "kind": "document", "title": "Bank Verification", "lines": [{"text": "Authenticity check", "at": "verifies"}, {"text": "Forgery detected", "at": "bank."}], "stamp": "REJECTED", "hit": "bank."},
+  {"line": 92, "kind": "free", "place": "burst", "items": [{"what": "you", "shapes": [["rect",0,0,100,100,"#cc2222"]], "x": 960, "y": 540, "size": 1, "turn": 0, "move": "pop", "text": "Final disguise", "at": "disguise:"}], "note": "Fake sales", "hit": "day."}
+]

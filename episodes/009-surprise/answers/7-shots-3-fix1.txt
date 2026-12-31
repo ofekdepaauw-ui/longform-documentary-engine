@@ -1,0 +1,199 @@
+{
+  "shots": [
+    {
+      "line": 23,
+      "kind": "file",
+      "name": "SIDE ROOMS",
+      "sub": "Secret Binders",
+      "stamp": "SEALED",
+      "hit": "sealed"
+    },
+    {
+      "line": 24,
+      "kind": "chart",
+      "points": [
+        {
+          "value": "90.75",
+          "label": "Peak",
+          "size": 90,
+          "at": "stock"
+        },
+        {
+          "value": "1",
+          "label": "Floor",
+          "size": 1,
+          "at": "price"
+        }
+      ]
+    },
+    {
+      "line": 25,
+      "kind": "screen",
+      "title": "QUARTERLY EARNINGS",
+      "rows": [
+        {
+          "text": "Expected: 32 cents",
+          "at": "estimates"
+        },
+        {
+          "text": "Reported: 34 cents",
+          "at": "report"
+        }
+      ]
+    },
+    {
+      "line": 26,
+      "kind": "score",
+      "label": "Hidden Gap ($)",
+      "before": "$0",
+      "after": "$85M",
+      "hit": "million"
+    },
+    {
+      "line": 27,
+      "kind": "thing",
+      "object": "brick",
+      "note": "Raptor I: Not independent",
+      "hit": "independent"
+    },
+    {
+      "line": 28,
+      "kind": "money",
+      "from": "boss",
+      "to": "banker",
+      "fromName": "Fastow",
+      "toName": "LJM Partners",
+      "amount": "$11,000,000",
+      "hit": "profit"
+    },
+    {
+      "line": 29,
+      "kind": "quote",
+      "name": "Jeffrey Skilling, PBS Frontline"
+    },
+    {
+      "line": 30,
+      "kind": "dates",
+      "dates": [
+        {
+          "top": "AUG 2000",
+          "num": "90.75",
+          "note": "Peak",
+          "at": "August"
+        },
+        {
+          "top": "NOV 2001",
+          "num": "1",
+          "note": "Crash",
+          "at": "November"
+        }
+      ]
+    },
+    {
+      "line": 31,
+      "kind": "building",
+      "name": "ENRON CORP",
+      "look": "office",
+      "action": "fall",
+      "note": "$63.4B Assets",
+      "hit": "assets"
+    },
+    {
+      "line": 32,
+      "kind": "crowd",
+      "value": "20,000",
+      "label": "Jobs Lost",
+      "say": "We lost everything!",
+      "hit": "employees"
+    },
+    {
+      "line": 33,
+      "kind": "free",
+      "items": [
+        {
+          "what": "shapes",
+          "shapes": [
+            ["rect", 480, 540, 200, 300, "#FFD700"],
+            ["rect", 480, 540, 210, 310, "#DAA520"],
+            ["rect", 480, 540, 190, 290, "#B8860B"],
+            ["text", "$40B", 480, 540, 40, "#000000"]
+          ],
+          "x": 480,
+          "y": 540,
+          "size": 1,
+          "move": "pop",
+          "text": "THE SUIT",
+          "at": "sued"
+        },
+        {
+          "what": "coin",
+          "x": 1200,
+          "y": 900,
+          "size": 0.5,
+          "move": "drop",
+          "text": "$7.2B RECOVERED",
+          "at": "recovered"
+        }
+      ],
+      "note": "A small fraction recovered",
+      "hit": "recovered"
+    },
+    {
+      "line": 34,
+      "kind": "tally",
+      "notes": [
+        {
+          "text": "Sold $60M stock",
+          "at": "sold"
+        }
+      ]
+    },
+    {
+      "line": 35,
+      "kind": "prison",
+      "who": "Skilling",
+      "sentence": "168 MONTHS",
+      "hit": "months"
+    },
+    {
+      "line": 36,
+      "kind": "court",
+      "verdict": "SETTLED",
+      "note": "$30,000,000 Paid",
+      "hit": "settled"
+    },
+    {
+      "line": 37,
+      "kind": "free",
+      "items": [
+        {
+          "what": "shapes",
+          "shapes": [
+            ["oval", 200, 200, 20, 20, "#FF0000"],
+            ["oval", 220, 180, 20, 20, "#FF4444"],
+            ["oval", 180, 220, 20, 20, "#FF8888"],
+            ["oval", 200, 180, 20, 20, "#FF0000"]
+          ],
+          "x": 400,
+          "y": 400,
+          "size": 1,
+          "move": "pop",
+          "text": "BOOM",
+          "at": "slipped"
+        },
+        {
+          "what": "thing",
+          "object": "envelope",
+          "x": 1200,
+          "y": 600,
+          "size": 1,
+          "move": "rise",
+          "text": "THE FINAL REPORT",
+          "at": "page"
+        }
+      ],
+      "note": "Back to the basics",
+      "hit": "slipped"
+    }
+  ]
+}

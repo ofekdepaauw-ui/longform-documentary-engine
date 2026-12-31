@@ -1,0 +1,297 @@
+{
+  "parts": [
+    {
+      "name": "The Shiny First Page",
+      "paragraphs": [
+        {
+          "mood": "sly",
+          "text": "You slide a crisp one-page report across a polished mahogany desk. Bold black numbers gleam under the lamp, and your profit line climbs toward the ceiling."
+        },
+        {
+          "mood": "curious",
+          "text": "So how long could you fake a billion-dollar company before cold math catches you and drags you into court? It sounds remarkably easy at first. Outsiders mostly see the tidy summary sheets you hand them."
+        },
+        {
+          "mood": "shock",
+          "text": "You would expect an unnatural revenue spike to trigger instant alarm bells. Yet between 1996 and 2000, Enron's reported revenues jumped more than 750%, climbing from $13.3 billion to $100.7 billion. [c1] That wild surge brought standing ovations instead of subpoenas."
+        },
+        {
+          "mood": "amused",
+          "text": "Because growth mesmerizes the market, you need no secret ink to stretch your sales. Trading firms like Goldman Sachs and Merrill Lynch reported only their brokerage fees as revenue. [c2] But Enron simply recorded the entire value of each trade as revenue. [c2]"
+        },
+        {
+          "mood": "tense",
+          "text": "So on paper, you look like a corporate giant. But your underlying deals quickly begin to bleed cash. Under Kenneth Lay and Jeffrey Skilling, executives leaned on accounting loopholes, misused mark-to-market accounting by counting future profits immediately, and hid billions of dollars in debt from failed deals. [c3]"
+        },
+        {
+          "mood": "nervous",
+          "text": "Because quarterly deadlines never stop coming, your actual losses threaten to wreck that spotless front page. Scoreboard: Year one. The trick works, but real losses demand an escape route."
+        }
+      ]
+    },
+    {
+      "name": "Stash It Next Door",
+      "paragraphs": [
+        {
+          "mood": "sly",
+          "text": "Because you cannot let red ink ruin your master report, you move the damage next door. You tuck your worst failures inside off-balance-sheet vehicles that outsiders can never untangle."
+        },
+        {
+          "mood": "curious",
+          "text": "You might guess no partner would buy a losing venture just to tidy your quarterly report. But Enron proved that complex paper can convince almost anyone when the fees are sweet enough."
+        },
+        {
+          "mood": "cold",
+          "text": "Chief financial officer Andrew Fastow and others built off-balance-sheet deals described as too bewildering for most people to understand. [c4] So when a real project stalled, you simply parked it with an affiliate."
+        },
+        {
+          "mood": "tense",
+          "text": "When no real buyer appeared for part of Enron's Cuiaba project, the SEC alleged Skilling and others sold it to Fastow's LJM partnership for $11.3 million. [c24] Because of that asset parking, Enron improperly recorded about $65 million in income across late 1999. [c25]"
+        },
+        {
+          "mood": "sly",
+          "text": "Then regulators alleged Merrill Lynch bought an interest in Nigerian barges on December 29, 1999. [c15] But Enron had an express understanding to arrange buying it back within six months at a guaranteed return. [c15]"
+        },
+        {
+          "mood": "grim",
+          "text": "Because of two year-end 1999 deals with Merrill Lynch, the SEC alleged Enron added about $60 million to fourth-quarter income, lifting net income from $199 million to $259 million. [c14] Full-year earnings per share rose from $1.09 to $1.17. [c14] Merrill Lynch later paid $80 million to settle SEC allegations without admitting or denying them. [c16]"
+        },
+        {
+          "mood": "hushed",
+          "text": "So your front page stays immaculate while the toxic pile festers out of sight. By early 2001, the SEC alleged undisclosed Enron Wholesale reserves held over $1 billion in earnings. [c19] Reporting contract losses at Enron Energy Services would have turned a reported $40 million profit into a loss of at least $60 million. [c17]"
+        },
+        {
+          "mood": "nervous",
+          "text": "Scoreboard: Five years survived. But your side-room maze leans entirely on one thread: keeping your company stock floating high enough to satisfy those private entities."
+        }
+      ]
+    },
+    {
+      "name": "When the Stock Drops",
+      "paragraphs": [
+        {
+          "mood": "hopeful",
+          "text": "So long as your stock climbs, you tell yourself the side rooms can absorb an ocean of red ink. You assume only an army of forensic investigators could ever map out the maze."
+        },
+        {
+          "mood": "cold",
+          "text": "But that confidence is an illusion. The SEC alleged the Raptor I structure was invalid because counterparty Talon was not independent, and Causey and Fastow entered an oral side deal guaranteeing LJM its $30 million back plus an $11 million profit. [c23]"
+        },
+        {
+          "mood": "tense",
+          "text": "Because core operations lagged, executives manufactured paper profits. In mid-July 2000, after the quarter ended, the SEC alleged Skilling and others decided to beat analyst estimates by two cents and report 34 cents per share. [c20]"
+        },
+        {
+          "mood": "shock",
+          "text": "So when you inspect the broadband unit, regulators alleged it lacked the network Skilling claimed and the software to run it. [c21] Yet through Project Greyhawk, Enron booked about $85 million in earnings off a misleading analyst presentation. [c22]"
+        },
+        {
+          "mood": "amused",
+          "text": "Skilling joked California trailed the Titanic because at least the Titanic's lights stayed on. [c9] On March 28, 2001, he told PBS Frontline that Enron executives were on the side of angels. [c10]"
+        },
+        {
+          "mood": "dramatic",
+          "text": "Then reality hit. Enron's stock crashed from $90.75 per share in August 2000 to under $1 by late November 2001. [c5] Because the side entities depended on that stock, the entire structure collapsed."
+        },
+        {
+          "mood": "grim",
+          "text": "On December 2, 2001, Enron filed for Chapter 11 bankruptcy with $63.4 billion in assets, the largest corporate bankruptcy in American history at that time. [c6] That crash cost 20,000 employees their jobs. [c12] Shareholders filed a $40 billion lawsuit that settled for $7.2 billion, and Congress passed the Sarbanes-Oxley Act to punish record destruction and shareholder fraud. [c5] [c8]"
+        },
+        {
+          "mood": "sad",
+          "text": "Even the trusted auditor fell. Arthur Andersen LLC was convicted of illegally destroying documents tied to the SEC investigation, losing its public audit license and closing before the Supreme Court overturned the ruling. [c7]"
+        },
+        {
+          "mood": "tense",
+          "text": "Scoreboard: Attempt one died after roughly five years. Bankrupt assets: $63.4 billion. [c6] Side entities leave too many moving parts. So for your next attempt, you keep every trick inside your own building."
+        }
+      ]
+    },
+    {
+      "name": "The Direct Pen Stroke",
+      "paragraphs": [
+        {
+          "mood": "sly",
+          "text": "You drop the external shell entities entirely. You decide to adjust the numbers right on your master ledger with simple, confident strokes, backing them up with a steady public voice."
+        },
+        {
+          "mood": "curious",
+          "text": "You might expect arbitrary edits inside a giant corporate ledger to draw instant suspicion. But the head fake is psychological: people hesitate to doubt a chief executive who speaks with absolute moral certainty."
+        },
+        {
+          "mood": "cold",
+          "text": "Federal prosecutors alleged in a superseding indictment that WorldCom chief executive Bernard Ebbers and CFO Scott Sullivan knew adjustments were made in large, round-dollar amounts. [c36] These tweaks totaled hundreds of millions of dollars per quarter to disguise operating results. [c36]"
+        },
+        {
+          "mood": "amused",
+          "text": "Because the market wanted steady optimism, Ebbers played the confident leader. In an April 26, 2001 analyst call, he falsely stated he saw no storms on the horizon. [c37] On February 7, 2002, he claimed on CNBC that WorldCom was a sound financial company with very conservative accounting. [c37]"
+        },
+        {
+          "mood": "hushed",
+          "text": "When fraud rumors surfaced in 2002, Ebbers told his church congregation they were not going to church with a crook. [c30] He insisted nobody would find he knowingly committed fraud. [c30]"
+        },
+        {
+          "mood": "nervous",
+          "text": "So your television appearances buy you another year of peace. But because you moved the fraud inside your own executive hallway, you hand the evidence directly to the managers working beside you."
+        }
+      ]
+    },
+    {
+      "name": "The Hallway Flips",
+      "paragraphs": [
+        {
+          "mood": "tense",
+          "text": "You can charm television cameras and analysts, but you cannot hide internal workpapers from your own staff. Eventually, accountants down the hall notice the round-dollar adjustments."
+        },
+        {
+          "mood": "shock",
+          "text": "On June 25, 2002, the illusion broke. WorldCom admitted to nearly $3.9 billion in accounting misstatements. [c28] On July 22, 2002, it filed for bankruptcy. [c28]"
+        },
+        {
+          "mood": "cold",
+          "text": "On July 8, 2002, Ebbers told a House committee he had nothing to hide, then immediately invoked the Fifth Amendment. [c29] But his executive team was already fracturing."
+        },
+        {
+          "mood": "dramatic",
+          "text": "Facing federal charges, former CFO Scott Sullivan pleaded guilty to all charges in the superseding indictment and agreed to cooperate with prosecutors. [c38] Your closest deputy becomes the star witness against you."
+        },
+        {
+          "mood": "grim",
+          "text": "Prosecutors charged Ebbers with nine felonies, and a jury found him guilty of all charges on March 15, 2005. [c31] On July 13, 2005, Judge Barbara S. Jones sentenced him to 25 years in prison. [c32] On September 26, 2006, Ebbers drove himself to Oakdale prison in Louisiana in his Mercedes-Benz to begin serving that sentence. [c33]"
+        },
+        {
+          "mood": "sad",
+          "text": "The personal ruin was total. Ebbers defaulted in 2003 on a consolidated $408.2 million promissory note and lost many assets in foreclosure. [c27] Ebbers and his codefendants agreed to distribute over $6.13 billion plus interest to over 830,000 investors, leaving his wife with an estimated $50,000 in known assets. [c34] [c35]"
+        },
+        {
+          "mood": "nervous",
+          "text": "Scoreboard: Attempt two bought barely one year of false calm before internal records cracked. Total misstatements admitted: nearly $3.9 billion. [c28] Sentence: 25 years. [c32] Domestic ledgers are too close to home. Next attempt: move the proof offshore."
+        }
+      ]
+    },
+    {
+      "name": "The Offshore Mirage",
+      "paragraphs": [
+        {
+          "mood": "sly",
+          "text": "To keep nosy employees and domestic regulators away from your paperwork, you move your scheme across the ocean. You build a network of offshore shell companies backed by official bank stationery."
+        },
+        {
+          "mood": "curious",
+          "text": "You might expect a forged letter claiming billions of dollars in cash to trigger an immediate verification call. But auditors often trust an asset simply because a familiar bank header sits in the binder."
+        },
+        {
+          "mood": "shock",
+          "text": "Italian dairy giant Parmalat told investors it carried about $2 billion in liabilities—a figure accepted by auditors Deloitte and Grant Thornton. [c39] Yet behind that corporate statement sat a forged $3.9 billion check from Bank of America. [c39]"
+        },
+        {
+          "mood": "amused",
+          "text": "Investigators uncovered forged documents, records of sales that never occurred, and phantom executives managing offshore entities. [c41] In one case, an offshore company was allegedly run by an unwitting switchboard operator. [c41]"
+        },
+        {
+          "mood": "cold",
+          "text": "Because the paper looked legitimate, real cash quietly vanished. Italian investigators estimated about €900 million in cash was diverted from Parmalat, including €400 million steered into travel and tourism assets. [c40]"
+        },
+        {
+          "mood": "tense",
+          "text": "Scoreboard: Attempt three buys several years of European prestige. But your empire hangs on a single paper check, waiting for someone to dial the bank."
+        }
+      ]
+    },
+    {
+      "name": "The Routine Confirmation",
+      "paragraphs": [
+        {
+          "mood": "nervous",
+          "text": "For years, your offshore accounts stay unquestioned because nobody picks up the telephone. You assume that if trouble starts, you can negotiate a quiet debt restructuring."
+        },
+        {
+          "mood": "shock",
+          "text": "Here is the critical flip: giant corporate frauds are rarely unmasked by forensic geniuses cracking exotic formulas. They collapse when someone asks a routine administrative question that any junior clerk could handle."
+        },
+        {
+          "mood": "dramatic",
+          "text": "Parmalat began unravelling in December with the discovery of a €4 billion black hole. [c42] The moment someone checked with Bank of America, the forged $3.9 billion check fell apart. [c39]"
+        },
+        {
+          "mood": "grim",
+          "text": "When auditors investigated during bankruptcy, Parmalat's reported $2 billion in liabilities exploded into $14.5 billion in actual debt. [c39] Burdened by that €14.5 billion debt, the company filed for bankruptcy. [c42]"
+        },
+        {
+          "mood": "cold",
+          "text": "Hiding your paper in foreign jurisdictions did not shrink the hole. It allowed your liabilities to swell to more than seven times the figure told to investors. [c39]"
+        },
+        {
+          "mood": "sly",
+          "text": "Scoreboard: Attempt three collapsed when a single verification exposed a €4 billion void. [c42] Fake bank paper is too fragile. For your final attempt, you invent no bank notes at all. Instead, you bury fake numbers inside millions of tiny everyday purchases."
+        }
+      ]
+    },
+    {
+      "name": "The Ghost Receipts",
+      "paragraphs": [
+        {
+          "mood": "hopeful",
+          "text": "This time, you build something real that anyone can walk into. You open thousands of coffee shops, fill them with real customers, hand out cheap drinks, and disguise your fake revenues inside millions of ordinary app orders."
+        },
+        {
+          "mood": "curious",
+          "text": "Because your shops are visibly busy and customers carry your branded cups down the street, Wall Street assumes your growth is authentic. You bet that nobody can separate real sales from fabricated digital receipts."
+        },
+        {
+          "mood": "cold",
+          "text": "To feed its aggressive expansion, Luckin Coffee spent three times as much as it earned. [c43] Because that hyper-growth looked thrilling, the company sold a $400 million bond offering. [c45]"
+        },
+        {
+          "mood": "tense",
+          "text": "Then short-seller researchers published an anonymous report questioning customer traffic, and the facade cracked. Although Luckin initially denied the claims, an internal probe revealed on April 2, 2020, that COO Jian Liu fabricated around RMB 2.2 billion—about $310 million—in 2019 sales. [c44]"
+        },
+        {
+          "mood": "shock",
+          "text": "The financial penalties landed almost immediately. In mid-April 2020, Goldman Sachs announced it would seize and sell chairman Lu Zhengyao's Luckin shares after a $518 million margin loan default. [c45]"
+        },
+        {
+          "mood": "grim",
+          "text": "By April 24, 2020, that $400 million bond traded as low as 10 cents on the dollar. [c45] On December 16, 2020, Luckin settled SEC accounting fraud charges for $180 million without admitting or denying allegations of misstating revenues and understating losses. [c46]"
+        },
+        {
+          "mood": "nervous",
+          "text": "Scoreboard: Attempt four survived barely one year before an internal inquiry found $310 million in fabricated sales. [c44] Total SEC settlement: $180 million. [c46]"
+        }
+      ]
+    },
+    {
+      "name": "The Last Sheet of Paper",
+      "paragraphs": [
+        {
+          "mood": "calm",
+          "text": "Now look back across the entire scoreboard. Whether you construct off-balance-sheet vehicles in Texas, make round-dollar ledger tweaks in Mississippi, forge bank checks in Italy, or invent coffee orders in Asia, every disguise hits the exact same wall."
+        },
+        {
+          "mood": "cold",
+          "text": "So how long could you fake a billion-dollar company? The answer is: only as long as your paper never has to touch an unmanaged physical reality outside your desk."
+        },
+        {
+          "mood": "tense",
+          "text": "Enron survived about five years until falling share prices wrecked its off-balance-sheet vehicles. [c1] [c5] WorldCom lasted barely a year of aggressive manual adjustments before an executive co-conspirator flipped to federal prosecutors. [c28] [c38]"
+        },
+        {
+          "mood": "dramatic",
+          "text": "Parmalat rode a forged $3.9 billion bank check until someone called Bank of America to verify the account, uncovering a €4 billion black hole and $14.5 billion in real debt. [c39] [c42] And Luckin Coffee lasted roughly twelve months before an anonymous report provoked an internal probe that exposed $310 million in fake sales. [c44] [c45]"
+        },
+        {
+          "mood": "hushed",
+          "text": "Compromised watchdogs will not protect you forever. Arthur Andersen lost its audit license after destroying records, Merrill Lynch paid an $80 million settlement, and Parmalat's auditors accepted balance sheets with billions in missing liabilities. [c7] [c16] [c39] Blind referees only let the hidden hole swell until it swallows the firm."
+        },
+        {
+          "mood": "grim",
+          "text": "When the crash comes, the personal bill is crushing. Bernard Ebbers traded his corporate empire for a 25-year prison term, while his wife was left with an estimated $50,000 in assets. [c32] [c33] [c35] Enron eliminated 20,000 jobs and produced $7.2 billion in shareholder settlements. [c5] [c12]"
+        },
+        {
+          "mood": "warm",
+          "text": "So look down once more at that crisp one-page report on your desk. You can print whatever triumphant numbers you want, and for a few seasons, people might even applaud. But the moment your paper meets the physical world, the ink dissolves—and leaves you holding the bill."
+        }
+      ]
+    }
+  ]
+}

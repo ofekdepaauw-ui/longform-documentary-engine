@@ -1,0 +1,112 @@
+{
+  "scores": {
+    "opening hook": 6,
+    "storytelling": 5,
+    "retention": 5,
+    "originality": 5,
+    "factual accuracy": 4,
+    "clarity": 6,
+    "emotion": 5,
+    "pacing": 5,
+    "visual potential": 7,
+    "monetization suitability": 7
+  },
+  "unsupported": [
+    {
+      "words": "Scoreboard on screen: Running Clock: Year One. Claimed Revenue: $100.7 billion.",
+      "why": "[c1] states Enron's revenue reached $100.7 billion in 2000 after climbing from $13.3 billion in 1996, so that figure was year four or five, not Year One."
+    },
+    {
+      "words": "Meanwhile, undisclosed reserve accounts at Enron Wholesale held over $1 billion by early 2001.",
+      "why": "[c19] states this was an allegation in the SEC's amended complaint, not an established fact."
+    },
+    {
+      "words": "Because contract losses were hidden at Enron Energy Services, Retail Energy Services reported a $40 million profit instead of its true loss of at least $60 million.",
+      "why": "[c17] states the SEC alleged this in its complaint rather than stating it as proven fact."
+    },
+    {
+      "words": "In mid-July 2000, after the quarter ended, Skilling decided to beat estimates by two cents. Enron reported 34 cents per share. When the broadband unit lacked its promised network and software, Project Greyhawk booked about $85 million in earnings off a manufactured stock bump.",
+      "why": "[c20], [c21], and [c22] all describe these as SEC allegations, not undisputed facts."
+    },
+    {
+      "words": "They disguised WorldCom's true operating results without any complex side structures.",
+      "why": "[c36] says round-dollar adjustments disguised WorldCom's true results, but does not state that WorldCom lacked complex side structures."
+    },
+    {
+      "words": "Scoreboard on screen: Running Clock: Eighteen Months Survived.",
+      "why": "Used for both WorldCom and Luckin Coffee, yet neither [c27]-[c38] nor [c43]-[c46] gives an 18-month duration for how long either fraud survived."
+    },
+    {
+      "words": "Scoreboard on screen: Running Clock: Over a Decade Survived.",
+      "why": "None of [c39]-[c42] mention Parmalat surviving for over a decade."
+    },
+    {
+      "words": "Wall Street loved the rapid growth, snapping up a $400 million bond offering.",
+      "why": "[c45] only notes a $400 million bond was offered just before Muddy Waters' report, not how Wall Street felt about Luckin's growth."
+    },
+    {
+      "words": "The scoreboard gives a clear answer: between eighteen months and five years at most.",
+      "why": "All four survival durations in this summary lack support in the facts, and this range directly contradicts Section 6's claim that Parmalat survived over a decade."
+    },
+    {
+      "words": "Parmalat survived on a forged check until a phone call exposed $14.5 billion in debt. And Luckin Coffee lasted eighteen months before internal logs caught $310 million in fake orders.",
+      "why": "[c39] and [c42] do not mention a phone call exposing Parmalat, and [c44] cites an internal investigation rather than internal logs or an 18-month timeline."
+    },
+    {
+      "words": "Soft auditors like Arthur Andersen, Deloitte, and Grant Thornton will sign your paper for years.",
+      "why": "Unfair to living firms Deloitte and Grant Thornton; [c39] only states they accepted Parmalat's $2 billion liabilities figure, not that they were soft or signed off for years."
+    }
+  ],
+  "fixes": [
+    {
+      "words": "Scoreboard on screen: Running Clock: Eighteen Months Survived. / Scoreboard on screen: Running Clock: Over a Decade Survived. / The scoreboard gives a clear answer: between eighteen months and five years at most.",
+      "problem": "Every survival-clock number across WorldCom, Parmalat, and Luckin is invented, and Section 9's 'five years at most' contradicts Section 6's 'Over a Decade'.",
+      "do": "Replace the fake Running Clock durations with real metrics that are in the facts (such as Peak Fake Claim, Real Debt/Loss Exposed, and Penalty/Settlement), and rewrite Section 9's answer around the operational trigger that broke each company rather than an invented timeline."
+    },
+    {
+      "words": "The SEC alleged two year-end deals added roughly $60 million... Project Greyhawk booked about $85 million... Counterparty Talon was not independent, and Causey and Fastow orally guaranteed LJM its $30 million back plus an $11 million profit.",
+      "problem": "Skip-check drop-off: Sections 2 and 3 pile seven disconnected Enron sub-schemes and dozens of accounting numbers onto the viewer in rapid succession.",
+      "do": "Cut Cuiaba, EES, Wholesale reserves, Q2 EPS, Project Greyhawk, and Raptor I down to one crisp off-balance-sheet example (such as the Merrill Lynch Nigerian barges [c14]-[c16]) so the pacing stays fast and a 14-year-old can follow the trap."
+    },
+    {
+      "words": "Soft auditors like Arthur Andersen, Deloitte, and Grant Thornton will sign your paper for years.",
+      "problem": "Unsupported and legally risky characterization of living audit firms Deloitte and Grant Thornton.",
+      "do": "Delete this sentence and replace it with a strictly factual line tied to [c7] and [c39], noting only that external audits accepted Parmalat's stated $2 billion liabilities before bankruptcy audits found $14.5 billion and that Arthur Andersen was convicted of destroying documents."
+    },
+    {
+      "words": "In 2003, Ebbers defaulted on a $408.2 million promissory note, losing many assets in foreclosure. On March 15, 2005, a jury found him guilty of nine felonies. Judge Barbara S. Jones sentenced him to 25 years in federal prison.",
+      "problem": "Skip-check drop-off: Section 5 loses the 'you' framing for a 235-word stretch and reads like a dry Wikipedia court timeline.",
+      "do": "Trim the multi-year legal docket to the single turning point that answers the hook—your CFO flipping [c38] and wiping out your personal fortune [c27][c35]—and weave 'you' back in every two or three sentences."
+    },
+    {
+      "words": "Look at telecommunications giant WorldCom... Look at European dairy giant Parmalat... Look at Luckin Coffee.",
+      "problem": "Originality failure: once the brief intros are stripped out, 80% of the script is a standard four-company fraud compilation any finance channel could post.",
+      "do": "Keep the focus on the viewer's playbook inside each section: frame each company purely as the real-world test of the exact lie 'you' just tried, cutting biographical details (church quotes, Mercedes-Benz, switchboard trivia) that break the simulation."
+    },
+    {
+      "words": "You slide a crisp one-page report across a polished mahogany desk. The bold numbers gleam under the ceiling lamps. Every director in the room leans forward in total silence.",
+      "problem": "Generic opening imagery with no immediate concrete reveal in the first 20 seconds; the full-trade-value trick is buried six paragraphs down.",
+      "do": "Open with you booking a $100 million trade when you only earned a tiny fee [c2] to deliver an immediate reveal and contrast in the first 20 seconds, then pose the title question."
+    },
+    {
+      "words": "Next attempt: drop the side rooms and alter the numbers directly on your own ledger. / Next attempt: move the fake proof offshore where your coworkers cannot see it. / So you try your fourth disguise: fake sales hidden inside real, bustling retail stores.",
+      "problem": "Sections 3, 5, and 7 end with flat declarative transitions that leave nothing unanswered for the viewer.",
+      "do": "End each of those sections with a sharp unresolved problem or question (for example, 'If partners flip when the stock drops, how do you hide a loss without any outside partners at all?')."
+    },
+    {
+      "words": "Meanwhile, undisclosed reserve accounts at Enron Wholesale held over $1 billion by early 2001. / In mid-July 2000, after the quarter ended, Skilling decided to beat estimates by two cents.",
+      "problem": "States contested SEC complaint allegations from [c17], [c19], [c20], [c21], and [c22] as proven historical facts.",
+      "do": "Add explicit attribution ('The SEC alleged...') to every sentence drawn from those claims, or cut those secondary allegations during the Section 2-3 trim."
+    },
+    {
+      "words": "Scoreboard on screen: Running Clock: Year One. Claimed Revenue: $100.7 billion.",
+      "problem": "Presents Enron's 2000 revenue figure as 'Year One' when [c1] shows it took from 1996 to 2000 to climb from $13.3 billion to $100.7 billion.",
+      "do": "Change the Section 1 scoreboard label to '1996 to 2000' or 'Four Years In' so it matches [c1]."
+    },
+    {
+      "words": "Wall Street loved the rapid growth, snapping up a $400 million bond offering. / Parmalat survived on a forged check until a phone call exposed $14.5 billion in debt. / internal logs caught $310 million in fake orders.",
+      "problem": "Adds unsupported color ('loved the rapid growth', 'a phone call', 'internal logs') and relies on flat declarative sentence openings (only 22% open on but/so/because vs. 37-39% in breakout scripts).",
+      "do": "Replace those phrases with what [c39], [c42], [c44], and [c45] actually say ('a $400 million bond offered just before the report', 'a €4 billion black hole surfaced', 'an internal probe'), and link consecutive sentences with 'but', 'so', and 'because' to pull viewers forward."
+    }
+  ]
+}

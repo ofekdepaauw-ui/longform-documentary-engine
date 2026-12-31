@@ -1,0 +1,108 @@
+{
+  "shots": [
+    {
+      "line": 38,
+      "kind": "thing",
+      "object": "box",
+      "note": "No secret barges",
+      "hit": "coast"
+    },
+    {
+      "line": 39,
+      "kind": "document",
+      "title": "ANNUAL FINANCIAL REPORT",
+      "lines": [
+        {
+          "text": "Direct accounting adjustments applied",
+          "at": "cleaner"
+        }
+      ],
+      "stamp": "REVISED",
+      "hit": "report"
+    },
+    {
+      "line": 40,
+      "kind": "people",
+      "people": [
+        "you",
+        "banker"
+      ],
+      "names": [
+        "You",
+        "Analyst"
+      ],
+      "speaker": "banker",
+      "say": "Wait, these numbers don't add up!",
+      "hit": "alarms"
+    },
+    {
+      "line": 41,
+      "kind": "free",
+      "items": [
+        {
+          "what": "boss",
+          "shapes": [],
+          "x": 960,
+          "y": 700,
+          "size": 1.2,
+          "turn": 0,
+          "move": "pop",
+          "text": "Everything is fine!",
+          "at": "confident"
+        }
+      ],
+      "note": "Nobody questions a confident boss",
+      "hit": "boss"
+    },
+    {
+      "line": 42,
+      "kind": "file",
+      "name": "INDICTMENT",
+      "sub": "WorldCom Executive Case",
+      "stamp": "ALLEGED",
+      "hit": "indictment"
+    },
+    {
+      "line": 43,
+      "kind": "number",
+      "value": "Hundreds of M",
+      "label": "Round-dollar adjustments per quarter",
+      "hit": "hundreds"
+    },
+    {
+      "line": 44,
+      "kind": "quote",
+      "name": "Ebbers to Analysts",
+      "hit": "analysts"
+    },
+    {
+      "line": 45,
+      "kind": "dates",
+      "dates": [
+        {
+          "top": "FEB",
+          "num": "7",
+          "note": "CNBC Interview",
+          "at": "February"
+        }
+      ]
+    },
+    {
+      "line": 46,
+      "kind": "screen",
+      "title": "FINANCIAL REPORT",
+      "rows": [
+        {
+          "text": "Gap swells behind television nod",
+          "at": "swells"
+        }
+      ]
+    },
+    {
+      "line": 47,
+      "kind": "night",
+      "note": "The problem sits in your hallway",
+      "hit": "hallway"
+    }
+  ]
+}

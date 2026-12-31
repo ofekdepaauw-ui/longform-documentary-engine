@@ -1,0 +1,124 @@
+{
+  "scores": {
+    "opening hook": 6,
+    "storytelling": 6,
+    "retention": 5,
+    "originality": 5,
+    "factual accuracy": 5,
+    "clarity": 6,
+    "emotion": 6,
+    "pacing": 5,
+    "visual potential": 7,
+    "monetization suitability": 8
+  },
+  "unsupported": [
+    {
+      "words": "misused mark-to-market accounting by counting future profits immediately",
+      "why": "Fact [c3] mentions 'the misuse of mark-to-market accounting' but does not define it as 'counting future profits immediately.'"
+    },
+    {
+      "words": "Because of that asset parking, Enron improperly recorded about $65 million in income across late 1999.",
+      "why": "Drops the allegation qualifier; [c25] says 'The SEC alleged that the Cuiaba deal was actually asset parking...'"
+    },
+    {
+      "words": "But Enron had an express understanding to arrange buying it back within six months at a guaranteed return.",
+      "why": "Drops 'alleged' and alters [c15], which says Enron would 'arrange for the sale of this interest by Merrill Lynch within six months at a specified rate of return,' not necessarily buying it back at a guaranteed return."
+    },
+    {
+      "words": "Full-year earnings per share rose from $1.09 to $1.17. / Reporting contract losses at Enron Energy Services would have turned a reported $40 million profit into a loss of at least $60 million. / Yet through Project Greyhawk, Enron booked about $85 million in earnings off a misleading analyst presentation.",
+      "why": "All three sentences drop 'The SEC alleged' from [c14], [c17], and [c22], presenting SEC allegations as settled fact."
+    },
+    {
+      "words": "Because the side entities depended on that stock, the entire structure collapsed.",
+      "why": "No provided fact states that Enron's entire structure collapsed because its side entities depended on Enron's stock price ([c22] only references one partnership holding Enron stock, and [c5] only describes the stock crash)."
+    },
+    {
+      "words": "These tweaks totaled hundreds of millions of dollars per quarter to disguise operating results. / In an April 26, 2001 analyst call, he falsely claimed he saw no storms on the horizon. On February 7, 2002, he claimed on CNBC that WorldCom was sound and very conservative in its accounting.",
+      "why": "Drops 'The superseding indictment alleged' from [c36] and [c37], stating indictment allegations directly as fact."
+    },
+    {
+      "words": "Eventually, accountants down the hall notice the round-dollar adjustments.",
+      "why": "Unsupported by [c27]-[c38]; none of the facts state how WorldCom's misstatements were discovered."
+    },
+    {
+      "words": "Scoreboard: Attempt two bought barely one year of false calm before internal records cracked.",
+      "why": "No WorldCom claim gives a start date for the accounting adjustments ([c36] only says they totaled hundreds of millions per quarter), so 'barely one year' is unsupported."
+    },
+    {
+      "words": "WorldCom lasted barely a year of aggressive manual adjustments before an executive co-conspirator flipped to federal prosecutors.",
+      "why": "Timeline and causation error: Scott Sullivan pleaded guilty and cooperated after the superseding indictment ([c38]), which followed WorldCom's June-July 2002 admission and bankruptcy ([c28]), not before."
+    },
+    {
+      "words": "Scoreboard: Attempt three buys several years of European prestige. / For years, your offshore accounts stay unquestioned because nobody picks up the telephone.",
+      "why": "Unsupported duration: none of [c39]-[c42] provide a start date, duration, or even the year of Parmalat's collapse."
+    },
+    {
+      "words": "The moment someone checked with Bank of America, the forged $3.9 billion check fell apart. / Parmalat rode a forged $3.9 billion check until a verification uncovered a €4 billion black hole and $14.5 billion in real debt.",
+      "why": "Neither [c39] nor [c42] states that a verification call to Bank of America triggered the unraveling; [c39] says the $14.5B debt was discovered during bankruptcy audits, and [c42] only mentions discovering a €4B black hole in December."
+    },
+    {
+      "words": "Parmalat's reported $2 billion in liabilities exploded into $14.5 billion in actual debt. [c39] Burdened by that €14.5 billion debt, the company filed for bankruptcy. [c42]",
+      "why": "Switches from $14.5 billion to €14.5 billion in consecutive sentences as though dollars and euros are equivalent (inheriting a mismatch between [c39] and [c42] without clarifying)."
+    },
+    {
+      "words": "Because that hyper-growth looked thrilling, the company sold a $400 million bond offering. / Then an anonymous report questioned Luckin's customer traffic.",
+      "why": "[c45] mentions the bond was offered just prior to Muddy Waters Research's release of the anonymous report, but does not state why investors bought it or specify that the report questioned 'customer traffic.'"
+    },
+    {
+      "words": "Compromised watchdogs will not protect you. Arthur Andersen lost its audit license over destroyed records, Merrill Lynch settled for $80 million, and Parmalat's auditors accepted billions in hidden liabilities.",
+      "why": "Unfairly labels Parmalat's auditors (Deloitte and Grant Thornton) and Merrill Lynch as 'compromised': [c39] only says the auditors accepted the $2B figure, and [c16] specifies Merrill Lynch settled without admitting or denying allegations."
+    }
+  ],
+  "fixes": [
+    {
+      "words": "Scoreboard: Attempt four survived barely one year before an internal inquiry found $310 million in fabricated sales. [c44] Total SEC settlement: $180 million. [c46]",
+      "problem": "Part 8 ends on a closed summary with nothing unanswered, triggering the retention cap and making the video feel over before Part 9.",
+      "do": "Cut the dead-stop settlement tag and end with an open question pulling into the finale—e.g., why even hiding fakes inside millions of real coffee cups still collapsed in a year, and what single flaw killed all four schemes."
+    },
+    {
+      "words": "Scoreboard: Attempt one died after roughly five years... Next attempt: move the proof offshore... For your final attempt, you invent no bank notes at all.",
+      "problem": "Enron, WorldCom, Parmalat, and Luckin Coffee is the most textbook four-case lineup on fraud YouTube, making this cap at 5/10 originality and feel like four mini-recaps stitched together.",
+      "do": "Reframe the script around one escalating survival test where each rule directly fixes the fatal bug that killed your previous trick, cutting repetitive case-study resets and making the viewer predict which crack breaks first."
+    },
+    {
+      "words": "WorldCom lasted barely a year of aggressive manual adjustments before an executive co-conspirator flipped to federal prosecutors.",
+      "problem": "Gets WorldCom's timeline and causation wrong (Sullivan pleaded guilty after the 2004 superseding indictment, well after the 2002 bankruptcy) and invents a 'barely a year' fraud duration.",
+      "do": "Rewrite to match [c28], [c31], and [c38]: WorldCom admitted nearly $3.9B in misstatements in June 2002 and filed bankruptcy in July; later, CFO Scott Sullivan pleaded guilty and cooperated with prosecutors ahead of Ebbers's 2005 conviction."
+    },
+    {
+      "words": "Scoreboard: Attempt three buys several years of European prestige... The moment someone checked with Bank of America, the forged $3.9 billion check fell apart... exploded into $14.5 billion in actual debt. [c39] Burdened by that €14.5 billion debt",
+      "problem": "Invents a duration and the Bank of America phone-call trigger not present in [c39]/[c42], and collides '$14.5 billion' with '€14.5 billion' back-to-back.",
+      "do": "Cut 'several years' and the invented Bank of America call trigger, stick to the December discovery of a €4B black hole and bankruptcy audits exposing the debt, and reconcile the dollar/euro discrepancy from [c39] and [c42]."
+    },
+    {
+      "words": "The SEC alleged the Raptor I structure was invalid because counterparty Talon was not independent. Regulators alleged Causey and Fastow entered an oral side deal guaranteeing LJM its $30 million back plus an $11 million profit.",
+      "problem": "Major skip trap in Parts 2-3: introduces unexplained names and structures (Causey, Talon, LJM, Raptor I, Project Greyhawk) while repeating 'the SEC alleged' / 'regulators alleged' 13 times like a legal compliance memo.",
+      "do": "Cut half of Enron's sub-deals (keep just Nigerian barges or Cuiaba, plus the stock-backed side company), translate every remaining term into plain words a 14-year-old understands, and narrate them through your dilemma instead of stacking legal bullets."
+    },
+    {
+      "words": "On March 28, 2001, he told PBS Frontline that Enron executives were on the side of angels. [c10] Then reality hit.",
+      "problem": "Drops Jeffrey Skilling's entire ending—there is no consequence, stock sale, or prison sentence for the script's main Enron character, even though [c11], [c13], and [c26] are in the fact sheet.",
+      "do": "Add a crisp two-sentence payoff in Part 3: roughly a month after quitting, Skilling sold nearly $60 million in stock ([c11]), and after a 2013 resentencing deal to 14 years (168 months) and ~$42M in restitution, he served 12 years before release in 2019 ([c13], [c26])."
+    },
+    {
+      "words": "Because of that asset parking, Enron improperly recorded about $65 million in income... Compromised watchdogs will not protect you... Parmalat's auditors accepted billions in hidden liabilities.",
+      "problem": "Drops 'alleged' qualifiers on SEC/indictment claims ([c14], [c15], [c17], [c22], [c25], [c36], [c37]) and unfairly brands Parmalat's auditors and settling banks as 'compromised.'",
+      "do": "Preserve crisp attribution wherever facts say 'alleged' (and tighten sentence count so it doesn't feel repetitive), and change 'compromised watchdogs' to 'watchdogs who missed—or failed to stop—the gap.'"
+    },
+    {
+      "words": "Here is the critical flip: giant corporate frauds are rarely unmasked by forensic geniuses cracking exotic formulas.",
+      "problem": "Sounds like a structural outline note leaked into the narration, breaking immersion right at the turning point.",
+      "do": "Cut 'Here is the critical flip:' and dramatize the contrast directly: 'You brace for forensic geniuses cracking exotic math. Instead, a billion-dollar mirage usually dies from one ordinary question.'"
+    },
+    {
+      "words": "You slide a crisp one-page report across a polished mahogany desk. Bold black numbers gleam under the lamp, and your profit line climbs toward the ceiling.",
+      "problem": "Generic stock-photo opener with no immediate danger, friction, or reversal/reveal to hook a stranger scrolling past.",
+      "do": "Open inside the high-stakes friction itself—e.g., signing off on a 750% revenue spike that nobody questions yet—and tease the core reveal in the first 20 seconds (some fakes buy five years, others snap in one)."
+    },
+    {
+      "words": "Enron's stock crashed... Arthur Andersen LLC was convicted... WorldCom admitted... Ebbers defaulted...",
+      "problem": "Measured 'you' density is 3.6 per 100 words (breakouts: 5.3-6.9) and causal sentence openers are 23% (breakouts: 37-39%), leaving stretches up to 203 words reading like detached third-person Wikipedia prose.",
+      "do": "Pull 'you' back into every case beat as the decision-maker trying each tactic, and link consecutive sentences with 'but', 'so', 'because', and 'then' so every line forces the next."
+    }
+  ]
+}

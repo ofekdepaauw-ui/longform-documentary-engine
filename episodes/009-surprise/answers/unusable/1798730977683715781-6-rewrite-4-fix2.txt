@@ -1,0 +1,325 @@
+{
+  "parts": [
+    {
+      "name": "The Shiny First Page",
+      "paragraphs": [
+        {
+          "mood": "sly",
+          "text": "You lean back in the mahogany chair and slide a crisp, one-page report across a glossy desk. You watch the board members smile as they scan the immaculate profits."
+        },
+        {
+          "mood": "sly",
+          "text": "Bold black ink, tidy columns, and an operating revenue line climbing smoothly toward the ceiling make you look like a hero. The outsiders only see the paper you give them."
+        },
+        {
+          "mood": "curious",
+          "text": "So how long could you fake a billion-dollar company before reality knocks on the glass and hauls you into federal court? It seems easy because nobody checks the real world."
+        },
+        {
+          "mood": "shock",
+          "text": "You might assume an overnight explosion in sales would set off every alarm on Wall Street. But between 1996 and 2000, Enron's reported revenues jumped more than 750 percent. [c1]"
+        },
+        {
+          "mood": "shock",
+          "text": "The numbers climbed from $13.3 billion in 1996 to $100.7 billion in 2000. [c1] This happens because you need a trick that bypasses the slow pace of a real business."
+        },
+        {
+          "mood": "calm",
+          "text": "So you change how you count your sales. While real trading firms reported only brokerage fees, you decide to report the entire value of every trade as revenue. [c2]"
+        },
+        {
+          "mood": "grim",
+          "text": "Because you need to look perfect, you pair these loopholes with poor financial reporting to hide billions of dollars in debt from failed deals. [c3]"
+        },
+        {
+          "mood": "tense",
+          "text": "But you also misuse mark-to-market accounting. This lets you count hoped-for future profits today while hiding debts in side companies so the public never sees the bleeding. [c3]"
+        },
+        {
+          "mood": "nervous",
+          "text": "Clock: Twelve months survived. Real debt hidden: Zero dollars. Your shiny first page brings soaring share prices, but an actual project losing money threatens to ruin your clean sheet."
+        }
+      ]
+    },
+    {
+      "name": "Stash It Next Door",
+      "paragraphs": [
+        {
+          "mood": "sly",
+          "text": "When a real project hemorrhages cash, you cannot leave it sitting on your desk. So your next attempt to save the front page is stashing the losses next door."
+        },
+        {
+          "mood": "sly",
+          "text": "You tuck the bad deals inside side companies too messy for outsiders to trace. You believe that if the deals are complex enough, nobody will bother to look inside."
+        },
+        {
+          "mood": "curious",
+          "text": "You would expect sharp investors to spot a dumping ground immediately. But Andrew Fastow and other executives built deals so bewildering that few people could understand them. [c4]"
+        },
+        {
+          "mood": "cold",
+          "text": "Because no real buyer wanted a losing project, you had Enron sell part of its Cuiaba project to a partnership for $11.3 million. [c24]"
+        },
+        {
+          "mood": "tense",
+          "text": "So the SEC alleged this asset-parking deal let you improperly record roughly $65 million in income across late 1999. [c25] This keeps your profit targets looking healthy for Wall Street."
+        },
+        {
+          "mood": "amused",
+          "text": "But when the quarter ends short, you find another friendly doorway. You park Nigerian barges with a bank for six months with an understanding you will take them back. [c15]"
+        },
+        {
+          "mood": "grim",
+          "text": "So because of these two year-end deals, you added roughly $60 million to your 1999 income. [c14] Your earnings per share lifted from $1.09 to $1.17. [c14]"
+        },
+        {
+          "mood": "hushed",
+          "text": "By early 2001, your undisclosed reserve accounts held over $1 billion in earnings. [c19] You reported a $40 million profit instead of at least a $60 million loss. [c17]"
+        },
+        {
+          "mood": "nervous",
+          "text": "Clock: Forty-eight months survived. Real debt hidden: $1 billion. Secret partnerships keep your main paper clean, but every side room leans on one fragile thread: your stock price."
+        }
+      ]
+    },
+    {
+      "name": "The Watchdog Silence",
+      "paragraphs": [
+        {
+          "mood": "hopeful",
+          "text": "Because those side partnerships guarantee deals using company stock, you believe a high share price makes you invincible. You just need to force the numbers to keep rising."
+        },
+        {
+          "mood": "cold",
+          "text": "So the SEC alleged that in mid-July 2000, you decided to report 34 cents per share to beat Wall Street estimates by two cents. [c20]"
+        },
+        {
+          "mood": "tense",
+          "text": "But your broadband unit lacked the promised network and software. [c21] So you used Project Greyhawk to book about $85 million in earnings after a misleading analyst presentation. [c22]"
+        },
+        {
+          "mood": "shock",
+          "text": "Even your financial hedges are fake. The SEC alleged Raptor I was invalid because the counterparty was not independent. [c23]"
+        },
+        {
+          "mood": "grim",
+          "text": "So where were the watchdogs? Your auditor, Arthur Andersen, was found guilty of illegally destroying documents tied to the investigation, which effectively closed the firm. [c7]"
+        },
+        {
+          "mood": "grim",
+          "text": "But the bank paid eighty million dollars in penalties to settle allegations over those barge deals without admitting or denying the claims. [c16] The watchdogs stayed quiet while you grew."
+        },
+        {
+          "mood": "amused",
+          "text": "So out in public, you project supreme confidence. You joked California trailed the Titanic because at least the Titanic kept its lights on. [c9]"
+        },
+        {
+          "mood": "dramatic",
+          "text": "But angels cannot catch falling shares. Your stock plunged from $90.75 in August 2000 to under $1 by late November 2001. [c5]"
+        },
+        {
+          "mood": "grim",
+          "text": "So the empire shattered. You filed for bankruptcy on December 2, 2001, with $63.4 billion in assets, costing 20,000 employees their jobs. [c6] [c12]"
+        },
+        {
+          "mood": "grim",
+          "text": "Prosecutors alleged you sold nearly $60 million in stock using inside information before the crash. [c11] You were eventually sentenced to 168 months in prison. [c26]"
+        },
+        {
+          "mood": "nervous",
+          "text": "Clock: Sixty months survived. Assets in bankruptcy: $63.4 billion. Side rooms fail because their debt crashes down when your stock drops. So you try a new disguise."
+        }
+      ]
+    },
+    {
+      "name": "The Direct Adjustment",
+      "paragraphs": [
+        {
+          "mood": "calm",
+          "text": "No labyrinth of off-balance-sheet vehicles this time. No secret barges sitting off foreign coasts. You choose a trick that seems far simpler: you adjust expenses directly inside your ledger."
+        },
+        {
+          "mood": "curious",
+          "text": "You might assume an outside checker would immediately spot multi-million-dollar tweaks made without real invoices. But direct edits work through sheer executive authority."
+        },
+        {
+          "mood": "cold",
+          "text": "So at WorldCom, you made accounting adjustments in large, round-dollar amounts. [c36] These tweaks consistently totaled hundreds of millions of dollars per quarter to disguise true operating results. [c36]"
+        },
+        {
+          "mood": "sly",
+          "text": "Because Wall Street rarely double-checks a booming executive, you keep the public relaxed. You tell analysts on April 26, 2001, that you see no storms on the horizon. [c37]"
+        },
+        {
+          "mood": "amused",
+          "text": "Then on February 7, 2002, you claim on CNBC that WorldCom is a sound financial company with very conservative accounting. [c37]"
+        },
+        {
+          "mood": "sly",
+          "text": "But by recategorizing everyday operating costs as long-term investments, your report looks spectacular on television. You do not need complex mazes when you can just change the total."
+        },
+        {
+          "mood": "tense",
+          "text": "Clock: Thirty-six months of direct edits. Round-dollar adjustments: Hundreds of millions per quarter. Analysts applaud your growth, but moving fraud inside headquarters leaves witnesses down the hall."
+        }
+      ]
+    },
+    {
+      "name": "Inside the Hallway",
+      "paragraphs": [
+        {
+          "mood": "nervous",
+          "text": "Direct ledger edits keep investors happy, but they create a fatal trap inside your own office. Because every time you force a round-number fake entry, you create a witness."
+        },
+        {
+          "mood": "shock",
+          "text": "So the lie cracked wide open on June 25, 2002. WorldCom admitted to nearly $3.9 billion in accounting misstatements, and filed for bankruptcy on July 22, 2002. [c28]"
+        },
+        {
+          "mood": "dramatic",
+          "text": "But you insist you are innocent. You tell your church congregation they are not going to church with a crook, insisting no one will find you knowingly committed fraud. [c30]"
+        },
+        {
+          "mood": "cold",
+          "text": "So on July 8, 2002, you tell a House committee you have nothing to hide before taking the Fifth Amendment. [c29] Then the man down the hall turns you in."
+        },
+        {
+          "mood": "tense",
+          "text": "Because your CFO pleaded guilty and agreed to cooperate with prosecutors, your defense vanishes. [c38] You defaulted on a $408.2 million note and lost assets to foreclosure. [c27]"
+        },
+        {
+          "mood": "grim",
+          "text": "So on July 13, 2005, a federal judge sentenced you to 25 years in federal prison. [c32] You drive yourself to prison in your Mercedes-Benz on September 26, 2006. [c33]"
+        },
+        {
+          "mood": "sad",
+          "text": "Because of a settlement, you and your codefendants distribute over $6.13 billion to investors. [c34] This leaves your wife with an estimated $50,000 in known assets. [c35]"
+        },
+        {
+          "mood": "hushed",
+          "text": "Clock: Thirty-six months survived. Misstatements admitted: $3.9 billion. Direct edits fail because your own staff can smell the lie. So for your third attempt, you go offshore."
+        }
+      ]
+    },
+    {
+      "name": "One Forged Check",
+      "paragraphs": [
+        {
+          "mood": "sly",
+          "text": "If local accountants and domestic ledgers are too dangerous, you move your operation offshore. No nervous CFO walking down your hallway and no complex deals tied to stock markets."
+        },
+        {
+          "mood": "sly",
+          "text": "Just elegant verification letters stamped with the logo of a global bank. You would expect international auditors to verify multi-billion-dollar bank accounts through secure digital channels."
+        },
+        {
+          "mood": "curious",
+          "text": "But global reputation can freeze ordinary skepticism for over a decade. You tell public investors you hold about $2 billion in liabilities, which your auditors accept. [c39]"
+        },
+        {
+          "mood": "shock",
+          "text": "But you forge a $3.9 billion check from Bank of America. [c39] Because checkers accepted the papers, you use records of nonexistent sales and phantom executives to run offshore companies. [c41]"
+        },
+        {
+          "mood": "amused",
+          "text": "In one instance, you even use an unwitting switchboard operator to allegedly run an offshore group entity. [c41] While paper reserves sit comfortably overseas, real money is siphoned out."
+        },
+        {
+          "mood": "cold",
+          "text": "So investigators estimated about 900 million euros was diverted from the company. [c40] This included 400 million euros steered into travel and tourism assets. [c40]"
+        },
+        {
+          "mood": "tense",
+          "text": "Clock: One hundred fifty-six months of offshore forgery. Forged bank check: $3.9 billion. Offshore paper buys incredible time, but it survives only as long as nobody calls the bank."
+        }
+      ]
+    },
+    {
+      "name": "The Fourteen-Billion Hole",
+      "paragraphs": [
+        {
+          "mood": "nervous",
+          "text": "The weakness of an offshore lie is that it relies on total silence. You can hand your auditor forged papers year after year until one routine confirmation letter is sent."
+        },
+        {
+          "mood": "shock",
+          "text": "So the trap snapped shut in winter. You began unravelling in December after a 4 billion euro black hole was discovered where your cash reserves should have been. [c42]"
+        },
+        {
+          "mood": "cold",
+          "text": "Because auditors finally verified the balance, the bank confirmed the $3.9 billion check was a complete fake. [c39] Your reported $2 billion in liabilities exploded into $14.5 billion in debt. [c39]"
+        },
+        {
+          "mood": "grim",
+          "text": "So pushing fake proof offshore did not protect the business. It simply let a multi-billion-dollar crater expand silently out of sight until the firm filed for bankruptcy. [c42]"
+        },
+        {
+          "mood": "sly",
+          "text": "Clock: One hundred fifty-six months survived. Actual debt uncovered: $14.5 billion. Forged checks buy long runs, but they disintegrate when someone checks the vault. So you try one final disguise."
+        }
+      ]
+    },
+    {
+      "name": "Ghost Sales, Real Stores",
+      "paragraphs": [
+        {
+          "mood": "hopeful",
+          "text": "This time, you skip forged bank statements and secret partnerships entirely. Instead, you open thousands of physical coffee shops and serve real customers from morning to night."
+        },
+        {
+          "mood": "curious",
+          "text": "With thousands of busy stores and long lines outside, who could distinguish real coffee sales from fabricated ones? You expand aggressively by spending three times what you earn. [c43]"
+        },
+        {
+          "mood": "calm",
+          "text": "Because investors love explosive revenue growth, outside capital funds the rush. Right before a report questioning the firm was published, you sold a $400 million bond offering. [c45]"
+        },
+        {
+          "mood": "shock",
+          "text": "But internal checks forced the truth out. On April 2, 2020, you announced an internal probe found your COO fabricated around RMB 2.2 billion in 2019 sales. [c44]"
+        },
+        {
+          "mood": "grim",
+          "text": "Because paper revenue cannot pay real lenders, the bank said it would seize your stock after a $518 million margin loan default. [c45]"
+        },
+        {
+          "mood": "cold",
+          "text": "So by April 24, 2020, that $400 million bond plunged to 10 cents on the dollar. [c45] You eventually settled accounting fraud charges for $180 million. [c46]"
+        },
+        {
+          "mood": "hushed",
+          "text": "Clock: Eighteen months of ghost sales. Fabricated sales: RMB 2.2 billion. Even when wrapped in real storefronts, digital phantom receipts cannot create real cash."
+        }
+      ]
+    },
+    {
+      "name": "Paper Hits Reality",
+      "paragraphs": [
+        {
+          "mood": "calm",
+          "text": "Here is the surprising realization that every financial architect faces. You might assume these multi-billion-dollar empires were brought down by forensic super-geniuses solving cryptic riddles."
+        },
+        {
+          "mood": "dramatic",
+          "text": "They were not. Every single empire was ruined by routine operational friction that no spreadsheet trick could prevent. Reality is much harder to manipulate than paper."
+        },
+        {
+          "mood": "cold",
+          "text": "A falling stock price exposed secret debt. [c5] An internal CFO flipped to save himself. [c38] A single phone call verified a fake bank check. [c39]"
+        },
+        {
+          "mood": "warm",
+          "text": "So how long could you fake a billion-dollar company? The ledger gives a precise answer: between eighteen months and thirteen years, depending on how far you push the paper."
+        },
+        {
+          "mood": "grim",
+          "text": "But your clock expires the exact second your paper touches one solid object outside your room. Your shiny report sitting on the desk never actually erased the real-world bill."
+        },
+        {
+          "mood": "hushed",
+          "text": "So as you look back at that crisp one-page report from the start, the bold numbers still gleam under the lamp. They are beautiful, but they are also completely empty."
+        }
+      ]
+    }
+  ]
+}

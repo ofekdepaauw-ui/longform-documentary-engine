@@ -1,0 +1,430 @@
+{
+  "shots": [
+    {
+      "line": 0,
+      "kind": "free",
+      "place": "room",
+      "items": [
+        {
+          "what": "desk",
+          "x": 1120,
+          "y": 780,
+          "size": 2.6,
+          "turn": 0,
+          "move": "pop",
+          "at": "desk",
+          "shapes": [
+            ["rect", 42, 235, 28, 120, "#1f3940"],
+            ["rect", 330, 235, 28, 120, "#1f3940"],
+            ["poly", [[5, 215], [55, 145], [355, 145], [395, 215]], "#3d6e78"],
+            ["poly", [[95, 215], [140, 145], [180, 145], [135, 215]], "#7ab0ba"],
+            ["poly", [[215, 215], [250, 145], [270, 145], [235, 215]], "#a8d5de"],
+            ["rect", 5, 215, 390, 26, "#284a52"],
+            ["rect", 5, 215, 390, 5, "#8bc3ce"]
+          ]
+        },
+        {
+          "what": "you",
+          "x": 340,
+          "y": 670,
+          "size": 0.92,
+          "turn": 0,
+          "move": "left",
+          "at": "slide"
+        },
+        {
+          "what": "report",
+          "x": 1080,
+          "y": 545,
+          "size": 1.0,
+          "turn": -4,
+          "move": "right",
+          "at": "report",
+          "shapes": [
+            ["rect", 88, 38, 250, 330, "#182c32"],
+            ["rect", 74, 24, 250, 330, "#fffdf5"],
+            ["rect", 74, 24, 250, 58, "#1e3a5f"],
+            ["text", "REPORT", 180, 62, 34, "#ffffff"],
+            ["oval", 285, 53, 20, 20, "#f4b942"],
+            ["rect", 100, 110, 120, 16, "#3d5a80"],
+            ["rect", 240, 110, 58, 16, "#22c55e"],
+            ["rect", 100, 148, 198, 14, "#98c1d9"],
+            ["rect", 100, 184, 155, 14, "#98c1d9"],
+            ["rect", 100, 222, 198, 110, "#eef4f8"],
+            ["line", [[116, 312], [160, 286], [205, 294], [250, 255], [282, 236]], 10, "#16a34a"]
+          ]
+        },
+        {
+          "what": "profit-arrow",
+          "x": 1350,
+          "y": 330,
+          "size": 1.15,
+          "turn": 0,
+          "move": "rise",
+          "at": "ceiling",
+          "shapes": [
+            ["line", [[40, 360], [120, 250], [170, 290], [255, 155], [330, 75]], 26, "#16a34a"],
+            ["line", [[40, 354], [120, 244], [170, 284], [255, 149], [330, 69]], 10, "#4ade80"],
+            ["poly", [[368, 32], [268, 60], [336, 138]], "#16a34a"],
+            ["oval", 220, 90, 12, 12, "#facc15"],
+            ["oval", 355, 165, 14, 14, "#fde047"],
+            ["oval", 142, 190, 10, 10, "#facc15"],
+            ["text", "UP!", 112, 116, 52, "#15803d"]
+          ]
+        }
+      ],
+      "note": "Crisp one-page report",
+      "hit": "profit"
+    },
+    {
+      "line": 1,
+      "kind": "question",
+      "place": "burst",
+      "text": "How long could you fake a billion?"
+    },
+    {
+      "line": 2,
+      "kind": "people",
+      "place": "room",
+      "people": ["you", "banker"],
+      "names": ["You", "Outsiders"],
+      "speaker": "you",
+      "say": "Just look at this clean sheet.",
+      "hit": "paper"
+    },
+    {
+      "line": 3,
+      "kind": "building",
+      "place": "street",
+      "name": "WALL STREET",
+      "look": "bank",
+      "action": "shake",
+      "note": "Every alarm ringing?",
+      "hit": "alarm"
+    },
+    {
+      "line": 4,
+      "kind": "number",
+      "place": "burst",
+      "value": "750%+",
+      "label": "Jump in four years",
+      "hit": "750%"
+    },
+    {
+      "line": 4,
+      "word": "climbing",
+      "kind": "compare",
+      "place": "books",
+      "left": {
+        "value": "$13.3B",
+        "label": "1996",
+        "size": 13.3,
+        "at": "1996"
+      },
+      "right": {
+        "value": "$100.7B",
+        "label": "2000",
+        "size": 100.7,
+        "at": "2000"
+      }
+    },
+    {
+      "line": 5,
+      "kind": "tally",
+      "notes": [
+        {
+          "text": "Count the holes",
+          "at": "holes"
+        },
+        {
+          "text": "Pencil stalled!",
+          "at": "pencil"
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "kind": "free",
+      "place": "burst",
+      "items": [
+        {
+          "what": "page",
+          "x": 960,
+          "y": 550,
+          "size": 2.0,
+          "turn": 0,
+          "move": "grow",
+          "at": "stretch",
+          "shapes": [
+            ["poly", [[18, 92], [200, 118], [386, 92], [386, 318], [200, 290], [18, 318]], "#cbd5e1"],
+            ["poly", [[10, 80], [200, 108], [390, 80], [390, 306], [200, 278], [10, 306]], "#fffdf5"],
+            ["poly", [[10, 80], [200, 108], [390, 80], [390, 126], [200, 148], [10, 126]], "#1e3a5f"],
+            ["text", "FRONT PAGE", 200, 126, 26, "#ffffff"],
+            ["line", [[30, 165], [200, 184], [370, 165]], 8, "#60a5fa"],
+            ["line", [[30, 198], [200, 214], [370, 198]], 8, "#93c5fd"],
+            ["line", [[30, 232], [200, 244], [370, 232]], 8, "#60a5fa"],
+            ["line", [[55, 264], [345, 264]], 10, "#ef4444"],
+            ["poly", [[24, 264], [64, 246], [64, 282]], "#ef4444"],
+            ["poly", [[376, 264], [336, 246], [336, 282]], "#ef4444"]
+          ]
+        },
+        {
+          "what": "clamp-left",
+          "x": 400,
+          "y": 550,
+          "size": 0.9,
+          "turn": 0,
+          "move": "left",
+          "at": "stretch",
+          "shapes": [
+            ["rect", 45, 165, 220, 70, "#ea580c"],
+            ["rect", 240, 110, 72, 180, "#c2410c"],
+            ["rect", 295, 95, 44, 210, "#fb923c"],
+            ["oval", 70, 200, 24, 24, "#fed7aa"],
+            ["poly", [[10, 200], [60, 155], [60, 245]], "#dc2626"]
+          ]
+        },
+        {
+          "what": "clamp-right",
+          "x": 1520,
+          "y": 550,
+          "size": 0.9,
+          "turn": 0,
+          "move": "right",
+          "at": "page",
+          "shapes": [
+            ["rect", 135, 165, 220, 70, "#ea580c"],
+            ["rect", 88, 110, 72, 180, "#c2410c"],
+            ["rect", 60, 95, 44, 210, "#fb923c"],
+            ["oval", 330, 200, 24, 24, "#fed7aa"],
+            ["poly", [[390, 200], [340, 155], [340, 245]], "#dc2626"]
+          ]
+        },
+        {
+          "what": "ink-bottle",
+          "x": 960,
+          "y": 215,
+          "size": 0.6,
+          "turn": -8,
+          "move": "pop",
+          "at": "ink",
+          "shapes": [
+            ["rect", 155, 42, 90, 56, "#475569"],
+            ["rect", 138, 92, 124, 28, "#334155"],
+            ["rect", 100, 120, 200, 220, "#6d28d9"],
+            ["rect", 120, 182, 160, 88, "#ede9fe"],
+            ["text", "INK", 200, 240, 48, "#4c1d95"],
+            ["line", [[72, 68], [328, 344]], 24, "#ef4444"],
+            ["line", [[328, 68], [72, 344]], 24, "#ef4444"],
+            ["oval", 200, 200, 158, 158, "#00000000"]
+          ]
+        }
+      ],
+      "note": "No secret ink needed",
+      "hit": "stretch"
+    },
+    {
+      "line": 7,
+      "kind": "free",
+      "place": "room",
+      "items": [
+        {
+          "what": "clerk",
+          "x": 350,
+          "y": 685,
+          "size": 0.85,
+          "turn": 0,
+          "move": "left",
+          "at": "fees"
+        },
+        {
+          "what": "tiny-fee",
+          "x": 635,
+          "y": 765,
+          "size": 0.85,
+          "turn": 0,
+          "move": "pop",
+          "at": "fees",
+          "shapes": [
+            ["rect", 70, 270, 260, 100, "#334155"],
+            ["rect", 50, 245, 300, 32, "#64748b"],
+            ["oval", 200, 214, 34, 30, "#ca8a04"],
+            ["oval", 200, 208, 28, 24, "#facc15"],
+            ["oval", 200, 208, 16, 14, "#fef08a"],
+            ["rect", 52, 82, 296, 62, "#f8fafc"],
+            ["text", "FEE ONLY", 200, 124, 34, "#0f172a"],
+            ["text", "Other firms", 200, 330, 28, "#e2e8f0"]
+          ]
+        },
+        {
+          "what": "giant-trade",
+          "x": 1390,
+          "y": 500,
+          "size": 2.05,
+          "turn": 0,
+          "move": "rise",
+          "at": "entire",
+          "shapes": [
+            ["poly", [[40, 360], [72, 130], [200, 72], [328, 130], [360, 360]], "#d97706"],
+            ["poly", [[62, 348], [90, 146], [200, 96], [310, 146], [338, 348]], "#f59e0b"],
+            ["oval", 115, 190, 38, 26, "#facc15"],
+            ["oval", 200, 145, 44, 28, "#fde047"],
+            ["oval", 285, 190, 38, 26, "#facc15"],
+            ["oval", 145, 285, 46, 28, "#facc15"],
+            ["oval", 260, 290, 44, 28, "#fde047"],
+            ["rect", 34, 185, 332, 92, "#16a34a"],
+            ["rect", 48, 196, 304, 70, "#22c55e"],
+            ["text", "FULL TRADE", 200, 244, 36, "#ffffff"],
+            ["rect", 92, 42, 216, 62, "#1e3a5f"],
+            ["text", "ENRON", 200, 86, 40, "#fde047"],
+            ["rect", 38, 338, 324, 32, "#92400e"]
+          ]
+        },
+        {
+          "what": "vs-badge",
+          "x": 910,
+          "y": 580,
+          "size": 0.48,
+          "turn": -6,
+          "move": "pop",
+          "at": "revenue",
+          "shapes": [
+            ["oval", 200, 200, 175, 175, "#991b1b"],
+            ["oval", 200, 192, 160, 160, "#ef4444"],
+            ["oval", 200, 192, 130, 130, "#dc2626"],
+            ["text", "VS", 200, 232, 118, "#ffffff"],
+            ["rect", 132, 262, 136, 12, "#fde047"]
+          ]
+        }
+      ],
+      "note": "Fee only vs. full trade",
+      "hit": "revenue"
+    },
+    {
+      "line": 8,
+      "kind": "document",
+      "place": "books",
+      "title": "ACCOUNTING PLAYBOOK",
+      "lines": [
+        {
+          "text": "Under Lay and Skilling",
+          "at": "Skilling"
+        },
+        {
+          "text": "Accounting loopholes",
+          "at": "loopholes"
+        },
+        {
+          "text": "Misused mark-to-market",
+          "at": "misused"
+        }
+      ],
+      "stamp": "INTERNAL",
+      "hit": "accounting"
+    },
+    {
+      "line": 8,
+      "word": "special",
+      "kind": "file",
+      "place": "books",
+      "name": "HIDDEN DEBT",
+      "sub": "Failed deals & entities",
+      "stamp": "BILLIONS",
+      "hit": "debt"
+    },
+    {
+      "line": 9,
+      "kind": "score",
+      "label": "Hidden Gap ($)",
+      "before": "Tiny",
+      "after": "Billions",
+      "hit": "climbing"
+    },
+    {
+      "line": 10,
+      "kind": "crowd",
+      "place": "burst",
+      "label": "Cheering for the sheet",
+      "say": "SOARING!",
+      "hit": "applause"
+    },
+    {
+      "line": 11,
+      "kind": "free",
+      "place": "street",
+      "items": [
+        {
+          "what": "you",
+          "x": 330,
+          "y": 685,
+          "size": 0.9,
+          "turn": 0,
+          "move": "shake",
+          "at": "ruin"
+        },
+        {
+          "what": "report",
+          "x": 960,
+          "y": 725,
+          "size": 1.15,
+          "turn": -2,
+          "move": "shake",
+          "at": "sheet",
+          "shapes": [
+            ["rect", 88, 38, 250, 330, "#1e293b"],
+            ["rect", 74, 24, 250, 330, "#fffdf5"],
+            ["rect", 74, 24, 250, 58, "#1e3a5f"],
+            ["text", "REPORT", 180, 62, 34, "#ffffff"],
+            ["oval", 285, 53, 20, 20, "#f4b942"],
+            ["rect", 100, 110, 120, 16, "#3d5a80"],
+            ["rect", 100, 148, 198, 14, "#98c1d9"],
+            ["rect", 100, 184, 155, 14, "#98c1d9"],
+            ["line", [[116, 290], [160, 265], [205, 275], [250, 315], [288, 335]], 10, "#dc2626"],
+            ["line", [[195, 24], [170, 118], [220, 182], [162, 268], [210, 354]], 10, "#0f172a"],
+            ["line", [[220, 182], [295, 224]], 7, "#0f172a"]
+          ]
+        },
+        {
+          "what": "loss-weight",
+          "x": 960,
+          "y": 335,
+          "size": 1.1,
+          "turn": 4,
+          "move": "drop",
+          "at": "loses",
+          "shapes": [
+            ["oval", 200, 62, 48, 40, "#7f1d1d"],
+            ["oval", 200, 62, 24, 20, "#f8fafc"],
+            ["poly", [[70, 115], [330, 115], [378, 325], [22, 325]], "#b91c1c"],
+            ["poly", [[88, 132], [312, 132], [352, 306], [48, 306]], "#dc2626"],
+            ["text", "LOSS", 200, 244, 78, "#ffffff"],
+            ["rect", 22, 305, 356, 24, "#7f1d1d"]
+          ]
+        },
+        {
+          "what": "clock",
+          "x": 1520,
+          "y": 370,
+          "size": 0.72,
+          "turn": -8,
+          "move": "shake",
+          "at": "deadline",
+          "shapes": [
+            ["oval", 110, 62, 42, 42, "#dc2626"],
+            ["oval", 290, 62, 42, 42, "#dc2626"],
+            ["rect", 186, 30, 28, 38, "#1e293b"],
+            ["oval", 200, 210, 148, 148, "#b91c1c"],
+            ["oval", 200, 210, 122, 122, "#fffbeb"],
+            ["line", [[200, 210], [200, 118]], 14, "#0f172a"],
+            ["line", [[200, 210], [268, 224]], 14, "#dc2626"],
+            ["oval", 200, 210, 16, 16, "#dc2626"],
+            ["rect", 92, 342, 216, 48, "#1e293b"],
+            ["text", "DEADLINE", 200, 376, 30, "#fde047"]
+          ]
+        }
+      ],
+      "note": "One real loss hits the sheet",
+      "hit": "ruin"
+    }
+  ]
+}

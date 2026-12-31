@@ -1,0 +1,111 @@
+{
+  "shots": [
+    {
+      "line": 63,
+      "kind": "question",
+      "text": "HOW DID NO ONE SEE THE HOLE?",
+      "hit": "hanging"
+    },
+    {
+      "line": 64,
+      "kind": "number",
+      "value": "$BILLIONS",
+      "label": "Gaps in the books",
+      "hit": "billions"
+    },
+    {
+      "line": 65,
+      "kind": "building",
+      "name": "AUDITORS INC",
+      "look": "office",
+      "action": "shake",
+      "note": "A fragile brick wall",
+      "hit": "wall"
+    },
+    {
+      "line": 67,
+      "kind": "free",
+      "items": [
+        {
+          "what": "you",
+          "x": 600,
+          "y": 800,
+          "size": 0.8,
+          "move": "right",
+          "at": "swell"
+        },
+        {
+          "what": "lie-bubble",
+          "shapes": [
+            ["oval", 200, 200, 180, 180, "#FF5555"],
+            ["text", "THE LIE", 200, 210, 40, "#FFFFFF"]
+          ],
+          "x": 1100,
+          "y": 500,
+          "size": 1.5,
+          "move": "grow",
+          "at": "swell"
+        }
+      ],
+      "note": "Room to swell",
+      "hit": "swell"
+    },
+    {
+      "line": 68,
+      "kind": "thing",
+      "object": "cabinet",
+      "note": "Arthur Andersen LLC",
+      "hit": "investigation"
+    },
+    {
+      "line": 69,
+      "kind": "file",
+      "name": "ANDERSEN",
+      "sub": "License Revoked",
+      "stamp": "CLOSED",
+      "hit": "ruling"
+    },
+    {
+      "line": 70,
+      "kind": "money",
+      "from": "banker",
+      "to": "inspector",
+      "fromName": "Merrill Lynch",
+      "toName": "SEC",
+      "amount": "$80 Million",
+      "hit": "agreed"
+    },
+    {
+      "line": 71,
+      "kind": "world",
+      "places": [
+        {
+          "text": "PARMALAT HQ",
+          "at": "Italy"
+        }
+      ],
+      "hit": "Italy"
+    },
+    {
+      "line": 72,
+      "kind": "score",
+      "label": "Hidden Gap ($)",
+      "before": "$2B",
+      "after": "$14.5B",
+      "hit": "solid"
+    },
+    {
+      "line": 73,
+      "kind": "document",
+      "title": "BANK CONFIRMATION",
+      "lines": [
+        {
+          "text": "Balance: $3.9 Billion",
+          "at": "document"
+        }
+      ],
+      "stamp": "FORGED",
+      "hit": "forged"
+    }
+  ]
+}

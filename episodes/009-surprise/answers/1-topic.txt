@@ -1,0 +1,14 @@
+{
+  "topic": "How long could you pretend a giant company people already pay is making billions before someone checks the real world and drags you into court?",
+  "slug": "faking-corporate-profits",
+  "angle": "You try to hide a failing company's losses using bigger and sneakier tricks, which seems easy because the public only sees the financial report you hand them—first hiding debt in side companies like Enron until a stock drop drags it back out, then simply relabeling everyday bills as long-term assets like WorldCom until an internal auditor looks, then shifting fake sales to overseas partners with fake bank letters like Wirecard until reporters visit empty offices, and finally pumping ghost receipts through real stores like Luckin Coffee until outsiders stand on the sidewalk counting actual cups.",
+  "articles": [
+    "Enron scandal",
+    "WorldCom scandal",
+    "Wirecard scandal",
+    "Luckin Coffee",
+    "Jeffrey Skilling",
+    "Bernard Ebbers",
+    "Creative accounting"
+  ]
+}

@@ -1,0 +1,8547 @@
+[
+ {
+  "items": [
+   {
+    "what": "desk",
+    "shapes": [
+     [
+      "rect",
+      42,
+      235,
+      28,
+      120,
+      "#1f3940"
+     ],
+     [
+      "rect",
+      330,
+      235,
+      28,
+      120,
+      "#1f3940"
+     ],
+     [
+      "poly",
+      [
+       [
+        5,
+        215
+       ],
+       [
+        55,
+        145
+       ],
+       [
+        355,
+        145
+       ],
+       [
+        395,
+        215
+       ]
+      ],
+      "#3d6e78"
+     ],
+     [
+      "poly",
+      [
+       [
+        95,
+        215
+       ],
+       [
+        140,
+        145
+       ],
+       [
+        180,
+        145
+       ],
+       [
+        135,
+        215
+       ]
+      ],
+      "#7ab0ba"
+     ],
+     [
+      "poly",
+      [
+       [
+        215,
+        215
+       ],
+       [
+        250,
+        145
+       ],
+       [
+        270,
+        145
+       ],
+       [
+        235,
+        215
+       ]
+      ],
+      "#a8d5de"
+     ],
+     [
+      "rect",
+      5,
+      215,
+      390,
+      26,
+      "#284a52"
+     ],
+     [
+      "rect",
+      5,
+      215,
+      390,
+      5,
+      "#8bc3ce"
+     ]
+    ],
+    "x": 1120,
+    "y": 780,
+    "size": 2.6,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     0,
+     "desk"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "you",
+    "shapes": null,
+    "x": 340,
+    "y": 670,
+    "size": 0.92,
+    "turn": 0,
+    "move": "left",
+    "text": "",
+    "at": [
+     0,
+     "slide"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "report",
+    "shapes": [
+     [
+      "rect",
+      88,
+      38,
+      250,
+      330,
+      "#182c32"
+     ],
+     [
+      "rect",
+      74,
+      24,
+      250,
+      330,
+      "#fffdf5"
+     ],
+     [
+      "rect",
+      74,
+      24,
+      250,
+      58,
+      "#1e3a5f"
+     ],
+     [
+      "text",
+      "REPORT",
+      180,
+      62,
+      34,
+      "#ffffff"
+     ],
+     [
+      "oval",
+      285,
+      53,
+      20,
+      20,
+      "#f4b942"
+     ],
+     [
+      "rect",
+      100,
+      110,
+      120,
+      16,
+      "#3d5a80"
+     ],
+     [
+      "rect",
+      240,
+      110,
+      58,
+      16,
+      "#22c55e"
+     ],
+     [
+      "rect",
+      100,
+      148,
+      198,
+      14,
+      "#98c1d9"
+     ],
+     [
+      "rect",
+      100,
+      184,
+      155,
+      14,
+      "#98c1d9"
+     ],
+     [
+      "rect",
+      100,
+      222,
+      198,
+      110,
+      "#eef4f8"
+     ],
+     [
+      "line",
+      [
+       [
+        116,
+        312
+       ],
+       [
+        160,
+        286
+       ],
+       [
+        205,
+        294
+       ],
+       [
+        250,
+        255
+       ],
+       [
+        282,
+        236
+       ]
+      ],
+      10,
+      "#16a34a"
+     ]
+    ],
+    "x": 1080,
+    "y": 545,
+    "size": 1.0,
+    "turn": -4,
+    "move": "right",
+    "text": "",
+    "at": [
+     0,
+     "report"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "profit-arrow",
+    "shapes": [
+     [
+      "line",
+      [
+       [
+        40,
+        360
+       ],
+       [
+        120,
+        250
+       ],
+       [
+        170,
+        290
+       ],
+       [
+        255,
+        155
+       ],
+       [
+        330,
+        75
+       ]
+      ],
+      26,
+      "#16a34a"
+     ],
+     [
+      "line",
+      [
+       [
+        40,
+        354
+       ],
+       [
+        120,
+        244
+       ],
+       [
+        170,
+        284
+       ],
+       [
+        255,
+        149
+       ],
+       [
+        330,
+        69
+       ]
+      ],
+      10,
+      "#4ade80"
+     ],
+     [
+      "poly",
+      [
+       [
+        368,
+        32
+       ],
+       [
+        268,
+        60
+       ],
+       [
+        336,
+        138
+       ]
+      ],
+      "#16a34a"
+     ],
+     [
+      "oval",
+      220,
+      90,
+      12,
+      12,
+      "#facc15"
+     ],
+     [
+      "oval",
+      355,
+      165,
+      14,
+      14,
+      "#fde047"
+     ],
+     [
+      "oval",
+      142,
+      190,
+      10,
+      10,
+      "#facc15"
+     ],
+     [
+      "text",
+      "UP!",
+      112,
+      116,
+      52,
+      "#15803d"
+     ]
+    ],
+    "x": 1350,
+    "y": 330,
+    "size": 1.15,
+    "turn": 0,
+    "move": "rise",
+    "text": "",
+    "at": [
+     0,
+     "ceiling"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Crisp one-page report",
+  "hit": [
+   0,
+   "profit"
+  ],
+  "kind": "free",
+  "at": [
+   0,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 7,
+  "place": "room",
+  "wipe": 1,
+  "first": 1
+ },
+ {
+  "text": "How long could you fake a billion?",
+  "kind": "question",
+  "at": [
+   1,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 10,
+  "place": "burst"
+ },
+ {
+  "people": [
+   "you",
+   "banker"
+  ],
+  "names": [
+   "You",
+   "Outsiders"
+  ],
+  "speaker": "you",
+  "say": "Just look at this clean sheet.",
+  "hit": [
+   2,
+   "paper"
+  ],
+  "kind": "people",
+  "at": [
+   2,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 13,
+  "place": "room"
+ },
+ {
+  "name": "WALL STREET",
+  "look": "bank",
+  "action": "shake",
+  "note": "Every alarm ringing?",
+  "hit": [
+   3,
+   "alarm"
+  ],
+  "kind": "building",
+  "at": [
+   3,
+   ""
+  ],
+  "mood": "shock",
+  "seed": 16,
+  "place": "street",
+  "src": "Wikipedia: Enron scandal"
+ },
+ {
+  "value": "750%+",
+  "label": "Jump in four years",
+  "hit": [
+   4,
+   "750%"
+  ],
+  "kind": "number",
+  "at": [
+   4,
+   ""
+  ],
+  "mood": "shock",
+  "seed": 20,
+  "place": "burst",
+  "src": "Wikipedia: Enron scandal"
+ },
+ {
+  "left": {
+   "value": "$13.3B",
+   "label": "1996",
+   "size": 13.3,
+   "at": [
+    4,
+    "1996"
+   ]
+  },
+  "right": {
+   "value": "$100.7B",
+   "label": "2000",
+   "size": 100.7,
+   "at": [
+    4,
+    "2000"
+   ]
+  },
+  "kind": "compare",
+  "at": [
+   4,
+   "climbing"
+  ],
+  "mood": "shock",
+  "seed": 23,
+  "place": "books"
+ },
+ {
+  "notes": [
+   {
+    "text": "Count the holes",
+    "at": [
+     5,
+     "holes"
+    ]
+   },
+   {
+    "text": "Pencil stalled!",
+    "at": [
+     5,
+     "pencil"
+    ]
+   }
+  ],
+  "kind": "tally",
+  "at": [
+   5,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 26,
+  "place": "street"
+ },
+ {
+  "items": [
+   {
+    "what": "page",
+    "shapes": [
+     [
+      "poly",
+      [
+       [
+        18,
+        92
+       ],
+       [
+        200,
+        118
+       ],
+       [
+        386,
+        92
+       ],
+       [
+        386,
+        318
+       ],
+       [
+        200,
+        290
+       ],
+       [
+        18,
+        318
+       ]
+      ],
+      "#cbd5e1"
+     ],
+     [
+      "poly",
+      [
+       [
+        10,
+        80
+       ],
+       [
+        200,
+        108
+       ],
+       [
+        390,
+        80
+       ],
+       [
+        390,
+        306
+       ],
+       [
+        200,
+        278
+       ],
+       [
+        10,
+        306
+       ]
+      ],
+      "#fffdf5"
+     ],
+     [
+      "poly",
+      [
+       [
+        10,
+        80
+       ],
+       [
+        200,
+        108
+       ],
+       [
+        390,
+        80
+       ],
+       [
+        390,
+        126
+       ],
+       [
+        200,
+        148
+       ],
+       [
+        10,
+        126
+       ]
+      ],
+      "#1e3a5f"
+     ],
+     [
+      "text",
+      "FRONT PAGE",
+      200,
+      126,
+      26,
+      "#ffffff"
+     ],
+     [
+      "line",
+      [
+       [
+        30,
+        165
+       ],
+       [
+        200,
+        184
+       ],
+       [
+        370,
+        165
+       ]
+      ],
+      8,
+      "#60a5fa"
+     ],
+     [
+      "line",
+      [
+       [
+        30,
+        198
+       ],
+       [
+        200,
+        214
+       ],
+       [
+        370,
+        198
+       ]
+      ],
+      8,
+      "#93c5fd"
+     ],
+     [
+      "line",
+      [
+       [
+        30,
+        232
+       ],
+       [
+        200,
+        244
+       ],
+       [
+        370,
+        232
+       ]
+      ],
+      8,
+      "#60a5fa"
+     ],
+     [
+      "line",
+      [
+       [
+        55,
+        264
+       ],
+       [
+        345,
+        264
+       ]
+      ],
+      10,
+      "#ef4444"
+     ],
+     [
+      "poly",
+      [
+       [
+        24,
+        264
+       ],
+       [
+        64,
+        246
+       ],
+       [
+        64,
+        282
+       ]
+      ],
+      "#ef4444"
+     ],
+     [
+      "poly",
+      [
+       [
+        376,
+        264
+       ],
+       [
+        336,
+        246
+       ],
+       [
+        336,
+        282
+       ]
+      ],
+      "#ef4444"
+     ]
+    ],
+    "x": 960,
+    "y": 550,
+    "size": 2.0,
+    "turn": 0,
+    "move": "grow",
+    "text": "",
+    "at": [
+     6,
+     "stretch"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "clamp-left",
+    "shapes": [
+     [
+      "rect",
+      45,
+      165,
+      220,
+      70,
+      "#ea580c"
+     ],
+     [
+      "rect",
+      240,
+      110,
+      72,
+      180,
+      "#c2410c"
+     ],
+     [
+      "rect",
+      295,
+      95,
+      44,
+      210,
+      "#fb923c"
+     ],
+     [
+      "oval",
+      70,
+      200,
+      24,
+      24,
+      "#fed7aa"
+     ],
+     [
+      "poly",
+      [
+       [
+        10,
+        200
+       ],
+       [
+        60,
+        155
+       ],
+       [
+        60,
+        245
+       ]
+      ],
+      "#dc2626"
+     ]
+    ],
+    "x": 400,
+    "y": 550,
+    "size": 0.9,
+    "turn": 0,
+    "move": "left",
+    "text": "",
+    "at": [
+     6,
+     "stretch"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "clamp-right",
+    "shapes": [
+     [
+      "rect",
+      135,
+      165,
+      220,
+      70,
+      "#ea580c"
+     ],
+     [
+      "rect",
+      88,
+      110,
+      72,
+      180,
+      "#c2410c"
+     ],
+     [
+      "rect",
+      60,
+      95,
+      44,
+      210,
+      "#fb923c"
+     ],
+     [
+      "oval",
+      330,
+      200,
+      24,
+      24,
+      "#fed7aa"
+     ],
+     [
+      "poly",
+      [
+       [
+        390,
+        200
+       ],
+       [
+        340,
+        155
+       ],
+       [
+        340,
+        245
+       ]
+      ],
+      "#dc2626"
+     ]
+    ],
+    "x": 1520,
+    "y": 550,
+    "size": 0.9,
+    "turn": 0,
+    "move": "right",
+    "text": "",
+    "at": [
+     6,
+     "page"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "ink-bottle",
+    "shapes": [
+     [
+      "rect",
+      155,
+      42,
+      90,
+      56,
+      "#475569"
+     ],
+     [
+      "rect",
+      138,
+      92,
+      124,
+      28,
+      "#334155"
+     ],
+     [
+      "rect",
+      100,
+      120,
+      200,
+      220,
+      "#6d28d9"
+     ],
+     [
+      "rect",
+      120,
+      182,
+      160,
+      88,
+      "#ede9fe"
+     ],
+     [
+      "text",
+      "INK",
+      200,
+      240,
+      48,
+      "#4c1d95"
+     ],
+     [
+      "line",
+      [
+       [
+        72,
+        68
+       ],
+       [
+        328,
+        344
+       ]
+      ],
+      24,
+      "#ef4444"
+     ],
+     [
+      "line",
+      [
+       [
+        328,
+        68
+       ],
+       [
+        72,
+        344
+       ]
+      ],
+      24,
+      "#ef4444"
+     ],
+     [
+      "oval",
+      200,
+      200,
+      26,
+      26,
+      "#ef4444"
+     ]
+    ],
+    "x": 960,
+    "y": 215,
+    "size": 0.6,
+    "turn": -8,
+    "move": "pop",
+    "text": "",
+    "at": [
+     6,
+     "ink"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "No secret ink needed",
+  "hit": [
+   6,
+   "stretch"
+  ],
+  "kind": "free",
+  "at": [
+   6,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 29,
+  "place": "burst",
+  "src": "Wikipedia: Enron scandal"
+ },
+ {
+  "items": [
+   {
+    "what": "clerk",
+    "shapes": null,
+    "x": 350,
+    "y": 685,
+    "size": 0.85,
+    "turn": 0,
+    "move": "left",
+    "text": "",
+    "at": [
+     7,
+     "fees"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "tiny-fee",
+    "shapes": [
+     [
+      "rect",
+      70,
+      270,
+      260,
+      100,
+      "#334155"
+     ],
+     [
+      "rect",
+      50,
+      245,
+      300,
+      32,
+      "#64748b"
+     ],
+     [
+      "oval",
+      200,
+      214,
+      34,
+      30,
+      "#ca8a04"
+     ],
+     [
+      "oval",
+      200,
+      208,
+      28,
+      24,
+      "#facc15"
+     ],
+     [
+      "oval",
+      200,
+      208,
+      16,
+      14,
+      "#fef08a"
+     ],
+     [
+      "rect",
+      52,
+      82,
+      296,
+      62,
+      "#f8fafc"
+     ],
+     [
+      "text",
+      "FEE ONLY",
+      200,
+      124,
+      34,
+      "#0f172a"
+     ],
+     [
+      "text",
+      "Other firms",
+      200,
+      330,
+      28,
+      "#e2e8f0"
+     ]
+    ],
+    "x": 635,
+    "y": 765,
+    "size": 0.85,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     7,
+     "fees"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "giant-trade",
+    "shapes": [
+     [
+      "poly",
+      [
+       [
+        40,
+        360
+       ],
+       [
+        72,
+        130
+       ],
+       [
+        200,
+        72
+       ],
+       [
+        328,
+        130
+       ],
+       [
+        360,
+        360
+       ]
+      ],
+      "#d97706"
+     ],
+     [
+      "poly",
+      [
+       [
+        62,
+        348
+       ],
+       [
+        90,
+        146
+       ],
+       [
+        200,
+        96
+       ],
+       [
+        310,
+        146
+       ],
+       [
+        338,
+        348
+       ]
+      ],
+      "#f59e0b"
+     ],
+     [
+      "oval",
+      115,
+      190,
+      38,
+      26,
+      "#facc15"
+     ],
+     [
+      "oval",
+      200,
+      145,
+      44,
+      28,
+      "#fde047"
+     ],
+     [
+      "oval",
+      285,
+      190,
+      38,
+      26,
+      "#facc15"
+     ],
+     [
+      "oval",
+      145,
+      285,
+      46,
+      28,
+      "#facc15"
+     ],
+     [
+      "oval",
+      260,
+      290,
+      44,
+      28,
+      "#fde047"
+     ],
+     [
+      "rect",
+      34,
+      185,
+      332,
+      92,
+      "#16a34a"
+     ],
+     [
+      "rect",
+      48,
+      196,
+      304,
+      70,
+      "#22c55e"
+     ],
+     [
+      "text",
+      "FULL TRADE",
+      200,
+      244,
+      36,
+      "#ffffff"
+     ],
+     [
+      "rect",
+      92,
+      42,
+      216,
+      62,
+      "#1e3a5f"
+     ],
+     [
+      "text",
+      "ENRON",
+      200,
+      86,
+      40,
+      "#fde047"
+     ],
+     [
+      "rect",
+      38,
+      338,
+      324,
+      32,
+      "#92400e"
+     ]
+    ],
+    "x": 1390,
+    "y": 500,
+    "size": 2.05,
+    "turn": 0,
+    "move": "rise",
+    "text": "",
+    "at": [
+     7,
+     "entire"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "vs-badge",
+    "shapes": [
+     [
+      "oval",
+      200,
+      200,
+      175,
+      175,
+      "#991b1b"
+     ],
+     [
+      "oval",
+      200,
+      192,
+      160,
+      160,
+      "#ef4444"
+     ],
+     [
+      "oval",
+      200,
+      192,
+      130,
+      130,
+      "#dc2626"
+     ],
+     [
+      "text",
+      "VS",
+      200,
+      232,
+      118,
+      "#ffffff"
+     ],
+     [
+      "rect",
+      132,
+      262,
+      136,
+      12,
+      "#fde047"
+     ]
+    ],
+    "x": 910,
+    "y": 580,
+    "size": 0.48,
+    "turn": -6,
+    "move": "pop",
+    "text": "",
+    "at": [
+     7,
+     "revenue"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Fee only vs. full trade",
+  "hit": [
+   7,
+   "revenue"
+  ],
+  "kind": "free",
+  "at": [
+   7,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 33,
+  "place": "room",
+  "src": "Wikipedia: Enron scandal"
+ },
+ {
+  "title": "ACCOUNTING PLAYBOOK",
+  "lines": [
+   {
+    "text": "Under Lay and Skilling",
+    "at": [
+     8,
+     "skilling"
+    ]
+   },
+   {
+    "text": "Accounting loopholes",
+    "at": [
+     8,
+     "loopholes"
+    ]
+   },
+   {
+    "text": "Misused mark-to-market",
+    "at": [
+     8,
+     "misused"
+    ]
+   }
+  ],
+  "stamp": "INTERNAL",
+  "hit": [
+   8,
+   "accounting"
+  ],
+  "kind": "document",
+  "at": [
+   8,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 36,
+  "place": "books",
+  "src": "Wikipedia: Enron scandal"
+ },
+ {
+  "name": "HIDDEN DEBT",
+  "sub": "Failed deals & entities",
+  "stamp": "BILLIONS",
+  "hit": [
+   8,
+   "debt"
+  ],
+  "kind": "file",
+  "at": [
+   8,
+   "special"
+  ],
+  "mood": "tense",
+  "seed": 39,
+  "place": "books",
+  "src": "Wikipedia: Enron scandal"
+ },
+ {
+  "label": "Hidden Gap ($)",
+  "before": "Tiny",
+  "after": "Billions",
+  "hit": [
+   9,
+   "climbing"
+  ],
+  "kind": "score",
+  "at": [
+   9,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 42,
+  "place": "room",
+  "src": "Wikipedia: Enron scandal"
+ },
+ {
+  "label": "Cheering for the sheet",
+  "say": "SOARING!",
+  "hit": [
+   10,
+   "applause"
+  ],
+  "kind": "crowd",
+  "at": [
+   10,
+   ""
+  ],
+  "mood": "nervous",
+  "seed": 46,
+  "place": "burst"
+ },
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": null,
+    "x": 330,
+    "y": 685,
+    "size": 0.9,
+    "turn": 0,
+    "move": "shake",
+    "text": "",
+    "at": [
+     11,
+     "ruin"
+    ],
+    "arm": 1
+   },
+   {
+    "what": "report",
+    "shapes": [
+     [
+      "rect",
+      88,
+      38,
+      250,
+      330,
+      "#1e293b"
+     ],
+     [
+      "rect",
+      74,
+      24,
+      250,
+      330,
+      "#fffdf5"
+     ],
+     [
+      "rect",
+      74,
+      24,
+      250,
+      58,
+      "#1e3a5f"
+     ],
+     [
+      "text",
+      "REPORT",
+      180,
+      62,
+      34,
+      "#ffffff"
+     ],
+     [
+      "oval",
+      285,
+      53,
+      20,
+      20,
+      "#f4b942"
+     ],
+     [
+      "rect",
+      100,
+      110,
+      120,
+      16,
+      "#3d5a80"
+     ],
+     [
+      "rect",
+      100,
+      148,
+      198,
+      14,
+      "#98c1d9"
+     ],
+     [
+      "rect",
+      100,
+      184,
+      155,
+      14,
+      "#98c1d9"
+     ],
+     [
+      "line",
+      [
+       [
+        116,
+        290
+       ],
+       [
+        160,
+        265
+       ],
+       [
+        205,
+        275
+       ],
+       [
+        250,
+        315
+       ],
+       [
+        288,
+        335
+       ]
+      ],
+      10,
+      "#dc2626"
+     ],
+     [
+      "line",
+      [
+       [
+        195,
+        24
+       ],
+       [
+        170,
+        118
+       ],
+       [
+        220,
+        182
+       ],
+       [
+        162,
+        268
+       ],
+       [
+        210,
+        354
+       ]
+      ],
+      10,
+      "#0f172a"
+     ],
+     [
+      "line",
+      [
+       [
+        220,
+        182
+       ],
+       [
+        295,
+        224
+       ]
+      ],
+      7,
+      "#0f172a"
+     ]
+    ],
+    "x": 960,
+    "y": 725,
+    "size": 1.15,
+    "turn": -2,
+    "move": "shake",
+    "text": "",
+    "at": [
+     11,
+     "sheet"
+    ],
+    "arm": 1
+   },
+   {
+    "what": "loss-weight",
+    "shapes": [
+     [
+      "oval",
+      200,
+      62,
+      48,
+      40,
+      "#7f1d1d"
+     ],
+     [
+      "oval",
+      200,
+      62,
+      24,
+      20,
+      "#f8fafc"
+     ],
+     [
+      "poly",
+      [
+       [
+        70,
+        115
+       ],
+       [
+        330,
+        115
+       ],
+       [
+        378,
+        325
+       ],
+       [
+        22,
+        325
+       ]
+      ],
+      "#b91c1c"
+     ],
+     [
+      "poly",
+      [
+       [
+        88,
+        132
+       ],
+       [
+        312,
+        132
+       ],
+       [
+        352,
+        306
+       ],
+       [
+        48,
+        306
+       ]
+      ],
+      "#dc2626"
+     ],
+     [
+      "text",
+      "LOSS",
+      200,
+      244,
+      78,
+      "#ffffff"
+     ],
+     [
+      "rect",
+      22,
+      305,
+      356,
+      24,
+      "#7f1d1d"
+     ]
+    ],
+    "x": 960,
+    "y": 335,
+    "size": 1.1,
+    "turn": 4,
+    "move": "drop",
+    "text": "",
+    "at": [
+     11,
+     "loses"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "clock",
+    "shapes": [
+     [
+      "oval",
+      110,
+      62,
+      42,
+      42,
+      "#dc2626"
+     ],
+     [
+      "oval",
+      290,
+      62,
+      42,
+      42,
+      "#dc2626"
+     ],
+     [
+      "rect",
+      186,
+      30,
+      28,
+      38,
+      "#1e293b"
+     ],
+     [
+      "oval",
+      200,
+      210,
+      148,
+      148,
+      "#b91c1c"
+     ],
+     [
+      "oval",
+      200,
+      210,
+      122,
+      122,
+      "#fffbeb"
+     ],
+     [
+      "line",
+      [
+       [
+        200,
+        210
+       ],
+       [
+        200,
+        118
+       ]
+      ],
+      14,
+      "#0f172a"
+     ],
+     [
+      "line",
+      [
+       [
+        200,
+        210
+       ],
+       [
+        268,
+        224
+       ]
+      ],
+      14,
+      "#dc2626"
+     ],
+     [
+      "oval",
+      200,
+      210,
+      16,
+      16,
+      "#dc2626"
+     ],
+     [
+      "rect",
+      92,
+      342,
+      216,
+      48,
+      "#1e293b"
+     ],
+     [
+      "text",
+      "DEADLINE",
+      200,
+      376,
+      30,
+      "#fde047"
+     ]
+    ],
+    "x": 1520,
+    "y": 370,
+    "size": 0.72,
+    "turn": -8,
+    "move": "shake",
+    "text": "",
+    "at": [
+     11,
+     "deadline"
+    ],
+    "arm": 1
+   }
+  ],
+  "note": "One real loss hits the sheet",
+  "hit": [
+   11,
+   "ruin"
+  ],
+  "kind": "free",
+  "at": [
+   11,
+   ""
+  ],
+  "mood": "nervous",
+  "seed": 49,
+  "place": "street"
+ },
+ {
+  "people": [
+   "you"
+  ],
+  "names": [
+   "You"
+  ],
+  "speaker": "you",
+  "say": "Let's move this bad deal next door.",
+  "hit": [
+   12,
+   "move"
+  ],
+  "kind": "people",
+  "at": [
+   12,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 14,
+  "place": "room",
+  "wipe": 1
+ },
+ {
+  "items": [
+   {
+    "what": "box",
+    "shapes": [
+     [
+      "rect",
+      200,
+      200,
+      300,
+      240,
+      "#d4a373"
+     ],
+     [
+      "rect",
+      200,
+      100,
+      300,
+      40,
+      "#bc8a5f"
+     ],
+     [
+      "line",
+      [
+       [
+        50,
+        100
+       ],
+       [
+        350,
+        100
+       ]
+      ],
+      4,
+      "#8c5a3c"
+     ],
+     [
+      "text",
+      "SHELL CO",
+      200,
+      190,
+      24,
+      "#2d1e12"
+     ],
+     [
+      "rect",
+      200,
+      240,
+      200,
+      30,
+      "#e63946"
+     ],
+     [
+      "text",
+      "HIDDEN LOSS",
+      200,
+      242,
+      16,
+      "#ffffff"
+     ]
+    ],
+    "x": 960,
+    "y": 700,
+    "size": 1.5,
+    "turn": 0,
+    "move": "drop",
+    "text": "SPE",
+    "at": [
+     13,
+     "tuck"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Tangled shell companies hide loss",
+  "hit": [
+   13,
+   "tuck"
+  ],
+  "kind": "free",
+  "at": [
+   13,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 17,
+  "place": "street"
+ },
+ {
+  "notes": [
+   {
+    "text": "Nobody buys toxic junk",
+    "at": [
+     14,
+     "nobody"
+    ]
+   },
+   {
+    "text": "Unless there's a trick",
+    "at": [
+     14,
+     "story"
+    ]
+   }
+  ],
+  "kind": "tally",
+  "at": [
+   14,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 20,
+  "place": "room"
+ },
+ {
+  "name": "OFF-BALANCE",
+  "sub": "Fastow LJM Vehicles",
+  "stamp": "BEWILDERING",
+  "hit": [
+   15,
+   "vehicles"
+  ],
+  "kind": "file",
+  "at": [
+   15,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 23,
+  "place": "street",
+  "src": "Wikipedia: Enron scandal"
+ },
+ {
+  "object": "box",
+  "note": "Cuiaba stake: No buyers",
+  "hit": [
+   16,
+   "buyer"
+  ],
+  "kind": "thing",
+  "at": [
+   16,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 27,
+  "place": "room",
+  "src": "sec.gov"
+ },
+ {
+  "label": "Hidden Gap ($)",
+  "before": "$0",
+  "after": "$65M",
+  "hit": [
+   16,
+   "recording"
+  ],
+  "kind": "score",
+  "at": [
+   16,
+   "alleged"
+  ],
+  "mood": "tense",
+  "seed": 30,
+  "place": "street",
+  "src": "sec.gov"
+ },
+ {
+  "dates": [
+   {
+    "top": "DEC 1999",
+    "num": "29",
+    "note": "Merrill parks barges",
+    "at": [
+     17,
+     "december"
+    ]
+   },
+   {
+    "top": "JUN 2000",
+    "num": "29",
+    "note": "Enron buyback due",
+    "at": [
+     17,
+     "months"
+    ]
+   }
+  ],
+  "kind": "dates",
+  "at": [
+   17,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 33,
+  "place": "room",
+  "src": "sec.gov"
+ },
+ {
+  "left": {
+   "value": "$199M",
+   "label": "Net income pre-deals",
+   "size": 199,
+   "at": [
+    18,
+    "income"
+   ]
+  },
+  "right": {
+   "value": "$259M",
+   "label": "Reported net income",
+   "size": 259,
+   "at": [
+    18,
+    ""
+   ]
+  },
+  "kind": "compare",
+  "at": [
+   18,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 36,
+  "place": "street"
+ },
+ {
+  "title": "1999 Full-Year EPS",
+  "points": [
+   {
+    "value": "$1.09",
+    "label": "Pre-deals",
+    "size": 109,
+    "at": [
+     18,
+     "lifted"
+    ]
+   },
+   {
+    "value": "$1.17",
+    "label": "Reported",
+    "size": 117,
+    "at": [
+     18,
+     "share"
+    ]
+   }
+  ],
+  "kind": "chart",
+  "at": [
+   18,
+   "lifted"
+  ],
+  "mood": "grim",
+  "seed": 40,
+  "place": "room"
+ },
+ {
+  "value": "$1 BILLION",
+  "label": "Undisclosed Wholesale Reserves",
+  "hit": [
+   19,
+   "billion"
+  ],
+  "kind": "number",
+  "at": [
+   19,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 43,
+  "place": "street",
+  "src": "sec.gov"
+ },
+ {
+  "title": "Retail Energy Q1 2001",
+  "lines": [
+   {
+    "text": "Reported profit: $40 million",
+    "at": [
+     20,
+     "profit"
+    ]
+   },
+   {
+    "text": "Actual contract losses: -$60 million",
+    "at": [
+     20,
+     "loss"
+    ]
+   }
+  ],
+  "stamp": "CONCEALED",
+  "hit": [
+   20,
+   "reported"
+  ],
+  "kind": "document",
+  "at": [
+   20,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 46,
+  "place": "room",
+  "src": "sec.gov"
+ },
+ {
+  "items": [
+   {
+    "what": "balloon",
+    "shapes": [
+     [
+      "oval",
+      200,
+      200,
+      160,
+      180,
+      "#e63946"
+     ],
+     [
+      "oval",
+      160,
+      150,
+      40,
+      60,
+      "#f28482"
+     ],
+     [
+      "poly",
+      [
+       [
+        190,
+        380
+       ],
+       [
+        210,
+        380
+       ],
+       [
+        200,
+        395
+       ]
+      ],
+      "#b71c1c"
+     ],
+     [
+      "text",
+      "LIABILITIES",
+      200,
+      195,
+      24,
+      "#ffffff"
+     ],
+     [
+      "text",
+      "$1B+",
+      200,
+      240,
+      30,
+      "#ffdd00"
+     ]
+    ],
+    "x": 960,
+    "y": 550,
+    "size": 1.8,
+    "turn": 0,
+    "move": "grow",
+    "text": "GAP",
+    "at": [
+     21,
+     "balloons"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Liabilities swelling inside",
+  "hit": [
+   21,
+   "balloons"
+  ],
+  "kind": "free",
+  "at": [
+   21,
+   ""
+  ],
+  "mood": "nervous",
+  "seed": 49,
+  "place": "street"
+ },
+ {
+  "people": [
+   "you"
+  ],
+  "names": [
+   "You"
+  ],
+  "speaker": "you",
+  "say": "Don't look at the wire.",
+  "hit": [
+   22,
+   "stock"
+  ],
+  "kind": "people",
+  "at": [
+   22,
+   ""
+  ],
+  "mood": "nervous",
+  "seed": 53,
+  "place": "room"
+ },
+ {
+  "name": "SIDE ROOMS",
+  "sub": "Secret Binders",
+  "stamp": "SEALED",
+  "hit": [
+   23,
+   "sealed"
+  ],
+  "kind": "file",
+  "at": [
+   23,
+   ""
+  ],
+  "mood": "hopeful",
+  "seed": 21,
+  "place": "street",
+  "wipe": 1
+ },
+ {
+  "points": [
+   {
+    "value": "90.75",
+    "label": "Peak",
+    "size": 90,
+    "at": [
+     24,
+     "stock"
+    ]
+   },
+   {
+    "value": "1",
+    "label": "Floor",
+    "size": 1,
+    "at": [
+     24,
+     "price"
+    ]
+   }
+  ],
+  "kind": "chart",
+  "at": [
+   24,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 24,
+  "place": "room"
+ },
+ {
+  "title": "QUARTERLY EARNINGS",
+  "rows": [
+   {
+    "text": "Beat by: two cents",
+    "at": [
+     25,
+     "estimates"
+    ]
+   },
+   {
+    "text": "Reported: 34 cents",
+    "at": [
+     25,
+     "report"
+    ]
+   }
+  ],
+  "kind": "screen",
+  "at": [
+   25,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 27,
+  "place": "street",
+  "src": "sec.gov"
+ },
+ {
+  "label": "Hidden Gap ($)",
+  "before": "0",
+  "after": "$85M",
+  "hit": [
+   26,
+   "million"
+  ],
+  "kind": "score",
+  "at": [
+   26,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 30,
+  "place": "room",
+  "src": "sec.gov"
+ },
+ {
+  "text": "Was Raptor I Independent?",
+  "kind": "question",
+  "at": [
+   27,
+   ""
+  ],
+  "mood": "dramatic",
+  "seed": 34,
+  "place": "street",
+  "src": "sec.gov"
+ },
+ {
+  "from": "boss",
+  "to": "banker",
+  "fromName": "Fastow",
+  "toName": "LJM Partners",
+  "amount": "$11 million",
+  "hit": [
+   28,
+   "profit"
+  ],
+  "kind": "money",
+  "at": [
+   28,
+   ""
+  ],
+  "mood": "dramatic",
+  "seed": 37,
+  "place": "room"
+ },
+ {
+  "name": "Jeffrey Skilling, PBS",
+  "kind": "quote",
+  "at": [
+   29,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 40,
+  "place": "street"
+ },
+ {
+  "dates": [
+   {
+    "top": "AUG 2000",
+    "num": "90.75",
+    "note": "High",
+    "at": [
+     30,
+     "august"
+    ]
+   },
+   {
+    "top": "NOV 2001",
+    "num": "1",
+    "note": "Crash",
+    "at": [
+     30,
+     "november"
+    ]
+   }
+  ],
+  "kind": "dates",
+  "at": [
+   30,
+   ""
+  ],
+  "mood": "shock",
+  "seed": 43,
+  "place": "room",
+  "src": "Wikipedia: Enron scandal"
+ },
+ {
+  "name": "ENRON CORP",
+  "look": "office",
+  "action": "fall",
+  "note": "$63.4B Assets",
+  "hit": [
+   31,
+   "assets"
+  ],
+  "kind": "building",
+  "at": [
+   31,
+   ""
+  ],
+  "mood": "shock",
+  "seed": 47,
+  "place": "street",
+  "src": "Wikipedia: Enron scandal"
+ },
+ {
+  "value": "20,000",
+  "label": "Jobs Lost",
+  "say": "We lost everything!",
+  "hit": [
+   32,
+   "employees"
+  ],
+  "kind": "crowd",
+  "at": [
+   32,
+   ""
+  ],
+  "mood": "sad",
+  "seed": 50,
+  "place": "room",
+  "src": "Wikipedia: Jeffrey Skilling"
+ },
+ {
+  "items": [
+   {
+    "what": "shapes",
+    "shapes": [
+     [
+      "rect",
+      480,
+      540,
+      200,
+      300,
+      "#FFD700"
+     ],
+     [
+      "rect",
+      480,
+      540,
+      210,
+      310,
+      "#DAA520"
+     ],
+     [
+      "text",
+      "$40 billion",
+      480,
+      540,
+      30,
+      "#000000"
+     ]
+    ],
+    "x": 480,
+    "y": 540,
+    "size": 1,
+    "turn": 0,
+    "move": "pop",
+    "text": "THE SUIT",
+    "at": [
+     33,
+     "sued"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "coin",
+    "shapes": null,
+    "x": 1200,
+    "y": 900,
+    "size": 0.5,
+    "turn": 0,
+    "move": "drop",
+    "text": "$7.2 billion",
+    "at": [
+     33,
+     "recovered"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "A small fraction recovered",
+  "hit": [
+   33,
+   "recovered"
+  ],
+  "kind": "free",
+  "at": [
+   33,
+   ""
+  ],
+  "mood": "sad",
+  "seed": 53,
+  "place": "street"
+ },
+ {
+  "notes": [
+   {
+    "text": "Sold $60M stock",
+    "at": [
+     34,
+     "sold"
+    ]
+   }
+  ],
+  "kind": "tally",
+  "at": [
+   34,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 56,
+  "place": "room",
+  "src": "Wikipedia: Jeffrey Skilling"
+ },
+ {
+  "who": "Skilling",
+  "sentence": "168 MONTHS",
+  "hit": [
+   35,
+   "months"
+  ],
+  "kind": "prison",
+  "at": [
+   35,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 60,
+  "place": "street",
+  "src": "Wikipedia: Jeffrey Skilling"
+ },
+ {
+  "verdict": "SETTLED",
+  "note": "$30 million paid",
+  "hit": [
+   36,
+   "settled"
+  ],
+  "kind": "court",
+  "at": [
+   36,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 63,
+  "place": "room",
+  "src": "sec.gov"
+ },
+ {
+  "items": [
+   {
+    "what": "shapes",
+    "shapes": [
+     [
+      "oval",
+      380,
+      380,
+      50,
+      50,
+      "#FF0000"
+     ],
+     [
+      "oval",
+      420,
+      420,
+      70,
+      70,
+      "#FF4444"
+     ],
+     [
+      "text",
+      "BOOM",
+      400,
+      400,
+      50,
+      "#FFFFFF"
+     ]
+    ],
+    "x": 400,
+    "y": 400,
+    "size": 1,
+    "turn": 0,
+    "move": "shake",
+    "text": "",
+    "at": [
+     37,
+     "slipped"
+    ],
+    "arm": 1
+   },
+   {
+    "what": "envelope",
+    "shapes": null,
+    "x": 1200,
+    "y": 600,
+    "size": 1,
+    "turn": 0,
+    "move": "rise",
+    "text": "THE PAGE",
+    "at": [
+     37,
+     "page"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "The stock slipped",
+  "hit": [
+   37,
+   "slipped"
+  ],
+  "kind": "free",
+  "at": [
+   37,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 66,
+  "place": "street"
+ },
+ {
+  "object": "box",
+  "note": "No secret barges",
+  "hit": [
+   38,
+   "coast"
+  ],
+  "kind": "thing",
+  "at": [
+   38,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 28,
+  "place": "room",
+  "wipe": 1
+ },
+ {
+  "title": "ANNUAL FINANCIAL REPORT",
+  "lines": [
+   {
+    "text": "Direct accounting adjustments applied",
+    "at": [
+     39,
+     "cleaner"
+    ]
+   }
+  ],
+  "stamp": "REVISED",
+  "hit": [
+   39,
+   "report"
+  ],
+  "kind": "document",
+  "at": [
+   39,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 31,
+  "place": "street"
+ },
+ {
+  "people": [
+   "you",
+   "banker"
+  ],
+  "names": [
+   "You",
+   "Analyst"
+  ],
+  "speaker": "banker",
+  "say": "Wait, these numbers don't add up!",
+  "hit": [
+   40,
+   "alarms"
+  ],
+  "kind": "people",
+  "at": [
+   40,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 34,
+  "place": "room"
+ },
+ {
+  "items": [
+   {
+    "what": "boss",
+    "shapes": null,
+    "x": 960,
+    "y": 700,
+    "size": 1.2,
+    "turn": 0,
+    "move": "pop",
+    "text": "Everything is fine!",
+    "at": [
+     41,
+     "confident"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Nobody questions a confident boss",
+  "hit": [
+   41,
+   "boss"
+  ],
+  "kind": "free",
+  "at": [
+   41,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 37,
+  "place": "street"
+ },
+ {
+  "name": "INDICTMENT",
+  "sub": "WorldCom Executive Case",
+  "stamp": "ALLEGED",
+  "hit": [
+   42,
+   "indictment"
+  ],
+  "kind": "file",
+  "at": [
+   42,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 41,
+  "place": "room",
+  "src": "archives.fbi.gov"
+ },
+ {
+  "value": "Hundreds of M",
+  "label": "Round-dollar adjustments per quarter",
+  "hit": [
+   43,
+   "hundreds"
+  ],
+  "kind": "number",
+  "at": [
+   43,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 44,
+  "place": "street",
+  "src": "archives.fbi.gov"
+ },
+ {
+  "name": "Ebbers to Analysts",
+  "kind": "quote",
+  "at": [
+   44,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 47,
+  "place": "room"
+ },
+ {
+  "dates": [
+   {
+    "top": "FEB",
+    "num": "7",
+    "note": "CNBC Interview",
+    "at": [
+     45,
+     "february"
+    ]
+   }
+  ],
+  "kind": "dates",
+  "at": [
+   45,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 50,
+  "place": "street",
+  "src": "archives.fbi.gov"
+ },
+ {
+  "title": "FINANCIAL REPORT",
+  "rows": [
+   {
+    "text": "Gap swells behind television nod",
+    "at": [
+     46,
+     "swells"
+    ]
+   }
+  ],
+  "kind": "screen",
+  "at": [
+   46,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 54,
+  "place": "room",
+  "src": "archives.fbi.gov"
+ },
+ {
+  "note": "The problem sits in your hallway",
+  "hit": [
+   47,
+   "hallway"
+  ],
+  "kind": "night",
+  "at": [
+   47,
+   ""
+  ],
+  "mood": "nervous",
+  "seed": 57,
+  "place": "street"
+ },
+ {
+  "name": "WORLDCOM HQ",
+  "look": "office",
+  "action": "shake",
+  "note": "Numbers crack open",
+  "hit": [
+   48,
+   "crack"
+  ],
+  "kind": "building",
+  "at": [
+   48,
+   ""
+  ],
+  "mood": "nervous",
+  "seed": 35,
+  "place": "street",
+  "wipe": 1
+ },
+ {
+  "object": "piggybank",
+  "note": "Sloppy bookkeeping",
+  "hit": [
+   49,
+   "fine"
+  ],
+  "kind": "thing",
+  "at": [
+   49,
+   ""
+  ],
+  "mood": "nervous",
+  "seed": 38,
+  "place": "room"
+ },
+ {
+  "dates": [
+   {
+    "top": "JUNE",
+    "num": "25",
+    "note": "Escape hatch slams shut",
+    "at": [
+     50,
+     "june"
+    ]
+   }
+  ],
+  "kind": "dates",
+  "at": [
+   50,
+   ""
+  ],
+  "mood": "shock",
+  "seed": 41,
+  "place": "street",
+  "src": "Wikipedia: Bernard Ebbers"
+ },
+ {
+  "left": {
+   "value": "$3.9B",
+   "label": "WorldCom Misstated",
+   "size": 39,
+   "at": [
+    51,
+    "misstatements"
+   ]
+  },
+  "right": {
+   "value": "$63.4B",
+   "label": "Enron Record",
+   "size": 634,
+   "at": [
+    51,
+    "enron's"
+   ]
+  },
+  "kind": "compare",
+  "at": [
+   51,
+   ""
+  ],
+  "mood": "shock",
+  "seed": 44,
+  "place": "room"
+ },
+ {
+  "people": [
+   "boss"
+  ],
+  "names": [
+   "Ebbers"
+  ],
+  "speaker": "boss",
+  "say": "You aren't going to church with a crook.",
+  "hit": [
+   52,
+   "crook"
+  ],
+  "kind": "people",
+  "at": [
+   52,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 48,
+  "place": "street"
+ },
+ {
+  "object": "cabinet",
+  "note": "Nothing to hide",
+  "hit": [
+   53,
+   "hide"
+  ],
+  "kind": "thing",
+  "at": [
+   53,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 51,
+  "place": "room",
+  "src": "Wikipedia: Bernard Ebbers"
+ },
+ {
+  "items": [
+   {
+    "what": "CFO Sullivan",
+    "shapes": [
+     [
+      "rect",
+      200,
+      250,
+      120,
+      200,
+      "#3b82f6"
+     ],
+     [
+      "oval",
+      200,
+      120,
+      60,
+      60,
+      "#ffdbac"
+     ],
+     [
+      "rect",
+      200,
+      220,
+      40,
+      80,
+      "#ffffff"
+     ],
+     [
+      "rect",
+      200,
+      260,
+      15,
+      100,
+      "#ef4444"
+     ],
+     [
+      "rect",
+      160,
+      400,
+      40,
+      150,
+      "#1e293b"
+     ],
+     [
+      "rect",
+      240,
+      400,
+      40,
+      150,
+      "#1e293b"
+     ]
+    ],
+    "x": 960,
+    "y": 600,
+    "size": 1,
+    "turn": 0,
+    "move": "spin",
+    "text": "",
+    "at": [
+     54,
+     "turned"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "CFO turns on the boss",
+  "hit": [
+   54,
+   "turned"
+  ],
+  "kind": "free",
+  "at": [
+   54,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 54,
+  "place": "street",
+  "src": "archives.fbi.gov"
+ },
+ {
+  "verdict": "GUILTY",
+  "note": "Sullivan cooperates",
+  "hit": [
+   55,
+   "pleaded"
+  ],
+  "kind": "court",
+  "at": [
+   55,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 57,
+  "place": "room",
+  "src": "archives.fbi.gov"
+ },
+ {
+  "title": "PROMISSORY NOTE",
+  "lines": [
+   {
+    "text": "$408.2 Million",
+    "at": [
+     56,
+     "promissory"
+    ]
+   },
+   {
+    "text": "Ebbers Defaults",
+    "at": [
+     56,
+     "defaulted"
+    ]
+   }
+  ],
+  "stamp": "FORECLOSED",
+  "hit": [
+   56,
+   "note"
+  ],
+  "kind": "document",
+  "at": [
+   56,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 61,
+  "place": "street",
+  "src": "Wikipedia: Bernard Ebbers"
+ },
+ {
+  "notes": [
+   {
+    "text": "9 Felony Counts",
+    "at": [
+     57,
+     "felonies"
+    ]
+   },
+   {
+    "text": "Found Guilty",
+    "at": [
+     57,
+     "guilty"
+    ]
+   }
+  ],
+  "kind": "tally",
+  "at": [
+   57,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 64,
+  "place": "room",
+  "src": "Wikipedia: Bernard Ebbers"
+ },
+ {
+  "who": "boss",
+  "sentence": "25 Years",
+  "hit": [
+   58,
+   "sentenced"
+  ],
+  "kind": "prison",
+  "at": [
+   58,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 67,
+  "place": "street",
+  "src": "Wikipedia: Bernard Ebbers"
+ },
+ {
+  "items": [
+   {
+    "what": "Mercedes",
+    "shapes": [
+     [
+      "rect",
+      200,
+      280,
+      380,
+      100,
+      "#64748b"
+     ],
+     [
+      "poly",
+      [
+       [
+        50,
+        280
+       ],
+       [
+        100,
+        180
+       ],
+       [
+        300,
+        180
+       ],
+       [
+        350,
+        280
+       ]
+      ],
+      "#64748b"
+     ],
+     [
+      "oval",
+      100,
+      360,
+      45,
+      45,
+      "#0f172a"
+     ],
+     [
+      "oval",
+      300,
+      360,
+      45,
+      45,
+      "#0f172a"
+     ],
+     [
+      "rect",
+      200,
+      220,
+      150,
+      60,
+      "#bae6fd"
+     ],
+     [
+      "oval",
+      360,
+      240,
+      10,
+      10,
+      "#f1f5f9"
+     ]
+    ],
+    "x": 800,
+    "y": 800,
+    "size": 1.2,
+    "turn": 0,
+    "move": "right",
+    "text": "",
+    "at": [
+     59,
+     "mercedes-benz"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Driving to prison",
+  "hit": [
+   59,
+   "drove"
+  ],
+  "kind": "free",
+  "at": [
+   59,
+   ""
+  ],
+  "mood": "sad",
+  "seed": 70,
+  "place": "room",
+  "src": "Wikipedia: Bernard Ebbers"
+ },
+ {
+  "value": "830,000",
+  "label": "Investors get settlement",
+  "say": "$6.13 Billion total",
+  "hit": [
+   60,
+   "investors"
+  ],
+  "kind": "crowd",
+  "at": [
+   60,
+   ""
+  ],
+  "mood": "sad",
+  "seed": 74,
+  "place": "street",
+  "src": "Wikipedia: Bernard Ebbers"
+ },
+ {
+  "label": "Hidden Gap ($)",
+  "before": "$3.9B",
+  "after": "$0",
+  "hit": [
+   61,
+   "match"
+  ],
+  "kind": "score",
+  "at": [
+   61,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 77,
+  "place": "room"
+ },
+ {
+  "places": [
+   {
+    "text": "HQ Revealed",
+    "at": [
+     62,
+     "staff's"
+    ]
+   },
+   {
+    "text": "Offshore Shell",
+    "at": [
+     62,
+     "offshore"
+    ]
+   }
+  ],
+  "kind": "world",
+  "at": [
+   62,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 80,
+  "place": "street"
+ },
+ {
+  "text": "HOW DID NO ONE SEE THE HOLE?",
+  "kind": "question",
+  "at": [
+   63,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 42,
+  "place": "room",
+  "wipe": 1
+ },
+ {
+  "value": "$BILLIONS",
+  "label": "Gaps in the books",
+  "hit": [
+   64,
+   "billions"
+  ],
+  "kind": "number",
+  "at": [
+   64,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 45,
+  "place": "street"
+ },
+ {
+  "name": "AUDITORS INC",
+  "look": "office",
+  "action": "shake",
+  "note": "A fragile brick wall",
+  "hit": [
+   65,
+   "wall"
+  ],
+  "kind": "building",
+  "at": [
+   65,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 48,
+  "place": "room"
+ },
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": null,
+    "x": 600,
+    "y": 800,
+    "size": 0.8,
+    "turn": 0,
+    "move": "right",
+    "text": "",
+    "at": [
+     67,
+     "swell"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "lie-bubble",
+    "shapes": [
+     [
+      "oval",
+      200,
+      200,
+      180,
+      180,
+      "#FF5555"
+     ],
+     [
+      "text",
+      "THE LIE",
+      200,
+      210,
+      40,
+      "#FFFFFF"
+     ]
+    ],
+    "x": 1100,
+    "y": 500,
+    "size": 1.5,
+    "turn": 0,
+    "move": "grow",
+    "text": "",
+    "at": [
+     67,
+     "swell"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Room to swell",
+  "hit": [
+   67,
+   "swell"
+  ],
+  "kind": "free",
+  "at": [
+   67,
+   ""
+  ],
+  "mood": "shock",
+  "seed": 51,
+  "place": "street"
+ },
+ {
+  "object": "cabinet",
+  "note": "Arthur Andersen LLC",
+  "hit": [
+   68,
+   "investigation"
+  ],
+  "kind": "thing",
+  "at": [
+   68,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 55,
+  "place": "room",
+  "src": "Wikipedia: Enron scandal"
+ },
+ {
+  "name": "ANDERSEN",
+  "sub": "License Revoked",
+  "stamp": "CLOSED",
+  "hit": [
+   69,
+   "ruling"
+  ],
+  "kind": "file",
+  "at": [
+   69,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 58,
+  "place": "street",
+  "src": "Wikipedia: Enron scandal"
+ },
+ {
+  "from": "banker",
+  "to": "inspector",
+  "fromName": "Merrill Lynch",
+  "toName": "SEC",
+  "amount": "$80 Million",
+  "hit": [
+   70,
+   "agreed"
+  ],
+  "kind": "money",
+  "at": [
+   70,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 61,
+  "place": "room"
+ },
+ {
+  "places": [
+   {
+    "text": "PARMALAT HQ",
+    "at": [
+     71,
+     "italy"
+    ]
+   }
+  ],
+  "kind": "world",
+  "at": [
+   71,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 64,
+  "place": "street"
+ },
+ {
+  "label": "Hidden Gap ($)",
+  "before": "$2B",
+  "after": "$14.5B",
+  "hit": [
+   72,
+   "solid"
+  ],
+  "kind": "score",
+  "at": [
+   72,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 68,
+  "place": "room",
+  "src": "Wikipedia: Creative accounting"
+ },
+ {
+  "title": "BANK CONFIRMATION",
+  "lines": [
+   {
+    "text": "Balance: $3.9 Billion",
+    "at": [
+     73,
+     "document"
+    ]
+   }
+  ],
+  "stamp": "FORGED",
+  "hit": [
+   73,
+   "forged"
+  ],
+  "kind": "document",
+  "at": [
+   73,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 71,
+  "place": "street"
+ },
+ {
+  "people": [
+   "you",
+   "banker"
+  ],
+  "speaker": "you",
+  "say": "Bon voyage!",
+  "hit": [
+   74,
+   "offshore"
+  ],
+  "kind": "people",
+  "at": [
+   74,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 49,
+  "place": "room",
+  "wipe": 1
+ },
+ {
+  "name": "Bank of America",
+  "look": "bank",
+  "action": "stand",
+  "note": "Gleaming facade",
+  "hit": [
+   75,
+   "bank's"
+  ],
+  "kind": "building",
+  "at": [
+   75,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 52,
+  "place": "room"
+ },
+ {
+  "items": [
+   {
+    "what": "milk_carton",
+    "shapes": [
+     [
+      "rect",
+      600,
+      700,
+      200,
+      400,
+      "#FFFFFF"
+     ]
+    ],
+    "x": 600,
+    "y": 700,
+    "size": 1,
+    "turn": 0,
+    "move": "float",
+    "text": "",
+    "at": [
+     76,
+     "sailed"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Milk carton sails past desk",
+  "hit": [
+   76,
+   "sailed"
+  ],
+  "kind": "free",
+  "at": [
+   76,
+   ""
+  ],
+  "mood": "curious",
+  "seed": 55,
+  "place": "street"
+ },
+ {
+  "title": "FORGED CHECK",
+  "lines": [
+   {
+    "text": "Amount: $3.9 Billion",
+    "at": [
+     77,
+     "check"
+    ]
+   }
+  ],
+  "stamp": "APPROVED",
+  "hit": [
+   77,
+   "check"
+  ],
+  "kind": "document",
+  "at": [
+   77,
+   ""
+  ],
+  "mood": "shock",
+  "seed": 58,
+  "place": "room",
+  "src": "Wikipedia: Creative accounting"
+ },
+ {
+  "name": "PHANTOM EXECS",
+  "sub": "Offshore Shell Corp",
+  "stamp": "FORGED",
+  "hit": [
+   78,
+   "phantom"
+  ],
+  "kind": "file",
+  "at": [
+   78,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 62,
+  "place": "street",
+  "src": "theguardian.com"
+ },
+ {
+  "people": [
+   "clerk"
+  ],
+  "speaker": "clerk",
+  "say": "Hello, CEO speaking?",
+  "hit": [
+   79,
+   "switchboard"
+  ],
+  "kind": "people",
+  "at": [
+   79,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 65,
+  "place": "room"
+ },
+ {
+  "left": {
+   "value": "€900M",
+   "label": "Total Cash",
+   "size": 900,
+   "at": [
+    80,
+    "diverted"
+   ]
+  },
+  "right": {
+   "value": "€607M",
+   "label": "GBP Equiv",
+   "size": 607,
+   "at": [
+    80,
+    ""
+   ]
+  },
+  "kind": "compare",
+  "at": [
+   80,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 68,
+  "place": "street"
+ },
+ {
+  "label": "Hidden Gap ($)",
+  "before": "3.9B",
+  "after": "14.5B",
+  "hit": [
+   82,
+   "oceans"
+  ],
+  "kind": "score",
+  "at": [
+   82,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 71,
+  "place": "room"
+ },
+ {
+  "note": "Dialing Bank of America...",
+  "hit": [
+   83,
+   "dials"
+  ],
+  "kind": "phone",
+  "at": [
+   83,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 75,
+  "place": "street"
+ },
+ {
+  "name": "CASH PROOF",
+  "sub": "Final audit check",
+  "stamp": "EXISTS?",
+  "hit": [
+   84,
+   "actually"
+  ],
+  "kind": "file",
+  "at": [
+   84,
+   ""
+  ],
+  "mood": "nervous",
+  "seed": 56,
+  "place": "room",
+  "src": "Wikipedia: Creative accounting",
+  "wipe": 1
+ },
+ {
+  "left": {
+   "value": "$2B",
+   "label": "Claimed",
+   "size": 2,
+   "at": [
+    85,
+    "claims"
+   ]
+  },
+  "right": {
+   "value": "$4B",
+   "label": "Expected?",
+   "size": 4,
+   "at": [
+    85,
+    "twice"
+   ]
+  },
+  "kind": "compare",
+  "at": [
+   85,
+   ""
+  ],
+  "mood": "nervous",
+  "seed": 59,
+  "place": "street"
+ },
+ {
+  "headline": "€4 billion black hole discovered",
+  "sub": "Parmalat begins unravelling in December",
+  "kind": "news",
+  "at": [
+   86,
+   ""
+  ],
+  "mood": "shock",
+  "seed": 62,
+  "place": "room",
+  "src": "theguardian.com"
+ },
+ {
+  "label": "Hidden Gap ($)",
+  "before": "$2B",
+  "after": "$14.5B",
+  "hit": [
+   87,
+   "actual"
+  ],
+  "kind": "score",
+  "at": [
+   87,
+   ""
+  ],
+  "mood": "dramatic",
+  "seed": 65,
+  "place": "street",
+  "src": "Wikipedia: Creative accounting"
+ },
+ {
+  "name": "Offshore",
+  "look": "office",
+  "action": "shake",
+  "note": "No shelter",
+  "hit": [
+   88,
+   "protect"
+  ],
+  "kind": "building",
+  "at": [
+   88,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 69,
+  "place": "room",
+  "src": "Wikipedia: Creative accounting"
+ },
+ {
+  "value": ">7x",
+  "label": "Bigger than printed",
+  "hit": [
+   89,
+   "seven"
+  ],
+  "kind": "number",
+  "at": [
+   89,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 72,
+  "place": "street",
+  "src": "Wikipedia: Creative accounting"
+ },
+ {
+  "verdict": "BANKRUPTCY",
+  "note": "€14.5 billion in debt",
+  "hit": [
+   90,
+   "bankruptcy"
+  ],
+  "kind": "court",
+  "at": [
+   90,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 75,
+  "place": "room",
+  "src": "theguardian.com"
+ },
+ {
+  "title": "Bank Verification",
+  "lines": [
+   {
+    "text": "Authenticity check",
+    "at": [
+     91,
+     "second"
+    ]
+   }
+  ],
+  "stamp": "FORGED",
+  "hit": [
+   91,
+   "verifies"
+  ],
+  "kind": "document",
+  "at": [
+   91,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 78,
+  "place": "street"
+ },
+ {
+  "items": [
+   {
+    "what": "store",
+    "shapes": [
+     [
+      "rect",
+      40,
+      120,
+      320,
+      260,
+      "#f5e6c8"
+     ],
+     [
+      "rect",
+      30,
+      370,
+      340,
+      20,
+      "#6d5b4e"
+     ],
+     [
+      "rect",
+      70,
+      210,
+      140,
+      110,
+      "#7ec8e3"
+     ],
+     [
+      "rect",
+      240,
+      220,
+      80,
+      150,
+      "#b85c38"
+     ],
+     [
+      "oval",
+      302,
+      298,
+      7,
+      7,
+      "#ffd166"
+     ],
+     [
+      "rect",
+      256,
+      238,
+      48,
+      52,
+      "#a8e1f0"
+     ],
+     [
+      "rect",
+      82,
+      222,
+      20,
+      86,
+      "#bfe9f7"
+     ],
+     [
+      "poly",
+      [
+       [
+        25,
+        130
+       ],
+       [
+        55,
+        70
+       ],
+       [
+        345,
+        70
+       ],
+       [
+        375,
+        130
+       ]
+      ],
+      "#e63946"
+     ],
+     [
+      "poly",
+      [
+       [
+        85,
+        130
+       ],
+       [
+        105,
+        70
+       ],
+       [
+        155,
+        70
+       ],
+       [
+        145,
+        130
+       ]
+      ],
+      "#ffffff"
+     ],
+     [
+      "poly",
+      [
+       [
+        200,
+        130
+       ],
+       [
+        205,
+        70
+       ],
+       [
+        255,
+        70
+       ],
+       [
+        260,
+        130
+       ]
+      ],
+      "#ffffff"
+     ],
+     [
+      "poly",
+      [
+       [
+        315,
+        130
+       ],
+       [
+        305,
+        70
+       ],
+       [
+        345,
+        70
+       ],
+       [
+        375,
+        130
+       ]
+      ],
+      "#ffffff"
+     ],
+     [
+      "rect",
+      110,
+      20,
+      180,
+      50,
+      "#264653"
+     ],
+     [
+      "text",
+      "STORE",
+      200,
+      56,
+      36,
+      "#ffd166"
+     ]
+    ],
+    "x": 960,
+    "y": 580,
+    "size": 1.45,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     92,
+     "stores"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "you",
+    "shapes": null,
+    "x": 490,
+    "y": 670,
+    "size": 0.85,
+    "turn": 0,
+    "move": "left",
+    "text": "",
+    "at": [
+     92,
+     "final"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "fake receipt",
+    "shapes": [
+     [
+      "rect",
+      80,
+      40,
+      240,
+      320,
+      "#fffdf5"
+     ],
+     [
+      "rect",
+      80,
+      40,
+      240,
+      12,
+      "#ffd166"
+     ],
+     [
+      "line",
+      [
+       [
+        110,
+        110
+       ],
+       [
+        290,
+        110
+       ]
+      ],
+      10,
+      "#264653"
+     ],
+     [
+      "line",
+      [
+       [
+        110,
+        155
+       ],
+       [
+        260,
+        155
+       ]
+      ],
+      10,
+      "#264653"
+     ],
+     [
+      "line",
+      [
+       [
+        110,
+        200
+       ],
+       [
+        280,
+        200
+       ]
+      ],
+      10,
+      "#264653"
+     ],
+     [
+      "rect",
+      100,
+      245,
+      200,
+      72,
+      "#e63946"
+     ],
+     [
+      "text",
+      "FAKE $$$",
+      200,
+      293,
+      30,
+      "#ffffff"
+     ]
+    ],
+    "x": 1410,
+    "y": 540,
+    "size": 0.85,
+    "turn": -8,
+    "move": "drop",
+    "text": "",
+    "at": [
+     92,
+     "sales"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Fake sales inside real stores",
+  "hit": [
+   92,
+   "visit"
+  ],
+  "kind": "free",
+  "at": [
+   92,
+   ""
+  ],
+  "mood": "sly",
+  "seed": 82,
+  "place": "burst"
+ },
+ {
+  "name": "COFFEE SHOP",
+  "look": "office",
+  "action": "rise",
+  "note": "No forged statements",
+  "hit": [
+   94,
+   "storefronts"
+  ],
+  "kind": "building",
+  "at": [
+   93,
+   ""
+  ],
+  "mood": "hopeful",
+  "seed": 63,
+  "place": "street",
+  "wipe": 1
+ },
+ {
+  "items": [
+   {
+    "what": "coffee cup",
+    "shapes": [
+     [
+      "line",
+      [
+       [
+        155,
+        95
+       ],
+       [
+        140,
+        65
+       ],
+       [
+        160,
+        40
+       ]
+      ],
+      12,
+      "#F5EFE6"
+     ],
+     [
+      "line",
+      [
+       [
+        205,
+        88
+       ],
+       [
+        190,
+        55
+       ],
+       [
+        212,
+        30
+       ]
+      ],
+      12,
+      "#F5EFE6"
+     ],
+     [
+      "line",
+      [
+       [
+        255,
+        95
+       ],
+       [
+        240,
+        65
+       ],
+       [
+        260,
+        40
+       ]
+      ],
+      12,
+      "#F5EFE6"
+     ],
+     [
+      "line",
+      [
+       [
+        282,
+        185
+       ],
+       [
+        330,
+        195
+       ],
+       [
+        334,
+        248
+       ],
+       [
+        278,
+        265
+       ]
+      ],
+      20,
+      "#1D4E89"
+     ],
+     [
+      "poly",
+      [
+       [
+        105,
+        130
+       ],
+       [
+        295,
+        130
+       ],
+       [
+        265,
+        355
+       ],
+       [
+        135,
+        355
+       ]
+      ],
+      "#1D4E89"
+     ],
+     [
+      "poly",
+      [
+       [
+        116,
+        200
+       ],
+       [
+        284,
+        200
+       ],
+       [
+        273,
+        285
+       ],
+       [
+        127,
+        285
+       ]
+      ],
+      "#E09F5A"
+     ],
+     [
+      "oval",
+      200,
+      130,
+      95,
+      24,
+      "#FFFFFF"
+     ],
+     [
+      "oval",
+      200,
+      130,
+      82,
+      17,
+      "#4A2C1D"
+     ],
+     [
+      "oval",
+      200,
+      242,
+      30,
+      28,
+      "#FFFFFF"
+     ],
+     [
+      "oval",
+      200,
+      242,
+      14,
+      13,
+      "#E63946"
+     ],
+     [
+      "rect",
+      145,
+      340,
+      110,
+      14,
+      "#143866"
+     ]
+    ],
+    "x": 960,
+    "y": 710,
+    "size": 1.5,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     94,
+     "tuck"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "fake receipt 2",
+    "shapes": [
+     [
+      "rect",
+      115,
+      55,
+      170,
+      280,
+      "#FFE5A5"
+     ],
+     [
+      "rect",
+      138,
+      95,
+      124,
+      14,
+      "#B07D2B"
+     ],
+     [
+      "rect",
+      138,
+      130,
+      100,
+      14,
+      "#B07D2B"
+     ],
+     [
+      "rect",
+      138,
+      165,
+      115,
+      14,
+      "#B07D2B"
+     ],
+     [
+      "rect",
+      132,
+      222,
+      136,
+      52,
+      "#D62828"
+     ],
+     [
+      "text",
+      "FAKE",
+      200,
+      258,
+      30,
+      "#FFFFFF"
+     ]
+    ],
+    "x": 1090,
+    "y": 380,
+    "size": 0.65,
+    "turn": 18,
+    "move": "drop",
+    "text": "",
+    "at": [
+     94,
+     "invented"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "fake receipt",
+    "shapes": [
+     [
+      "rect",
+      118,
+      56,
+      178,
+      298,
+      "#C9BFB0"
+     ],
+     [
+      "rect",
+      110,
+      48,
+      178,
+      298,
+      "#FFFDF7"
+     ],
+     [
+      "poly",
+      [
+       [
+        110,
+        346
+       ],
+       [
+        132,
+        366
+       ],
+       [
+        154,
+        346
+       ],
+       [
+        176,
+        366
+       ],
+       [
+        198,
+        346
+       ],
+       [
+        220,
+        366
+       ],
+       [
+        242,
+        346
+       ],
+       [
+        264,
+        366
+       ],
+       [
+        288,
+        346
+       ]
+      ],
+      "#FFFDF7"
+     ],
+     [
+      "text",
+      "RECEIPT",
+      199,
+      98,
+      26,
+      "#2B2D42"
+     ],
+     [
+      "rect",
+      136,
+      128,
+      126,
+      12,
+      "#8D99AE"
+     ],
+     [
+      "rect",
+      136,
+      156,
+      98,
+      12,
+      "#8D99AE"
+     ],
+     [
+      "rect",
+      136,
+      184,
+      116,
+      12,
+      "#8D99AE"
+     ],
+     [
+      "rect",
+      136,
+      212,
+      86,
+      12,
+      "#8D99AE"
+     ],
+     [
+      "rect",
+      130,
+      250,
+      138,
+      54,
+      "#E63946"
+     ],
+     [
+      "text",
+      "FAKE",
+      199,
+      286,
+      30,
+      "#FFFFFF"
+     ]
+    ],
+    "x": 920,
+    "y": 360,
+    "size": 0.72,
+    "turn": -14,
+    "move": "drop",
+    "text": "",
+    "at": [
+     94,
+     "receipts"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "you",
+    "shapes": null,
+    "x": 520,
+    "y": 675,
+    "size": 0.95,
+    "turn": 0,
+    "move": "left",
+    "text": "",
+    "at": [
+     94,
+     "rush"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "customer",
+    "shapes": null,
+    "x": 1400,
+    "y": 675,
+    "size": 0.95,
+    "turn": 0,
+    "move": "right",
+    "text": "",
+    "at": [
+     95,
+     "buyers"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Fake receipts in the rush",
+  "hit": [
+   94,
+   "receipts"
+  ],
+  "kind": "free",
+  "at": [
+   94,
+   "tuck"
+  ],
+  "mood": "hopeful",
+  "seed": 66,
+  "place": "burst"
+ },
+ {
+  "people": [
+   "you",
+   "banker",
+   "customer"
+  ],
+  "names": [
+   "You",
+   "Bond Buyer",
+   "Customer"
+  ],
+  "speaker": "you",
+  "say": "Which cup is real?",
+  "hit": [
+   95,
+   "cups"
+  ],
+  "kind": "people",
+  "at": [
+   95,
+   "you"
+  ],
+  "mood": "curious",
+  "seed": 69,
+  "place": "street"
+ },
+ {
+  "left": {
+   "value": "3×",
+   "label": "Spent",
+   "size": 3,
+   "at": [
+    96,
+    "three"
+   ]
+  },
+  "right": {
+   "value": "1×",
+   "label": "Earned",
+   "size": 1,
+   "at": [
+    96,
+    "times"
+   ]
+  },
+  "kind": "compare",
+  "at": [
+   96,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 72,
+  "place": "room"
+ },
+ {
+  "title": "ANONYMOUS REPORT",
+  "lines": [
+   {
+    "text": "Muddy Waters Research",
+    "at": [
+     97,
+     "muddy"
+    ]
+   },
+   {
+    "text": "Business questioned",
+    "at": [
+     97,
+     "questioning"
+    ]
+   },
+   {
+    "text": "$400M bond sold right before",
+    "at": [
+     97,
+     "million"
+    ]
+   }
+  ],
+  "stamp": "ALERT",
+  "hit": [
+   97,
+   "report"
+  ],
+  "kind": "document",
+  "at": [
+   97,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 76,
+  "place": "books",
+  "src": "Wikipedia: Luckin Coffee"
+ },
+ {
+  "notes": [
+   {
+    "text": "First: denied it",
+    "at": [
+     98,
+     "denied"
+    ]
+   },
+   {
+    "text": "Apr 2: internal probe",
+    "at": [
+     99,
+     "investigation"
+    ]
+   }
+  ],
+  "kind": "tally",
+  "at": [
+   98,
+   ""
+  ],
+  "mood": "shock",
+  "seed": 79,
+  "place": "room",
+  "src": "Wikipedia: Luckin Coffee"
+ },
+ {
+  "label": "Hidden Gap ($)",
+  "after": "$310M",
+  "hit": [
+   99,
+   "fabricated"
+  ],
+  "kind": "score",
+  "at": [
+   99,
+   "coo"
+  ],
+  "mood": "shock",
+  "seed": 82,
+  "place": "street",
+  "src": "Wikipedia: Luckin Coffee"
+ },
+ {
+  "items": [
+   {
+    "what": "caught cup",
+    "shapes": [
+     [
+      "line",
+      [
+       [
+        276,
+        185
+       ],
+       [
+        322,
+        195
+       ],
+       [
+        324,
+        245
+       ],
+       [
+        272,
+        260
+       ]
+      ],
+      18,
+      "#1D4E89"
+     ],
+     [
+      "poly",
+      [
+       [
+        115,
+        130
+       ],
+       [
+        285,
+        130
+       ],
+       [
+        260,
+        345
+       ],
+       [
+        140,
+        345
+       ]
+      ],
+      "#1D4E89"
+     ],
+     [
+      "poly",
+      [
+       [
+        124,
+        200
+       ],
+       [
+        276,
+        200
+       ],
+       [
+        266,
+        280
+       ],
+       [
+        134,
+        280
+       ]
+      ],
+      "#E09F5A"
+     ],
+     [
+      "oval",
+      200,
+      130,
+      85,
+      20,
+      "#FFFFFF"
+     ],
+     [
+      "oval",
+      200,
+      130,
+      72,
+      14,
+      "#4A2C1D"
+     ],
+     [
+      "oval",
+      110,
+      80,
+      16,
+      24,
+      "#4A2C1D"
+     ],
+     [
+      "oval",
+      295,
+      75,
+      18,
+      22,
+      "#4A2C1D"
+     ]
+    ],
+    "x": 960,
+    "y": 585,
+    "size": 0.9,
+    "turn": 10,
+    "move": "shake",
+    "text": "",
+    "at": [
+     100,
+     "bill"
+    ],
+    "arm": 1
+   },
+   {
+    "what": "top jaw",
+    "shapes": [
+     [
+      "rect",
+      40,
+      120,
+      320,
+      75,
+      "#4A5568"
+     ],
+     [
+      "oval",
+      75,
+      158,
+      12,
+      12,
+      "#CBD5E0"
+     ],
+     [
+      "oval",
+      325,
+      158,
+      12,
+      12,
+      "#CBD5E0"
+     ],
+     [
+      "rect",
+      60,
+      134,
+      280,
+      44,
+      "#FFFDF7"
+     ],
+     [
+      "text",
+      "THE BILL",
+      200,
+      166,
+      30,
+      "#D62828"
+     ],
+     [
+      "poly",
+      [
+       [
+        55,
+        195
+       ],
+       [
+        80,
+        265
+       ],
+       [
+        105,
+        195
+       ]
+      ],
+      "#E2E8F0"
+     ],
+     [
+      "poly",
+      [
+       [
+        105,
+        195
+       ],
+       [
+        130,
+        265
+       ],
+       [
+        155,
+        195
+       ]
+      ],
+      "#E2E8F0"
+     ],
+     [
+      "poly",
+      [
+       [
+        155,
+        195
+       ],
+       [
+        180,
+        265
+       ],
+       [
+        205,
+        195
+       ]
+      ],
+      "#E2E8F0"
+     ],
+     [
+      "poly",
+      [
+       [
+        205,
+        195
+       ],
+       [
+        230,
+        265
+       ],
+       [
+        255,
+        195
+       ]
+      ],
+      "#E2E8F0"
+     ],
+     [
+      "poly",
+      [
+       [
+        255,
+        195
+       ],
+       [
+        280,
+        265
+       ],
+       [
+        305,
+        195
+       ]
+      ],
+      "#E2E8F0"
+     ],
+     [
+      "poly",
+      [
+       [
+        305,
+        195
+       ],
+       [
+        330,
+        265
+       ],
+       [
+        355,
+        195
+       ]
+      ],
+      "#E2E8F0"
+     ]
+    ],
+    "x": 960,
+    "y": 430,
+    "size": 1.75,
+    "turn": 0,
+    "move": "drop",
+    "text": "",
+    "at": [
+     100,
+     "snapped"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "bottom jaw",
+    "shapes": [
+     [
+      "rect",
+      40,
+      205,
+      320,
+      75,
+      "#2D3748"
+     ],
+     [
+      "oval",
+      75,
+      242,
+      12,
+      12,
+      "#CBD5E0"
+     ],
+     [
+      "oval",
+      325,
+      242,
+      12,
+      12,
+      "#CBD5E0"
+     ],
+     [
+      "rect",
+      95,
+      224,
+      210,
+      36,
+      "#F4A261"
+     ],
+     [
+      "text",
+      "DUE NOW",
+      200,
+      252,
+      26,
+      "#1A202C"
+     ],
+     [
+      "poly",
+      [
+       [
+        55,
+        205
+       ],
+       [
+        80,
+        135
+       ],
+       [
+        105,
+        205
+       ]
+      ],
+      "#CBD5E0"
+     ],
+     [
+      "poly",
+      [
+       [
+        105,
+        205
+       ],
+       [
+        130,
+        135
+       ],
+       [
+        155,
+        205
+       ]
+      ],
+      "#CBD5E0"
+     ],
+     [
+      "poly",
+      [
+       [
+        155,
+        205
+       ],
+       [
+        180,
+        135
+       ],
+       [
+        205,
+        205
+       ]
+      ],
+      "#CBD5E0"
+     ],
+     [
+      "poly",
+      [
+       [
+        205,
+        205
+       ],
+       [
+        230,
+        135
+       ],
+       [
+        255,
+        205
+       ]
+      ],
+      "#CBD5E0"
+     ],
+     [
+      "poly",
+      [
+       [
+        255,
+        205
+       ],
+       [
+        280,
+        135
+       ],
+       [
+        305,
+        205
+       ]
+      ],
+      "#CBD5E0"
+     ],
+     [
+      "poly",
+      [
+       [
+        305,
+        205
+       ],
+       [
+        330,
+        135
+       ],
+       [
+        355,
+        205
+       ]
+      ],
+      "#CBD5E0"
+     ]
+    ],
+    "x": 960,
+    "y": 740,
+    "size": 1.75,
+    "turn": 0,
+    "move": "rise",
+    "text": "",
+    "at": [
+     100,
+     "shut"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "calendar",
+    "shapes": [
+     [
+      "rect",
+      70,
+      70,
+      260,
+      270,
+      "#FFFDF7"
+     ],
+     [
+      "rect",
+      70,
+      70,
+      260,
+      80,
+      "#D62828"
+     ],
+     [
+      "text",
+      "APR",
+      200,
+      128,
+      46,
+      "#FFFFFF"
+     ],
+     [
+      "text",
+      "2020",
+      200,
+      265,
+      68,
+      "#1A202C"
+     ],
+     [
+      "rect",
+      125,
+      45,
+      24,
+      48,
+      "#4A5568"
+     ],
+     [
+      "rect",
+      250,
+      45,
+      24,
+      48,
+      "#4A5568"
+     ]
+    ],
+    "x": 1530,
+    "y": 460,
+    "size": 0.72,
+    "turn": 6,
+    "move": "pop",
+    "text": "",
+    "at": [
+     100,
+     "within"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Snapped shut in weeks",
+  "hit": [
+   100,
+   "snapped"
+  ],
+  "kind": "free",
+  "at": [
+   100,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 85,
+  "place": "burst",
+  "src": "Wikipedia: Luckin Coffee"
+ },
+ {
+  "headline": "$518M margin loan default",
+  "sub": "Goldman Sachs to seize chairman's shares",
+  "kind": "news",
+  "at": [
+   101,
+   "goldman"
+  ],
+  "mood": "grim",
+  "seed": 89,
+  "place": "street",
+  "src": "Wikipedia: Luckin Coffee"
+ },
+ {
+  "title": "$400M Bond Price",
+  "points": [
+   {
+    "value": "$1",
+    "label": "Per dollar",
+    "size": 100,
+    "at": [
+     102,
+     "bond"
+    ]
+   },
+   {
+    "value": "10¢",
+    "label": "Apr 24",
+    "size": 10,
+    "at": [
+     102,
+     "cents"
+    ]
+   }
+  ],
+  "kind": "chart",
+  "at": [
+   102,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 92,
+  "place": "books"
+ },
+ {
+  "name": "SEC CASE",
+  "sub": "$180M · No admit/deny",
+  "stamp": "SETTLED",
+  "hit": [
+   103,
+   "million"
+  ],
+  "kind": "file",
+  "at": [
+   103,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 95,
+  "place": "room",
+  "src": "Wikipedia: Luckin Coffee"
+ },
+ {
+  "items": [
+   {
+    "what": "four disguises",
+    "shapes": [
+     [
+      "rect",
+      50,
+      190,
+      230,
+      150,
+      "#2A9D8F"
+     ],
+     [
+      "rect",
+      72,
+      155,
+      230,
+      150,
+      "#E9C46A"
+     ],
+     [
+      "rect",
+      94,
+      120,
+      230,
+      150,
+      "#457B9D"
+     ],
+     [
+      "rect",
+      116,
+      85,
+      230,
+      150,
+      "#E63946"
+     ],
+     [
+      "text",
+      "4× PAPER",
+      231,
+      172,
+      32,
+      "#FFFFFF"
+     ]
+    ],
+    "x": 340,
+    "y": 755,
+    "size": 0.72,
+    "turn": -6,
+    "move": "pop",
+    "text": "",
+    "at": [
+     104,
+     "disguises"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "globe",
+    "shapes": [
+     [
+      "oval",
+      200,
+      200,
+      140,
+      140,
+      "#2A9D8F"
+     ],
+     [
+      "poly",
+      [
+       [
+        115,
+        120
+       ],
+       [
+        170,
+        115
+       ],
+       [
+        182,
+        175
+       ],
+       [
+        148,
+        225
+       ],
+       [
+        118,
+        195
+       ]
+      ],
+      "#E9C46A"
+     ],
+     [
+      "poly",
+      [
+       [
+        215,
+        112
+       ],
+       [
+        295,
+        128
+       ],
+       [
+        308,
+        195
+       ],
+       [
+        260,
+        218
+       ],
+       [
+        225,
+        180
+       ]
+      ],
+      "#E9C46A"
+     ],
+     [
+      "poly",
+      [
+       [
+        230,
+        228
+       ],
+       [
+        285,
+        235
+       ],
+       [
+        270,
+        305
+       ],
+       [
+        225,
+        288
+       ]
+      ],
+      "#E9C46A"
+     ],
+     [
+      "line",
+      [
+       [
+        75,
+        255
+       ],
+       [
+        200,
+        275
+       ],
+       [
+        325,
+        255
+       ]
+      ],
+      10,
+      "#FFFDF7"
+     ],
+     [
+      "oval",
+      155,
+      145,
+      22,
+      14,
+      "#52B788"
+     ]
+    ],
+    "x": 340,
+    "y": 380,
+    "size": 0.8,
+    "turn": -8,
+    "move": "float",
+    "text": "",
+    "at": [
+     104,
+     "continents"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "big clock",
+    "shapes": [
+     [
+      "oval",
+      112,
+      86,
+      48,
+      38,
+      "#E9C46A"
+     ],
+     [
+      "oval",
+      288,
+      86,
+      48,
+      38,
+      "#E9C46A"
+     ],
+     [
+      "rect",
+      190,
+      48,
+      20,
+      52,
+      "#4A5568"
+     ],
+     [
+      "oval",
+      200,
+      48,
+      18,
+      18,
+      "#E9C46A"
+     ],
+     [
+      "line",
+      [
+       [
+        130,
+        320
+       ],
+       [
+        100,
+        368
+       ]
+      ],
+      20,
+      "#4A5568"
+     ],
+     [
+      "line",
+      [
+       [
+        270,
+        320
+       ],
+       [
+        300,
+        368
+       ]
+      ],
+      20,
+      "#4A5568"
+     ],
+     [
+      "oval",
+      200,
+      212,
+      136,
+      136,
+      "#D62828"
+     ],
+     [
+      "oval",
+      200,
+      212,
+      112,
+      112,
+      "#FFFDF7"
+     ],
+     [
+      "rect",
+      194,
+      116,
+      12,
+      24,
+      "#1A202C"
+     ],
+     [
+      "rect",
+      194,
+      284,
+      12,
+      24,
+      "#1A202C"
+     ],
+     [
+      "rect",
+      104,
+      206,
+      24,
+      12,
+      "#1A202C"
+     ],
+     [
+      "rect",
+      272,
+      206,
+      24,
+      12,
+      "#1A202C"
+     ],
+     [
+      "line",
+      [
+       [
+        200,
+        212
+       ],
+       [
+        200,
+        140
+       ]
+      ],
+      14,
+      "#1A202C"
+     ],
+     [
+      "line",
+      [
+       [
+        200,
+        212
+       ],
+       [
+        262,
+        212
+       ]
+      ],
+      10,
+      "#D62828"
+     ],
+     [
+      "oval",
+      200,
+      212,
+      14,
+      14,
+      "#E9C46A"
+     ]
+    ],
+    "x": 880,
+    "y": 565,
+    "size": 1.42,
+    "turn": 0,
+    "move": "shake",
+    "text": "",
+    "at": [
+     104,
+     "same"
+    ],
+    "arm": 1
+   },
+   {
+    "what": "one-page report",
+    "shapes": [
+     [
+      "rect",
+      92,
+      52,
+      232,
+      310,
+      "#A0AEC0"
+     ],
+     [
+      "rect",
+      80,
+      40,
+      232,
+      310,
+      "#FFFFFF"
+     ],
+     [
+      "rect",
+      80,
+      40,
+      232,
+      46,
+      "#1D3557"
+     ],
+     [
+      "text",
+      "REPORT",
+      196,
+      73,
+      28,
+      "#FFFFFF"
+     ],
+     [
+      "rect",
+      104,
+      114,
+      184,
+      14,
+      "#2B2D42"
+     ],
+     [
+      "rect",
+      104,
+      148,
+      150,
+      12,
+      "#718096"
+     ],
+     [
+      "rect",
+      104,
+      178,
+      172,
+      12,
+      "#718096"
+     ],
+     [
+      "rect",
+      104,
+      208,
+      136,
+      12,
+      "#718096"
+     ],
+     [
+      "rect",
+      104,
+      254,
+      184,
+      60,
+      "#E63946"
+     ],
+     [
+      "text",
+      "1 PAGE",
+      196,
+      294,
+      30,
+      "#FFFFFF"
+     ]
+    ],
+    "x": 1470,
+    "y": 565,
+    "size": 1.25,
+    "turn": 4,
+    "move": "pop",
+    "text": "",
+    "at": [
+     104,
+     "read"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "What sets the clock?",
+  "hit": [
+   104,
+   "same"
+  ],
+  "kind": "free",
+  "at": [
+   104,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 98,
+  "place": "room"
+ },
+ {
+  "notes": [
+   {
+    "text": "Ledger: FULL",
+    "at": [
+     105,
+     "full"
+    ]
+   },
+   {
+    "text": "Final score: brutal",
+    "at": [
+     105,
+     "brutal"
+    ]
+   }
+  ],
+  "kind": "tally",
+  "at": [
+   105,
+   ""
+  ],
+  "mood": "calm",
+  "seed": 70,
+  "place": "books",
+  "wipe": 1
+ },
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": null,
+    "x": 360,
+    "y": 680,
+    "size": 0.82,
+    "turn": 0,
+    "move": "shake",
+    "text": "",
+    "at": null,
+    "arm": 1
+   },
+   {
+    "what": "arrow",
+    "shapes": [
+     [
+      "line",
+      [
+       [
+        340,
+        210
+       ],
+       [
+        320,
+        90
+       ],
+       [
+        170,
+        60
+       ],
+       [
+        55,
+        140
+       ],
+       [
+        75,
+        260
+       ],
+       [
+        220,
+        305
+       ]
+      ],
+      12,
+      "#dc2626"
+     ],
+     [
+      "poly",
+      [
+       [
+        220,
+        275
+       ],
+       [
+        270,
+        312
+       ],
+       [
+        210,
+        335
+       ]
+      ],
+      "#dc2626"
+     ],
+     [
+      "oval",
+      345,
+      215,
+      10,
+      10,
+      "#dc2626"
+     ],
+     [
+      "line",
+      [
+       [
+        310,
+        120
+       ],
+       [
+        230,
+        90
+       ]
+      ],
+      6,
+      "#991b1b"
+     ]
+    ],
+    "x": 960,
+    "y": 540,
+    "size": 1.9,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": null,
+    "arm": 0
+   },
+   {
+    "what": "dollar",
+    "shapes": [
+     [
+      "rect",
+      50,
+      155,
+      300,
+      150,
+      "#22c55e"
+     ],
+     [
+      "rect",
+      66,
+      170,
+      268,
+      120,
+      "#4ade80"
+     ],
+     [
+      "oval",
+      200,
+      230,
+      44,
+      44,
+      "#15803d"
+     ],
+     [
+      "text",
+      "$",
+      200,
+      252,
+      72,
+      "#dcfce7"
+     ],
+     [
+      "poly",
+      [
+       [
+        115,
+        155
+       ],
+       [
+        155,
+        70
+       ],
+       [
+        255,
+        70
+       ],
+       [
+        290,
+        155
+       ]
+      ],
+      "#1e293b"
+     ],
+     [
+      "rect",
+      80,
+      142,
+      245,
+      26,
+      "#0f172a"
+     ],
+     [
+      "rect",
+      145,
+      118,
+      118,
+      16,
+      "#dc2626"
+     ],
+     [
+      "oval",
+      165,
+      205,
+      14,
+      14,
+      "#0f172a"
+     ],
+     [
+      "oval",
+      235,
+      205,
+      14,
+      14,
+      "#0f172a"
+     ],
+     [
+      "oval",
+      162,
+      201,
+      5,
+      5,
+      "#ffffff"
+     ],
+     [
+      "oval",
+      232,
+      201,
+      5,
+      5,
+      "#ffffff"
+     ],
+     [
+      "poly",
+      [
+       [
+        145,
+        252
+       ],
+       [
+        185,
+        236
+       ],
+       [
+        200,
+        250
+       ],
+       [
+        215,
+        236
+       ],
+       [
+        255,
+        252
+       ],
+       [
+        220,
+        265
+       ],
+       [
+        200,
+        258
+       ],
+       [
+        180,
+        265
+       ]
+      ],
+      "#111827"
+     ]
+    ],
+    "x": 930,
+    "y": 330,
+    "size": 0.95,
+    "turn": 0,
+    "move": "left",
+    "text": "",
+    "at": [
+     105,
+     "dollar"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "bill",
+    "shapes": [
+     [
+      "rect",
+      92,
+      42,
+      236,
+      332,
+      "#991b1b"
+     ],
+     [
+      "poly",
+      [
+       [
+        80,
+        30
+       ],
+       [
+        316,
+        30
+       ],
+       [
+        316,
+        355
+       ],
+       [
+        286,
+        335
+       ],
+       [
+        256,
+        358
+       ],
+       [
+        226,
+        335
+       ],
+       [
+        198,
+        358
+       ],
+       [
+        170,
+        335
+       ],
+       [
+        140,
+        358
+       ],
+       [
+        110,
+        335
+       ],
+       [
+        80,
+        355
+       ]
+      ],
+      "#fffbeb"
+     ],
+     [
+      "rect",
+      80,
+      30,
+      236,
+      68,
+      "#dc2626"
+     ],
+     [
+      "text",
+      "BILL",
+      198,
+      80,
+      50,
+      "#ffffff"
+     ],
+     [
+      "rect",
+      108,
+      122,
+      180,
+      14,
+      "#cbd5e1"
+     ],
+     [
+      "rect",
+      108,
+      154,
+      180,
+      14,
+      "#cbd5e1"
+     ],
+     [
+      "rect",
+      108,
+      186,
+      130,
+      14,
+      "#cbd5e1"
+     ],
+     [
+      "rect",
+      108,
+      218,
+      160,
+      14,
+      "#cbd5e1"
+     ],
+     [
+      "rect",
+      108,
+      258,
+      180,
+      62,
+      "#fee2e2"
+     ],
+     [
+      "text",
+      "DUE",
+      198,
+      305,
+      46,
+      "#dc2626"
+     ],
+     [
+      "rect",
+      108,
+      258,
+      180,
+      6,
+      "#dc2626"
+     ],
+     [
+      "rect",
+      108,
+      314,
+      180,
+      6,
+      "#dc2626"
+     ]
+    ],
+    "x": 1380,
+    "y": 620,
+    "size": 1.15,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     105,
+     "bill"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Every hidden dollar returns",
+  "hit": [
+   105,
+   "bill"
+  ],
+  "kind": "free",
+  "at": [
+   105,
+   "every"
+  ],
+  "mood": "calm",
+  "seed": 73,
+  "place": "room"
+ },
+ {
+  "name": "ENRON",
+  "look": "office",
+  "action": "fall",
+  "note": "$63.4B · $7.2B paid",
+  "hit": [
+   106,
+   "bankruptcy"
+  ],
+  "kind": "building",
+  "at": [
+   106,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 76,
+  "place": "street",
+  "src": "Wikipedia: Enron scandal"
+ },
+ {
+  "title": "WORLDCOM",
+  "lines": [
+   {
+    "text": "$3.9B misstatements",
+    "at": [
+     107,
+     "misstatements"
+    ]
+   },
+   {
+    "text": "$6.13B+ settlement",
+    "at": [
+     107,
+     "over"
+    ]
+   }
+  ],
+  "stamp": "ADMITTED",
+  "hit": [
+   107,
+   "pay"
+  ],
+  "kind": "document",
+  "at": [
+   107,
+   ""
+  ],
+  "mood": "grim",
+  "seed": 79,
+  "place": "books",
+  "src": "Wikipedia: Enron scandal"
+ },
+ {
+  "who": "boss",
+  "sentence": "Ebbers · 25 years",
+  "hit": [
+   107,
+   "prison"
+  ],
+  "kind": "prison",
+  "at": [
+   107,
+   "and"
+  ],
+  "mood": "grim",
+  "seed": 83,
+  "place": "room",
+  "src": "Wikipedia: Enron scandal"
+ },
+ {
+  "left": {
+   "value": "$14.5B",
+   "label": "Real debt",
+   "size": 14.5,
+   "at": [
+    108,
+    "real"
+   ]
+  },
+  "right": {
+   "value": "$2B",
+   "label": "Claimed debt",
+   "size": 2,
+   "at": [
+    108,
+    "claimed"
+   ]
+  },
+  "kind": "compare",
+  "at": [
+   108,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 86,
+  "place": "burst"
+ },
+ {
+  "from": "boss",
+  "to": "inspector",
+  "fromName": "Luckin · $310M fake",
+  "toName": "SEC",
+  "amount": "$180M",
+  "hit": [
+   109,
+   "paid"
+  ],
+  "kind": "money",
+  "at": [
+   109,
+   ""
+  ],
+  "mood": "cold",
+  "seed": 89,
+  "place": "room"
+ },
+ {
+  "text": "How long can you fake $1B?",
+  "kind": "question",
+  "at": [
+   110,
+   ""
+  ],
+  "mood": "warm",
+  "seed": 92,
+  "place": "burst"
+ },
+ {
+  "items": [
+   {
+    "what": "you",
+    "shapes": null,
+    "x": 380,
+    "y": 670,
+    "size": 0.82,
+    "turn": 0,
+    "move": "shake",
+    "text": "",
+    "at": null,
+    "arm": 1
+   },
+   {
+    "what": "desk",
+    "shapes": [
+     [
+      "rect",
+      28,
+      120,
+      344,
+      32,
+      "#78350f"
+     ],
+     [
+      "rect",
+      42,
+      152,
+      316,
+      130,
+      "#b45309"
+     ],
+     [
+      "rect",
+      60,
+      170,
+      130,
+      45,
+      "#92400e"
+     ],
+     [
+      "oval",
+      125,
+      193,
+      10,
+      10,
+      "#fbbf24"
+     ],
+     [
+      "rect",
+      210,
+      170,
+      130,
+      45,
+      "#92400e"
+     ],
+     [
+      "oval",
+      275,
+      193,
+      10,
+      10,
+      "#fbbf24"
+     ],
+     [
+      "rect",
+      52,
+      282,
+      30,
+      100,
+      "#78350f"
+     ],
+     [
+      "rect",
+      318,
+      282,
+      30,
+      100,
+      "#78350f"
+     ]
+    ],
+    "x": 470,
+    "y": 820,
+    "size": 0.95,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": null,
+    "arm": 0
+   },
+   {
+    "what": "paper",
+    "shapes": [
+     [
+      "poly",
+      [
+       [
+        20,
+        175
+       ],
+       [
+        180,
+        228
+       ],
+       [
+        380,
+        178
+       ],
+       [
+        355,
+        260
+       ],
+       [
+        180,
+        318
+       ],
+       [
+        45,
+        248
+       ]
+      ],
+      "#cbd5e1"
+     ],
+     [
+      "poly",
+      [
+       [
+        20,
+        162
+       ],
+       [
+        180,
+        214
+       ],
+       [
+        380,
+        165
+       ],
+       [
+        355,
+        246
+       ],
+       [
+        180,
+        302
+       ],
+       [
+        45,
+        234
+       ]
+      ],
+      "#f8fafc"
+     ],
+     [
+      "line",
+      [
+       [
+        70,
+        192
+       ],
+       [
+        178,
+        228
+       ],
+       [
+        325,
+        190
+       ]
+      ],
+      8,
+      "#10b981"
+     ],
+     [
+      "line",
+      [
+       [
+        78,
+        214
+       ],
+       [
+        178,
+        250
+       ],
+       [
+        315,
+        212
+       ]
+      ],
+      6,
+      "#94a3b8"
+     ],
+     [
+      "line",
+      [
+       [
+        88,
+        236
+       ],
+       [
+        178,
+        270
+       ],
+       [
+        305,
+        232
+       ]
+      ],
+      6,
+      "#94a3b8"
+     ],
+     [
+      "line",
+      [
+       [
+        180,
+        214
+       ],
+       [
+        180,
+        302
+       ]
+      ],
+      4,
+      "#e2e8f0"
+     ]
+    ],
+    "x": 1100,
+    "y": 630,
+    "size": 1.25,
+    "turn": 0,
+    "move": "shake",
+    "text": "",
+    "at": [
+     111,
+     "paper"
+    ],
+    "arm": 1
+   },
+   {
+    "what": "weight",
+    "shapes": [
+     [
+      "oval",
+      200,
+      110,
+      48,
+      38,
+      "#334155"
+     ],
+     [
+      "oval",
+      200,
+      110,
+      24,
+      18,
+      "#f1f5f9"
+     ],
+     [
+      "poly",
+      [
+       [
+        105,
+        140
+       ],
+       [
+        295,
+        140
+       ],
+       [
+        340,
+        340
+       ],
+       [
+        60,
+        340
+       ]
+      ],
+      "#1e293b"
+     ],
+     [
+      "poly",
+      [
+       [
+        115,
+        152
+       ],
+       [
+        180,
+        152
+       ],
+       [
+        150,
+        328
+       ],
+       [
+        75,
+        328
+       ]
+      ],
+      "#334155"
+     ],
+     [
+      "rect",
+      60,
+      320,
+      280,
+      24,
+      "#0f172a"
+     ],
+     [
+      "oval",
+      106,
+      164,
+      8,
+      8,
+      "#94a3b8"
+     ],
+     [
+      "oval",
+      294,
+      164,
+      8,
+      8,
+      "#94a3b8"
+     ],
+     [
+      "oval",
+      86,
+      304,
+      8,
+      8,
+      "#94a3b8"
+     ],
+     [
+      "oval",
+      314,
+      304,
+      8,
+      8,
+      "#94a3b8"
+     ],
+     [
+      "text",
+      "SOLID",
+      200,
+      262,
+      56,
+      "#fbbf24"
+     ]
+    ],
+    "x": 1220,
+    "y": 390,
+    "size": 1.15,
+    "turn": 0,
+    "move": "drop",
+    "text": "",
+    "at": [
+     111,
+     "solid"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Paper meets solid reality",
+  "hit": [
+   111,
+   "solid"
+  ],
+  "kind": "free",
+  "at": [
+   111,
+   ""
+  ],
+  "mood": "warm",
+  "seed": 96,
+  "place": "room"
+ },
+ {
+  "people": [
+   "boss",
+   "clerk",
+   "inspector"
+  ],
+  "names": [
+   "Boss",
+   "Insider",
+   "Prosecutor"
+  ],
+  "speaker": "clerk",
+  "say": "I'll tell everything.",
+  "hit": [
+   112,
+   "flips"
+  ],
+  "kind": "people",
+  "at": [
+   112,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 99,
+  "place": "room"
+ },
+ {
+  "title": "HOW IT BREAKS",
+  "rows": [
+   {
+    "text": "Bank hole audited",
+    "at": [
+     113,
+     "audited"
+    ]
+   },
+   {
+    "text": "Outside doubters",
+    "at": [
+     113,
+     "doubters"
+    ]
+   },
+   {
+    "text": "Internal probe forced",
+    "at": [
+     113,
+     "probe"
+    ]
+   }
+  ],
+  "kind": "screen",
+  "at": [
+   113,
+   ""
+  ],
+  "mood": "tense",
+  "seed": 102,
+  "place": "books",
+  "src": "Wikipedia: Enron scandal"
+ },
+ {
+  "items": [
+   {
+    "what": "watchdog",
+    "shapes": [
+     [
+      "oval",
+      205,
+      285,
+      175,
+      65,
+      "#991b1b"
+     ],
+     [
+      "oval",
+      205,
+      285,
+      150,
+      48,
+      "#dc2626"
+     ],
+     [
+      "oval",
+      235,
+      235,
+      112,
+      78,
+      "#d97706"
+     ],
+     [
+      "oval",
+      298,
+      255,
+      48,
+      32,
+      "#b45309"
+     ],
+     [
+      "line",
+      [
+       [
+        340,
+        220
+       ],
+       [
+        372,
+        185
+       ]
+      ],
+      16,
+      "#b45309"
+     ],
+     [
+      "oval",
+      140,
+      175,
+      64,
+      58,
+      "#f59e0b"
+     ],
+     [
+      "poly",
+      [
+       [
+        90,
+        145
+       ],
+       [
+        118,
+        225
+       ],
+       [
+        75,
+        212
+       ]
+      ],
+      "#b45309"
+     ],
+     [
+      "poly",
+      [
+       [
+        190,
+        140
+       ],
+       [
+        215,
+        215
+       ],
+       [
+        175,
+        210
+       ]
+      ],
+      "#b45309"
+     ],
+     [
+      "oval",
+      132,
+      202,
+      28,
+      18,
+      "#fde68a"
+     ],
+     [
+      "oval",
+      132,
+      194,
+      11,
+      8,
+      "#1e293b"
+     ],
+     [
+      "rect",
+      122,
+      226,
+      86,
+      18,
+      "#ef4444"
+     ],
+     [
+      "oval",
+      165,
+      252,
+      14,
+      14,
+      "#fbbf24"
+     ],
+     [
+      "oval",
+      128,
+      278,
+      34,
+      20,
+      "#fde68a"
+     ],
+     [
+      "oval",
+      225,
+      286,
+      36,
+      20,
+      "#fde68a"
+     ]
+    ],
+    "x": 760,
+    "y": 730,
+    "size": 1.35,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": null,
+    "arm": 0
+   },
+   {
+    "what": "blindfold",
+    "shapes": [
+     [
+      "line",
+      [
+       [
+        45,
+        195
+       ],
+       [
+        355,
+        195
+       ]
+      ],
+      28,
+      "#0f172a"
+     ],
+     [
+      "oval",
+      140,
+      195,
+      62,
+      46,
+      "#1e293b"
+     ],
+     [
+      "oval",
+      260,
+      195,
+      62,
+      46,
+      "#1e293b"
+     ],
+     [
+      "line",
+      [
+       [
+        115,
+        198
+       ],
+       [
+        165,
+        198
+       ]
+      ],
+      10,
+      "#f87171"
+     ],
+     [
+      "line",
+      [
+       [
+        235,
+        198
+       ],
+       [
+        285,
+        198
+       ]
+      ],
+      10,
+      "#f87171"
+     ],
+     [
+      "rect",
+      185,
+      180,
+      30,
+      30,
+      "#1e293b"
+     ]
+    ],
+    "x": 679,
+    "y": 692,
+    "size": 0.48,
+    "turn": 0,
+    "move": "drop",
+    "text": "",
+    "at": [
+     114,
+     "fooled"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "zzz",
+    "shapes": [
+     [
+      "text",
+      "Z",
+      125,
+      295,
+      78,
+      "#38bdf8"
+     ],
+     [
+      "text",
+      "Z",
+      205,
+      210,
+      104,
+      "#0ea5e9"
+     ],
+     [
+      "text",
+      "Z",
+      295,
+      115,
+      126,
+      "#0284c7"
+     ],
+     [
+      "oval",
+      95,
+      335,
+      12,
+      12,
+      "#bae6fd"
+     ]
+    ],
+    "x": 875,
+    "y": 430,
+    "size": 0.85,
+    "turn": 0,
+    "move": "float",
+    "text": "",
+    "at": [
+     114,
+     "watchdogs"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "you",
+    "shapes": null,
+    "x": 1390,
+    "y": 670,
+    "size": 0.82,
+    "turn": 0,
+    "move": "shake",
+    "text": "",
+    "at": null,
+    "arm": 1
+   }
+  ],
+  "note": "Asleep on the job",
+  "hit": [
+   114,
+   "watchdogs"
+  ],
+  "kind": "free",
+  "at": [
+   114,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 105,
+  "place": "room",
+  "src": "Wikipedia: Enron scandal"
+ },
+ {
+  "headline": "Watchdogs Failed to Stop the Fraud",
+  "sub": "Andersen · Merrill Lynch · Parmalat",
+  "kind": "news",
+  "at": [
+   115,
+   ""
+  ],
+  "mood": "amused",
+  "seed": 109,
+  "place": "books",
+  "src": "Wikipedia: Enron scandal"
+ },
+ {
+  "items": [
+   {
+    "what": "sinkhole",
+    "shapes": [
+     [
+      "poly",
+      [
+       [
+        25,
+        180
+       ],
+       [
+        95,
+        140
+       ],
+       [
+        215,
+        135
+       ],
+       [
+        315,
+        152
+       ],
+       [
+        380,
+        185
+       ],
+       [
+        340,
+        255
+       ],
+       [
+        210,
+        272
+       ],
+       [
+        78,
+        248
+       ]
+      ],
+      "#334155"
+     ],
+     [
+      "poly",
+      [
+       [
+        45,
+        182
+       ],
+       [
+        108,
+        150
+       ],
+       [
+        212,
+        146
+       ],
+       [
+        302,
+        162
+       ],
+       [
+        360,
+        186
+       ],
+       [
+        322,
+        240
+       ],
+       [
+        210,
+        255
+       ],
+       [
+        95,
+        235
+       ]
+      ],
+      "#0f172a"
+     ],
+     [
+      "poly",
+      [
+       [
+        80,
+        190
+       ],
+       [
+        140,
+        166
+       ],
+       [
+        245,
+        165
+       ],
+       [
+        318,
+        190
+       ],
+       [
+        285,
+        228
+       ],
+       [
+        155,
+        232
+       ]
+      ],
+      "#020617"
+     ],
+     [
+      "poly",
+      [
+       [
+        15,
+        175
+       ],
+       [
+        65,
+        160
+       ],
+       [
+        45,
+        205
+       ]
+      ],
+      "#64748b"
+     ],
+     [
+      "poly",
+      [
+       [
+        355,
+        155
+       ],
+       [
+        390,
+        180
+       ],
+       [
+        360,
+        210
+       ]
+      ],
+      "#64748b"
+     ],
+     [
+      "line",
+      [
+       [
+        115,
+        250
+       ],
+       [
+        90,
+        290
+       ]
+      ],
+      8,
+      "#1e293b"
+     ],
+     [
+      "line",
+      [
+       [
+        285,
+        252
+       ],
+       [
+        320,
+        285
+       ]
+      ],
+      8,
+      "#1e293b"
+     ]
+    ],
+    "x": 1040,
+    "y": 890,
+    "size": 1.9,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": null,
+    "arm": 0
+   },
+   {
+    "what": "tower",
+    "shapes": [
+     [
+      "rect",
+      105,
+      35,
+      190,
+      340,
+      "#0284c7"
+     ],
+     [
+      "rect",
+      105,
+      35,
+      95,
+      340,
+      "#0ea5e9"
+     ],
+     [
+      "rect",
+      135,
+      15,
+      130,
+      24,
+      "#0f172a"
+     ],
+     [
+      "rect",
+      125,
+      68,
+      36,
+      42,
+      "#fef08a"
+     ],
+     [
+      "rect",
+      182,
+      68,
+      36,
+      42,
+      "#e0f2fe"
+     ],
+     [
+      "rect",
+      239,
+      68,
+      36,
+      42,
+      "#fef08a"
+     ],
+     [
+      "rect",
+      125,
+      130,
+      36,
+      42,
+      "#e0f2fe"
+     ],
+     [
+      "rect",
+      182,
+      130,
+      36,
+      42,
+      "#fef08a"
+     ],
+     [
+      "rect",
+      239,
+      130,
+      36,
+      42,
+      "#e0f2fe"
+     ],
+     [
+      "rect",
+      125,
+      192,
+      36,
+      42,
+      "#fef08a"
+     ],
+     [
+      "rect",
+      182,
+      192,
+      36,
+      42,
+      "#fef08a"
+     ],
+     [
+      "rect",
+      239,
+      192,
+      36,
+      42,
+      "#e0f2fe"
+     ],
+     [
+      "rect",
+      125,
+      254,
+      36,
+      42,
+      "#e0f2fe"
+     ],
+     [
+      "rect",
+      239,
+      254,
+      36,
+      42,
+      "#fef08a"
+     ]
+    ],
+    "x": 1040,
+    "y": 600,
+    "size": 1.28,
+    "turn": 15,
+    "move": "fall",
+    "text": "",
+    "at": [
+     115,
+     "swallows"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "stamp",
+    "shapes": [
+     [
+      "oval",
+      200,
+      200,
+      152,
+      152,
+      "#065f46"
+     ],
+     [
+      "oval",
+      200,
+      200,
+      130,
+      130,
+      "#10b981"
+     ],
+     [
+      "line",
+      [
+       [
+        120,
+        205
+       ],
+       [
+        175,
+        260
+       ],
+       [
+        285,
+        140
+       ]
+      ],
+      28,
+      "#ffffff"
+     ],
+     [
+      "text",
+      "SOFT OK",
+      200,
+      322,
+      34,
+      "#d1fae5"
+     ]
+    ],
+    "x": 540,
+    "y": 430,
+    "size": 0.85,
+    "turn": -12,
+    "move": "pop",
+    "text": "",
+    "at": [
+     115,
+     "checks"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "tab",
+    "shapes": [
+     [
+      "poly",
+      [
+       [
+        85,
+        30
+       ],
+       [
+        315,
+        30
+       ],
+       [
+        315,
+        355
+       ],
+       [
+        285,
+        335
+       ],
+       [
+        255,
+        358
+       ],
+       [
+        225,
+        335
+       ],
+       [
+        195,
+        358
+       ],
+       [
+        165,
+        335
+       ],
+       [
+        135,
+        358
+       ],
+       [
+        105,
+        335
+       ],
+       [
+        85,
+        355
+       ]
+      ],
+      "#ffffff"
+     ],
+     [
+      "rect",
+      85,
+      30,
+      230,
+      62,
+      "#dc2626"
+     ],
+     [
+      "text",
+      "TAB",
+      200,
+      76,
+      44,
+      "#ffffff"
+     ],
+     [
+      "text",
+      "OPEN",
+      200,
+      145,
+      46,
+      "#dc2626"
+     ],
+     [
+      "rect",
+      115,
+      178,
+      170,
+      12,
+      "#94a3b8"
+     ],
+     [
+      "rect",
+      115,
+      208,
+      145,
+      12,
+      "#94a3b8"
+     ],
+     [
+      "rect",
+      115,
+      238,
+      165,
+      12,
+      "#94a3b8"
+     ],
+     [
+      "rect",
+      115,
+      268,
+      125,
+      12,
+      "#94a3b8"
+     ],
+     [
+      "rect",
+      115,
+      298,
+      170,
+      12,
+      "#f87171"
+     ]
+    ],
+    "x": 1540,
+    "y": 470,
+    "size": 0.92,
+    "turn": 0,
+    "move": "rise",
+    "text": "",
+    "at": [
+     115,
+     "open"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Tab open till collapse",
+  "hit": [
+   115,
+   "swallows"
+  ],
+  "kind": "free",
+  "at": [
+   115,
+   "soft"
+  ],
+  "mood": "amused",
+  "seed": 112,
+  "place": "street",
+  "src": "Wikipedia: Enron scandal"
+ },
+ {
+  "items": [
+   {
+    "what": "lamp",
+    "shapes": [
+     [
+      "poly",
+      [
+       [
+        172,
+        115
+       ],
+       [
+        228,
+        115
+       ],
+       [
+        340,
+        365
+       ],
+       [
+        60,
+        365
+       ]
+      ],
+      "#fde68a"
+     ],
+     [
+      "oval",
+      200,
+      365,
+      140,
+      26,
+      "#fef08a"
+     ],
+     [
+      "rect",
+      194,
+      0,
+      12,
+      72,
+      "#1e293b"
+     ],
+     [
+      "poly",
+      [
+       [
+        162,
+        72
+       ],
+       [
+        238,
+        72
+       ],
+       [
+        258,
+        120
+       ],
+       [
+        142,
+        120
+       ]
+      ],
+      "#334155"
+     ],
+     [
+      "rect",
+      142,
+      112,
+      116,
+      12,
+      "#fbbf24"
+     ],
+     [
+      "oval",
+      200,
+      124,
+      20,
+      14,
+      "#fef9c3"
+     ]
+    ],
+    "x": 960,
+    "y": 460,
+    "size": 2.3,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": null,
+    "arm": 0
+   },
+   {
+    "what": "report",
+    "shapes": [
+     [
+      "poly",
+      [
+       [
+        68,
+        146
+       ],
+       [
+        338,
+        146
+       ],
+       [
+        368,
+        326
+       ],
+       [
+        38,
+        326
+       ]
+      ],
+      "#78350f"
+     ],
+     [
+      "poly",
+      [
+       [
+        72,
+        140
+       ],
+       [
+        328,
+        140
+       ],
+       [
+        356,
+        314
+       ],
+       [
+        44,
+        314
+       ]
+      ],
+      "#ffffff"
+     ],
+     [
+      "poly",
+      [
+       [
+        86,
+        154
+       ],
+       [
+        314,
+        154
+       ],
+       [
+        320,
+        180
+       ],
+       [
+        80,
+        180
+       ]
+      ],
+      "#0f766e"
+     ],
+     [
+      "text",
+      "REPORT",
+      200,
+      174,
+      24,
+      "#ffffff"
+     ],
+     [
+      "rect",
+      88,
+      200,
+      112,
+      10,
+      "#94a3b8"
+     ],
+     [
+      "rect",
+      84,
+      220,
+      116,
+      10,
+      "#94a3b8"
+     ],
+     [
+      "rect",
+      80,
+      240,
+      98,
+      10,
+      "#94a3b8"
+     ],
+     [
+      "rect",
+      76,
+      260,
+      110,
+      10,
+      "#94a3b8"
+     ],
+     [
+      "rect",
+      226,
+      250,
+      24,
+      42,
+      "#22c55e"
+     ],
+     [
+      "rect",
+      260,
+      232,
+      24,
+      60,
+      "#10b981"
+     ],
+     [
+      "rect",
+      294,
+      208,
+      24,
+      84,
+      "#059669"
+     ],
+     [
+      "poly",
+      [
+       [
+        318,
+        122
+       ],
+       [
+        326,
+        144
+       ],
+       [
+        348,
+        150
+       ],
+       [
+        326,
+        156
+       ],
+       [
+        318,
+        178
+       ],
+       [
+        310,
+        156
+       ],
+       [
+        288,
+        150
+       ],
+       [
+        310,
+        144
+       ]
+      ],
+      "#f59e0b"
+     ],
+     [
+      "poly",
+      [
+       [
+        82,
+        118
+       ],
+       [
+        87,
+        132
+       ],
+       [
+        101,
+        137
+       ],
+       [
+        87,
+        142
+       ],
+       [
+        82,
+        156
+       ],
+       [
+        77,
+        142
+       ],
+       [
+        63,
+        137
+       ],
+       [
+        77,
+        132
+       ]
+      ],
+      "#fbbf24"
+     ]
+    ],
+    "x": 960,
+    "y": 775,
+    "size": 1.05,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     116,
+     "report"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Crisp. Flat. Gleaming.",
+  "hit": [
+   116,
+   "report"
+  ],
+  "kind": "free",
+  "at": [
+   116,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 115,
+  "place": "room"
+ },
+ {
+  "items": [
+   {
+    "what": "lamp",
+    "shapes": [
+     [
+      "poly",
+      [
+       [
+        172,
+        115
+       ],
+       [
+        228,
+        115
+       ],
+       [
+        340,
+        390
+       ],
+       [
+        60,
+        390
+       ]
+      ],
+      "#fde68a"
+     ],
+     [
+      "oval",
+      200,
+      390,
+      140,
+      22,
+      "#fef08a"
+     ],
+     [
+      "rect",
+      194,
+      0,
+      12,
+      72,
+      "#1e293b"
+     ],
+     [
+      "poly",
+      [
+       [
+        162,
+        72
+       ],
+       [
+        238,
+        72
+       ],
+       [
+        258,
+        120
+       ],
+       [
+        142,
+        120
+       ]
+      ],
+      "#334155"
+     ],
+     [
+      "rect",
+      142,
+      112,
+      116,
+      12,
+      "#fbbf24"
+     ],
+     [
+      "oval",
+      200,
+      124,
+      20,
+      14,
+      "#fef9c3"
+     ]
+    ],
+    "x": 540,
+    "y": 450,
+    "size": 2.25,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": null,
+    "arm": 0
+   },
+   {
+    "what": "report",
+    "shapes": [
+     [
+      "poly",
+      [
+       [
+        68,
+        146
+       ],
+       [
+        338,
+        146
+       ],
+       [
+        368,
+        326
+       ],
+       [
+        38,
+        326
+       ]
+      ],
+      "#78350f"
+     ],
+     [
+      "poly",
+      [
+       [
+        72,
+        140
+       ],
+       [
+        328,
+        140
+       ],
+       [
+        356,
+        314
+       ],
+       [
+        44,
+        314
+       ]
+      ],
+      "#ffffff"
+     ],
+     [
+      "poly",
+      [
+       [
+        86,
+        154
+       ],
+       [
+        314,
+        154
+       ],
+       [
+        320,
+        180
+       ],
+       [
+        80,
+        180
+       ]
+      ],
+      "#0f766e"
+     ],
+     [
+      "text",
+      "REPORT",
+      200,
+      174,
+      24,
+      "#ffffff"
+     ],
+     [
+      "rect",
+      88,
+      200,
+      112,
+      10,
+      "#94a3b8"
+     ],
+     [
+      "rect",
+      84,
+      220,
+      116,
+      10,
+      "#94a3b8"
+     ],
+     [
+      "rect",
+      80,
+      240,
+      98,
+      10,
+      "#94a3b8"
+     ],
+     [
+      "rect",
+      76,
+      260,
+      110,
+      10,
+      "#94a3b8"
+     ],
+     [
+      "rect",
+      226,
+      250,
+      24,
+      42,
+      "#22c55e"
+     ],
+     [
+      "rect",
+      260,
+      232,
+      24,
+      60,
+      "#10b981"
+     ],
+     [
+      "rect",
+      294,
+      208,
+      24,
+      84,
+      "#059669"
+     ],
+     [
+      "poly",
+      [
+       [
+        318,
+        122
+       ],
+       [
+        326,
+        144
+       ],
+       [
+        348,
+        150
+       ],
+       [
+        326,
+        156
+       ],
+       [
+        318,
+        178
+       ],
+       [
+        310,
+        156
+       ],
+       [
+        288,
+        150
+       ],
+       [
+        310,
+        144
+       ]
+      ],
+      "#f59e0b"
+     ],
+     [
+      "poly",
+      [
+       [
+        82,
+        118
+       ],
+       [
+        87,
+        132
+       ],
+       [
+        101,
+        137
+       ],
+       [
+        87,
+        142
+       ],
+       [
+        82,
+        156
+       ],
+       [
+        77,
+        142
+       ],
+       [
+        63,
+        137
+       ],
+       [
+        77,
+        132
+       ]
+      ],
+      "#fbbf24"
+     ]
+    ],
+    "x": 540,
+    "y": 795,
+    "size": 0.82,
+    "turn": 0,
+    "move": "pop",
+    "text": "",
+    "at": [
+     117,
+     "gleam"
+    ],
+    "arm": 0
+   },
+   {
+    "what": "bigbill",
+    "shapes": [
+     [
+      "poly",
+      [
+       [
+        70,
+        22
+       ],
+       [
+        338,
+        22
+       ],
+       [
+        338,
+        382
+       ],
+       [
+        70,
+        382
+       ]
+      ],
+      "#1e293b"
+     ],
+     [
+      "poly",
+      [
+       [
+        60,
+        12
+       ],
+       [
+        324,
+        12
+       ],
+       [
+        324,
+        376
+       ],
+       [
+        296,
+        356
+       ],
+       [
+        268,
+        378
+       ],
+       [
+        240,
+        356
+       ],
+       [
+        212,
+        378
+       ],
+       [
+        184,
+        356
+       ],
+       [
+        156,
+        378
+       ],
+       [
+        128,
+        356
+       ],
+       [
+        100,
+        378
+       ],
+       [
+        60,
+        358
+       ]
+      ],
+      "#fffbeb"
+     ],
+     [
+      "rect",
+      60,
+      12,
+      264,
+      58,
+      "#dc2626"
+     ],
+     [
+      "text",
+      "REAL-WORLD BILL",
+      192,
+      50,
+      26,
+      "#ffffff"
+     ],
+     [
+      "text",
+      "Enron",
+      88,
+      108,
+      22,
+      "#475569"
+     ],
+     [
+      "text",
+      "$63.4B",
+      265,
+      112,
+      28,
+      "#dc2626"
+     ],
+     [
+      "rect",
+      82,
+      126,
+      220,
+      3,
+      "#e2e8f0"
+     ],
+     [
+      "text",
+      "Parmalat",
+      98,
+      162,
+      22,
+      "#475569"
+     ],
+     [
+      "text",
+      "$14.5B",
+      265,
+      166,
+      28,
+      "#dc2626"
+     ],
+     [
+      "rect",
+      82,
+      180,
+      220,
+      3,
+      "#e2e8f0"
+     ],
+     [
+      "text",
+      "Enron suit",
+      105,
+      216,
+      22,
+      "#475569"
+     ],
+     [
+      "text",
+      "$7.2B",
+      268,
+      220,
+      28,
+      "#dc2626"
+     ],
+     [
+      "rect",
+      82,
+      234,
+      220,
+      3,
+      "#e2e8f0"
+     ],
+     [
+      "text",
+      "WorldCom",
+      102,
+      270,
+      22,
+      "#475569"
+     ],
+     [
+      "text",
+      "$6.13B",
+      265,
+      274,
+      28,
+      "#dc2626"
+     ],
+     [
+      "rect",
+      82,
+      288,
+      220,
+      3,
+      "#e2e8f0"
+     ],
+     [
+      "text",
+      "Luckin",
+      90,
+      320,
+      22,
+      "#475569"
+     ],
+     [
+      "text",
+      "$180M",
+      268,
+      324,
+      28,
+      "#dc2626"
+     ],
+     [
+      "rect",
+      88,
+      334,
+      208,
+      30,
+      "#991b1b"
+     ],
+     [
+      "text",
+      "NEVER ERASED",
+      192,
+      356,
+      22,
+      "#fef2f2"
+     ]
+    ],
+    "x": 1300,
+    "y": 560,
+    "size": 2.0,
+    "turn": 0,
+    "move": "rise",
+    "text": "",
+    "at": [
+     117,
+     "giant"
+    ],
+    "arm": 0
+   }
+  ],
+  "note": "Never erased",
+  "hit": [
+   117,
+   "erased"
+  ],
+  "kind": "free",
+  "at": [
+   117,
+   ""
+  ],
+  "mood": "hushed",
+  "seed": 118,
+  "place": "room",
+  "last": 1
+ }
+]

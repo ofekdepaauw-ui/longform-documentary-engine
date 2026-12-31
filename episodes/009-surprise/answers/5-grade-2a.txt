@@ -1,0 +1,51 @@
+{
+  "scores": {
+    "opening hook": 9,
+    "storytelling": 8,
+    "retention": 8,
+    "originality": 8,
+    "factual accuracy": 10,
+    "clarity": 9,
+    "emotion": 8,
+    "pacing": 8,
+    "visual potential": 9,
+    "monetization suitability": 10
+  },
+  "unsupported": [
+    {
+      "words": "Enron proved the opposite.",
+      "why": "The provided facts [c1] show revenue increased but do not explicitly document the psychological state of Wall Street analysts or 'prove' that they ignore suspicion during explosive growth."
+    },
+    {
+      "words": "Outsiders only see the tidy numbers you hand them.",
+      "why": "While inferred by the nature of fraud, the facts don't explicitly state that outsiders *only* see what is handed to them, though they mention audits by Arthur Andersen and others [c7, c39]."
+    }
+  ],
+  "fixes": [
+    {
+      "words": "22% sentences opening on but/so/because...",
+      "problem": "The flow is too declarative and doesn't meet the target of 37-39% for breakout videos, making the logic feel disconnected.",
+      "do": "Rewrite transitions to use 'Because' and 'So' at the start of more sentences to link the fraud strategies to the consequences."
+    },
+    {
+      "words": "longest stretch without you: 235",
+      "problem": "Section 3 and early Section 4 dwell on historical narration for too long, exceeding the 209-word limit for high-retention scripts.",
+      "do": "Insert a 'you' address in the middle of Section 3, perhaps asking if the viewer would have believed Skilling's 'side of angels' interview."
+    },
+    {
+      "words": "Arthur Andersen, Enron's auditor, failed to stop it.",
+      "problem": "This section shifts into passive history and loses the 'you' framing.",
+      "do": "Change to: 'Your auditor, Arthur Andersen, fails to stop you. They later lose their license for destroying the evidence of your crimes.'"
+    },
+    {
+      "words": "Look at European dairy giant Parmalat.",
+      "problem": "Skip risk. Strangers might leave when the story shifts to a 20-year-old Italian dairy company.",
+      "do": "Connect it to the viewer faster: 'You decide to move your paper offshore, imitating an Italian dairy giant that forged a $3.9 billion check.'"
+    },
+    {
+      "words": "next attempt: move the fake proof offshore where your coworkers cannot see it.",
+      "problem": "The transition is good, but the 'you' focus is slightly weak here.",
+      "do": "Strengthen to: 'You need a mirage that your own staff can't debunk. So you move the fake proof offshore...'"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "scores": {
+    "opening hook": 7,
+    "storytelling": 6,
+    "retention": 6,
+    "originality": 4,
+    "factual accuracy": 7,
+    "clarity": 8,
+    "emotion": 6,
+    "pacing": 6,
+    "visual potential": 7,
+    "monetization suitability": 8
+  },
+  "unsupported": [
+    {
+      "words": "Attempt Three: offshore paperwork and forged letters bought roughly four years of survival",
+      "why": "The provided facts do not state that Parmalat's fraud or offshore structure lasted for four years; they only state when the black hole was discovered in December and the debt figures."
+    },
+    {
+      "words": "WorldCom strings the market along for twenty-four months of direct ledger manipulation",
+      "why": "The facts do not establish a 24-month duration for the ledger manipulation; they only document quarterly adjustments and events spanning 2001 to June 2002."
+    }
+  ],
+  "fixes": [
+    {
+      "words": "Enron, WorldCom, Parmalat, Luckin Coffee",
+      "problem": "Originality capped at 4/10 because it is a generic anthology of the four most heavily covered accounting scandals on YouTube (Enron, WorldCom, Parmalat, Luckin) that could appear on any fraud channel.",
+      "do": "Ditch the generic listicle of famous scandals or re-anchor the narrative around a fresh, deeply specific investigative angle rather than high-level textbook summaries."
+    },
+    {
+      "words": "For Attempt Two, you drop side partnerships entirely... For Attempt Three, you move the fake assets across the ocean... For your fourth attempt",
+      "problem": "Retention capped at 6/10 because the parts are modular and swappable; WorldCom and Parmalat occurred concurrently and have no causal progression.",
+      "do": "Build true chronological or technical escalation where each strategy directly responds to the closing of the previous loophole under post-Enron regulation, rather than pretending the viewer is sequentially starting new companies."
+    },
+    {
+      "words": "bought roughly four years of survival",
+      "problem": "States a specific four-year survival timeline for Parmalat that is absent from the provided source facts.",
+      "do": "Cut 'four years' and describe Parmalat's timeline strictly using the documented discovery of the €4 billion hole in December and subsequent bankruptcy."
+    },
+    {
+      "words": "twenty-four months of direct ledger manipulation",
+      "problem": "Alleges a specific 24-month duration for WorldCom's ledger edits not proven in the text.",
+      "do": "Rephrase to reference the quarterly adjustments leading up to the June 2002 admission rather than stating a 24-month duration."
+    },
+    {
+      "words": "So your main ledger... Because of two year-end deals... So watchdogs... So on February 7... Because your executive tone... So smooth media...",
+      "problem": "Heavy syntactic monotony with 39% of sentences starting with 'So' or 'Because', creating a predictable, formulaic voice.",
+      "do": "Vary sentence openings and structures; cut connective conjunctions at the start of paragraphs so the prose reads naturally instead of mechanically."
+    },
+    {
+      "words": "Parmalat's reported $2 billion in liabilities exploded into $14.5 billion in debt. The company plunged into bankruptcy burdened by €14.5 billion in actual debt.",
+      "problem": "Clashing currency units ($14.5 billion vs €14.5 billion) used interchangeably in back-to-back sentences.",
+      "do": "Clarify that the initial report and bankruptcy proceedings involved euros/dollars appropriately, or use consistent currency conversions."
+    },
+    {
+      "words": "Project Greyhawk booked about $85 million... Raptor I was invalid because counterparty Talon was not independent, backed by an oral side deal guaranteeing LJM",
+      "problem": "Skip risk: dropping five proper nouns (Greyhawk, Raptor I, Talon, LJM, Causey) in rapid succession reads like an SEC brief and causes cognitive overload.",
+      "do": "Focus on the mechanism—guaranteeing secret profits to fake partners—without bogging the viewer down in internal project codenames."
+    }
+  ]
+}

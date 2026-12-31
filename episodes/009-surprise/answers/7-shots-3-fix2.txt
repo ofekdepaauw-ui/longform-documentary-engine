@@ -1,0 +1,195 @@
+{
+  "shots": [
+    {
+      "line": 23,
+      "kind": "file",
+      "name": "SIDE ROOMS",
+      "sub": "Secret Binders",
+      "stamp": "SEALED",
+      "hit": "sealed"
+    },
+    {
+      "line": 24,
+      "kind": "chart",
+      "points": [
+        {
+          "value": "90.75",
+          "label": "Peak",
+          "size": 90,
+          "at": "stock"
+        },
+        {
+          "value": "1",
+          "label": "Floor",
+          "size": 1,
+          "at": "price"
+        }
+      ]
+    },
+    {
+      "line": 25,
+      "kind": "screen",
+      "title": "QUARTERLY EARNINGS",
+      "rows": [
+        {
+          "text": "Beat by: two cents",
+          "at": "estimates"
+        },
+        {
+          "text": "Reported: 34 cents",
+          "at": "report"
+        }
+      ]
+    },
+    {
+      "line": 26,
+      "kind": "score",
+      "label": "Hidden Gap ($)",
+      "before": "0",
+      "after": "$85M",
+      "hit": "million"
+    },
+    {
+      "line": 27,
+      "kind": "question",
+      "text": "Was Raptor I Independent?",
+      "hit": "independent"
+    },
+    {
+      "line": 28,
+      "kind": "money",
+      "from": "boss",
+      "to": "banker",
+      "fromName": "Fastow",
+      "toName": "LJM Partners",
+      "amount": "$11 million",
+      "hit": "profit"
+    },
+    {
+      "line": 29,
+      "kind": "quote",
+      "name": "Jeffrey Skilling, PBS",
+      "hit": "angels"
+    },
+    {
+      "line": 30,
+      "kind": "dates",
+      "dates": [
+        {
+          "top": "AUG 2000",
+          "num": "90.75",
+          "note": "High",
+          "at": "August"
+        },
+        {
+          "top": "NOV 2001",
+          "num": "1",
+          "note": "Crash",
+          "at": "November"
+        }
+      ]
+    },
+    {
+      "line": 31,
+      "kind": "building",
+      "name": "ENRON CORP",
+      "look": "office",
+      "action": "fall",
+      "note": "$63.4B Assets",
+      "hit": "assets"
+    },
+    {
+      "line": 32,
+      "kind": "crowd",
+      "value": "20,000",
+      "label": "Jobs Lost",
+      "say": "We lost everything!",
+      "hit": "employees"
+    },
+    {
+      "line": 33,
+      "kind": "free",
+      "items": [
+        {
+          "what": "shapes",
+          "shapes": [
+            ["rect", 480, 540, 200, 300, "#FFD700"],
+            ["rect", 480, 540, 210, 310, "#DAA520"],
+            ["text", "$40 billion", 480, 540, 30, "#000000"]
+          ],
+          "x": 480,
+          "y": 540,
+          "size": 1,
+          "move": "pop",
+          "text": "THE SUIT",
+          "at": "sued"
+        },
+        {
+          "what": "coin",
+          "x": 1200,
+          "y": 900,
+          "size": 0.5,
+          "move": "drop",
+          "text": "$7.2 billion",
+          "at": "recovered"
+        }
+      ],
+      "note": "A small fraction recovered",
+      "hit": "recovered"
+    },
+    {
+      "line": 34,
+      "kind": "tally",
+      "notes": [
+        {
+          "text": "Sold $60M stock",
+          "at": "sold"
+        }
+      ]
+    },
+    {
+      "line": 35,
+      "kind": "prison",
+      "who": "Skilling",
+      "sentence": "168 MONTHS",
+      "hit": "months"
+    },
+    {
+      "line": 36,
+      "kind": "court",
+      "verdict": "SETTLED",
+      "note": "$30 million paid",
+      "hit": "settled"
+    },
+    {
+      "line": 37,
+      "kind": "free",
+      "items": [
+        {
+          "what": "shapes",
+          "shapes": [
+            ["oval", 380, 380, 50, 50, "#FF0000"],
+            ["oval", 420, 420, 70, 70, "#FF4444"],
+            ["text", "BOOM", 400, 400, 50, "#FFFFFF"]
+          ],
+          "x": 400,
+          "y": 400,
+          "size": 1,
+          "move": "shake",
+          "at": "slipped"
+        },
+        {
+          "what": "envelope",
+          "x": 1200,
+          "y": 600,
+          "size": 1,
+          "move": "rise",
+          "text": "THE PAGE",
+          "at": "page"
+        }
+      ],
+      "note": "The stock slipped",
+      "hit": "slipped"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "scores": {
+    "opening hook": 7,
+    "storytelling": 6,
+    "retention": 5,
+    "originality": 5,
+    "factual accuracy": 8,
+    "clarity": 8,
+    "emotion": 5,
+    "pacing": 6,
+    "visual potential": 7,
+    "monetization suitability": 8
+  },
+  "unsupported": [
+    {
+      "words": "WorldCom admitted nearly $3.9 billion in misstatements, agreed to pay over $6.13 billion, and sent Ebbers to prison for 25 years.",
+      "why": "Claim [c34] specifies that Ebbers and his codefendants agreed to distribute over $6.13 billion in a class-action settlement, not WorldCom itself."
+    },
+    {
+      "words": "filed for bankruptcy on July 22, 2002, beating Enron's $63.4 billion record.",
+      "why": "Claim [c6] notes Enron was the largest until WorldCom, but neither [c6] nor [c28] provides WorldCom's asset total to prove it beat a '$63.4 billion record' directly in that sentence."
+    }
+  ],
+  "fixes": [
+    {
+      "words": "WorldCom admitted nearly $3.9 billion in misstatements, agreed to pay over $6.13 billion, and sent Ebbers to prison for 25 years.",
+      "problem": "Factual error: attributes the $6.13B settlement to WorldCom rather than Ebbers and his codefendants.",
+      "do": "Change to: 'WorldCom admitted nearly $3.9 billion in misstatements, while Ebbers and codefendants paid over $6.13 billion to settle with investors.'"
+    },
+    {
+      "words": "## 4. The Simple Number Trick ... ## 7. One Forged Check ... ## 9. Ghost Sales, Real Stores",
+      "problem": "Modular anthology structure allows sections to be rearranged at will, violating the retention rule and capping retention at 6/10.",
+      "do": "Create an escalating, interdependent ladder where each successive fraud technique is attempted because the previous escape route was legally or mathematically sealed off."
+    },
+    {
+      "words": "Entire script (Enron -> WorldCom -> Parmalat -> Luckin Coffee)",
+      "problem": "Retells standard case studies covered by every major business/fraud channel, triggering the originality cap of 5/10.",
+      "do": "Reframe the narrative through an uncommon angle—such as an interactive auditor stress-test or an escalating game of financial survival—rather than a traditional documentary recap."
+    },
+    {
+      "words": "I'm Tally. I count the holes behind tidy spreadsheets, and that jump made even my pencil stall.",
+      "problem": "Tally introduces herself as an accountant persona, but no actual score or quantified ledger is tracked across sections.",
+      "do": "Add an explicit, visual running tally at the end of each fraud attempt (e.g., 'Days survived: X | Real debt hidden: $Y') to keep actual score."
+    },
+    {
+      "words": "Lou Pai settled SEC insider trading claims for $30 million, minus a $6 million offset, plus $1.5 million.",
+      "problem": "Jarring standalone sentence at the end of Section 3 that halts narrative flow and triggers an immediate drop-off.",
+      "do": "Integrate Lou Pai into the executive sell-off sequence alongside Skilling or remove the isolated line entirely."
+    },
+    {
+      "words": "## 6. The Wrong Watchdogs",
+      "problem": "A pure expository transition section that pauses the narrative momentum to review Arthur Andersen and preview Parmalat.",
+      "do": "Merge the watchdog failures directly into the respective company breakdowns instead of creating a standalone momentum killer."
+    },
+    {
+      "words": "% sentences opening on but/so/because...: 7",
+      "problem": "Only 7% causal sentence connectors compared to the breakout target of 37-39%, creating a disjointed list of factual statements.",
+      "do": "Rewrite sentence transitions using causal conjunctions ('So when the cash vanished...', 'But because the auditor signed off...') to create propulsive momentum."
+    },
+    {
+      "words": "longest stretch without you: 228",
+      "problem": "Stretches over 200 words abandon the second-person perspective, lapsing into passive third-person documentary recitation.",
+      "do": "Re-anchor the viewer in the active decision-making seat every 100-120 words using direct address."
+    },
+    {
+      "words": "So here is the real answer to how long you could fake a billion-dollar company. Only until your paper has to touch one solid thing outside your desk.",
+      "problem": "The climax lacks a true narrative flip; it delivers an expected moral summary rather than a surprising realization.",
+      "do": "Deliver a sharp flip showing that the companies weren't brought down by forensic genius, but by routine operational friction that no financial engineering could avoid."
+    }
+  ]
+}

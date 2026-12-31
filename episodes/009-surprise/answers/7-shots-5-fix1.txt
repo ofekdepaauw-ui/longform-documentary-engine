@@ -1,0 +1,291 @@
+{
+  "shots": [
+    {
+      "line": 48,
+      "kind": "building",
+      "name": "WORLDCOM HQ",
+      "look": "office",
+      "action": "shake",
+      "note": "Numbers crack open",
+      "hit": "crack"
+    },
+    {
+      "line": 49,
+      "kind": "thing",
+      "object": "piggybank",
+      "note": "Sloppy bookkeeping",
+      "hit": "fine"
+    },
+    {
+      "line": 50,
+      "kind": "dates",
+      "dates": [
+        {
+          "top": "JUNE",
+          "num": "25",
+          "note": "Escape hatch slams shut",
+          "at": "June"
+        }
+      ]
+    },
+    {
+      "line": 51,
+      "kind": "compare",
+      "left": {
+        "value": "$3.9B",
+        "label": "WorldCom Misstated",
+        "size": 39,
+        "at": "misstatements"
+      },
+      "right": {
+        "value": "$63.4B",
+        "label": "Enron Record",
+        "size": 634,
+        "at": "Enron's"
+      }
+    },
+    {
+      "line": 52,
+      "kind": "people",
+      "people": [
+        "boss"
+      ],
+      "names": [
+        "Ebbers"
+      ],
+      "speaker": "boss",
+      "say": "You aren't going to church with a crook.",
+      "hit": "crook"
+    },
+    {
+      "line": 53,
+      "kind": "thing",
+      "object": "cabinet",
+      "note": "Nothing to hide",
+      "hit": "hide"
+    },
+    {
+      "line": 54,
+      "kind": "free",
+      "items": [
+        {
+          "what": "CFO Sullivan",
+          "shapes": [
+            [
+              "rect",
+              200,
+              250,
+              120,
+              200,
+              "#3b82f6"
+            ],
+            [
+              "oval",
+              200,
+              120,
+              60,
+              60,
+              "#ffdbac"
+            ],
+            [
+              "rect",
+              200,
+              220,
+              40,
+              80,
+              "#ffffff"
+            ],
+            [
+              "rect",
+              200,
+              260,
+              15,
+              100,
+              "#ef4444"
+            ],
+            [
+              "rect",
+              160,
+              400,
+              40,
+              150,
+              "#1e293b"
+            ],
+            [
+              "rect",
+              240,
+              400,
+              40,
+              150,
+              "#1e293b"
+            ]
+          ],
+          "x": 960,
+          "y": 600,
+          "size": 1,
+          "turn": 0,
+          "move": "spin",
+          "at": "turned"
+        }
+      ],
+      "note": "CFO turns on the boss",
+      "hit": "turned"
+    },
+    {
+      "line": 55,
+      "kind": "court",
+      "verdict": "GUILTY",
+      "note": "Sullivan cooperates",
+      "hit": "pleaded"
+    },
+    {
+      "line": 56,
+      "kind": "document",
+      "title": "PROMISSORY NOTE",
+      "lines": [
+        {
+          "text": "$408.2 Million",
+          "at": "promissory"
+        },
+        {
+          "text": "Ebbers Defaults",
+          "at": "defaulted"
+        }
+      ],
+      "stamp": "FORECLOSED",
+      "hit": "note"
+    },
+    {
+      "line": 57,
+      "kind": "tally",
+      "notes": [
+        {
+          "text": "9 Felony Counts",
+          "at": "felonies"
+        },
+        {
+          "text": "Found Guilty",
+          "at": "guilty"
+        }
+      ]
+    },
+    {
+      "line": 58,
+      "kind": "prison",
+      "who": "boss",
+      "sentence": "25 Years",
+      "hit": "sentenced"
+    },
+    {
+      "line": 59,
+      "kind": "free",
+      "items": [
+        {
+          "what": "Mercedes",
+          "shapes": [
+            [
+              "rect",
+              200,
+              280,
+              380,
+              100,
+              "#64748b"
+            ],
+            [
+              "poly",
+              [
+                [
+                  50,
+                  280
+                ],
+                [
+                  100,
+                  180
+                ],
+                [
+                  300,
+                  180
+                ],
+                [
+                  350,
+                  280
+                ]
+              ],
+              "#64748b"
+            ],
+            [
+              "oval",
+              100,
+              360,
+              45,
+              45,
+              "#0f172a"
+            ],
+            [
+              "oval",
+              300,
+              360,
+              45,
+              45,
+              "#0f172a"
+            ],
+            [
+              "rect",
+              200,
+              220,
+              150,
+              60,
+              "#bae6fd"
+            ],
+            [
+              "oval",
+              360,
+              240,
+              10,
+              10,
+              "#f1f5f9"
+            ]
+          ],
+          "x": 800,
+          "y": 800,
+          "size": 1.2,
+          "turn": 0,
+          "move": "right",
+          "at": "Mercedes-Benz"
+        }
+      ],
+      "note": "Driving to prison",
+      "hit": "drove"
+    },
+    {
+      "line": 60,
+      "kind": "crowd",
+      "value": "830,000",
+      "label": "Investors get settlement",
+      "say": "$6.13 Billion total",
+      "hit": "investors"
+    },
+    {
+      "line": 61,
+      "kind": "score",
+      "label": "Hidden Gap ($)",
+      "before": "$3.9B",
+      "after": "$0",
+      "hit": "match"
+    },
+    {
+      "line": 62,
+      "kind": "world",
+      "places": [
+        {
+          "text": "HQ Revealed",
+          "at": "staff's"
+        },
+        {
+          "text": "Offshore Shell",
+          "at": "offshore"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "scores": {
+    "opening hook": 7,
+    "storytelling": 6,
+    "retention": 6,
+    "originality": 5,
+    "factual accuracy": 7,
+    "clarity": 7,
+    "emotion": 6,
+    "pacing": 6,
+    "visual potential": 7,
+    "monetization suitability": 8
+  },
+  "unsupported": [
+    {
+      "words": "Attempt Three: offshore paperwork and forged letters bought roughly four years of survival",
+      "why": "Claims c39 through c42 detail the forged Bank of America check, liabilities, and bankruptcy debt, but do not state that the fraud survived for roughly four years."
+    },
+    {
+      "words": "WorldCom strings the market along for twenty-four months of direct ledger manipulation",
+      "why": "Claims c27 through c38 describe quarterly round-dollar entries and misstatements, but do not state that the ledger manipulation lasted twenty-four months."
+    },
+    {
+      "words": "before an anonymous dossier and internal transaction logs exposed $310 million in phantom sales",
+      "why": "Fact c44 states an internal investigation found fabricated sales, but the claims do not cite internal transaction logs."
+    }
+  ],
+  "fixes": [
+    {
+      "words": "Yet Enron reported revenues... Italian dairy titan Parmalat... Luckin Coffee expanded furiously",
+      "problem": "Originality cap triggered (5/10). Relying on Enron's Nigerian barges, WorldCom's round numbers, Parmalat's forged BoA check, and Luckin Coffee makes this an identical compilation to existing corporate fraud channels.",
+      "do": "Differentiate the narrative by stripping the high-level documentary recap tone. Re-anchor entirely around an adversarial decision-tree simulation where each accounting mechanism fails against a specific operational obstacle."
+    },
+    {
+      "words": "Chief financial officer Andrew Fastow and others built off-balance-sheet vehicles... Retail Energy Services would have shown at least a $60 million loss instead of a $40 million profit.",
+      "problem": "Skip check failure. The script enters a 312-word stretch without addressing the viewer ('you'), rattling off seven distinct SEC filings, entity names, and dollar figures in a row.",
+      "do": "Break the regulatory docket recital. Put the viewer back into the driver seat managing the fraud, cutting the statistical barrage down to one concrete transaction (the barges)."
+    },
+    {
+      "words": "So Kenneth Lay... So your shiny... So your main ledger... So when Enron... So watchdogs... So you tell yourself...",
+      "problem": "Monotonous pacing. 39% of sentences start with coordinating conjunctions, with 'So' opening almost every paragraph like a spoken tick.",
+      "do": "Vary sentence syntax and cut leading filler words. Start sentences directly on actions, physical details, or active declarations."
+    },
+    {
+      "words": "Tally checks the clock on Attempt Three: offshore paperwork and forged letters bought roughly four years of survival",
+      "problem": "Unsupported fact. The provided claims for Parmalat never mention a four-year survival duration.",
+      "do": "Replace 'bought roughly four years of survival' with verified facts from c39-c42, such as surviving until the discovery of the €4 billion black hole."
+    },
+    {
+      "words": "WorldCom strings the market along for twenty-four months of direct ledger manipulation",
+      "problem": "Unsupported timeline. The WorldCom claims mention quarterly adjustments totaling hundreds of millions, not a 24-month duration.",
+      "do": "Rephrase to state that the manual entries disguised consecutive quarters of operating results without inventing an exact two-year window."
+    },
+    {
+      "words": "before an anonymous dossier and internal transaction logs exposed $310 million in phantom sales",
+      "problem": "Fact inflation. Claim c44 attributes the discovery to an internal probe, not 'internal transaction logs'.",
+      "do": "Change 'internal transaction logs' to 'an internal investigation' to adhere strictly to c44."
+    },
+    {
+      "words": "That collapse wiped out 20,000 jobs. [c12] Arthur Andersen was found guilty...",
+      "problem": "Emotional detachment. The catastrophic human consequence (20,000 livelihoods wiped out) is tossed out as a dry statistical comma on the way to Arthur Andersen.",
+      "do": "Give the human fallout breathing room. Contrast the executives' golden parachutes directly against employees locked out of office towers with zeroed-out retirement accounts."
+    }
+  ]
+}

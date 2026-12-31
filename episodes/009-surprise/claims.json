@@ -1,0 +1,370 @@
+[
+ {
+  "id": "c1",
+  "kind": "press",
+  "claim": "Enron's reported revenues jumped more than 750% from 1996 to 2000, climbing from $13.3 billion to $100.7 billion.",
+  "quote": "Between 1996 and 2000, Enron's revenues increased by more than 750%, rising from $13.3 billion in 1996 to $100.7 billion in 2000.",
+  "url": "https://en.wikipedia.org/wiki/Enron_scandal",
+  "title": "Wikipedia: Enron scandal"
+ },
+ {
+  "id": "c2",
+  "kind": "press",
+  "claim": "Unlike trading firms such as Goldman Sachs and Merrill Lynch, which only reported trading or brokerage fees as revenue, Enron reported the full value of each trade as revenue.",
+  "quote": "Although trading companies such as Goldman Sachs and Merrill Lynch used the conventional \"agent model\" for reporting revenue (where only the trading or brokerage fee would be reported as revenue), Enron instead elected to report the entire value of each of its trades as revenue.",
+  "url": "https://en.wikipedia.org/wiki/Enron_scandal",
+  "title": "Wikipedia: Enron scandal"
+ },
+ {
+  "id": "c3",
+  "kind": "press",
+  "claim": "Using accounting loopholes, misused mark-to-market accounting, special purpose entities, and poor financial reporting, Enron executives under Kenneth Lay and Jeffrey Skilling hid billions of dollars in debt from failed deals and projects.",
+  "quote": "Several years later, when Jeffrey Skilling was hired, Lay developed a staff of executives that – by the use of accounting loopholes, the misuse of mark-to-market accounting, special purpose entities, and poor financial reporting – were able to hide billions of dollars in debt from failed deals and projects.",
+  "url": "https://en.wikipedia.org/wiki/Enron_scandal",
+  "title": "Wikipedia: Enron scandal"
+ },
+ {
+  "id": "c4",
+  "kind": "press",
+  "claim": "Chief financial officer Andrew Fastow and other Enron executives set up off-balance-sheet vehicles and complex financing deals described as too bewildering for most people to understand.",
+  "quote": "Fastow and other executives \"created off-balance-sheet vehicles, complex financing structures, and deals so bewildering that few people could understand them.\"",
+  "url": "https://en.wikipedia.org/wiki/Enron_scandal",
+  "title": "Wikipedia: Enron scandal"
+ },
+ {
+  "id": "c5",
+  "kind": "press",
+  "claim": "Enron's stock plunged from $90.75 per share in August 2000 to under $1 by late November 2001, leading shareholders to file a $40 billion lawsuit that eventually paid $7.2 billion.",
+  "quote": "Shareholders filed a $40 billion lawsuit, for which they were eventually partially compensated $7.2 billion, after the company's stock price plummeted from a high of US$90.75 per share in August 2000 to less than $1 by the end of November 2001.",
+  "url": "https://en.wikipedia.org/wiki/Enron_scandal",
+  "title": "Wikipedia: Enron scandal"
+ },
+ {
+  "id": "c6",
+  "kind": "press",
+  "claim": "Enron filed for Chapter 11 bankruptcy on December 2, 2001, with $63.4 billion in assets—at the time the largest corporate bankruptcy in U.S. history.",
+  "quote": "The deal failed, and on December 2, 2001, Enron filed for bankruptcy under Chapter 11 of the United States Bankruptcy Code. Enron's $63.4 billion in assets made it the largest corporate bankruptcy in U.S. history until the WorldCom scandal the following year.",
+  "url": "https://en.wikipedia.org/wiki/Enron_scandal",
+  "title": "Wikipedia: Enron scandal"
+ },
+ {
+  "id": "c7",
+  "kind": "press",
+  "claim": "Enron's auditor, Arthur Andersen LLC, was found guilty of illegally destroying documents tied to the SEC investigation, losing its public-company audit license and most customers before the Supreme Court overturned the ruling.",
+  "quote": "Arthur Andersen LLC was found guilty of illegally destroying documents relevant to the SEC investigation, which voided its license to audit public companies and effectively closed the firm. By the time the ruling was overturned at the Supreme Court, Arthur Andersen had lost the majority of its customers and had ceased operating.",
+  "url": "https://en.wikipedia.org/wiki/Enron_scandal",
+  "title": "Wikipedia: Enron scandal"
+ },
+ {
+  "id": "c8",
+  "kind": "press",
+  "claim": "In response to the scandal, Congress passed the Sarbanes-Oxley Act, increasing penalties for destroying, altering, or fabricating records in federal investigations or trying to defraud shareholders.",
+  "quote": "One piece of legislation, the Sarbanes–Oxley Act, increased penalties for destroying, altering, or fabricating records in federal investigations or for attempting to defraud shareholders.",
+  "url": "https://en.wikipedia.org/wiki/Enron_scandal",
+  "title": "Wikipedia: Enron scandal"
+ },
+ {
+  "id": "c9",
+  "kind": "press",
+  "claim": "At an Enron employee meeting, Jeffrey Skilling joked about the California energy crisis by comparing California to the Titanic, noting that at least the Titanic's lights stayed on when it went down.",
+  "quote": "Skilling joked about the California energy crisis at one meeting of Enron employees by asking, \"What is the difference between California and the Titanic? At least when the Titanic went down, the lights were on\".",
+  "url": "https://en.wikipedia.org/wiki/Jeffrey_Skilling",
+  "title": "Wikipedia: Jeffrey Skilling"
+ },
+ {
+  "id": "c10",
+  "kind": "press",
+  "claim": "In a March 28, 2001 PBS Frontline interview, Skilling said Enron executives were \"the good guys\" and \"on the side of angels.\"",
+  "quote": "On March 28, 2001, PBS's Frontline interviewed Skilling, where he claimed for Enron \"We are the good guys. We are on the side of angels\".",
+  "url": "https://en.wikipedia.org/wiki/Jeffrey_Skilling",
+  "title": "Wikipedia: Jeffrey Skilling"
+ },
+ {
+  "id": "c11",
+  "kind": "press",
+  "claim": "Roughly a month after resigning from Enron, Skilling sold nearly $60 million of his Enron stock, which prosecutors alleged he did using inside information about the coming bankruptcy.",
+  "quote": "About a month after quitting Enron, Skilling sold almost US$60 million of his stake in the company (in blocks of 10,000 to 500,000 shares), resulting in the prosecutors' allegation that he sold those shares with inside information of Enron's impending bankruptcy.",
+  "url": "https://en.wikipedia.org/wiki/Jeffrey_Skilling",
+  "title": "Wikipedia: Jeffrey Skilling"
+ },
+ {
+  "id": "c12",
+  "kind": "press",
+  "claim": "Enron's December 2001 bankruptcy cost 20,000 employees their jobs.",
+  "quote": "Enron's bankruptcy, the largest in U.S. history when it was filed during December 2001, cost 20,000 employees their jobs.",
+  "url": "https://en.wikipedia.org/wiki/Jeffrey_Skilling",
+  "title": "Wikipedia: Jeffrey Skilling"
+ },
+ {
+  "id": "c13",
+  "kind": "press",
+  "claim": "In 2013, the U.S. Department of Justice reached a deal cutting ten years off Skilling's sentence to 14 years; he moved to a halfway house in 2018 and was released from custody in 2019 after serving 12 years.",
+  "quote": "In 2013, following a further appeal, and earlier accusations that prosecutors had concealed evidence from Skilling's lawyers prior to his trial, the United States Department of Justice reached a deal with Skilling, which resulted in ten years being cut from his sentence, reducing it to 14 years. He was moved to a halfway house in 2018 and released from custody in 2019, after serving 12 years.",
+  "url": "https://en.wikipedia.org/wiki/Jeffrey_Skilling",
+  "title": "Wikipedia: Jeffrey Skilling"
+ },
+ {
+  "id": "c14",
+  "kind": "primary",
+  "claim": "The SEC alleged that Enron used two year-end 1999 deals with Merrill Lynch to add roughly $60 million to its fourth-quarter income—raising net income from $199 million to $259 million—and lift full-year earnings per share from $1.09 to $1.17.",
+  "quote": "Specifically, Enron used these transactions to add approximately $60 million to its fourth quarter of 1999 income (improving net income from $199 million to $259 million or 33 percent) and to increase its full year 1999 earnings per share from $1.09 to $1.17.",
+  "url": "https://www.sec.gov/newsroom/press-releases/2003-32-sec-charges-merrill-lynch-four-merrill-lynch-executives-aiding-abetting-enron-accounting-fraud",
+  "title": "SEC.gov | SEC Charges Merrill Lynch, Four Merrill Lynch Executives with Aiding and Abetting Enron Accounting Fraud"
+ },
+ {
+  "id": "c15",
+  "kind": "primary",
+  "claim": "The SEC complaint alleged that on December 29, 1999, Merrill Lynch bought an interest in Nigerian barges from Enron with an express understanding that Enron would arrange to take it back within six months at a specified return.",
+  "quote": "As alleged in the Commission’s complaint, the first transaction was an asset-parking arrangement whereby on Dec. 29, 1999, Merrill Lynch bought an interest in certain Nigerian barges from Enron with an express understanding that Enron would arrange for the sale of this interest by Merrill Lynch within six months at a specified rate of return.",
+  "url": "https://www.sec.gov/newsroom/press-releases/2003-32-sec-charges-merrill-lynch-four-merrill-lynch-executives-aiding-abetting-enron-accounting-fraud",
+  "title": "SEC.gov | SEC Charges Merrill Lynch, Four Merrill Lynch Executives with Aiding and Abetting Enron Accounting Fraud"
+ },
+ {
+  "id": "c16",
+  "kind": "primary",
+  "claim": "Without admitting or denying the SEC's allegations, Merrill Lynch agreed to pay $80 million in disgorgement, penalties, and interest and accepted a permanent anti-fraud injunction.",
+  "quote": "Merrill Lynch, without admitting or denying the allegations in the complaint, has agreed to pay $80 million dollars in disgorgement, penalties and interest and has agreed to the entry of a permanent anti-fraud injunction prohibiting future violations of the federal securities laws.",
+  "url": "https://www.sec.gov/newsroom/press-releases/2003-32-sec-charges-merrill-lynch-four-merrill-lynch-executives-aiding-abetting-enron-accounting-fraud",
+  "title": "SEC.gov | SEC Charges Merrill Lynch, Four Merrill Lynch Executives with Aiding and Abetting Enron Accounting Fraud"
+ },
+ {
+  "id": "c17",
+  "kind": "primary",
+  "claim": "The SEC alleged that if Enron had reported contract-related losses at its Enron Energy Services unit in its first-quarter 2001 Form 10-Q, its Retail Energy Services segment would have shown a loss of at least $60 million instead of the $40 million profit it reported.",
+  "quote": "Had Enron reported EES's contract-related losses in its Retail Energy Services segment, that segment would have shown a quarterly loss of at least $60 million, rather than a profit of $40 million as falsely reported in Enron's Form 10-Q for the first quarter of 2001.",
+  "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-20658",
+  "title": "SEC.gov | Lou L. Pai"
+ },
+ {
+  "id": "c18",
+  "kind": "primary",
+  "claim": "In settling the SEC's insider trading case, former Enron Energy Services CEO Lou Pai agreed to pay $30 million in disgorgement and prejudgment interest (minus a $6 million offset) plus a $1.5 million civil penalty.",
+  "quote": "Pai also agreed to pay $30 million in disgorgement and prejudgment interest (subject to a $6 million offset based on his prior waiver of insurance coverage for the benefit of Enron investors), plus a $1.5 million civil money penalty.",
+  "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-20658",
+  "title": "SEC.gov | Lou L. Pai"
+ },
+ {
+  "id": "c19",
+  "kind": "primary",
+  "claim": "The SEC's amended complaint alleged that by early 2001, undisclosed reserve accounts at Enron Wholesale held more than $1 billion in earnings.",
+  "quote": "By early 2001, Enron Wholesale’s undisclosed reserve accounts contained over $1 billion in earnings.",
+  "url": "https://www.sec.gov/newsroom/press-releases/2004-18-sec-charges-jeffrey-k-skilling-enrons-former-president-chief-executive-officer-chief-operating",
+  "title": "SEC.gov | SEC Charges Jeffrey K. Skilling, Enron’s Former President, Chief Executive Officer and Chief Operating Officer"
+ },
+ {
+  "id": "c20",
+  "kind": "primary",
+  "claim": "The SEC alleged that in mid-July 2000, after the second quarter had already ended, Skilling and others decided to beat Wall Street earnings estimates by two cents and report 34 cents per share.",
+  "quote": "For example, in mid-July 2000, well after the end of the second quarter, Skilling and others decided to beat Wall Street analysts’ quarterly earnings expectations by two cents a share and publicly report an earnings-per-share figure of 34 cents.",
+  "url": "https://www.sec.gov/newsroom/press-releases/2004-18-sec-charges-jeffrey-k-skilling-enrons-former-president-chief-executive-officer-chief-operating",
+  "title": "SEC.gov | SEC Charges Jeffrey K. Skilling, Enron’s Former President, Chief Executive Officer and Chief Operating Officer"
+ },
+ {
+  "id": "c21",
+  "kind": "primary",
+  "claim": "The SEC alleged that Enron's broadband unit, EBS, lacked both the broadband network Skilling claimed it had and the network control software needed to run it.",
+  "quote": "In reality, EBS had neither the broadband network that Skilling claimed, nor the critical proprietary network control software to run it.",
+  "url": "https://www.sec.gov/newsroom/press-releases/2004-18-sec-charges-jeffrey-k-skilling-enrons-former-president-chief-executive-officer-chief-operating",
+  "title": "SEC.gov | SEC Charges Jeffrey K. Skilling, Enron’s Former President, Chief Executive Officer and Chief Operating Officer"
+ },
+ {
+  "id": "c22",
+  "kind": "primary",
+  "claim": "The SEC alleged that a scheme called Project Greyhawk let Enron book about $85 million in earnings through a partnership holding Enron stock after a misleading analyst presentation pushed up the stock price.",
+  "quote": "Project Greyhawk allowed Enron to recognize, through its partnership interest in JEDI, approximately $85 million in earnings as a result of the manufactured increase in Enron stock from the false and misleading presentation at the analyst conference.",
+  "url": "https://www.sec.gov/newsroom/press-releases/2004-18-sec-charges-jeffrey-k-skilling-enrons-former-president-chief-executive-officer-chief-operating",
+  "title": "SEC.gov | SEC Charges Jeffrey K. Skilling, Enron’s Former President, Chief Executive Officer and Chief Operating Officer"
+ },
+ {
+  "id": "c23",
+  "kind": "primary",
+  "claim": "The SEC alleged that Enron's Raptor I hedging entity violated accounting rules because the counterparty Talon was not independent and Richard Causey and Andrew Fastow made an oral side deal guaranteeing LJM its $30 million investment back plus an $11 million profit.",
+  "quote": "The Raptor I structure, however, was invalid under applicable accounting rules because, among other things, (i) Talon was not independent from Enron and LJM’s investment in Talon was not at risk, and (ii) Causey and Fastow had entered into an oral side agreement that LJM would receive its initial investment in Talon ($30 million) plus a large profit ($11 million) from Enron, all prior to Talon engaging in any of the hedging transactions.",
+  "url": "https://www.sec.gov/newsroom/press-releases/2004-18-sec-charges-jeffrey-k-skilling-enrons-former-president-chief-executive-officer-chief-operating",
+  "title": "SEC.gov | SEC Charges Jeffrey K. Skilling, Enron’s Former President, Chief Executive Officer and Chief Operating Officer"
+ },
+ {
+  "id": "c24",
+  "kind": "primary",
+  "claim": "The SEC alleged that when no real third-party buyer could be found for part of Enron's Cuiaba project, Skilling and others had Enron \"sell\" it to Fastow's LJM partnership for $11.3 million.",
+  "quote": "When no true third-party buyer could be found, Skilling and others caused Enron to “sell” a portion of Enron’s interest in the Cuiaba project to LJM for $11.3 million.",
+  "url": "https://www.sec.gov/newsroom/press-releases/2004-18-sec-charges-jeffrey-k-skilling-enrons-former-president-chief-executive-officer-chief-operating",
+  "title": "SEC.gov | SEC Charges Jeffrey K. Skilling, Enron’s Former President, Chief Executive Officer and Chief Operating Officer"
+ },
+ {
+  "id": "c25",
+  "kind": "primary",
+  "claim": "The SEC alleged that the Cuiaba deal was actually asset parking that let Enron improperly record roughly $65 million in income across the third and fourth quarters of 1999.",
+  "quote": "Based on this purported “sale,” which was in fact an asset parking or warehousing arrangement, Enron improperly recognized approximately $65 million in income in the third and fourth quarters of 1999.",
+  "url": "https://www.sec.gov/newsroom/press-releases/2004-18-sec-charges-jeffrey-k-skilling-enrons-former-president-chief-executive-officer-chief-operating",
+  "title": "SEC.gov | SEC Charges Jeffrey K. Skilling, Enron’s Former President, Chief Executive Officer and Chief Operating Officer"
+ },
+ {
+  "id": "c26",
+  "kind": "primary",
+  "claim": "Under his May 2013 criminal resentencing agreement, Skilling was resentenced to 168 months in prison and ordered to pay about $42 million in restitution to the Enron Fair Fund, collected by seizing and liquidating his assets.",
+  "quote": "Skilling was re-sentenced to 168 months in prison and three years of supervised release, and ordered to pay approximately $42 million in restitution to the Enron Fair Fund for victims of the fraud, an amount the government collected from the seizure and liquidation of his assets.",
+  "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-23422",
+  "title": "SEC.gov | Jeffrey K. Skilling et al."
+ },
+ {
+  "id": "c27",
+  "kind": "press",
+  "claim": "When Bernard Ebbers left WorldCom in April 2002, his company-backed loans were combined into a $408.2 million promissory note; he defaulted in 2003 and WorldCom foreclosed on many of his assets.",
+  "quote": "As part of his departure, his loans were consolidated into a single $408.2 million promissory note. In 2003, Ebbers defaulted on the note and Worldcom foreclosed on many of his assets.",
+  "url": "https://en.wikipedia.org/wiki/Bernard_Ebbers",
+  "title": "Wikipedia: Bernard Ebbers"
+ },
+ {
+  "id": "c28",
+  "kind": "press",
+  "claim": "On June 25, 2002, WorldCom admitted to nearly $3.9 billion in accounting misstatements, and on July 22, 2002, it filed for bankruptcy.",
+  "quote": "On June 25, 2002, WorldCom admitted to nearly $3.9 billion in accounting misstatements and on July 22, 2002, it filed for bankruptcy.",
+  "url": "https://en.wikipedia.org/wiki/Bernard_Ebbers",
+  "title": "Wikipedia: Bernard Ebbers"
+ },
+ {
+  "id": "c29",
+  "kind": "press",
+  "claim": "Before a U.S. House committee on July 8, 2002, Ebbers said he had nothing to hide and believed no one would conclude he committed criminal or fraudulent conduct before invoking the Fifth Amendment.",
+  "quote": "At these hearings, Ebbers stated \"I do not believe I have anything to hide, I believe that no one will conclude that I engaged in any criminal or fraudulent conduct.\"",
+  "url": "https://en.wikipedia.org/wiki/Bernard_Ebbers",
+  "title": "Wikipedia: Bernard Ebbers"
+ },
+ {
+  "id": "c30",
+  "kind": "press",
+  "claim": "When fraud allegations surfaced in 2002, Ebbers told his church congregation they were not going to church with a crook and insisted no one would find he knowingly committed fraud.",
+  "quote": "\"I just want you to know you aren't going to church with a crook,\" he said. \"No one will find me to have knowingly committed fraud.\"",
+  "url": "https://en.wikipedia.org/wiki/Bernard_Ebbers",
+  "title": "Wikipedia: Bernard Ebbers"
+ },
+ {
+  "id": "c31",
+  "kind": "press",
+  "claim": "Federal prosecutors charged Ebbers with nine felonies—conspiracy, securities fraud, and seven counts of filing false statements with regulators—and a jury found him guilty of all charges on March 15, 2005.",
+  "quote": "On May 25, 2004, federal prosecutors increased the list of charges to 9 felonies: 1 count each of conspiracy and securities fraud, and 7 counts of filing false statements with securities regulators. On March 15, 2005, Ebbers was found guilty of all charges.",
+  "url": "https://en.wikipedia.org/wiki/Bernard_Ebbers",
+  "title": "Wikipedia: Bernard Ebbers"
+ },
+ {
+  "id": "c32",
+  "kind": "press",
+  "claim": "On July 13, 2005, federal judge Barbara S. Jones sentenced Ebbers to 25 years in federal prison.",
+  "quote": "On July 13, 2005, federal judge Barbara S. Jones, of the United States District Court for the Southern District of New York, sentenced Ebbers to 25 years in a federal prison in Louisiana.",
+  "url": "https://en.wikipedia.org/wiki/Bernard_Ebbers",
+  "title": "Wikipedia: Bernard Ebbers"
+ },
+ {
+  "id": "c33",
+  "kind": "press",
+  "claim": "On September 26, 2006, Ebbers drove himself to Oakdale Federal Correctional Institution in Louisiana in his Mercedes-Benz to begin serving his sentence.",
+  "quote": "Ebbers reported to Oakdale Federal Correctional Institution in Oakdale, Louisiana, on September 26, 2006, driving himself to the prison in his Mercedes-Benz vehicle.",
+  "url": "https://en.wikipedia.org/wiki/Bernard_Ebbers",
+  "title": "Wikipedia: Bernard Ebbers"
+ },
+ {
+  "id": "c34",
+  "kind": "press",
+  "claim": "In a class-action settlement approved in 2005, Ebbers and his codefendants agreed to pay more than $6.13 billion plus interest to over 830,000 WorldCom stock and bond holders.",
+  "quote": "The parties agreed that Ebbers and his codefendants would distribute over $6.13 billion, plus interest, to over 830,000 individuals and institutions that had held stocks and bonds in WorldCom at the time of its collapse.",
+  "url": "https://en.wikipedia.org/wiki/Bernard_Ebbers",
+  "title": "Wikipedia: Bernard Ebbers"
+ },
+ {
+  "id": "c35",
+  "kind": "press",
+  "claim": "After giving up nearly all his assets in the WorldCom settlement, Ebbers's wife was left with an estimated $50,000 in known assets.",
+  "quote": "After the settlement, Ebbers's wife was left with an estimated $50,000 in known assets.",
+  "url": "https://en.wikipedia.org/wiki/Bernard_Ebbers",
+  "title": "Wikipedia: Bernard Ebbers"
+ },
+ {
+  "id": "c36",
+  "kind": "primary",
+  "claim": "A federal superseding indictment alleged that Ebbers and CFO Scott Sullivan knew accounting adjustments were made in large, round-dollar amounts totaling hundreds of millions of dollars per quarter to disguise WorldCom's true results.",
+  "quote": "The Superseding Indictment charges that EBBERS and SULLIVAN knew that the aggregate effect of these adjustments - which were made in large, round-dollar amounts and consistently totaled hundreds of millions of dollars per quarter - was to present a materially false and misleading picture of WorldCom's true operating performance and financial results.",
+  "url": "https://archives.fbi.gov/archives/news/pressrel/press-releases/u.s.-charges-ex-worldcom-ceo-bernard-ebbers",
+  "title": "FBI — U.S. Charges Ex-Worldcom CEO Bernard Ebbers"
+ },
+ {
+  "id": "c37",
+  "kind": "primary",
+  "claim": "The superseding indictment alleged that Ebbers falsely told analysts in April 2001 he saw no \"storms on the horizon\" and falsely claimed on CNBC in February 2002 that WorldCom was financially sound with \"very conservative\" accounting.",
+  "quote": "For example, in an April 26, 2001, conference call with analysts, EBBERS falsely stated that he saw no \"storms on the horizon\" for WorldCom. In a February 7, 2002 CNBC interview, according to the Superseding Indictment, EBBERS falsely claimed that WorldCom was a \"sound financial company\" that had \"been very conservative\" in its accounting practices.",
+  "url": "https://archives.fbi.gov/archives/news/pressrel/press-releases/u.s.-charges-ex-worldcom-ceo-bernard-ebbers",
+  "title": "FBI — U.S. Charges Ex-Worldcom CEO Bernard Ebbers"
+ },
+ {
+  "id": "c38",
+  "kind": "primary",
+  "claim": "Former WorldCom CFO Scott Sullivan pleaded guilty in Manhattan federal court to all charges in the superseding indictment and agreed to cooperate with prosecutors.",
+  "quote": "Today, following the unsealing of the Superseding Indictment, SULLIVAN pled guilty in Manhattan federal court to all of the charges in the Superseding Indictment.",
+  "url": "https://archives.fbi.gov/archives/news/pressrel/press-releases/u.s.-charges-ex-worldcom-ceo-bernard-ebbers",
+  "title": "FBI — U.S. Charges Ex-Worldcom CEO Bernard Ebbers"
+ },
+ {
+  "id": "c39",
+  "kind": "press",
+  "claim": "Italian dairy giant Parmalat forged a $3.9 billion check from Bank of America and reported about $2 billion in liabilities—accepted by auditors Deloitte and Grant Thornton—before bankruptcy audits revealed $14.5 billion in debt.",
+  "quote": "It also forged a $3.9Bn check from Bank of America. The publicly listed company stated to investors that it had about $2Bn in liabilities (this figure was accepted by its auditors Deloitte and Grant Thornton International), but once audited more vigorously during the bankruptcy proceedings, it was discovered that the company's debt turned out to actually be $14.5Bn.",
+  "url": "https://en.wikipedia.org/wiki/Creative_accounting",
+  "title": "Wikipedia: Creative accounting"
+ },
+ {
+  "id": "c40",
+  "kind": "press",
+  "claim": "Italian investigators estimated that about €900 million (£607 million) in cash was diverted from Parmalat, including €400 million into travel and tourism assets.",
+  "quote": "The arrests came as investigators in Parma put the amount of cash diverted from Parmalat at about €900m (£607m), including €400m into travel and tourism assets.",
+  "url": "https://www.theguardian.com/business/2004/feb/17/corporatefraud.parmalat",
+  "title": "Police net widens on Parmalat family | Corporate governance | The Guardian"
+ },
+ {
+  "id": "c41",
+  "kind": "press",
+  "claim": "Investigators uncovered a Parmalat cover-up that used forged documents, records of nonexistent sales, and \"phantom\" executives—including an unwitting switchboard operator—allegedly running offshore group companies.",
+  "quote": "The cover-up involved forged documents, records of sales that never took place, and \"phantom\" executives (in one case an unwitting switchboard operator) allegedly running offshore companies which belonged to the group.",
+  "url": "https://www.theguardian.com/business/2004/feb/17/corporatefraud.parmalat",
+  "title": "Police net widens on Parmalat family | Corporate governance | The Guardian"
+ },
+ {
+  "id": "c42",
+  "kind": "press",
+  "claim": "Parmalat started unravelling after a €4 billion \"black hole\" was discovered in December, and the company filed for bankruptcy with €14.5 billion in debt.",
+  "quote": "Parmalat began unravelling with the discovery of a €4bn \"black hole\" in December. The company, burdened with €14.5bn in debt, has since filed for bankruptcy.",
+  "url": "https://www.theguardian.com/business/2004/feb/17/corporatefraud.parmalat",
+  "title": "Police net widens on Parmalat family | Corporate governance | The Guardian"
+ },
+ {
+  "id": "c43",
+  "kind": "press",
+  "claim": "Luckin Coffee expanded aggressively by spending three times as much as it earned.",
+  "quote": "Much of Luckin's expansion was fueled by an aggressive marketing strategy which saw the company spend three times as much as it earned to feed its growth.",
+  "url": "https://en.wikipedia.org/wiki/Luckin_Coffee",
+  "title": "Wikipedia: Luckin Coffee"
+ },
+ {
+  "id": "c44",
+  "kind": "press",
+  "claim": "After initially denying the allegations, Luckin announced on April 2, 2020, that an internal probe found COO Jian Liu fabricated around RMB 2.2 billion ($310 million) in 2019 sales.",
+  "quote": "On 2 April 2020, however, the company announced that an internal investigation found that its chief operating officer, Jian Liu, had fabricated the company's 2019 sales by \"around RMB2.2 billion\" (US$310 million).",
+  "url": "https://en.wikipedia.org/wiki/Luckin_Coffee",
+  "title": "Wikipedia: Luckin Coffee"
+ },
+ {
+  "id": "c45",
+  "kind": "press",
+  "claim": "In April 2020, Goldman Sachs said it would seize chairman Lu Zhengyao's Luckin shares after a $518 million margin loan default, and a $400 million bond sold just before the report plunged to 10 cents on the dollar.",
+  "quote": "In mid-April 2020, American investment bank Goldman Sachs announced that it would seize and sell the Luckin stock holdings of the company's chairman, Lu Zhengyao, after he defaulted on a $518 million margin loan. The $400 million bond offered just prior to Muddy Waters Research's release of the anonymous report also had imploded by 24 April 2020, with the notes selling as low as for 10 cents on the dollar value of bond.",
+  "url": "https://en.wikipedia.org/wiki/Luckin_Coffee",
+  "title": "Wikipedia: Luckin Coffee"
+ },
+ {
+  "id": "c46",
+  "kind": "press",
+  "claim": "On December 16, 2020, Luckin Coffee settled SEC accounting fraud charges for $180 million without admitting or denying allegations that it misstated revenue and expenses, inflated growth rates, and understated losses.",
+  "quote": "On 16 December 2020, the US SEC settled its accounting fraud case with the company for $180 million. The company agreed to the settlement without admitting or denying the SEC allegations which included defrauding investors by materially misstating revenue and expenses, inflating its growth rates, and understating its losses.",
+  "url": "https://en.wikipedia.org/wiki/Luckin_Coffee",
+  "title": "Wikipedia: Luckin Coffee"
+ }
+]

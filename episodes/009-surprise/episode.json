@@ -1,0 +1,29 @@
+{
+ "mode": "automated",
+ "stages": {
+  "topic": "done",
+  "sources": "done",
+  "facts": "done",
+  "plan": "done",
+  "script": "done",
+  "lines": "done",
+  "thumbnail and description": "done",
+  "shot list": "done"
+ },
+ "asked": {
+  "8-package": "9610c21abd9401ea",
+  "7-shots-1": "d46a6b62ee036f0c",
+  "7-shots-2": "218d60d996471889",
+  "7-shots-3": "6c46ef7e2bbd600b",
+  "7-shots-4": "cbcbc02d50811f48",
+  "7-shots-5": "d192403bdd34a670",
+  "7-shots-6": "9101d0924661692d",
+  "7-shots-7": "c8d3660146c1ff10",
+  "7-shots-8": "78bd41f5241e9fad",
+  "7-shots-9": "9898dc2c180c194a",
+  "7-shots-10": "48ae5788e65d2a80"
+ },
+ "made": {
+  "scenes.js": "8fe54b5fbff6450e"
+ }
+}

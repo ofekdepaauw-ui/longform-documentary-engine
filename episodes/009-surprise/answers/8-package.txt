@@ -1,0 +1,58 @@
+{
+  "thumbnails": [
+    {
+      "scene": "prop",
+      "words": ["IT", "PASSED"],
+      "shapes": [
+        ["poly", [[34, 132], [374, 96], [392, 278], [52, 314]], "#8A8F98"],
+        ["poly", [[24, 122], [364, 86], [382, 268], [42, 304]], "#e2e2e2"],
+        ["poly", [[24, 122], [364, 86], [368, 128], [28, 164]], "#1E6FFF"],
+        ["text", "BANK", 82, 126, 24, "#e2e2e2"],
+        ["line", [[254, 118], [336, 109]], 6, "#e2e2e2"],
+        ["line", [[286, 130], [338, 124]], 4, "#e2e2e2"],
+        ["line", [[48, 186], [126, 178]], 8, "#8A8F98"],
+        ["line", [[52, 212], [134, 203]], 8, "#8A8F98"],
+        ["poly", [[140, 158], [356, 135], [364, 212], [148, 235]], "#00B140"],
+        ["text", "$3.9B", 216, 188, 42, "#0d0d0d"],
+        ["line", [[196, 260], [346, 244]], 4, "#8A8F98"],
+        ["line", [[198, 256], [216, 224], [228, 262], [248, 230], [260, 258], [282, 236], [294, 254], [318, 238], [334, 246]], 6, "#E1251B"],
+        ["poly", [[42, 304], [118, 296], [36, 244]], "#0d0d0d"],
+        ["poly", [[38, 298], [108, 291], [34, 242]], "#E1251B"],
+        ["poly", [[34, 242], [108, 291], [86, 240]], "#8A8F98"],
+        ["line", [[124, 282], [156, 279]], 6, "#0d0d0d"],
+        ["line", [[168, 277], [186, 275]], 6, "#0d0d0d"],
+        ["line", [[198, 274], [248, 269]], 6, "#0d0d0d"],
+        ["line", [[260, 268], [294, 264]], 6, "#0d0d0d"],
+        ["line", [[308, 263], [352, 258]], 6, "#0d0d0d"]
+      ],
+      "why": "One crisp forged $3.9B bank check with a sloppy red signature and torn corner paired with 'IT PASSED' creates an instant curiosity gap—how could something that shaky ever clear?—using the high-contrast cut-paper object layout inspired by business outliers that pair a recognizable thing in trouble with a two-word verdict."
+    },
+    {
+      "scene": "prop",
+      "words": ["$14.5B", "OWED"],
+      "shapes": [
+        ["poly", [[40, 146], [358, 122], [378, 368], [58, 382]], "#E1251B"],
+        ["line", [[52, 294], [368, 276]], 10, "#0d0d0d"],
+        ["line", [[54, 326], [372, 308]], 10, "#0d0d0d"],
+        ["line", [[56, 356], [376, 338]], 10, "#0d0d0d"],
+        ["poly", [[98, 42], [308, 32], [322, 246], [274, 258], [234, 240], [192, 262], [152, 242], [112, 256]], "#0d0d0d"],
+        ["poly", [[88, 34], [298, 24], [312, 236], [266, 248], [226, 230], [184, 252], [144, 232], [102, 246]], "#e2e2e2"],
+        ["poly", [[88, 34], [298, 24], [301, 74], [91, 84]], "#00B140"],
+        ["text", "DEBT", 162, 58, 26, "#0d0d0d"],
+        ["line", [[246, 52], [284, 50]], 6, "#e2e2e2"],
+        ["text", "$2B", 162, 146, 56, "#0d0d0d"],
+        ["line", [[124, 184], [280, 176]], 8, "#8A8F98"],
+        ["line", [[126, 206], [244, 200]], 8, "#8A8F98"],
+        ["line", [[128, 226], [274, 218]], 8, "#8A8F98"]
+      ],
+      "why": "Showing a tidy $2B front sheet torn away above a towering red stack alongside '$14.5B OWED' delivers instant visual contrast and a shocking money-figure mismatch straight from Parmalat's real bankruptcy, making viewers stop to ask how more than seven times the printed debt stayed hidden."
+    },
+    {
+      "scene": "blind",
+      "words": ["SIGNED", "OFF"],
+      "why": "A red-blindfolded inspector paired with the blunt verdict 'SIGNED OFF' borrows the audit-failure outlier pattern—turning the watchdog question in the script into a half-second dark joke without needing to explain Arthur Andersen, Deloitte, or Grant Thornton in words."
+    }
+  ],
+  "intro": "How long can fake numbers survive before reality catches up? From Enron's off-balance-sheet partnerships and WorldCom's round-dollar edits to Parmalat's forged $3.9 billion Bank of America check and Luckin Coffee's fabricated sales, each disguise eventually ran into the exact same wall. Here is what actually exposed all four—and why weak watchdogs only gave the lies more room to grow.",
+  "invented": "The framing story of you running a company—sliding a crisp one-page report across a desk, stashing losses next door, editing numbers on TV, forging offshore paper, and slipping fake sales into real stores—is a fictional device built to walk through the real cases, alongside the narrator Tally."
+}

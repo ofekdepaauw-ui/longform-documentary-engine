@@ -32,7 +32,7 @@ def load_session():
 
 
 def prepare_wave(x, sr):
-    import librosa, numpy as np
+    import numpy as np
     x = np.asarray(x, dtype=np.float32)
     if x.ndim > 1:
         x = x.mean(axis=1)
@@ -40,6 +40,7 @@ def prepare_wave(x, sr):
     if x.size == 0:
         raise ValueError('cannot score empty audio')
     if sr != SR:
+        import librosa
         x = librosa.resample(x, orig_sr=sr, target_sr=SR)
     x = x / max(1e-6, float(abs(x).max())) * 0.8
     if x.size < MIN_SAMPLES:

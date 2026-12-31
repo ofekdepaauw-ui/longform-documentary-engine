@@ -1093,6 +1093,37 @@ video.studio-video {
   padding: 8px 12px;
 }
 
+.ram-toggle-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+}
+
+.cloud-run-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cloud-run-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  font-size: 12.6px;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1360px) {
   .topbar { padding: 12px 20px; }

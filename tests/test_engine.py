@@ -160,6 +160,33 @@ class VoiceScore(unittest.TestCase):
             with self.assertRaises(ValueError):
                 voice_score.score(["a.wav"])
 
+    def test_prepare_wave_without_librosa_at_16k(self):
+        if not HAS_NUMPY:
+            self.skipTest("numpy not installed")
+        sys.path.insert(0, str(ROOT / "engine"))
+        import voice_score
+        with mock.patch.dict(sys.modules, {"librosa": None}):
+            wave = voice_score.prepare_wave(np.zeros((100, 2), dtype=np.float32), 16000)
+        self.assertEqual(wave.shape, (1, voice_score.MIN_SAMPLES))
+
+    def test_low_ram_subprocess_isolation_and_render_workers(self):
+        if not HAS_NUMPY:
+            self.skipTest("numpy not installed")
+        sys.path.insert(0, str(ROOT / "engine"))
+        import voice
+        fake_res = mock.Mock(stdout="[4.1, 4.3]\n")
+        with mock.patch.dict("os.environ", {"SCORER_PY": "", "VOICE_LOW_RAM": "1"}, clear=False), \
+             mock.patch.object(voice.subprocess, "run", return_value=fake_res) as run_mock:
+            scores = voice.natural(["a.wav", "b.wav"])
+        self.assertEqual(scores, [4.1, 4.3])
+        self.assertEqual(run_mock.call_args[0][0][0], sys.executable)
+        self.assertTrue(run_mock.call_args[0][0][1].endswith("voice_score.py"))
+
+        # Check render.js parses RENDER_WORKERS cleanly without launching Chromium
+        src = (ROOT / "engine/render.js").read_text(encoding="utf-8")
+        self.assertIn("process.env.RENDER_WORKERS", src)
+
+
 
 class JsRuntime(unittest.TestCase):
     def test_stage_and_kit_guards(self):

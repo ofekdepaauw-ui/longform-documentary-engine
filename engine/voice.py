@@ -4,7 +4,7 @@ A take is thrown away when Whisper hears other words or when it stops while the 
 Of the clean ones, only those close to the most natural score stay (voice_score.py), then the liveliest or the calmest wins ("pick": wide / flat).
 No pitch effects: on 27 Dec they made 13 of 14 test takes sound less natural (up to 0.65 of 5) and the owner heard it.
 Writes voice/voice.wav, voice/lines.json (word times plus the loudness curve that moves Tally's mouth) and voice/report.txt."""
-import difflib, json, os, re, subprocess, sys
+import difflib, gc, json, os, re, subprocess, sys
 import numpy as np
 SR, ROOT = 44100, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 norm = lambda w: re.sub(r'[^a-z0-9.]', '', w.lower()).strip('.')
@@ -69,7 +69,7 @@ def trim(x):
     return x
 
 def natural(files):
-    py = os.environ.get('SCORER_PY')
+    py = os.environ.get('SCORER_PY') or (sys.executable if os.environ.get('VOICE_LOW_RAM') == '1' else '')
     if py:
         return json.loads(subprocess.run([py, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voice_score.py'), *files], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1])
     try: from voice_score import score
@@ -89,6 +89,12 @@ def main(ep, only=None):
     out = f'{ep}/voice'; os.makedirs(out, exist_ok=True)
     jett = dict(pretrained_model_name_or_path='Zyphra/ZONOS3-Mini', revision='8843977b1f3340c2bd8d7082692809ad5189e33c')   # exact versions, so a changed or hijacked upload is never loaded
     proc = AutoProcessor.from_pretrained(**jett); model = Zonos3MiniForConditionalGeneration.from_pretrained(**jett).eval()
+    low_ram = os.environ.get('VOICE_LOW_RAM') == '1'
+    if low_ram:
+        try:
+            torch.set_num_threads(max(1, min(4, int(os.environ.get('VOICE_THREADS') or 2))))
+        except (ValueError, RuntimeError):
+            pass
     with open(f'{ROOT}/library/voice/jett.json', encoding='utf-8') as f: who = torch.tensor(json.load(f)['jett'])[None]
     ears = WhisperModel('small.en', compute_type='int8', revision='d1d751a5f8271d482d14ca55d9e2deeebbae577f')
     f0 = lambda x: (lambda f: f[f > 0])(parselmouth.Sound(x.astype(float), SR).to_pitch(pitch_floor=60, pitch_ceiling=500).selected_array['frequency'])
@@ -96,7 +102,9 @@ def main(ep, only=None):
         torch.manual_seed(seed); say = re.sub(r'!$', '!! —', L.get('say', L['text']))
         q = proc.apply_chat_template([{'role': 'user', 'content': [{'type': 'audio'}, {'type': 'text', 'text': say}]}], tokenize=True, return_dict=True, language='en', speaker_embeddings=who, condition_values={'speaking_rate': L['rate'], 'loudness': -17, 'fmax': 20500})
         with torch.no_grad(): o = model.generate(**q, return_dict_in_generate=True)
-        return proc.decode(o.audio_sequences, input_ids=o.sequences)[0].float().numpy().flatten()
+        audio = proc.decode(o.audio_sequences, input_ids=o.sequences)[0].float().numpy().flatten()
+        del o, q
+        return audio
     def hear(x):
         segs, _ = ears.transcribe(librosa.resample(x, orig_sr=SR, target_sr=16000), word_timestamps=True, beam_size=5)
         return [[w.word.strip(), w.start, w.end] for s in segs for w in s.words]
@@ -122,6 +130,9 @@ def main(ep, only=None):
         tries = [f'{out}/try{i:02}_{k}.wav' for k in range(len(clean))]; marks = natural(tries); [os.remove(p) for p in tries]
         near = [k for k in range(len(clean)) if marks[k] >= max(marks) - .15]; k = (max if L['pick'] == 'wide' else min)(near, key=lambda k: clean[k][0]); _, x, h, end = clean[k]
         soundfile.write(f'{out}/{i:02}.wav', (x / max(1e-6, np.sqrt((x ** 2).mean())) * .07).astype(np.float32), SR, subtype='FLOAT'); _write_text(f'{out}/{i:02}.json', json.dumps({'words': h, 'natural': marks[k], 'ending': round(end)})); print(f'line {i}: naturalness {marks}, kept {marks[k]}', flush=True)
+        if low_ram:
+            clean.clear()
+            gc.collect()
     missing = [i for i in range(len(script)) if not os.path.exists(f'{out}/{i:02}.json')]
     if missing: sys.exit('still to record: ' + ' '.join(map(str, missing)))
     t, track, lines, report = .4, [np.zeros(int(.4 * SR))], [], []

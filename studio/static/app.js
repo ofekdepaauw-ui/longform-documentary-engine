@@ -24,6 +24,14 @@
     retentionResult: null,
     retentionEpisode: null,
     system: null,
+    cloud: null,
+    lowRam: (() => {
+      try {
+        return localStorage.getItem('studio_low_ram') !== '0';
+      } catch (_) {
+        return true;
+      }
+    })(),
     ultron: null,
     ultronOpen: true,
     newMode: 'ready-made',
@@ -358,11 +366,118 @@
         isRunning
           ? el('div', { class: 'action-row' }, el('span', { class: 'badge badge-accent', text: `Running: ${state.job.action} (${state.job.episode})` }), el('button', { type: 'button', class: 'btn btn-danger btn-sm', text: 'Stop cleanly', onClick: stopJob }))
           : null,
+        (() => {
+          const ramChk = el('input', {
+            type: 'checkbox',
+            checked: state.lowRam,
+            onChange: e => {
+              state.lowRam = Boolean(e.target.checked);
+              try {
+                localStorage.setItem('studio_low_ram', state.lowRam ? '1' : '0');
+              } catch (_) {}
+              toast(state.lowRam ? 'Low-RAM mode enabled (1 worker, identical quality)' : 'Standard worker mode enabled');
+            },
+          });
+          ramChk.checked = state.lowRam;
+          return el(
+            'div',
+            { class: 'ram-toggle-bar' },
+            el('label', { class: 'check-row', style: 'margin:0;' }, ramChk, el('span', { class: 'tiny', text: 'Low-RAM mode (1 worker, saves ~2–3 GB · identical 1080p quality)' })),
+            el('span', { class: 'tiny muted', text: 'On by default for 16 GB laptops' }),
+          );
+        })(),
         state.job && state.job.logs && state.job.logs.length
           ? el('pre', { class: 'log-box', id: 'job-log-box', text: state.job.logs.join('\n') })
           : el('p', { class: 'muted tiny', text: 'Live progress logs appear here when you run a step. Finished voice lines and rendered shots are always kept.' }),
       ),
     );
+
+    const cloud = state.cloud;
+    const cloudAuth = Boolean(cloud && cloud.gh_authenticated);
+    const cloudBadgeText = !cloud
+      ? 'Checking GitHub CLI…'
+      : cloudAuth
+        ? (cloud.is_private === false ? 'Public repo · Unlimited free minutes' : cloud.is_private === true ? 'Private repo · Uses monthly minutes' : 'GitHub CLI connected')
+        : '~80 MB laptop RAM · Setup needed';
+    const cloudBadgeCls = cloudAuth
+      ? (cloud.is_private === true ? 'badge-amber' : 'badge-sage')
+      : 'badge-amber';
+    const hasRelease = Boolean(cloud && Array.isArray(cloud.releases) && cloud.releases.some(r => r && r.tagName === ep.id));
+    const setupHint = (cloud && cloud.setup_hint) || 'sudo apt update && sudo apt install -y gh && gh auth login';
+    const cloudPanel = el(
+      'div',
+      { class: 'panel stack-sm' },
+      el(
+        'div',
+        { class: 'panel-head', style: 'margin-bottom:0;' },
+        el(
+          'div',
+          {},
+          el('h3', { text: 'Cloud render (GitHub Actions)' }),
+          el('span', { class: 'tiny muted', text: 'Runs Jett voice & 1080p rendering on GitHub servers while your laptop uses ~80 MB RAM.' }),
+        ),
+        el('span', { class: `badge ${cloudBadgeCls}`, text: cloudBadgeText }),
+      ),
+      !cloudAuth && cloud
+        ? el(
+            'div',
+            { class: 'ram-toggle-bar' },
+            el('span', { class: 'tiny mono soft', text: setupHint }),
+            el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Copy command', onClick: () => navigator.clipboard.writeText(setupHint).then(() => toast('Copied setup command', 'ok')) }),
+          )
+        : null,
+      el(
+        'div',
+        { class: 'action-row' },
+        el('button', {
+          type: 'button',
+          class: 'btn btn-primary btn-sm',
+          disabled: isRunning || !cloudAuth,
+          text: 'Render in Cloud (GitHub Actions)',
+          onClick: () => startJob({ action: 'cloud_render', mode: planMode, episode: ep.id }),
+        }),
+        hasRelease || cloudAuth
+          ? el('button', {
+              type: 'button',
+              class: `btn btn-sm ${hasRelease ? 'btn-sage' : ''}`,
+              disabled: isRunning || !cloudAuth,
+              text: hasRelease ? 'Download Finished Film' : 'Check / Download Release',
+              onClick: () => startJob({ action: 'cloud_download', episode: ep.id }),
+            })
+          : null,
+        el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Refresh Cloud', onClick: () => loadCloud(true) }),
+      ),
+      cloud && cloud.error
+        ? el('p', { class: 'tiny', style: 'margin:0;color:var(--brick);', text: `GitHub status notice: ${cloud.error}` })
+        : null,
+      cloud && Array.isArray(cloud.runs) && cloud.runs.length
+        ? el(
+            'div',
+            { class: 'cloud-run-list' },
+            ...cloud.runs.slice(0, 4).map(run => {
+              const st = run.conclusion || run.status || 'queued';
+              const badgeCls = st === 'success' ? 'badge-sage' : st === 'failure' || st === 'cancelled' ? 'badge-amber' : 'badge-accent';
+              const safeUrl = typeof run.url === 'string' && run.url.startsWith('https://github.com/') ? run.url : '';
+              return el(
+                'div',
+                { class: 'cloud-run-row' },
+                el(
+                  'div',
+                  { class: 'action-row' },
+                  el('span', { class: `badge ${badgeCls}`, text: st }),
+                  el('strong', { text: run.displayTitle || 'make-video.yml' }),
+                  run.createdAt ? el('span', { class: 'tiny muted mono', text: String(run.createdAt).slice(0, 16).replace('T', ' ') }) : null,
+                ),
+                safeUrl
+                  ? el('a', { href: safeUrl, target: '_blank', rel: 'noopener noreferrer', class: 'tiny', style: 'color:var(--accent);font-weight:600;', text: 'View run ↗' })
+                  : null,
+              );
+            }),
+          )
+        : null,
+      el('p', { class: 'muted tiny', style: 'margin:0;', text: 'Note: Cloud render pushes safe script/storyboard text to the public films branch (never performance.json, secrets, backups, or media).' }),
+    );
+    wrap.appendChild(cloudPanel);
 
     if (Array.isArray(d.checklist) && d.checklist.length) {
       const doneCount = d.checklist.filter(c => c.ok).length;
@@ -1406,26 +1521,28 @@
       return;
     }
 
+    const cloudAuth = Boolean(state.cloud && state.cloud.gh_authenticated);
     const checks = [
       ['Python', Boolean(s.python), s.python || 'Missing'],
       ['Narrator (Jett + ONNX scorer)', s.jett_installed, s.jett_installed ? 'Installed in ~/jett' : 'Run: bash setup.sh voice'],
       ['Node.js', Boolean(s.node), s.node || 'Run: bash setup.sh film'],
       ['ffmpeg / ffprobe', Boolean(s.ffmpeg && s.ffprobe), s.ffmpeg || 'Run: bash setup.sh'],
       ['Chromium renderer', s.chromium_installed, s.chromium_installed ? 'Ready' : 'Run: bash setup.sh film'],
+      ['Cloud Render (GitHub CLI)', Boolean(s.gh_installed && cloudAuth), cloudAuth ? `Connected${state.cloud && state.cloud.repo ? ` to ${state.cloud.repo}` : ''}` : s.gh_installed ? 'Installed — run: gh auth login' : 'Optional — sudo apt update && sudo apt install -y gh && gh auth login'],
       ['YouTube Research (yt-dlp)', Boolean(s.yt_dlp_installed), s.yt_dlp_installed ? 'Ready for live topic & channel scans' : 'Optional — python3 -m pip install --break-system-packages yt-dlp'],
-      ['Ultron local AI (Ollama)', s.ollama_online, s.ollama_online ? `${s.ollama_models.length} model(s) ready` : 'Optional — install Ollama and pull qwen2.5-coder:7b'],
-      ['Gemini API key', s.gemini_key_configured, s.gemini_key_configured ? 'Configured in environment (value hidden)' : 'Optional — save in ~/.studio_secrets'],
+      ['Ultron local AI (Ollama)', s.ollama_online, s.ollama_online ? `${s.ollama_models.length} model(s) ready (close Ollama when using Gemini to free ~5.5 GB)` : 'Optional — leave closed on 16 GB RAM when using Gemini'],
+      ['Gemini API key', s.gemini_key_configured, s.gemini_key_configured ? 'Configured (Ultron defaults to Gemini to save ~5.5 GB RAM)' : 'Optional — save in ~/.studio_secrets'],
     ];
 
-    const wslCfg = '[wsl2]\nmemory=12GB\nswap=8GB\nprocessors=4\nnetworkingMode=mirrored\n';
+    const wslCfg = '[wsl2]\nmemory=6GB\nswap=10GB\nprocessors=4\nnetworkingMode=mirrored\n';
     const mem = s.memory_gb || {};
 
     host.appendChild(
       el(
         'div',
         { class: 'page-head' },
-        el('div', {}, el('h1', { text: 'System & Windows 11 setup' }), el('p', { text: 'Local-only status check for running documentaries comfortably on a 16 GB RAM laptop.' })),
-        el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Refresh', onClick: loadSystem }),
+        el('div', {}, el('h1', { text: 'System & Windows 11 setup' }), el('p', { text: 'Crash-safe status check for running documentaries smoothly on a 16 GB RAM laptop.' })),
+        el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Refresh', onClick: () => { loadSystem(); loadCloud(true); } }),
       ),
     );
 
@@ -1452,10 +1569,10 @@
         el(
           'div',
           { class: 'panel-head', style: 'margin-bottom:0;' },
-          el('h3', { text: 'Recommended Windows 11 .wslconfig (16 GB RAM)' }),
+          el('h3', { text: 'Recommended Windows 11 .wslconfig (16 GB RAM — Crash-Safe)' }),
           el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Copy', onClick: () => navigator.clipboard.writeText(wslCfg).then(() => toast('Copied .wslconfig', 'ok')) }),
         ),
-        el('p', { class: 'soft tiny', text: 'Save this file at C:\\Users\\<You>\\.wslconfig and run "wsl --shutdown" once. It gives Jett enough memory to load smoothly while leaving ~4 GB for Windows.' }),
+        el('p', { class: 'soft tiny', text: 'Save this file at C:\\Users\\<You>\\.wslconfig and run "wsl --shutdown" once. Hard-caps WSL2 at 6 GB so it cannot starve Windows 11 (~10 GB stays free for Windows and your browser).' }),
         el('pre', { class: 'check-item mono', style: 'margin:0;', text: wslCfg }),
         mem.MemTotal ? el('p', { class: 'muted tiny', text: `Detected here: ${mem.MemTotal} GB RAM (${mem.MemAvailable ?? '?'} GB free), ${mem.SwapTotal ?? 0} GB swap${s.wsl_detected ? ' · WSL2 detected' : ''}.` }) : null,
       ),
@@ -1465,8 +1582,8 @@
       el(
         'div',
         { class: 'panel stack-sm' },
-        el('h3', { text: '16 GB RAM laptop tips' }),
-        el('p', { class: 'soft', style: 'margin:0;', text: 'Close heavy browser tabs while Jett records (loading peaks near 11 GB). This app already enforces one heavy job at a time. When you need to pause, click "Stop cleanly"—every finished voice line and rendered shot is saved and skipped next time you press continue.' }),
+        el('h3', { text: '16 GB RAM crash-prevention tips' }),
+        el('p', { class: 'soft', style: 'margin:0;', text: 'Use Cloud Render (GitHub Actions) inside any episode to keep laptop usage around ~80 MB RAM (free on public repos, identical 1080p quality). For local renders, keep Low-RAM mode checked (1 Chromium worker + isolated voice scorer saves ~2–3 GB) and close Ollama so Gemini handles Ultron with 0 MB laptop RAM (~5.5 GB saved). Clicking "Stop cleanly" always keeps finished voice lines and shots.' }),
       ),
     );
     host.appendChild(wrap);
@@ -1605,6 +1722,7 @@
     state.episodeDetail = null;
     showActiveView();
     renderEpisode();
+    if (!state.cloud) loadCloud();
     try {
       state.episodeDetail = await api(`/api/episodes/${encodeURIComponent(epId)}`);
       renderEpisode();
@@ -1657,18 +1775,31 @@
     await loadUltron();
   }
 
+  async function loadCloud(force = false) {
+    try {
+      state.cloud = await api(`/api/cloud/status${force ? '?force=1' : ''}`);
+      if (state.view === 'episode' && state.epTab === 'overview') renderEpisode();
+      if (state.view === 'system') renderSystem();
+    } catch (_) {
+      /* keep prior state on transient network error */
+    }
+  }
+
   async function loadSystem() {
     try {
       state.system = await api('/api/system');
       if (state.view === 'system') renderSystem();
+      if (!state.cloud) loadCloud();
     } catch (err) {
       toast(err.message, 'error');
     }
   }
 
   async function startJob(spec) {
+    const payload = { ...spec };
+    if (payload.low_ram === undefined) payload.low_ram = state.lowRam;
     try {
-      state.job = await api('/api/jobs/start', { method: 'POST', body: JSON.stringify(spec) });
+      state.job = await api('/api/jobs/start', { method: 'POST', body: JSON.stringify(payload) });
       toast(`Started: ${state.job.action}`, 'ok');
       renderTopbar();
       if (state.view === 'episode') renderEpisode();
@@ -1836,11 +1967,13 @@
               rounds: Number(document.getElementById('new-auto-rounds').value || 5),
               links: document.getElementById('new-auto-links').value.trim(),
               no_ai: document.getElementById('new-auto-offline').checked,
+              cloud: document.getElementById('new-auto-cloud').checked,
             }),
           });
+          const useCloud = document.getElementById('new-auto-cloud').checked;
           state.job = res.job;
           closeNewFilmModal();
-          toast('Automated writer started!', 'ok');
+          toast(useCloud ? 'Cloud render queued on GitHub Actions!' : 'Automated writer started!', 'ok');
           await loadEpisodes();
         }
       } catch (err) {
@@ -1923,9 +2056,14 @@
           await loadEpisodes();
           if (j.episode === 'research') {
             await loadGrowth(true);
-          } else if (state.view === 'episode' && state.currentEpisodeId) {
-            state.episodeDetail = await api(`/api/episodes/${encodeURIComponent(state.currentEpisodeId)}`).catch(() => state.episodeDetail);
-            renderEpisode();
+          } else {
+            if (j.action && String(j.action).includes('cloud')) {
+              await loadCloud(true);
+            }
+            if (state.view === 'episode' && state.currentEpisodeId) {
+              state.episodeDetail = await api(`/api/episodes/${encodeURIComponent(state.currentEpisodeId)}`).catch(() => state.episodeDetail);
+              renderEpisode();
+            }
           }
         }
       } catch (_) {}

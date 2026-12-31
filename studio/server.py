@@ -25,6 +25,7 @@ from typing import Any
 from ultron.agent import AgentError, _atomic_write, build_episode_checklist, sanitize_performance, validate_seo_dict
 
 from . import __version__
+from .cloud import CloudService
 from .jobs import JobError, JobManager
 from .ultron_bridge import UltronBridge
 
@@ -109,6 +110,7 @@ class StudioApp:
         self.requested_port = port
         self.csrf_token = secrets.token_urlsafe(32)
         self.jobs = JobManager(self.root)
+        self.cloud = CloudService(self.root)
         self.ultron = UltronBridge(self.root)
         self.server: ThreadingHTTPServer | None = None
         self.port = port
@@ -138,6 +140,7 @@ class StudioApp:
             "ffprobe": bool(shutil.which("ffprobe")),
             "chromium_installed": chromium_ok,
             "yt_dlp_installed": importlib.util.find_spec("yt_dlp") is not None,
+            "gh_installed": bool(shutil.which("gh")),
             "ollama_online": ultron_state["ollama_online"],
             "ollama_models": ultron_state["ollama_models"],
             "gemini_key_configured": bool(os.getenv("GEMINI_API_KEY", "").strip()),
@@ -239,6 +242,16 @@ class StudioApp:
             return {"ok": True, "episode": name, "warnings": warnings}
 
         if mode == "automated":
+            if bool(body.get("cloud", False)):
+                job = self.jobs.start({
+                    "action": "cloud_render",
+                    "mode": "automated",
+                    "topic": body.get("topic", ""),
+                    "minutes": body.get("minutes", 10),
+                    "rounds": body.get("rounds", 5),
+                    "links": body.get("links", ""),
+                })
+                return {"ok": True, "job": job}
             job = self.jobs.start({
                 "action": "auto",
                 "mode": "automated",
@@ -829,6 +842,10 @@ class StudioApp:
                         return
                     if path == "/api/playbooks":
                         self._send_json(app.playbooks())
+                        return
+                    if path == "/api/cloud/status":
+                        force = (qs.get("force") or [""])[0] == "1"
+                        self._send_json(app.cloud.status(force=force))
                         return
                     if path == "/api/jobs/current":
                         self._send_json(app.jobs.current())

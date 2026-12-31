@@ -363,6 +363,94 @@ class StudioServerTest(unittest.TestCase):
         self.assertEqual(label_p, "plan storyboard & assets")
         self.assertEqual(cmd_p[1:], [str(self.root / "tools/auto.py"), "--until", "shots", "--mode", "ready", "--id=001-demo"])
 
+    def test_v12_low_ram_smart_gemini_and_cloud_render(self):
+        from studio.cloud import copy_safe_episode_files
+        from studio.jobs import JobError
+        from studio.ultron_bridge import UltronBridge
+
+        # UltronBridge defaults to Gemini when GEMINI_API_KEY is set and ULTRON_PROVIDER is unset
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "fake-key", "ULTRON_PROVIDER": ""}, clear=False):
+            b_gem = UltronBridge(self.root)
+            self.assertEqual(b_gem._config.provider, "gemini")
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "fake-key", "ULTRON_PROVIDER": "ollama"}, clear=False):
+            b_oll = UltronBridge(self.root)
+            self.assertEqual(b_oll._config.provider, "ollama")
+
+        # Low-RAM env flags
+        _, _, _, env_low = self.app.jobs.build_command({"action": "lines", "episode": "001-demo", "low_ram": True})
+        self.assertEqual(env_low["RENDER_WORKERS"], "1")
+        self.assertEqual(env_low["VOICE_LOW_RAM"], "1")
+        self.assertEqual(env_low["OMP_NUM_THREADS"], "2")
+        _, _, _, env_std = self.app.jobs.build_command({"action": "lines", "episode": "001-demo", "low_ram": False})
+        self.assertNotIn("VOICE_LOW_RAM", env_std)
+
+        # cloud_render and cloud_download command builders & guards
+        cmd_cr, scope_cr, label_cr, _ = self.app.jobs.build_command({
+            "action": "cloud_render",
+            "mode": "ready-made",
+            "episode": "001-demo",
+        })
+        self.assertEqual(scope_cr, "001-demo")
+        self.assertEqual(label_cr, "render in cloud (GitHub Actions)")
+        self.assertEqual(cmd_cr[1:7], ["-m", "studio.cloud", "render", "--mode", "ready-made", "--episode"])
+        self.assertEqual(cmd_cr[7], "001-demo")
+
+        cmd_cd, scope_cd, _, _ = self.app.jobs.build_command({"action": "cloud_download", "episode": "009-cloud-new"})
+        self.assertEqual(scope_cd, "009-cloud-new")
+        self.assertEqual(cmd_cd[1:], ["-m", "studio.cloud", "download", "--episode", "009-cloud-new"])
+
+        with self.assertRaises(JobError):
+            self.app.jobs.build_command({"action": "cloud_download", "episode": "../bad"})
+        with self.assertRaises(JobError):
+            self.app.jobs.build_command({"action": "cloud_render", "mode": "ready-made", "episode": ""})
+
+        # Safe episode file sync excludes performance.json, run.json, backups, voice, and mp4/wav binaries
+        src_ep = self.root / "episodes/001-demo"
+        (src_ep / "seo.json").write_text('{"title": "Ok"}\n', encoding="utf-8")
+        (src_ep / "performance.json").write_text('{"revenue_usd": 999}\n', encoding="utf-8")
+        (src_ep / "run.json").write_text("{}\n", encoding="utf-8")
+        (src_ep / "sample.mp4").write_bytes(b"mp4")
+        (src_ep / "voice").mkdir(exist_ok=True)
+        (src_ep / "voice/00.wav").write_bytes(b"wav")
+        (src_ep / "upload").mkdir(exist_ok=True)
+        (src_ep / "upload/film.mp4").write_bytes(b"film")
+        (src_ep / ".ultron-backups").mkdir(exist_ok=True)
+        (src_ep / ".ultron-backups/old.md").write_text("backup", encoding="utf-8")
+        (src_ep / "answers/1-topic.txt").write_text("ans", encoding="utf-8")
+
+        dst_ep = self.root / "cloud_out/001-demo"
+        copied = copy_safe_episode_files(src_ep, dst_ep)
+        self.assertIn("script.md", copied)
+        self.assertIn("seo.json", copied)
+        self.assertIn("answers/1-topic.txt", copied)
+        for forbidden in ("performance.json", "run.json", "sample.mp4", "voice/00.wav", "upload/film.mp4", ".ultron-backups/old.md"):
+            self.assertNotIn(forbidden, copied)
+            self.assertFalse((dst_ep / forbidden).exists(), forbidden)
+
+        # GET /api/cloud/status when gh is missing and when mocked
+        with mock.patch("studio.cloud.shutil.which", return_value=None):
+            st, data, _ = self._req("GET", "/api/cloud/status?force=1")
+        self.assertEqual(st, 200)
+        info = json.loads(data)
+        self.assertFalse(info["gh_installed"])
+        self.assertFalse(info["gh_authenticated"])
+
+        fake_status = {
+            "gh_installed": True,
+            "gh_authenticated": True,
+            "repo": "ofekdepaauw-ui/longform-documentary-engine",
+            "is_private": False,
+            "url": "https://github.com/ofekdepaauw-ui/longform-documentary-engine",
+            "runs": [],
+            "releases": [{"tagName": "001-demo", "name": "001-demo"}],
+            "error": "",
+            "setup_hint": "",
+        }
+        with mock.patch.object(self.app.cloud, "status", return_value=fake_status):
+            st, data, _ = self._req("GET", "/api/cloud/status")
+        self.assertEqual(st, 200)
+        self.assertEqual(json.loads(data)["releases"][0]["tagName"], "001-demo")
+
 
 if __name__ == "__main__":
     unittest.main()

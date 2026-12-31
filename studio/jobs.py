@@ -53,6 +53,51 @@ class JobManager:
         if "NODE_PATH" not in env and (self.root / "node_modules").is_dir():
             env["NODE_PATH"] = str(self.root / "node_modules")
 
+        low_ram = bool(spec.get("low_ram", True))
+        if low_ram:
+            try:
+                req_workers = int(spec.get("workers") or 1)
+            except (TypeError, ValueError):
+                req_workers = 1
+            env["RENDER_WORKERS"] = str(req_workers if req_workers in (1, 2) else 1)
+            env["VOICE_LOW_RAM"] = "1"
+            env.setdefault("OMP_NUM_THREADS", "2")
+            env.setdefault("MKL_NUM_THREADS", "2")
+        else:
+            env.pop("VOICE_LOW_RAM", None)
+
+        if action == "cloud_render":
+            mode = str(spec.get("mode") or "ready-made").strip().lower()
+            if mode not in ("ready-made", "automated"):
+                raise JobError("Mode must be 'automated' or 'ready-made'.")
+            cmd = [sys.executable, "-m", "studio.cloud", "render", "--mode", mode]
+            if ep_id:
+                self._episode_dir(ep_id)
+                cmd += ["--episode", ep_id]
+            elif mode == "ready-made":
+                raise JobError("Ready-made cloud render needs an episode ID.")
+            try:
+                minutes = max(1, min(int(spec.get("minutes") or 10), 60))
+                rounds = max(1, min(int(spec.get("rounds") or 5), 15))
+            except (TypeError, ValueError) as exc:
+                raise JobError("Minutes and rounds must be integers.") from exc
+            cmd += ["--minutes", str(minutes), "--rounds", str(rounds)]
+            topic = str(spec.get("topic") or "").strip()
+            if mode == "automated" and not ep_id and topic:
+                cmd += ["--topic", topic]
+            links = " ".join(str(spec.get("links") or "").split())
+            if links:
+                cmd += ["--links", links]
+            if spec.get("accept"):
+                cmd.append("--accept")
+            return cmd, ep_id or "cloud", "render in cloud (GitHub Actions)", env
+
+        if action == "cloud_download":
+            if not ep_id or not EPISODE_NAME.fullmatch(ep_id):
+                raise JobError("Invalid episode name.")
+            cmd = [sys.executable, "-m", "studio.cloud", "download", "--episode", ep_id]
+            return cmd, ep_id, "download cloud film", env
+
         if action == "research_topics":
             if importlib.util.find_spec("yt_dlp") is None:
                 raise JobError("Install yt-dlp first: python3 -m pip install --break-system-packages yt-dlp")

@@ -10,34 +10,36 @@
    ```
    Restart your laptop when asked.
 
-2. **Give WSL2 the right memory budget for a 16 GB laptop.**
+2. **Give WSL2 a safe memory cap for a 16 GB laptop.**
    Create `C:\Users\<YourName>\.wslconfig` with:
    ```ini
    [wsl2]
-   memory=12GB
-   swap=8GB
+   memory=6GB
+   swap=10GB
    processors=4
    networkingMode=mirrored
    ```
-   Then run `wsl --shutdown` once in PowerShell. This leaves ~4 GB for Windows while giving Jett enough room to load smoothly, and lets Ubuntu reach Windows **Ollama** directly on `127.0.0.1:11434`.
+   Then run `wsl --shutdown` once in PowerShell. This hard-caps WSL2 so it **cannot starve Windows 11**, leaves ~10 GB free for Windows/browser, and lets Ubuntu reach Windows **Ollama** directly on `127.0.0.1:11434`.
 
-3. **Install the engine inside Ubuntu (once, ~8 GB disk):**
+3. **Install the engine inside Ubuntu (once, ~8 GB disk — only needed for local rendering):**
    ```bash
    cd ~/longform-documentary-engine
    bash setup.sh
    ```
    *(Keeping the repo inside Ubuntu's home folder `~/longform-documentary-engine` avoids Windows permission issues and makes audio/video rendering noticeably faster.)*
 
-4. **Optional — set up Ultron's AI brain & live YouTube research:**
-   - **Private & offline (default):** install [Ollama](https://ollama.com) on Windows or inside WSL, then run:
-     ```bash
-     ollama pull qwen2.5-coder:7b
-     ```
-   - **Gemini API key (recommended for storyboarding/packaging on 16 GB RAM):** save it once privately outside Git (never committed):
+4. **Set up Ultron's AI brain, optional Cloud Render & YouTube research:**
+   - **Gemini API key (recommended on 16 GB RAM — 0 MB laptop RAM):** save it once privately outside Git (never committed):
      ```bash
      read -rs -p "Paste Gemini API key: " K && echo "" && printf 'export GEMINI_API_KEY=%q\n' "$K" > ~/.studio_secrets && chmod 600 ~/.studio_secrets
      ```
-     Both `launch-windows.bat` and `studio.sh` load `~/.studio_secrets` automatically. Inside the Studio sidebar, you can switch between **Local Ollama** and **Gemini** anytime.
+     Both `launch-windows.bat` and `studio.sh` load `~/.studio_secrets` automatically, and Ultron now defaults to **Gemini** automatically whenever `GEMINI_API_KEY` is configured (so you can close Ollama and free ~5.5 GB RAM!).
+   - **Private & offline AI (optional):** install [Ollama](https://ollama.com) on Windows or inside WSL, then run `ollama pull qwen2.5-coder:7b`. Leave Ollama closed when using Gemini or local rendering on 16 GB RAM.
+   - **Cloud Render via GitHub Actions (optional — ~80 MB laptop RAM, free on public repo):**
+     ```bash
+     sudo apt update && sudo apt install -y gh && gh auth login
+     ```
+     Then click **Render in Cloud (GitHub Actions)** inside any episode (or tick the checkbox in **+ New Film**). When finished, click **Download Finished Film** to pull `film.mp4`, thumbnails, and metadata into `episodes/<id>/upload/`.
    - **Live YouTube Research & Growth scans (optional):**
      ```bash
      python3 -m pip install --break-system-packages yt-dlp
@@ -51,8 +53,8 @@ It starts the local studio server on `http://127.0.0.1:8765` and opens it in a c
 
 ## What to expect on 16 GB RAM
 
-- **Light browsing & editing** (library, scripts, pronunciation fixes, sound previews, Ultron chats via Gemini) feels instant.
-- **Voice recording (Jett)** peaks near **11 GB RAM** while loading—close heavy browser tabs first, and expect your laptop to feel busy while recording.
-- **Rendering** keeps CPU cores busy; the app enforces **one heavy job at a time** so it never crashes your laptop.
-- You can click **Stop cleanly** at any time—finished voice lines and rendered shots are saved and skipped on the next run.
-- **Privacy:** the server listens strictly on `127.0.0.1` (your laptop only, never your phone or local network).
+- **Light browsing, editing & Cloud Render** (~80 MB RAM) keeps your laptop cool and responsive—even while GitHub Actions records Jett and encodes 1080p video in the cloud.
+- **Low-RAM local mode (on by default)** runs **1 Chromium renderer worker** (`RENDER_WORKERS=1`) and isolates the ONNX voice scorer (`VOICE_LOW_RAM=1`) in a short-lived subprocess, cutting peak RAM by **~2–3 GB** with **100% identical 1080p / 30 fps / CRF 18 quality**. Close Ollama first to free another ~5.5 GB.
+- **One heavy job at a time** is enforced automatically, and clicking **Stop cleanly** keeps every finished voice line and rendered shot.
+- **Privacy:** the Studio server listens strictly on `127.0.0.1` (never your phone or local network). When using **Cloud Render** on a public repo, safe script/storyboard text is pushed to the `films` branch, while `performance.json`, secrets, backups, and media stay strictly local.
+

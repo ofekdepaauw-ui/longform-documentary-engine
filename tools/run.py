@@ -1,7 +1,7 @@
 """python3 tools/run.py episodes/<id>: from the approved script.md to a checked film. Run it again after any change or crash: it only redoes what is out of date.
   script.md -> script.json (lines.py) -> voice/ (engine/voice.py) -> picture.mp4 (only changed shots) -> sample.mp4 (mix.py) -> checks and a contact sheet (qc.py)
 It stops and says so when Claude has to write scenes.js or sound.json. --until voice stops after the recording.
-VOICE_PY = the Python with the voice model, SCORER_PY the one that rates recordings (default: where setup.sh puts them, ~/jett and ~/scorer). Approvals are the owner's: this never publishes."""
+VOICE_PY = the Python with the voice and ONNX scorer models (default: where setup.sh puts it, ~/jett); SCORER_PY is an optional override. Approvals are the owner's: this never publishes."""
 import argparse, hashlib, json, os, subprocess, sys
 from pathlib import Path
 from episode import alone, folder_of, node_env, notes, save as write
@@ -85,21 +85,31 @@ def produce(ep, until):
                 if subprocess.run([py, ROOT / c, ep]).returncode: sys.exit(f"{c} found a problem in script.md")
         lines = json.loads((ep / "script.json").read_text(encoding="utf-8")); sync_voice(v, lines)
         missing = lambda: [i for i in range(len(lines)) if not whole(v / f"{i:02}.json") or not (v / f"{i:02}.wav").exists()]
-        if missing() or done.get("voice") != sha(ep / "script.json") or not (v / "voice.wav").exists() or not whole(v / "lines.json"):
+        vmark, vsha = sha(ep / "script.json"), v / "voice.sha"
+        voice_done = done.get("voice") == vmark or (vsha.is_file() and vsha.read_text(encoding="utf-8").strip() == vmark)
+        if missing() or not voice_done or not (v / "voice.wav").exists() or not whole(v / "lines.json"):
             for i in missing(): (v / f"{i:02}.wav").unlink(missing_ok=True)   # a recording without its notes was broken off; voice.py would skip it
-            pythons = {k: os.environ.get(k) or str(Path.home() / d / "bin/python") for k, d in (("VOICE_PY", "jett"), ("SCORER_PY", "scorer"))}
+            voice_py = os.environ.get("VOICE_PY") or str(Path.home() / "jett/bin/python")
+            pythons = {"VOICE_PY": voice_py}
+            if os.environ.get("SCORER_PY"):
+                pythons["SCORER_PY"] = os.environ["SCORER_PY"]
             if gone := [k for k, p in pythons.items() if not Path(p).exists()]: sys.exit(f"The narrator is not installed ({', '.join(gone)}). Run: bash setup.sh voice")
-            done.pop("voice", None); save(); print(f"voice: {len(missing())} of {len(lines)} lines to record", flush=True); log = ep / "voice.log"
+            done.pop("voice", None); vsha.unlink(missing_ok=True); save(); print(f"voice: {len(missing())} of {len(lines)} lines to record", flush=True); log = ep / "voice.log"
             with open(log, "w") as f: code = subprocess.run([pythons["VOICE_PY"], "engine/voice.py", str(ep)], cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, env={"HF_HUB_DISABLE_TELEMETRY": "1", **os.environ, **pythons}).returncode
-            if code or missing(): sys.exit(f"voice stopped, lines still missing: {missing()}. End of {log}:\n" + tail(log) + "\nRecorded lines are kept: run the same command again.")
-            done["voice"] = sha(ep / "script.json"); save()
+            if code or missing() or not (v / "voice.wav").exists() or not whole(v / "lines.json"): sys.exit(f"voice stopped, lines still missing: {missing()}. End of {log}:\n" + tail(log) + "\nRecorded lines are kept: run the same command again.")
+            done["voice"] = vmark; write(vsha, vmark + "\n"); save()
         else: print("voice: up to date")
         if until == "voice": return
         need = [f for f in ("scenes.js", "sound.json") if not (ep / f).exists()]
         if need: sys.exit("Claude's turn: write " + " and ".join(need))
+        if (ep / "script.json").exists() and subprocess.run([py, ROOT / "tools/check_scenes.py", ep]).returncode: sys.exit("tools/check_scenes.py found a problem in scenes.js")
         # the renderer itself knows which shots are out of date
         step("picture", [ep / "scenes.js", v / "lines.json", ROOT / "library/pieces.js", *(ROOT / "engine" / f for f in ("stage.js", "render.js", "page.html"))], ep / "picture.mp4", ["node", "engine/render.js", ep, "--shots"], done, save, node_env())
-        step("mix", [ep / "picture.mp4", v / "voice.wav", v / "lines.json", ep / "sound.json", ROOT / "engine/mix.py"], ep / "sample.mp4", [py, "engine/mix.py", ep], done, save)
+        has_auto = whole(ep / "sound.json") and bool(json.loads((ep / "sound.json").read_text(encoding="utf-8")).get("auto"))
+        if has_auto:
+            step("cues", [ep / "scenes.js", v / "lines.json", ROOT / "library/pieces.js", ROOT / "engine/stage.js", ROOT / "engine/page.html", ROOT / "tools/cues.js"], ep / "cues.json", ["node", "tools/cues.js", ep], done, save, node_env())
+        mix_in = [ep / "picture.mp4", v / "voice.wav", v / "lines.json", ep / "sound.json", ROOT / "engine/mix.py"] + ([ep / "cues.json"] if has_auto else [])
+        step("mix", mix_in, ep / "sample.mp4", [py, "engine/mix.py", ep], done, save)
         mark = sha(ep / "sample.mp4", ROOT / "tools/qc.py")
         if done.get("checks") == mark: return print("checks: passed already")
         if subprocess.run([py, ROOT / "tools/qc.py", ep]).returncode: sys.exit(1)

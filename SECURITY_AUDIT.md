@@ -78,7 +78,7 @@ Files are written whole or not at all. Renumbering writes its plan first; a test
 
 ## Theoretical, or accepted
 
-- **torch 2.6.0** in `~/scorer` has published holes. Newer versions can't open the UTMOS model. It opens only that one checked file and our own recordings, in its own folder. Accepted; replace the scorer when there is a better one.
+- **torch 2.6.0** in `~/scorer` has published holes. Newer versions can't open the UTMOS model. It opens only that one checked file and our own recordings, in its own folder. Accepted; replace the scorer when there is a better one. **Resolved 31 Dec 2026:** `~/scorer` and `requirements/scorer.txt` were removed; `engine/voice_score.py` now runs the MIT-licensed `utmos22_strong.onnx` (pinned revision, SHA-256 verified) on `onnxruntime` inside `~/jett`.
 - **Text in sources that gives the AI orders** (prompt injection): the model has no tools, and code checks its answers: quotes must be word for word in the source, shots only of known kinds with plain values. A source can still make a script worse or unfair. Reading the film before upload is the defence.
 - **`transformers`** is one commit of its own repository, checked by SHA-256; pip-audit can't look it up.
 - **Python packages** are exact but without fingerprints; PyPI does not let a version be replaced.
@@ -103,4 +103,4 @@ Files are written whole or not at all. Renumbering writes its plan first; a test
 4. **Two-step login** on GitHub and Google, if it isn't on.
 5. **Actions settings** (https://github.com/ofekdepaauw-ui/longform-documentary-engine/settings/actions): choose "Read repository contents" as the default. The workflows name their own rights, so nothing breaks.
 6. **Branch protection** is free once the repository is public. On since 29 Dec 2026: main takes changes through a pull request only, so the film workflow saves its work on the branch `films`.
-7. **Claude plugins:** `.claude/settings.json` loads five outside plugin packs in their newest version. They can change what Claude does here. Not changed, because you asked for them; remove the ones you don't use.
+7. **Claude plugins:** `.claude/settings.json` loads five outside plugin packs. **Updated 31 Dec 2026:** all five GitHub marketplaces are now pinned to exact 40-character commit SHAs (`ref`; requires Claude Code v2.1.324+). Remove any pack you don't use; re-pin intentionally to update.

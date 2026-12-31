@@ -41,7 +41,7 @@ def say(p, warn):
         p = p[mood.end():]
         if mood[1].lower() in lines.MOOD: tag = f"*({mood[1].lower()})* "
         else: warn(f"unknown mood ({mood[1]}) left out. Moods: {', '.join(lines.MOOD)}")
-    p = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", p); p = re.sub(r"^\s*(?:[-*+]|\d+[.)])\s+(.*?)([.!?:;,]?)\s*$", lambda m: m[1] + (m[2] or "."), p, flags=re.M); p = re.sub(r"^\s*>\s?", "", p, flags=re.M)   # links, bullets, quotes
+    p = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", p); p = re.sub(r"^\s*(?:[-*+]|\d{1,2}[.)])\s+(.*?)([.!?:;,]?)\s*$", lambda m: m[1] + (m[2] or "."), p, flags=re.M); p = re.sub(r"^\s*>\s?", "", p, flags=re.M)   # links, bullets, quotes
     if m := re.match(r"\**(narrator|voice ?over|v\.?o\.?|tally|jett)\**\s*(\([^)]*\))?\s*:\**\s*", p, re.I): p = p[m.end():]; warn(f'speaker name not read aloud: "{m[0].strip()}"')
     def drop(m): warn(f'note not read aloud: "{m[0][:50]}"'); return " "
     p = re.sub(r"\[(?!c\d+\])[^\]\n]{0,300}\]", drop, p)
@@ -50,7 +50,10 @@ def say(p, warn):
     odd = {c for c in p if unicodedata.category(c) in ("So", "Sk", "Cf", "Co", "Cs", "Cn")}
     if odd: p = "".join(c for c in p if c not in odd); warn("emoji and special signs left out")
     p = re.sub(r"\s+([.,!?;:])", r"\1", re.sub(r"\s+", " ", p)).strip()
-    return tag + p if re.search(r"[A-Za-z0-9]", re.sub(r"\[c\d+\]", "", p)) else ""
+    if not re.search(r"[A-Za-z0-9]", re.sub(r"\[c\d+\]", "", p)):
+        if tag: warn(f'mood tag "{tag.strip()}" had no words after it')
+        return ""
+    return tag + p
 
 
 body = lambda md: [" ".join(p.split()) for p in md.split("\n## ", 1)[1].split("\n\n") if p.strip()]
@@ -72,6 +75,7 @@ def blocks(text):
 
 def prepare(text, title=""):
     """(script.md, [warnings]). A script that already has the engine's form comes back exactly as it was."""
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
     seen = []; warn = lambda s: s in seen or seen.append(s)
     whole, head = text, ENGINE.match(text)
     start, *notes = text.split("<!--"); text = start + "".join(n.partition("-->")[2] if "-->" in n else n for n in notes); text = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)
@@ -90,10 +94,10 @@ def prepare(text, title=""):
         if p := say(block, warn): part[1].append(p)
     parts = [q for q in [*parts, part] if q[1]]
     if len(parts) == 1 and not parts[0][0]:   # no headings: cut into parts, the way chapters and the shot list need it
-        cut = [["", []]]
+        cut, n = [["", []]], 0
         for p in parts[0][1]:
-            if sum(len(x.split()) for x in cut[-1][1]) >= PART: cut.append(["", []])
-            cut[-1][1].append(p)
+            if n >= PART: cut.append(["", []]); n = 0
+            cut[-1][1].append(p); n += len(p.split())
         parts = cut
         if len(parts) > 1: warn(f"no headings, so it is cut into {len(parts)} parts. Write `## Name` lines to choose your own chapters")
     md = f"# {title}\n" + "".join(f"\n## {i + 1}. {n or f'Part {i + 1}'}\n" + "".join(f"\n{p}\n" for p in ps) for i, (n, ps) in enumerate(parts))

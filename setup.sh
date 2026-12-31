@@ -15,7 +15,6 @@ pips() {   # pips <folder> <requirements> <torch packages...>: torch from its ow
 }
 if [ "$what" != film ]; then
   pips jett voice torch==2.16.0 torchaudio==2.11.1
-  pips scorer scorer torch==2.6.0
 fi
 
 node_from_nodejs_org() {   # the official download, checked against the fingerprint written here
@@ -25,13 +24,13 @@ node_from_nodejs_org() {   # the official download, checked against the fingerpr
     aarch64) cpu=arm64; sum=2c80687029b236cb3db838be270e061391b6cee0bf32ac9aa303a3f15c405152 ;;
     *) echo "Install Node 22 yourself, then run this again." >&2; exit 1 ;;
   esac
-  tmp=$(mktemp -d); curl -fsSL --proto '=https' -o "$tmp/node.tar.xz" "https://nodejs.org/dist/$v/node-$v-linux-$cpu.tar.xz"
-  echo "$sum  $tmp/node.tar.xz" | sha256sum -c --quiet || { rm -rf "$tmp"; echo "The Node download is not the file it should be; nothing was installed." >&2; exit 1; }
-  $root tar -xJf "$tmp/node.tar.xz" -C /usr/local --strip-components=1 --no-same-owner --exclude='*/README.md' --exclude='*/LICENSE' --exclude='*/CHANGELOG.md'; rm -rf "$tmp"
+  tmp=$(mktemp -d); trap 'rm -rf "$tmp"' RETURN; curl -fsSL --proto '=https' -o "$tmp/node.tar.xz" "https://nodejs.org/dist/$v/node-$v-linux-$cpu.tar.xz"
+  echo "$sum  $tmp/node.tar.xz" | sha256sum -c --quiet || { echo "The Node download is not the file it should be; nothing was installed." >&2; exit 1; }
+  $root tar -xJf "$tmp/node.tar.xz" -C /usr/local --strip-components=1 --no-same-owner --exclude='*/README.md' --exclude='*/LICENSE' --exclude='*/CHANGELOG.md'
 }
 if [ "$what" != voice ]; then
   python3 -c 'import numpy' 2>/dev/null || python3 -m pip install -q -r requirements/film.txt || python3 -m pip install -q --break-system-packages -r requirements/film.txt
-  command -v node >/dev/null || node_from_nodejs_org
+  (command -v node >/dev/null && node -e 'process.exit(parseInt(process.versions.node) < 20)') || node_from_nodejs_org
   npm ci --no-audit --no-fund --ignore-scripts
   export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}"
   $root env "PATH=$PATH" npx --no-install playwright install-deps chromium; npx --no-install playwright install chromium

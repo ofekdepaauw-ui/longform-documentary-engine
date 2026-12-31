@@ -247,6 +247,171 @@
    "loop": false,
    "ok": true,
    "pitch": "D2"
+  },
+  {
+   "name": "amb-city",
+   "file": "amb-city.ogg",
+   "files": [
+    "amb-city.ogg"
+   ],
+   "sound": "ambience/city",
+   "dur_s": 20.0,
+   "loop": true,
+   "ok": true
+  },
+  {
+   "name": "amb-crowd",
+   "file": "amb-crowd.ogg",
+   "files": [
+    "amb-crowd.ogg"
+   ],
+   "sound": "ambience/crowd",
+   "dur_s": 20.0,
+   "loop": true,
+   "ok": true
+  },
+  {
+   "name": "bark",
+   "file": "bark.ogg",
+   "files": [
+    "bark.ogg"
+   ],
+   "sound": "animal/bark",
+   "dur_s": 0.464,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "cash",
+   "file": "cash.ogg",
+   "files": [
+    "cash.ogg"
+   ],
+   "sound": "cash/register",
+   "dur_s": 2.89,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "cinematic-boom-01",
+   "file": "cinematic-boom-01.ogg",
+   "files": [
+    "cinematic-boom-01.ogg"
+   ],
+   "sound": "impact/boom",
+   "dur_s": 3.669,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "creak",
+   "file": "creak.ogg",
+   "files": [
+    "creak.ogg"
+   ],
+   "sound": "door/creak",
+   "dur_s": 3.022,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "gavel",
+   "file": "gavel.ogg",
+   "files": [
+    "gavel.ogg"
+   ],
+   "sound": "court/gavel",
+   "dur_s": 0.606,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "glass",
+   "file": "glass.ogg",
+   "files": [
+    "glass.ogg"
+   ],
+   "sound": "glass/break",
+   "dur_s": 0.776,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "heartbeat",
+   "file": "heartbeat.ogg",
+   "files": [
+    "heartbeat.ogg"
+   ],
+   "sound": "body/heartbeat",
+   "dur_s": 3.45,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "knock",
+   "file": "knock.ogg",
+   "files": [
+    "knock.ogg"
+   ],
+   "sound": "door/knock",
+   "dur_s": 0.859,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "reveal-impact-01",
+   "file": "reveal-impact-01.ogg",
+   "files": [
+    "reveal-impact-01.ogg"
+   ],
+   "sound": "impact/reveal",
+   "dur_s": 1.376,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "service-bell-01",
+   "file": "service-bell-01.ogg",
+   "files": [
+    "service-bell-01.ogg"
+   ],
+   "sound": "bell/service",
+   "dur_s": 1.266,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "short-video-whoosh-01",
+   "file": "short-video-whoosh-01.ogg",
+   "files": [
+    "short-video-whoosh-01.ogg"
+   ],
+   "sound": "whoosh/short",
+   "dur_s": 0.55,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "shutter",
+   "file": "shutter.ogg",
+   "files": [
+    "shutter.ogg"
+   ],
+   "sound": "camera/shutter",
+   "dur_s": 0.394,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "thunder",
+   "file": "thunder.ogg",
+   "files": [
+    "thunder.ogg"
+   ],
+   "sound": "weather/thunder",
+   "dur_s": 7.007,
+   "loop": false,
+   "ok": true
   }
  ]
 }

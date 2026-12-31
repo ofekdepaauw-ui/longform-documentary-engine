@@ -10,7 +10,7 @@ SR, ROOT = 44100, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 norm = lambda w: re.sub(r'[^a-z0-9.]', '', w.lower()).strip('.')
 
 UNITS = {w: i for i, w in enumerate('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split())}
-TENS = {w: 10 * i for i, w in enumerate('- - twenty thirty forty fifty sixty seventy eighty ninety'.split())}; ORD = {'first': 'one', 'second': 'two', 'third': 'three', 'fifth': 'five', 'ninth': 'nine', 'twelfth': 'twelve'}
+TENS = {w: 10 * i for i, w in enumerate('- - twenty thirty forty fifty sixty seventy eighty ninety'.split())}; ORD = {'first': 'one', 'second': 'two', 'third': 'three', 'fifth': 'five', 'eighth': 'eight', 'ninth': 'nine', 'twelfth': 'twelve'}
 def plain(words):
     """One spelling for both sides: Whisper writes $100 million where Jett says a hundred million dollars."""
     out, n, last = [], None, 0          # n = number being built, last = size of its last part
@@ -28,7 +28,7 @@ def plain(words):
         elif w == 'hundred': n, last = (n or 1) * 100, 100
         elif w == 'thousand': n, last = (n or 1) * 1000, 1000
         elif w == 'and' and last >= 100: continue
-        elif w in ('dollars', 'dollar', 'euros', 'pounds', 'percent', 'a', 'point'): flush()
+        elif w in ('dollars', 'dollar', 'euros', 'euro', 'pounds', 'pound', 'percent', 'a', 'point'): flush()
         elif w: flush(); out.append(w)
     flush(); return ''.join(out)
 for _a, _b in (('Eleven months', '11 months.'), ('a hundred million dollars', '$100 million'), ('In twenty twenty two it', 'In 2022, it'), ('October thirty-first, two thousand and one', 'October 31st, 2001'), ('one hundred and ten million euros', '€110 million'),
@@ -52,27 +52,45 @@ assert align(['a', '61', 'b'], [['A', 0, 1], ['sixty', 1, 2], ['one', 2, 3], ['b
 
 def tail(x):
     """How loud the last 30 ms are, in dB against the loud parts. Near 0 = the model stopped mid-sound."""
+    if len(x) < 441 * 3: return 0.0
     f = x[:len(x) // 441 * 441].reshape(-1, 441); d = 20 * np.log10(np.sqrt((f ** 2).mean(1)) + 1e-7); return float(d[-3:].max() - np.percentile(d, 95))
 _v = np.sin(np.arange(SR) * .05); assert tail(_v) > -5 and tail(_v * np.clip(1.5 - np.arange(SR) / SR * 1.6, 0, 1)) < -25
 
 def trim(x):
     """Cut silence only: from 40 ms before the first sound to 150 ms after the last one, with soft edges."""
-    e = np.sqrt(np.convolve(x ** 2, np.ones(441) / 441, 'same')); on = np.where(e > e.max() * .004)[0]
-    x = x[max(0, on[0] - 1764):on[-1] + 6615].copy(); x[:220] *= np.linspace(0, 1, 220); x[-1323:] *= np.linspace(1, 0, 1323); return x
+    if len(x) == 0: return x
+    e = np.sqrt(np.convolve(x ** 2, np.ones(441) / 441, 'same'))
+    if e.max() == 0: return x
+    on = np.where(e > e.max() * .004)[0]
+    x = x[max(0, on[0] - 1764):on[-1] + 6615].copy()
+    f_in, f_out = min(220, len(x)), min(1323, len(x))
+    if f_in > 0: x[:f_in] *= np.linspace(0, 1, f_in)
+    if f_out > 0: x[-f_out:] *= np.linspace(1, 0, f_out)
+    return x
 
 def natural(files):
     py = os.environ.get('SCORER_PY')
-    if not py: sys.exit('Set SCORER_PY to a Python with torch 2.6, librosa and soundfile: the naturalness check is not optional')
-    return json.loads(subprocess.run([py, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voice_score.py'), *files], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1])
+    if py:
+        return json.loads(subprocess.run([py, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voice_score.py'), *files], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1])
+    try: from voice_score import score
+    except ImportError: from engine.voice_score import score
+    return score(files)
+
+def _write_text(path, text):
+    part = f'{path}.part'
+    with open(part, 'w', encoding='utf-8') as f: f.write(text)
+    os.replace(part, path)
 
 def main(ep, only=None):
     import librosa, parselmouth, soundfile, torch
     from faster_whisper import WhisperModel
     from transformers import AutoProcessor, Zonos3MiniForConditionalGeneration
-    script = json.load(open(f'{ep}/script.json')); out = f'{ep}/voice'; os.makedirs(out, exist_ok=True)
+    with open(f'{ep}/script.json', encoding='utf-8') as f: script = json.load(f)
+    out = f'{ep}/voice'; os.makedirs(out, exist_ok=True)
     jett = dict(pretrained_model_name_or_path='Zyphra/ZONOS3-Mini', revision='8843977b1f3340c2bd8d7082692809ad5189e33c')   # exact versions, so a changed or hijacked upload is never loaded
     proc = AutoProcessor.from_pretrained(**jett); model = Zonos3MiniForConditionalGeneration.from_pretrained(**jett).eval()
-    who = torch.tensor(json.load(open(f'{ROOT}/library/voice/jett.json'))['jett'])[None]; ears = WhisperModel('small.en', compute_type='int8', revision='d1d751a5f8271d482d14ca55d9e2deeebbae577f')
+    with open(f'{ROOT}/library/voice/jett.json', encoding='utf-8') as f: who = torch.tensor(json.load(f)['jett'])[None]
+    ears = WhisperModel('small.en', compute_type='int8', revision='d1d751a5f8271d482d14ca55d9e2deeebbae577f')
     f0 = lambda x: (lambda f: f[f > 0])(parselmouth.Sound(x.astype(float), SR).to_pitch(pitch_floor=60, pitch_ceiling=500).selected_array['frequency'])
     def take(L, seed):
         torch.manual_seed(seed); say = re.sub(r'!$', '!! —', L.get('say', L['text']))
@@ -87,7 +105,9 @@ def main(ep, only=None):
         """Two-word lines get clipped by the model, so they are said with a second sentence; this cuts it off in the silence between."""
         h = hear(raw); j = next((k for k in range(1, len(h) - 1) if norm(h[k][0]) == 'and' and norm(h[k + 1][0]) == 'after'), None)
         if j is None: return raw
-        lo, hi = int(max(0, h[j - 1][2] - .15) * SR), int((h[j][1] + .1) * SR); e = np.convolve(raw[lo:hi] ** 2, np.ones(1764) / 1764, 'same'); return raw[:lo + int(e.argmin())]
+        lo, hi = max(0, min(len(raw), int(max(0, h[j - 1][2] - .15) * SR))), max(0, min(len(raw), int((h[j][1] + .1) * SR)))
+        if hi - lo < 1764: return raw
+        e = np.convolve(raw[lo:hi] ** 2, np.ones(1764) / 1764, 'same'); return raw[:lo + int(e.argmin())]
     for i, L in enumerate(script):
         if only and i not in only or not only and os.path.exists(f'{out}/{i:02}.wav'): continue
         clean = []
@@ -101,14 +121,17 @@ def main(ep, only=None):
         if not clean: print(f'line {i}: FAILED, ten takes and none clean. Slow it down or reword it.', flush=True); continue
         tries = [f'{out}/try{i:02}_{k}.wav' for k in range(len(clean))]; marks = natural(tries); [os.remove(p) for p in tries]
         near = [k for k in range(len(clean)) if marks[k] >= max(marks) - .15]; k = (max if L['pick'] == 'wide' else min)(near, key=lambda k: clean[k][0]); _, x, h, end = clean[k]
-        soundfile.write(f'{out}/{i:02}.wav', (x / max(1e-6, np.sqrt((x ** 2).mean())) * .07).astype(np.float32), SR, subtype='FLOAT'); json.dump({'words': h, 'natural': marks[k], 'ending': round(end)}, open(f'{out}/{i:02}.json', 'w')); print(f'line {i}: naturalness {marks}, kept {marks[k]}', flush=True)
-    if not all(os.path.exists(f'{out}/{i:02}.json') for i in range(len(script))): return print('still to record:', *[i for i in range(len(script)) if not os.path.exists(f'{out}/{i:02}.json')])
+        soundfile.write(f'{out}/{i:02}.wav', (x / max(1e-6, np.sqrt((x ** 2).mean())) * .07).astype(np.float32), SR, subtype='FLOAT'); _write_text(f'{out}/{i:02}.json', json.dumps({'words': h, 'natural': marks[k], 'ending': round(end)})); print(f'line {i}: naturalness {marks}, kept {marks[k]}', flush=True)
+    missing = [i for i in range(len(script)) if not os.path.exists(f'{out}/{i:02}.json')]
+    if missing: sys.exit('still to record: ' + ' '.join(map(str, missing)))
     t, track, lines, report = .4, [np.zeros(int(.4 * SR))], [], []
     for i, L in enumerate(script):
-        x, _ = soundfile.read(f'{out}/{i:02}.wav'); d = len(x) / SR; info = json.load(open(f'{out}/{i:02}.json')); h = info['words']; report.append(f"{i:02} {L['mood']:9} natural {info['natural']:.2f}  ending {info['ending']} dB  {L['text']}"); hop = SR // 30
-        e = np.array([np.sqrt((x[k:k + hop] ** 2).mean()) for k in range(0, len(x), hop)]); e = np.clip(e / np.percentile(e, 92), 0, 1)
+        x, _ = soundfile.read(f'{out}/{i:02}.wav'); d = len(x) / SR
+        with open(f'{out}/{i:02}.json', encoding='utf-8') as f: info = json.load(f)
+        h = info['words']; report.append(f"{i:02} {L['mood']:9} natural {info['natural']:.2f}  ending {info['ending']} dB  {L['text']}"); hop = SR // 30
+        e = np.array([np.sqrt((x[k:k + hop] ** 2).mean()) for k in range(0, len(x), hop)]); p92 = float(np.percentile(e, 92)) if len(e) else 0.0; e = np.clip(e / p92, 0, 1) if p92 > 0 else np.zeros_like(e)
         lines.append({'start': round(t, 3), 'end': round(t + d, 3), 'mood': L['mood'], 'words': [[w, round(a + t, 3), round(b + t, 3)] for w, a, b in align(L['text'].split(), h, d)], 'env': [round(float(v), 2) for v in e]})
         track += [x * 10 ** (L['gain'] / 20), np.zeros(int(L['pause'] * SR))]; t += (len(x) + int(L['pause'] * SR)) / SR
-    soundfile.write(f'{out}/voice.wav', np.concatenate(track).astype(np.float32), SR, subtype='FLOAT'); json.dump(lines, open(f'{out}/lines.json', 'w')); open(f'{out}/report.txt', 'w').write('\n'.join(report) + '\n'); print('\n'.join(report), f'\n{t:.1f}s')
+    soundfile.write(f'{out}/voice.wav', np.concatenate(track).astype(np.float32), SR, subtype='FLOAT'); _write_text(f'{out}/lines.json', json.dumps(lines)); _write_text(f'{out}/report.txt', '\n'.join(report) + '\n'); print('\n'.join(report), f'\n{t:.1f}s')
 
 if __name__ == '__main__': main(sys.argv[1].rstrip('/'), [int(a) for a in sys.argv[2:]])

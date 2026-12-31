@@ -5,7 +5,7 @@ READY-MADE   python3 tools/auto.py --script my-script.md   (or --script - to pas
              your script, checked and used as it is: no topic, research, facts, outline, script writing or grading -> then as below
 both         shot list, thumbnail, description (tools/brain.py asks a free AI model) -> run.py: voice, picture, sound, checks -> upload/
 Continue or change a film: python3 tools/auto.py --id 003-name. How it all works: docs/RUN_WITHOUT_CLAUDE.md, SCRIPT_MODE.md."""
-import argparse, collections, hashlib, html, json, os, re, subprocess, sys, unicodedata, urllib.parse
+import argparse, collections, hashlib, html, json, math, os, re, subprocess, sys, unicodedata, urllib.parse
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import brain, lines, ready, story, webfetch
@@ -52,9 +52,10 @@ def gather(ep, queries, urls):
     if f.exists(): return json.loads(f.read_text(encoding="utf-8"))
     out, more = [], []
     def page(u):
-        kind, h = fetch(u if "://" in u else "https://" + u, 2)
+        u = u if "://" in u else "https://" + u
+        kind, h = fetch(u, 2)
         t = page_text(h) if kind == "text/html" else h if kind == "text/plain" else ""
-        if len(t) > 900: title = re.search(r"(?i)<title[^<>]*>([^<]{1,400})", h); out.append({"title": html.unescape(title[1]).strip()[:120] if title else host(u), "url": u, "text": t}); print("  read", u, flush=True)
+        if len(t) > 900: title = re.search(r"(?i)<title[^<>]*>([^<]{1,400})", h); out.append({"title": " ".join(html.unescape(title[1]).split())[:120] if title else host(u), "url": u, "text": t}); print("  read", u, flush=True)
     for u in urls: page(u)
     for q in queries:
         s, links = wiki(q)
@@ -192,7 +193,7 @@ Breakout videos: {json.dumps(story.REF)}
 {markdown(out['title'], a)}
 
 Do the skip check: read it as a stranger with a thumb on the screen. Then compare every sentence about the real world with the facts. "unsupported" = sentences that say more than their fact proves, or are unfair to a living person (the invented "you" story is allowed). Then score each category 0 to 10, and give at most 10 concrete fixes, the most important first: which words, what is wrong, what to do.{JSON}""" + json.dumps({"scores": {c: 0 for c in CATS}, "unsupported": [{"words": "...", "why": "..."}], "fixes": [{"words": "...", "problem": "...", "do": "..."}]})
-    check = lambda g: [f"scores: {c} must be a number from 0 to 10" for c in CATS if not isinstance(g["scores"].get(c), (int, float)) or not 0 <= g["scores"][c] <= 10] + ([] if isinstance(g["fixes"], list) and isinstance(g["unsupported"], list) else ["fixes and unsupported must be lists"])
+    check = lambda g: [f"scores: {c} must be a number from 0 to 10" for c in CATS if not isinstance(g["scores"].get(c), (int, float)) or isinstance(g["scores"].get(c), bool) or not math.isfinite(g["scores"].get(c)) or not 0 <= g["scores"][c] <= 10] + ([] if isinstance(g["fixes"], list) and isinstance(g["unsupported"], list) else ["fixes and unsupported must be lists"])
     G = [ask(ep, f"5-grade-{n}{x}", p, check, start=1 + i) for i, x in enumerate("ab" if brain.has_key() or (ep / f"answers/5-grade-{n}b.txt").exists() else "a")]
     s = {c: sum(g["scores"][c] for g in G) / len(G) for c in CATS}
     return {"total": round(sum(s.values()), 1), "scores": s, "low": [c for c in CATS if s[c] < LOW], "unsupported": [u for g in G for u in g["unsupported"]], "fixes": [f for g in G for f in g["fixes"]]}
@@ -234,7 +235,7 @@ def script(ep, plan, out, claims, minutes, rounds, accept):
         try: a = improve(ep, n, best[1], best[2], out, claims, minutes)   # always from the best one, so a bad rewrite is dropped
         except brain.Useless as e: print(f"{e}\nNo usable rewrite, so the best script so far counts", flush=True); break
     ok, _, total = best[0]; a, g = best[1], best[2]
-    save(ep / "grades.md", f"{PASS} passes, no category under {LOW}, no unproven sentence.\n\n| Round | Score | Too low | Unproven |\n|---|---|---|---|\n" + "\n".join(log) + f"\n\nUsed: {total:g}/100, {'passed' if ok else 'NOT passed'}.\n" + "".join(f"\n- Still unproven: \"{u.get('words')}\" ({u.get('why')})" for u in g["unsupported"]) + "\n")
+    save(ep / "grades.md", f"{PASS} passes, no category under {LOW}, no unproven sentence.\n\n| Round | Score | Too low | Unproven |\n|---|---|---|---|\n" + "\n".join(log) + f"\n\nUsed: {total:g}/100, {'passed' if ok else 'NOT passed'}.\n" + "".join("\n- Still unproven: " + (f'"{u.get("words")}" ({u.get("why")})' if isinstance(u, dict) else str(u)) for u in g["unsupported"]) + "\n")
     md = markdown(out["title"], a); save(ep / "draft.md", md)
     if not ok and not accept: sys.exit(f"The script did not pass: {total:g}/100 after {len(log)} rounds. Read {ep / 'draft.md'} and {ep / 'grades.md'}. Then run again with --rounds {rounds + 3} (keep fixing) or --accept (use it as it is).")
     used = set(re.findall(r"\[(c\d+)\]", md)); save(ep / "claims.json", json.dumps([c for c in claims if c["id"] in used], ensure_ascii=False, indent=1)); save(ep / "script.md", md)
@@ -291,17 +292,17 @@ def clean(spec, v, bad, name, cue):
         if not least <= len(v) <= most: bad.append(f"{name}: give {least} to {most} of them")
         return [clean(form, q, bad, name, cue) for q in v[:most]]
     if spec == NUM or spec[0] == "num?":
-        if isinstance(v, (int, float)) and not isinstance(v, bool): return v
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v): return v
         if spec == NUM: bad.append(f"{name} must be a number")
         return 0
     if spec[0] == "one":
-        if spec[1] is None: return str(v or "")[:20]
+        if spec[1] is None: return re.sub(r"\s+", " ", str(v or "")).strip()[:20]
         if v not in spec[1] and v: bad.append(f"{name}: choose one of {', '.join(spec[1])}")
         return v if v in spec[1] else spec[1][0]
     if spec[0] == "who":
         if not isinstance(v, list) or not 1 <= len(v) <= spec[1]: bad.append(f"{name}: 1 to {spec[1]} people"); return ["clerk"]
-        return [str(q)[:20] for q in v]
-    if spec[0] == "names": return [str(q or "")[:spec[1]] for q in v] if isinstance(v, list) and any(v) else None
+        return [re.sub(r"\s+", " ", str(q)).strip()[:20] for q in v]
+    if spec[0] == "names": return [re.sub(r"\s+", " ", str(q or "")).strip()[:spec[1]] for q in v[:4]] if isinstance(v, list) and any(v) else None
     if spec[0] == "shapes":
         if v is None or v == []: return None
         good = [s for s in v if shape_ok(s)] if isinstance(v, list) else []
@@ -330,7 +331,7 @@ def build(raw, L, i0, i1, claims, seed):
         name = f"shot {n + 1}"
         if not isinstance(r, dict) or r.get("kind") not in MENU: bad.append(f"{name}: kind must be one of {', '.join(MENU)}"); continue
         i = r.get("line")
-        if not isinstance(i, int) or not i0 <= i < i1: bad.append(f"{name}: line must be {i0} to {i1 - 1}"); continue
+        if not isinstance(i, int) or isinstance(i, bool) or not i0 <= i < i1: bad.append(f"{name}: line must be {i0} to {i1 - 1}"); continue
         k, w = find(L, i, r["word"]) if r.get("word") else (0, "")
         if k is None: bad.append(f"{name}: line {i} has no word \"{r['word']}\""); continue
         pos = (i, k)
@@ -354,13 +355,15 @@ def build(raw, L, i0, i1, claims, seed):
         mine = []; p = clean(MENU[kind][1], r, mine, q["name"], cue)
         lost = digits(" ".join(words_on_screen(p))) - allowed - {str(v) for v in range(11)}
         if lost: mine.append(f"{q['name']}: {', '.join(lost)} is on screen but nobody says it and no fact holds it")
+        if kind == "compare" and not (p["left"]["size"] >= 0 and p["right"]["size"] >= 0 and (p["left"]["size"] > 0 or p["right"]["size"] > 0)):
+            mine.append(f"{q['name']}: compare: sizes must be positive numbers")
         if kind == "free":
             p["items"] = [t for t in p["items"] if t["shapes"] or t["what"]]
             for t in p["items"]: t["x"], t["y"], t["size"] = min(1800, max(120, t["x"])), min(1000, max(80, t["y"])), min(3, max(.15, t["size"] or 1)); t["arm"] = int(t["move"] == "shake")
             if not p["items"]: mine.append(f"{q['name']}: nothing to show")
         if kind == "quote" and len(L[q["pos"][0]]["text"].split()) < 5: mine.append(f"{q['name']}: that line is too short for a quote")
         if q["name"] != "added": bad += mine
-        if mine and (lost or any(re.search(r"empty|give \d|nothing|must be a number|too short", b) for b in mine)): kind, p = "tally", {"notes": []}   # what is missing can't be drawn
+        if mine and (lost or any(re.search(r"empty|give \d|nothing|must be a number|positive|too short", b) for b in mine)): kind, p = "tally", {"notes": []}   # what is missing can't be drawn
         if shots and shots[-1]["kind"] == kind and kind != "free": bad.append(f"{q['name']}: two {kind} shots in a row")
         need = {"hit": [q["pos"][0], ""]} if kind in ("number", "court", "score") and not p.get("hit") or p.get("say") and not p.get("hit") or p.get("stamp") and not p.get("hit") or kind == "crowd" and p.get("value") and not p.get("hit") else {}
         p.update(need); wait = [q["pos"][0], q["at"][1]]
@@ -410,7 +413,7 @@ Kinds used just before this part: {before[-4:] or 'none'}. The object from the f
 === THE FACTS ===
 {listed([c for c in claims if c['id'] in {x for q in L[i0:i1] for x in q['source']}]) or 'none: this part is the invented story'}
 {JSON}""" + '{"shots": [{"line": ' + str(i0) + ', "kind": "phone", "note": "Unknown number", "hit": "ringing"}, {"line": ' + str(i0) + ', "word": "somebody", "kind": "people", "place": "street", "people": ["you", "inspector"], "speaker": "inspector", "say": "May I come in?", "hit": "asks"}]}'
-        a = ask(ep, f"7-shots-{s}", p, lambda a: build(a["shots"], L, i0, i1, claims, s * 7)[1], start=s, soft=True, about="\n".join(q["text"] for q in L[i0:i1]), tries=3 if brain.has_key() else 2)
+        a = ask(ep, f"7-shots-{s}", p, lambda a: build(a["shots"], L, i0, i1, claims, s * 7)[1], start=s, soft=True, about="\n".join(q["text"] for q in L[i0:i1]), tries=3 if brain.has_key() or (ep / f"answers/7-shots-{s}-fix2.txt").exists() else 2)
         got, bad = build((a or {}).get("shots"), L, i0, i1, claims, s * 7); before += [q["kind"] for q in got]
         if bad: print(f"  part {s}: repaired {len(bad)} things in the shot list")
         got[0]["wipe"] = 1; shots += got
@@ -427,7 +430,7 @@ def sound(ep, L, shots):
     """sound.json by rule: music follows the mood and changes at least every half a minute or so, rooms and hits follow the picture, the rest sits on tools/cues.js."""
     runs = []
     for i, q in enumerate(L):
-        m = MUSIC[q["mood"]]; size = sum(len(L[j]["text"].split()) for j in range(runs[-1][1], i)) if runs else 0
+        m = MUSIC.get(q["mood"], "long-note-two"); size = sum(len(L[j]["text"].split()) for j in range(runs[-1][1], i)) if runs else 0
         if not runs or q["section"] != L[i - 1]["section"] and m != runs[-1][0] or size > 45 and m != runs[-1][0]: runs.append([m, i, i])
         runs[-1][2] = i
     runs[-1][0] = "gymnopedie-no-1" if runs[-1][0] != "sad-trio" else "sad-trio"
@@ -467,8 +470,13 @@ def publish_kit(ep, out, pack, L):
     up = ep / "upload"; up.mkdir(exist_ok=True); read = lambda n: (ep / n).read_text(encoding="utf-8") if (ep / n).exists() else ""
     for i, t in enumerate(pack["thumbnails"]):
         subprocess.run(["node", ROOT / "thumbs/paper.js", {"blind": "blind2"}.get(t["scene"], t["scene"]), up / f"thumbnail-{i + 1}.jpg", json.dumps({"words": t["words"], "shapes": t.get("shapes")})], check=True, env=node_env())
-    claims, own = json.loads(read("claims.json") or "[]"), notes(ep).get("mode") == READY; W, md = json.loads(read("voice/lines.json")), read("script.md"); names = re.findall(r"^## \d+\. (.*)", md, re.M); start = [0 if s == 1 else int(W[next(i for i, q in enumerate(L) if q["section"] == s)]["start"]) for s in range(1, len(names) + 1)]
-    chapters = "\n".join(f"{a // 60}:{a % 60:02} {n}" for a, n in zip(start, names)); src = "\n".join(f"{t}: {u}" for u, t in {c["url"]: c.get("title", c["url"]) for c in claims}.items()); title = re.search(r"^# (.*)", md)[1]
+    claims, own = json.loads(read("claims.json") or "[]"), notes(ep).get("mode") == READY; W, md = json.loads(read("voice/lines.json")), read("script.md"); secs = [(int(n), name) for n, name in re.findall(r"^## (\d+)\. (.*)", md, re.M)]
+    chap_rows = []
+    for s, n in secs:
+        idx = next((i for i, q in enumerate(L) if q["section"] == s), None)
+        if idx is None or idx >= len(W): continue
+        t0 = 0 if not chap_rows else int(W[idx]["start"]); chap_rows.append(f"{t0 // 60}:{t0 % 60:02} {n}")
+    chapters = "\n".join(chap_rows); src = "\n".join(f"{t}: {u}" for u, t in {c["url"]: c.get("title", c["url"]) for c in claims}.items()); title = re.search(r"^# (.*)", md)[1]
     honest = " ".join(filter(None, [pack.get("invented"), "" if own else "The other cases are real.", "Sources are below." if src else "", "AI voice. Not financial advice."]))
     save(up / "title-and-description.txt", f"TITLE\n{title}\n\nDESCRIPTION\n{pack['intro']}\n\n{chapters}\n\n{honest}\n\n{read('credits.txt')}" + (f"\nSources\n{src}\n" if src else ""))
     top = "This script came ready-made. Nothing in it was researched, graded or checked against a source here. Check every name, date, number and accusation yourself, above all about living people and existing companies." if own else "Code checked that every quote is really in its source, and every number too. It can't check that the script is fair or that the source is right. Open the links of anything you doubt."
@@ -478,8 +486,10 @@ def publish_kit(ep, out, pack, L):
         while b := f.read(1 << 20): was.update(b)
     if film.exists() and notes(ep).get("film") == was.hexdigest(): return
     part = up / "film.part.mp4"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ep / "sample.mp4", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", part], check=True)
-    os.replace(part, film); note(ep, film=was.hexdigest())
+    try:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ep / "sample.mp4", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", part], check=True)
+        os.replace(part, film); note(ep, film=was.hexdigest())
+    finally: part.unlink(missing_ok=True)
 
 # ---------- a script that is already there ----------
 def take_script(ep, text, title, given):
@@ -514,6 +524,14 @@ def new_folder(words):
         except FileExistsError: pass
     sys.exit("No free film number found in episodes/.")
 
+def _safe_read(p):
+    try: return p.read_text(encoding="utf-8")
+    except (OSError, ValueError): return None
+
+def _safe_json(p):
+    try: d = json.loads(p.read_text(encoding="utf-8")); return d if isinstance(d, dict) else {}
+    except (OSError, ValueError): return {}
+
 def start(o):
     """(folder, mode, script text or None). Works out what the options mean and refuses anything that says two things at once."""
     text = None; given = bool(o.script or o.script_text)
@@ -529,10 +547,10 @@ def start(o):
     if want == READY and (o.topic or o.links or o.accept): sys.exit("Ready-made mode uses your script as it is, so a topic, --links and --accept have no meaning there. Leave them out.")
     if want == READY and not given and not o.id: sys.exit("Ready-made mode needs a script: --script FILE, --script-text \"...\", or --id NAME for a folder that already holds script.md.")
     if o.id:
-        if want == READY and not given and not (ROOT / "episodes" / o.id / "script.md").is_file(): folder(o.id); sys.exit(f"episodes/{o.id} has no script.md. Put your script there, or use --script FILE.")
-        ep = folder(o.id, new=True)
-    elif given: ep = next((f.parent for f in sorted(ROOT.glob("episodes/*/script.md")) if notes(f.parent).get("mode") == READY and f.read_text(encoding="utf-8") == md), None) or new_folder(o.title or re.search(r"^# (.*)", md)[1])
-    else: ep = next((f.parent for f in sorted(ROOT.glob("episodes/*/auto.json")) if o.topic and json.loads(f.read_text(encoding="utf-8")).get("topic") == o.topic and notes(f.parent).get("stages", {}).get("upload kit") != "done"), None) or new_folder(o.topic or "surprise")
+        ep = folder(o.id, new=bool(given or want != READY))
+        if want == READY and not given and not (ep / "script.md").is_file(): sys.exit(f"episodes/{o.id} has no script.md. Put your script there, or use --script FILE.")
+    elif given: ep = next((f.parent for f in sorted(ROOT.glob("episodes/*/script.md")) if notes(f.parent).get("mode") == READY and _safe_read(f) == md), None) or new_folder(o.title or re.search(r"^# (.*)", md)[1])
+    else: ep = next((f.parent for f in sorted(ROOT.glob("episodes/*/auto.json")) if o.topic and _safe_json(f).get("topic") == o.topic and notes(f.parent).get("stages", {}).get("upload kit") != "done"), None) or new_folder(o.topic or "surprise")
     was = notes(ep).get("mode") or (AUTO if (ep / "auto.json").exists() else None)
     if was and want and was != want: sys.exit(f"episodes/{ep.name} was started as {was}. Leave --mode out to go on with it, or use another --id.")
     if not was and not want and (ep / "script.md").exists(): sys.exit(f"episodes/{ep.name} has a script but no mode yet. To make the film from that script: --id {ep.name} --mode ready. Nothing was changed.")

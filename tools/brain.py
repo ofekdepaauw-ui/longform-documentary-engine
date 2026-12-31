@@ -2,7 +2,7 @@
 With GEMINI_API_KEY (free, aistudio.google.com) Google's models answer by themselves. Without it, or when they are used up for today, the question goes to
 episodes/<id>/ask/<name>.md: paste it into any free chatbot, save the reply as episodes/<id>/answers/<name>.txt and run the same command again.
 Every answer is kept in answers/, so a run that stopped goes on where it was. Delete an answer to ask again."""
-import hashlib, json, os, re, sys, time, urllib.error, urllib.request
+import hashlib, http.client, json, os, re, sys, time, urllib.error, urllib.request
 from episode import WAITING as NEEDS_YOU, note, notes, save   # exit code 3: waiting for a pasted answer, not a failure
 
 # Best first; the list and the free limits were tested in the Shorts repo on 22 Dec 2026 (about 20 questions a day each, the lite ones 500). GEMINI_MODEL puts one in front.
@@ -25,31 +25,52 @@ def parse(raw):
     """The JSON object in a reply, also when the chatbot wrote something around it."""
     a, b = raw.find("{"), raw.rfind("}")
     if a < 0 or b < a: raise ValueError("the reply holds no { ... } block")
-    out = json.loads(raw[a:b + 1], strict=False)
-    if not isinstance(out, dict): raise ValueError("the reply is not a JSON object")
-    return out
+    try:
+        out = json.loads(raw[a:b + 1], strict=False)
+        if isinstance(out, dict): return out
+    except ValueError:
+        pass
+    for m in re.finditer(r"```(?:json)?\s*(\{.*?\})\s*```", raw, re.S | re.I):
+        try:
+            out = json.loads(m[1], strict=False)
+            if isinstance(out, dict): return out
+        except ValueError:
+            pass
+    dec, pos = json.JSONDecoder(strict=False), raw.find("{")
+    while pos >= 0:
+        try:
+            out, _ = dec.raw_decode(raw, pos)
+            if isinstance(out, dict): return out
+        except ValueError:
+            pass
+        pos = raw.find("{", pos + 1)
+    raise ValueError("the reply is not a JSON object")
 assert parse('Sure!\n```json\n{"a": [1, "x\ny"]}\n```\nDone') == {"a": [1, "x\ny"]}
 
 def gemini(prompt, start=0):
     """The text of the first model that answers, or None when all are busy or used up."""
+    key = os.environ["GEMINI_API_KEY"]
     if (first := os.environ.get("GEMINI_MODEL")) and not re.fullmatch(r"[a-z0-9][a-z0-9.-]{2,60}", first): sys.exit("GEMINI_MODEL is not a model name")
-    models = ([os.environ["GEMINI_MODEL"]] if os.environ.get("GEMINI_MODEL") else []) + MODELS
+    models = list(dict.fromkeys(([first] if first else []) + MODELS))
     start %= len(models) - 2   # another grader = another model, but never begin with the lite ones
     body = json.dumps({"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 32000}}).encode()
     for wait in (0, 30, 90):
         time.sleep(wait)
         for m in models[start:] + models[:start]:
             if m in _out: continue
-            req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", data=body, headers={"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+            req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key})
             try:
-                r = json.loads(web.open(req, timeout=240).read(5_000_000))
+                with web.open(req, timeout=240) as resp:
+                    r = json.loads(resp.read(5_000_000))
                 text = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"] if not p.get("thought")); parse(text); print(f"  answered by {m}", flush=True); return text
             except urllib.error.HTTPError as e:
-                msg = e.read(100_000).decode(errors="replace"); why = str(e.code)
+                try: msg = e.read(100_000).decode(errors="replace") if e.fp and not getattr(e.fp, "closed", False) else ""
+                finally: e.close()
+                why = str(e.code)
                 if "API_KEY_INVALID" in msg or "API key not valid" in msg: sys.exit("The GEMINI_API_KEY is not valid. Make a new free one at aistudio.google.com")
                 if e.code in (400, 403, 404) or e.code == 429 and re.search("per ?day", msg, re.I): _out.add(m)
-            except (OSError, ValueError, KeyError, IndexError, TypeError) as e:
-                why = repr(e)[:100]
+            except (OSError, http.client.HTTPException, ValueError, KeyError, IndexError, TypeError) as e:
+                why = repr(e).replace(key, "[REDACTED]")[:100] if key else repr(e)[:100]
                 if "timed out" in why: (_out if m in _slow else _slow).add(m)   # 11 hanging models would cost 44 minutes a question
             print(f"  {m}: {why}", file=sys.stderr, flush=True)
     return None
@@ -80,7 +101,7 @@ def ask(ep, name, prompt, check, start=0, tries=3, soft=False, about=""):
         now, known = hashlib.sha256(about.encode()).hexdigest()[:16], notes(ep).get("asked", {})
         if known.get(name, now) != now: print(f"{name}: the script changed, so this is asked again"); aside(ep, answers(ep, name))
         if known.get(name) != now: note(ep, asked={**known, name: now})
-    more = ""
+    more, out, bad = "", None, []
     for n in range(tries):
         file = ep / "answers" / (name + (f"-fix{n}" if n else "") + ".txt")
         if not file.exists():

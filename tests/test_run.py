@@ -74,6 +74,51 @@ class Steps(Temp):
         with self.assertRaises(SystemExit): run.step("picture", [a], out, fail, done, save)
         self.assertEqual(done, {}); a.write_text("1"); run.step("picture", [a], out, ok, done, save); self.assertEqual(out.read_text(), "film"); self.assertEqual(done, before)
     def test_broken_files_count_as_missing(self): f = self.ep / "x.json"; f.write_text('{"a": '); self.assertFalse(run.whole(f)); f.write_bytes(b"\xff\xfe"); self.assertFalse(run.whole(f)); self.assertFalse(run.whole(self.ep / "none"))
+    def test_voice_sha_handoff_skips_voice_without_run_json(self):
+        v = self.ep / "voice"; v.mkdir(); lines = [{"text": "Hi.", "mood": "calm", "rate": 14, "gain": 0, "pause": 0.4, "pick": "flat"}]
+        (self.ep / "script.json").write_text(json.dumps(lines))
+        (v / "00.wav").write_bytes(b"w"); (v / "00.json").write_text("{}"); (v / "voice.wav").write_bytes(b"v"); (v / "lines.json").write_text("[]")
+        (v / "voice.sha").write_text(run.sha(self.ep / "script.json") + "\n")
+        with mock.patch.dict(os.environ, {"VOICE_PY": "/nonexistent", "SCORER_PY": "/nonexistent"}):
+            run.produce(self.ep, "voice")
+    def test_voice_runs_without_scorer_py(self):
+        v = self.ep / "voice"; v.mkdir(); lines = [{"text": "Hi.", "mood": "calm", "rate": 14, "gain": 0, "pause": 0.4, "pick": "flat"}]
+        (self.ep / "script.json").write_text(json.dumps(lines))
+        fake_py = self.root / "fake_jett"; fake_py.write_text("#!/bin/sh\n")
+        seen = {}
+        def fake_sub(cmd, **kw):
+            seen["cmd"] = [str(c) for c in cmd]; seen["env"] = dict(kw.get("env") or {})
+            (v / "00.wav").write_bytes(b"w"); (v / "00.json").write_text("{}"); (v / "voice.wav").write_bytes(b"v"); (v / "lines.json").write_text("[]")
+            return mock.Mock(returncode=0)
+        with mock.patch.dict(os.environ, {"VOICE_PY": str(fake_py)}, clear=False), mock.patch.object(run.subprocess, "run", fake_sub):
+            os.environ.pop("SCORER_PY", None)
+            run.produce(self.ep, "voice")
+        self.assertEqual(seen["cmd"][:2], [str(fake_py), "engine/voice.py"])
+        self.assertNotIn("SCORER_PY", seen["env"])
+    def test_cues_step_runs_and_invalidates_mix(self):
+        v = self.ep / "voice"; v.mkdir(); (self.ep / "script.json").write_text(json.dumps([{"text": "Hi.", "mood": "calm", "rate": 14, "gain": 0, "pause": 0.4, "pick": "flat"}]))
+        (v / "00.wav").write_bytes(b"w"); (v / "00.json").write_text("{}"); (v / "voice.wav").write_bytes(b"v"); (v / "lines.json").write_text("[]")
+        (v / "voice.sha").write_text(run.sha(self.ep / "script.json") + "\n")
+        (self.ep / "scenes.js").write_text("// ok\n"); (self.ep / "sound.json").write_text(json.dumps({"music": [], "loops": [], "hits": [], "auto": {"pop": [["paper_pick", -16]]}}))
+        for d in ("library", "engine", "tools"):
+            (self.root / d).mkdir(exist_ok=True)
+        for p in ("library/pieces.js", "engine/stage.js", "engine/render.js", "engine/page.html", "engine/mix.py", "tools/cues.js", "tools/qc.py"):
+            (self.root / p).write_text("// stub")
+        ran = []
+        def fake_sub(cmd, **kw):
+            s = [str(c) for c in cmd]; ran.append(s)
+            if any("render.js" in c for c in s): (self.ep / "picture.mp4").write_bytes(b"p")
+            if any("cues.js" in c for c in s): (self.ep / "cues.json").write_text('[[0, 0.1, "pop"]]')
+            if any("mix.py" in c for c in s): (self.ep / "sample.mp4").write_bytes(b"s")
+            return mock.Mock(returncode=0)
+        with mock.patch.object(run.subprocess, "run", fake_sub):
+            run.produce(self.ep, None)
+        self.assertTrue(any("cues.js" in " ".join(c) for c in ran))
+        ran.clear(); (self.ep / "cues.json").write_text('[[0, 0.5, "pop"]]')
+        done = json.loads((self.ep / "run.json").read_text())
+        with mock.patch.object(run.subprocess, "run", fake_sub):
+            run.step("mix", [self.ep / "picture.mp4", v / "voice.wav", v / "lines.json", self.ep / "sound.json", self.root / "engine/mix.py", self.ep / "cues.json"], self.ep / "sample.mp4", [sys.executable, "engine/mix.py", self.ep], done, lambda: None)
+        self.assertTrue(any("mix.py" in " ".join(c) for c in ran))
 
 
 class Answers(Temp):
@@ -98,8 +143,21 @@ class Answers(Temp):
         self.assertIsNone(brain.Stay().redirect_request(None, None, 302, "", {}, "http://evil.example/")); self.assertTrue(any(isinstance(h, brain.Stay) for h in brain.web.handlers)); self.assertFalse(any(type(h) is brain.urllib.request.HTTPRedirectHandler for h in brain.web.handlers))
         with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "k", "GEMINI_MODEL": "../../evil?x="}), self.assertRaises(SystemExit): brain.gemini("q")
     def test_key_never_printed(self):
-        err = io.StringIO(); boom = brain.urllib.error.HTTPError("https://x", 500, "no", {}, io.BytesIO(b"test-key-value"))
+        err = io.StringIO()
+        def boom(*a, **k): raise brain.urllib.error.HTTPError("https://x", 500, "no", {}, io.BytesIO(b"test-key-value"))
         with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "test-key-value", "GEMINI_MODEL": ""}), mock.patch.object(brain.web, "open", side_effect=boom), mock.patch.object(brain.time, "sleep"), contextlib.redirect_stderr(err): self.assertIsNone(brain.gemini("q"))
         self.assertNotIn("test-key-value", err.getvalue())
+    def test_parse_stray_braces_and_fences(self):
+        self.assertEqual(brain.parse('Note {ignore}\n```json\n{"ok": 1}\n```\nTrailing {x}'), {"ok": 1})
+        self.assertEqual(brain.parse('Before {bad} then {"ok": 2} after'), {"ok": 2})
+    def test_gemini_dedup_and_incomplete_read(self):
+        seen = []
+        def opener(req, timeout=0):
+            seen.append(req.full_url.split("/models/")[1].split(":")[0])
+            raise brain.http.client.IncompleteRead(b"partial")
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "secret-k", "GEMINI_MODEL": brain.MODELS[0]}), mock.patch.object(brain.web, "open", opener), mock.patch.object(brain.time, "sleep"), mock.patch.object(brain, "_out", set()), mock.patch.object(brain, "_slow", set()):
+            self.assertIsNone(brain.gemini("q"))
+        self.assertEqual(seen[:len(brain.MODELS)], brain.MODELS)
+        self.assertEqual(seen.count(brain.MODELS[0]), 3)
 
 if __name__ == "__main__": unittest.main()

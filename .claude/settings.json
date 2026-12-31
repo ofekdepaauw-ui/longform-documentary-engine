@@ -17,31 +17,36 @@
     "claude-video-vision": {
       "source": {
         "source": "github",
-        "repo": "jordanrendric/claude-video-vision"
+        "repo": "jordanrendric/claude-video-vision",
+        "ref": "4a4f99016f249a24018cd19b66531ebbcd58024b"
       }
     },
     "gsap-skills": {
       "source": {
         "source": "github",
-        "repo": "greensock/gsap-skills"
+        "repo": "greensock/gsap-skills",
+        "ref": "aed9cfd3277740755f6bfc1155c7aa645403b760"
       }
     },
     "motion-skills": {
       "source": {
         "source": "github",
-        "repo": "iart-ai/motion-skills"
+        "repo": "iart-ai/motion-skills",
+        "ref": "eaa73411fc299ef205c89ada88f0d74f018378d1"
       }
     },
     "impeccable": {
       "source": {
         "source": "github",
-        "repo": "pbakaus/impeccable"
+        "repo": "pbakaus/impeccable",
+        "ref": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad"
       }
     },
     "bang-motion": {
       "source": {
         "source": "github",
-        "repo": "bangtutorial/bang-motion"
+        "repo": "bangtutorial/bang-motion",
+        "ref": "2383b228dca8497b6d046f7c215ceeb969b79c8a"
       }
     }
   }

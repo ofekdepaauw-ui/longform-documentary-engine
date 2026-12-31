@@ -22,6 +22,9 @@ class Site(http.server.BaseHTTPRequestHandler):
                 for _ in range(100): self.wfile.write(b"x"); self.wfile.flush(); threading.Event().wait(.1)
             return
         if go == "/busy": self.send_response(503); self.end_headers(); return
+        if go == "/latin1":
+            self.send_response(200); self.send_header("Content-Type", "text/plain; charset=iso-8859-1"); self.end_headers()
+            self.wfile.write("café".encode("iso-8859-1")); return
         self.send_response(200); self.send_header("Content-Type", {"/film": "video/mp4", "/plain": "text/plain; charset=utf-8"}.get(go, "text/html"))
         if go == "/zip": self.send_header("Content-Encoding", "gzip")
         self.end_headers()
@@ -61,7 +64,7 @@ class Fetch(unittest.TestCase):
 
     def test_private_and_odd_addresses(self):
         for h in ("127.0.0.1", "localhost", "0.0.0.0", "10.1.2.3", "172.16.0.1", "192.168.0.1", "169.254.169.254", "100.64.0.1", "224.0.0.1", "255.255.255.255", "2130706433", "0x7f000001", "0x7f.1", "127.1", "0177.0.0.1", "[::1]", "[::]", "[fe80::1]", "[fc00::1]", "[ff02::1]",
-                  "[::ffff:127.0.0.1]", "[::ffff:a9fe:a9fe]", "[::127.0.0.1]", "[64:ff9b::7f00:1]", "[64:ff9b:1::1]", "[2002:7f00:1::]", "inside.example", "mixed.example", "127.0.0.1.", "１２７.0.0.1"): self.refused(f"http://{h}/")
+                  "[::ffff:127.0.0.1]", "[::ffff:a9fe:a9fe]", "[::127.0.0.1]", "[64:ff9b::7f00:1]", "[64:ff9b:1::1]", "[2002:7f00:1::]", "inside.example", "mixed.example", "127.0.0.1.", "１２７.0.0.1", ".", "..", "[2001:4860:4860::8888%25eth0]"): self.refused(f"http://{h}/")
 
     def test_tricks_in_the_address(self):
         for u in ("http://good.example@127.0.0.1/", "http://user:pass@good.example/", "http://good.example:22/", "http://good.example:99999/", "http://good.example\\@127.0.0.1/", "http://good.example/\r\nHost: x", "http://good.example/a b", "http://[::1", "http://" + "a" * 3000): self.refused(u)
@@ -74,7 +77,10 @@ class Fetch(unittest.TestCase):
 
     def test_https_never_goes_down(self):
         head = http.client.HTTPMessage(); head["Location"] = "http://good.example/page"
-        with mock.patch.object(w, "once", return_value=(302, head, b"")) as one, contextlib.redirect_stderr(io.StringIO()): self.assertEqual(w.fetch("https://good.example/"), (None, "")); self.assertEqual(one.call_count, 1)
+        with mock.patch.object(w, "once", return_value=(302, head, b"")) as one, contextlib.redirect_stderr(io.StringIO()): self.assertEqual(w.fetch("HTTPS://good.example/"), (None, "")); self.assertEqual(one.call_count, 1)
+
+    def test_charset_decoding(self):
+        self.assertEqual(w.fetch("http://good.example/latin1"), ("text/plain", "café"))
 
     def test_changing_dns_answer(self):
         """The second lookup says 127.0.0.1: it must never be asked for, or used."""

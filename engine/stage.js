@@ -66,7 +66,7 @@ class Stage {
   }
 }
 /** The glow itself, a deeper version of the light's colour, so amber stays amber over blue walls. */
-const warm = hex => { const n = parseInt(hex.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255], m = Math.max(...c); return '#' + c.map(v => Math.round(m * (v / m) ** 2.2).toString(16).padStart(2, '0')).join(''); };
+const warm = hex => { if (hex.length === 4) hex = '#' + [...hex.slice(1)].map(c => c + c).join(''); const n = parseInt(hex.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255], m = Math.max(...c); if (!m) return '#000000'; return '#' + c.map(v => Math.round(m * (v / m) ** 2.2).toString(16).padStart(2, '0')).join(''); };
 function rgba(hex, a) { if (hex.length === 4) hex = '#' + [...hex.slice(1)].map(c => c + c).join(''); const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${clamp(a)})`; }
 
 // ---------- Tally, the lead: an accountant who turned detective. Green eyeshade, adding-machine tape for a scarf, brass lantern. ----------
@@ -76,7 +76,7 @@ const TS = 1.6, tw = 760, th = 860, tallyCanvas = canvas(tw * TS, th * TS), tall
 /** px, py = the ground between his feet. armL / armR = [shoulder angle, elbow bend] in radians, 0 hangs straight down, + swings to screen right. */
 function tally(stage, px, py, o = {}) {
   const { s = 1, t = stage.t, mood = 'calm', mood2 = mood, mix = 0, talk = 0, look = [0, 0], walk = 0, armL = [-.15, -.1], armR = [.5, .5], lantern = 1, lean = 0, head = 0, flip = false, d = 1, wind = .5, blink = true, held = null, lit = true, hide = false } = o;
-  const k = twos(t), M = MOODS[mood].map((v, i) => lerp(v, MOODS[mood2][i], ease(mix))), [lift, tilt, lid0, smile, pupil] = M;
+  const k = twos(t), m1 = MOODS[mood] || MOODS.calm, m2 = MOODS[mood2] || m1, M = m1.map((v, i) => lerp(v, m2[i], ease(mix))), [lift, tilt, lid0, smile, pupil] = M;
   const x = tallyCtx, breath = wob(k, .28) * 3, step = Math.sin(walk * TAU), bob = -Math.abs(Math.cos(walk * TAU)) * (walk ? 9 : 0);
   const lid = blink && (k % 3.7 < .1 || (k + 1.9) % 5.3 < .1) ? 1 : lid0;
   x.setTransform(TS, 0, 0, TS, 0, 0); x.clearRect(0, 0, tw, th); x.translate(330, 800); x.lineCap = 'round'; x.lineJoin = 'round';

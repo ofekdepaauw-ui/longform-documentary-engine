@@ -27,12 +27,22 @@ class JobError(RuntimeError):
 class JobManager:
     """Runs at most one documentary pipeline subprocess at a time with live log streaming."""
 
-    def __init__(self, root: Path) -> None:
+    def __init__(self, root: Path, bundle_root: Path | None = None) -> None:
         self.root = root.resolve()
+        self.bundle_root = (bundle_root or self.root).resolve()
         self._lock = threading.Lock()
         self._proc: subprocess.Popen[str] | None = None
         self._current: dict[str, Any] | None = None
         self._logs: collections.deque[str] = collections.deque(maxlen=2000)
+
+    def _script_path(self, script_rel: str) -> Path:
+        local = self.root / script_rel
+        return local if local.is_file() else (self.bundle_root / script_rel)
+
+    def _py_worker(self, kind: str, script_rel: str, args: list[str]) -> list[str]:
+        if getattr(sys, "frozen", False):
+            return [sys.executable, "--worker", kind, *args]
+        return [sys.executable, str(self._script_path(script_rel)), *args]
 
     def _episode_dir(self, episode: str) -> Path:
         if not isinstance(episode, str) or not EPISODE_NAME.fullmatch(episode):
@@ -46,10 +56,12 @@ class JobManager:
     def build_command(self, spec: dict[str, Any]) -> tuple[list[str], str, str, dict[str, str]]:
         action = str(spec.get("action") or "").strip().lower()
         ep_id = str(spec.get("episode") or "").strip()
+        frozen = bool(getattr(sys, "frozen", False))
         env = dict(os.environ)
         env["PYTHONUNBUFFERED"] = "1"
         env["HF_HUB_DISABLE_TELEMETRY"] = "1"
-        # Ensure Node global modules resolve if installed locally/globally.
+        env["STUDIO_WORKSPACE"] = str(self.root)
+        env["STUDIO_BUNDLE"] = str(self.bundle_root)
         if "NODE_PATH" not in env and (self.root / "node_modules").is_dir():
             env["NODE_PATH"] = str(self.root / "node_modules")
 
@@ -70,7 +82,8 @@ class JobManager:
             mode = str(spec.get("mode") or "ready-made").strip().lower()
             if mode not in ("ready-made", "automated"):
                 raise JobError("Mode must be 'automated' or 'ready-made'.")
-            cmd = [sys.executable, "-m", "studio.cloud", "render", "--mode", mode]
+            base = [sys.executable, "--worker", "cloud"] if frozen else [sys.executable, "-m", "studio.cloud"]
+            cmd = [*base, "render", "--mode", mode, "--root", str(self.root), "--tools-root", str(self.bundle_root)]
             if ep_id:
                 self._episode_dir(ep_id)
                 cmd += ["--episode", ep_id]
@@ -95,7 +108,8 @@ class JobManager:
         if action == "cloud_download":
             if not ep_id or not EPISODE_NAME.fullmatch(ep_id):
                 raise JobError("Invalid episode name.")
-            cmd = [sys.executable, "-m", "studio.cloud", "download", "--episode", ep_id]
+            base = [sys.executable, "--worker", "cloud"] if frozen else [sys.executable, "-m", "studio.cloud"]
+            cmd = [*base, "download", "--episode", ep_id, "--root", str(self.root), "--tools-root", str(self.bundle_root)]
             return cmd, ep_id, "download cloud film", env
 
         if action == "research_topics":
@@ -106,9 +120,8 @@ class JobManager:
             formats = bool(spec.get("formats"))
             src = self.root / ("research/formats.txt" if formats else "research/topics.txt")
             dst = out_dir / ("formats.csv" if formats else "topics.csv")
-            cmd = [sys.executable, str(self.root / "research/topics.py"), str(src), str(dst)]
-            if formats:
-                cmd.append("formats")
+            args = [str(src), str(dst)] + (["formats"] if formats else [])
+            cmd = self._py_worker("topics", "research/topics.py", args)
             return cmd, "research", "scan breakout formats" if formats else "scan breakout topics", env
 
         if action == "research_channels":
@@ -116,75 +129,76 @@ class JobManager:
                 raise JobError("Install yt-dlp first: python3 -m pip install --break-system-packages yt-dlp")
             out_dir = self.root / "research/out"
             out_dir.mkdir(parents=True, exist_ok=True)
-            cmd = [
-                sys.executable,
-                str(self.root / "research/audit.py"),
-                str(self.root / "research/channels.txt"),
-                str(out_dir / "channels.json"),
-            ]
+            args = [str(self.root / "research/channels.txt"), str(out_dir / "channels.json")]
+            cmd = self._py_worker("audit", "research/audit.py", args)
             return cmd, "research", "audit competitor channels", env
 
         if action == "auto":
             mode = str(spec.get("mode") or "automated").strip().lower()
             if mode not in ("automated", "ready-made"):
                 raise JobError("Mode must be 'automated' or 'ready-made'.")
-            cmd = [sys.executable, str(self.root / "tools/auto.py")]
+            args = []
             until = str(spec.get("until") or "").strip().lower()
             if until in ("shots", "voice", "script"):
-                cmd += ["--until", until]
+                args += ["--until", until]
             if mode == "ready-made":
                 if not ep_id:
                     raise JobError("Ready-made mode needs an episode ID.")
                 self._episode_dir(ep_id)
-                cmd += ["--mode", "ready", f"--id={ep_id}"]
+                args += ["--mode", "ready", f"--id={ep_id}"]
                 if spec.get("no_ai"):
-                    cmd.append("--no-ai")
+                    args.append("--no-ai")
                 label = "plan storyboard & assets" if until == "shots" else "build upload kit" if not until else f"auto ({until})"
-                return cmd, ep_id, label, env
+                return self._py_worker("auto", "tools/auto.py", args), ep_id, label, env
             if ep_id:
                 self._episode_dir(ep_id)
-                cmd.append(f"--id={ep_id}")
+                args.append(f"--id={ep_id}")
             if not ep_id or spec.get("minutes") is not None:
                 try:
                     minutes = max(1, min(int(spec.get("minutes") or 10), 60))
                 except (TypeError, ValueError) as exc:
                     raise JobError("Minutes must be an integer.") from exc
-                cmd.append(f"--minutes={minutes}")
+                args.append(f"--minutes={minutes}")
             if not ep_id or spec.get("rounds") is not None:
                 try:
                     rounds = max(1, min(int(spec.get("rounds") or 5), 15))
                 except (TypeError, ValueError) as exc:
                     raise JobError("Rounds must be an integer.") from exc
-                cmd.append(f"--rounds={rounds}")
+                args.append(f"--rounds={rounds}")
             links = " ".join(str(spec.get("links") or "").split())
             if links:
-                cmd.append(f"--links={links}")
+                args.append(f"--links={links}")
             if spec.get("accept"):
-                cmd.append("--accept")
+                args.append("--accept")
             if spec.get("no_ai"):
-                cmd.append("--no-ai")
+                args.append("--no-ai")
             topic = str(spec.get("topic") or "").strip()
             if topic or not ep_id:
-                cmd += ["--", topic]
+                args += ["--", topic]
             label = "plan storyboard & assets" if until == "shots" and ep_id else "build upload kit" if not until and ep_id else "auto (automated)"
-            return cmd, ep_id or "new-film", label, env
+            return self._py_worker("auto", "tools/auto.py", args), ep_id or "new-film", label, env
 
         ep = self._episode_dir(ep_id)
+        if frozen and action in ("run", "qc", "stills"):
+            raise JobError(
+                "Local voice & video rendering isn't bundled in the lightweight Windows desktop app — "
+                "click 'Render in Cloud (GitHub Actions)' below (~80 MB RAM, free on public repo)."
+            )
         if action == "run":
-            cmd = [sys.executable, str(self.root / "tools/run.py"), str(ep)]
+            cmd = [sys.executable, str(self._script_path("tools/run.py")), str(ep)]
             if str(spec.get("until") or "").strip().lower() == "voice":
                 cmd += ["--until", "voice"]
                 return cmd, ep_id, "record voice", env
             return cmd, ep_id, "render & mix", env
         if action == "lines":
-            return [sys.executable, str(self.root / "tools/lines.py"), str(ep)], ep_id, "split script lines", env
+            return self._py_worker("lines", "tools/lines.py", [str(ep)]), ep_id, "split script lines", env
         if action == "qc":
-            return [sys.executable, str(self.root / "tools/qc.py"), str(ep)], ep_id, "quality check", env
+            return [sys.executable, str(self._script_path("tools/qc.py")), str(ep)], ep_id, "quality check", env
         if action == "stills":
             stills = str(spec.get("stills") or "").strip()
             if not STILLS_SPEC.fullmatch(stills):
                 raise JobError("Stills must be 1 to 12 comma-separated shot numbers (for example: 1,5,12).")
-            return ["node", str(self.root / "engine/render.js"), str(ep), "--stills", stills], ep_id, f"stills ({stills})", env
+            return ["node", str(self._script_path("engine/render.js")), str(ep), "--stills", stills], ep_id, f"stills ({stills})", env
         raise JobError(f"Unsupported action: {action!r}")
 
     def start(self, spec: dict[str, Any]) -> dict[str, Any]:
@@ -205,17 +219,23 @@ class JobManager:
             self._current = job
             self._logs.append(f"$ {label} [{episode}]")
             try:
-                proc = subprocess.Popen(
-                    cmd,
-                    cwd=self.root,
-                    stdout=subprocess.PIPE,
-                    stderr=subprocess.STDOUT,
-                    text=True,
-                    errors="replace",
-                    bufsize=1,
-                    env=env,
-                    start_new_session=True,
-                )
+                popen_kwargs: dict[str, Any] = {
+                    "cwd": self.root,
+                    "stdout": subprocess.PIPE,
+                    "stderr": subprocess.STDOUT,
+                    "text": True,
+                    "errors": "replace",
+                    "bufsize": 1,
+                    "env": env,
+                }
+                if os.name == "nt":
+                    popen_kwargs["creationflags"] = (
+                        getattr(subprocess, "CREATE_NO_WINDOW", 0)
+                        | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+                    )
+                else:
+                    popen_kwargs["start_new_session"] = True
+                proc = subprocess.Popen(cmd, **popen_kwargs)
             except OSError as exc:
                 job["status"] = "failed"
                 job["finished_at"] = time.time()
@@ -262,7 +282,10 @@ class JobManager:
             job["status"] = "stopped"
             self._logs.append("--- Stopping job cleanly (finished work is kept) ---")
         try:
-            os.killpg(proc.pid, signal.SIGTERM)
+            if os.name == "nt":
+                proc.terminate()
+            else:
+                os.killpg(proc.pid, signal.SIGTERM)
         except OSError:
             pass
         deadline = time.monotonic() + 5.0
@@ -272,7 +295,10 @@ class JobManager:
             time.sleep(0.1)
         if proc.poll() is None:
             try:
-                os.killpg(proc.pid, signal.SIGKILL)
+                if os.name == "nt":
+                    proc.kill()
+                else:
+                    os.killpg(proc.pid, signal.SIGKILL)
             except OSError:
                 pass
         return self.current()

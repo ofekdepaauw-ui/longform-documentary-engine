@@ -49,7 +49,7 @@ assert parse('Sure!\n```json\n{"a": [1, "x\ny"]}\n```\nDone') == {"a": [1, "x\ny
 
 def gemini(prompt, start=0):
     """The text of the first model that answers, or None when all are busy or used up."""
-    key = os.environ["GEMINI_API_KEY"]
+    key = os.environ["GEMINI_API_KEY"].strip()
     if (first := os.environ.get("GEMINI_MODEL")) and not re.fullmatch(r"[a-z0-9][a-z0-9.-]{2,60}", first): sys.exit("GEMINI_MODEL is not a model name")
     models = list(dict.fromkeys(([first] if first else []) + MODELS))
     start %= len(models) - 2   # another grader = another model, but never begin with the lite ones

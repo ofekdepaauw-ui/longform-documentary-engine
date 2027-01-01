@@ -27,6 +27,15 @@ from ultron.agent import AgentError, _atomic_write, build_episode_checklist, san
 from . import __version__
 from .cloud import CloudService
 from .jobs import JobError, JobManager
+from .settings import (
+    DEFAULT_GITHUB_REPO,
+    apply_settings_to_env,
+    load_settings,
+    masked_settings,
+    save_settings,
+    test_gemini_key,
+    test_github_token,
+)
 from .ultron_bridge import UltronBridge
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -50,15 +59,42 @@ RESEARCH_LISTS = {
 def _parse_meminfo() -> dict[str, float]:
     info: dict[str, float] = {}
     p = Path("/proc/meminfo")
-    if not p.is_file():
+    if p.is_file():
+        try:
+            for line in p.read_text(encoding="utf-8").splitlines():
+                parts = line.split()
+                if len(parts) >= 2 and parts[0] in ("MemTotal:", "MemAvailable:", "SwapTotal:"):
+                    info[parts[0][:-1]] = round(int(parts[1]) / (1024 * 1024), 1)
+        except (OSError, ValueError):
+            return {}
         return info
-    try:
-        for line in p.read_text(encoding="utf-8").splitlines():
-            parts = line.split()
-            if len(parts) >= 2 and parts[0] in ("MemTotal:", "MemAvailable:", "SwapTotal:"):
-                info[parts[0][:-1]] = round(int(parts[1]) / (1024 * 1024), 1)
-    except (OSError, ValueError):
-        return {}
+    if os.name == "nt":
+        try:
+            import ctypes
+
+            class _MemStatus(ctypes.Structure):
+                _fields_ = [
+                    ("dwLength", ctypes.c_ulong),
+                    ("dwMemoryLoad", ctypes.c_ulong),
+                    ("ullTotalPhys", ctypes.c_ulonglong),
+                    ("ullAvailPhys", ctypes.c_ulonglong),
+                    ("ullTotalPageFile", ctypes.c_ulonglong),
+                    ("ullAvailPageFile", ctypes.c_ulonglong),
+                    ("ullTotalVirtual", ctypes.c_ulonglong),
+                    ("ullAvailVirtual", ctypes.c_ulonglong),
+                    ("sullAvailExtendedVirtual", ctypes.c_ulonglong),
+                ]
+
+            stat = _MemStatus()
+            stat.dwLength = ctypes.sizeof(_MemStatus)
+            if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(stat)):
+                gb = 1024 ** 3
+                info["MemTotal"] = round(stat.ullTotalPhys / gb, 1)
+                info["MemAvailable"] = round(stat.ullAvailPhys / gb, 1)
+                swap = max(0, stat.ullTotalPageFile - stat.ullTotalPhys)
+                info["SwapTotal"] = round(swap / gb, 1)
+        except Exception:
+            return {}
     return info
 
 
@@ -91,29 +127,44 @@ def _read_json(path: Path) -> Any:
         return None
 
 
-def _import_tools(root: Path):
-    tools_dir = str(root / "tools")
+def _import_tools(root: Path, bundle_root: Path | None = None):
+    tools_home = root if (root / "tools/episode.py").is_file() else (bundle_root or root)
+    tools_dir = str(tools_home / "tools")
     if tools_dir not in sys.path:
         sys.path.insert(0, tools_dir)
     import episode
     import ready
-    # Point episode.ROOT at this StudioApp's repo root so tests against temp dirs are isolated.
     episode.ROOT = root
     return episode, ready
 
 
 class StudioApp:
-    """Holds server state, CSRF token, JobManager, and UltronBridge for one repository root."""
+    """Holds server state, CSRF token, JobManager, CloudService, and UltronBridge."""
 
-    def __init__(self, root: Path, port: int = 8765) -> None:
+    def __init__(
+        self,
+        root: Path,
+        port: int = 8765,
+        bundle_root: Path | None = None,
+        desktop_mode: bool = False,
+    ) -> None:
+        apply_settings_to_env(overwrite=False)
         self.root = root.resolve()
+        self.bundle_root = (bundle_root or self.root).resolve()
+        self.desktop_mode = bool(desktop_mode)
         self.requested_port = port
         self.csrf_token = secrets.token_urlsafe(32)
-        self.jobs = JobManager(self.root)
-        self.cloud = CloudService(self.root)
-        self.ultron = UltronBridge(self.root)
+        self.jobs = JobManager(self.root, bundle_root=self.bundle_root)
+        self.cloud = CloudService(self.root, tools_root=self.bundle_root)
+        self.ultron = UltronBridge(self.root, tools_root=self.bundle_root)
         self.server: ThreadingHTTPServer | None = None
         self.port = port
+
+    def _lib_dir(self, kind: str) -> Path:
+        local = self.root / "library" / kind
+        if local.is_dir():
+            return local.resolve()
+        return (self.bundle_root / "library" / kind).resolve()
 
     def episode_dir(self, ep_id: str) -> Path:
         if not isinstance(ep_id, str) or not EPISODE_NAME.fullmatch(ep_id):
@@ -131,8 +182,11 @@ class StudioApp:
         proc_ver = _read_text(Path("/proc/version"), 500).lower()
         wsl = "microsoft" in proc_ver or "wsl" in proc_ver
         ultron_state = self.ultron.state()
+        cfg = load_settings()
         return {
             "studio_version": __version__,
+            "desktop_mode": self.desktop_mode,
+            "workspace_dir": str(self.root),
             "python": sys.version.split()[0],
             "jett_installed": jett_py.is_file(),
             "node": _probe_cmd(["node", "--version"]) if shutil.which("node") else "",
@@ -141,6 +195,8 @@ class StudioApp:
             "chromium_installed": chromium_ok,
             "yt_dlp_installed": importlib.util.find_spec("yt_dlp") is not None,
             "gh_installed": bool(shutil.which("gh")),
+            "github_token_configured": bool(os.getenv("STUDIO_GITHUB_TOKEN", "").strip() or cfg["github_token"]),
+            "github_repo": os.getenv("STUDIO_GITHUB_REPO", "").strip() or cfg["github_repo"] or DEFAULT_GITHUB_REPO,
             "ollama_online": ultron_state["ollama_online"],
             "ollama_models": ultron_state["ollama_models"],
             "gemini_key_configured": bool(os.getenv("GEMINI_API_KEY", "").strip()),
@@ -148,6 +204,29 @@ class StudioApp:
             "memory_gb": _parse_meminfo(),
             "repo_root": str(self.root),
             "local_only": True,
+        }
+
+    def save_settings_api(self, body: dict[str, Any]) -> dict[str, Any]:
+        try:
+            saved = save_settings(body)
+        except ValueError as exc:
+            raise JobError(str(exc), 400) from exc
+        apply_settings_to_env(saved, overwrite=True)
+        self.ultron.reload_env()
+        self.cloud.invalidate_cache()
+        tests: dict[str, Any] = {}
+        if body.get("test"):
+            gem_key = os.getenv("GEMINI_API_KEY", "").strip()
+            gh_tok = os.getenv("STUDIO_GITHUB_TOKEN", "").strip()
+            repo = os.getenv("STUDIO_GITHUB_REPO", "").strip() or DEFAULT_GITHUB_REPO
+            if gem_key:
+                tests["gemini"] = test_gemini_key(gem_key)
+            if gh_tok:
+                tests["github"] = test_github_token(gh_tok, repo)
+        return {
+            "ok": True,
+            "settings": masked_settings(self.root, self.desktop_mode),
+            "tests": tests,
         }
 
     def episode_detail(self, ep_id: str) -> dict[str, Any]:
@@ -196,15 +275,16 @@ class StudioApp:
         }
 
     def audio_library(self) -> dict[str, Any]:
-        sfx_manifest = _read_json(self.root / "library/sfx/manifest.json") or {}
+        sfx_dir = self._lib_dir("sfx")
+        sfx_manifest = _read_json(sfx_dir / "manifest.json") or {}
         sfx = sfx_manifest.get("sounds", []) if isinstance(sfx_manifest, dict) else []
-        credits_raw = _read_text(self.root / "library/music/CREDITS.md")
+        music_dir = self._lib_dir("music")
+        credits_raw = _read_text(music_dir / "CREDITS.md")
         credit_map: dict[str, str] = {}
         for line in credits_raw.splitlines():
             if line.startswith("- ") and '"' in line:
                 title = line.split('"')[1].lower()
                 credit_map[title] = line[2:]
-        music_dir = self.root / "library/music"
         music: list[dict[str, Any]] = []
         if music_dir.is_dir():
             for p in sorted(music_dir.glob("*.ogg")):
@@ -221,7 +301,7 @@ class StudioApp:
     def create_episode(self, body: dict[str, Any]) -> dict[str, Any]:
         mode = str(body.get("mode") or "ready-made").strip().lower()
         if mode == "ready-made":
-            ep_mod, ready_mod = _import_tools(self.root)
+            ep_mod, ready_mod = _import_tools(self.root, self.bundle_root)
             name = str(body.get("id") or "").strip().lower()
             if not EPISODE_NAME.fullmatch(name):
                 raise JobError("Episode name must use lowercase letters, numbers, and hyphens (for example: 005-my-film).")
@@ -267,7 +347,7 @@ class StudioApp:
 
     def save_script(self, ep_id: str, body: dict[str, Any]) -> dict[str, Any]:
         ep = self.episode_dir(ep_id)
-        ep_mod, ready_mod = _import_tools(self.root)
+        ep_mod, ready_mod = _import_tools(self.root, self.bundle_root)
         raw = str(body.get("script") or "")
         dry_run = bool(body.get("dry_run", False))
         try:
@@ -289,7 +369,7 @@ class StudioApp:
 
     def save_say(self, ep_id: str, body: dict[str, Any]) -> dict[str, Any]:
         ep = self.episode_dir(ep_id)
-        ep_mod, _ = _import_tools(self.root)
+        ep_mod, _ = _import_tools(self.root, self.bundle_root)
         data = body.get("say")
         if not isinstance(data, dict) or not all(isinstance(k, str) and isinstance(v, str) and k.strip() for k, v in data.items()):
             raise JobError("Pronunciation overrides must be a JSON object mapping written words to spoken words.")
@@ -299,7 +379,7 @@ class StudioApp:
 
     def save_answer(self, ep_id: str, body: dict[str, Any]) -> dict[str, Any]:
         ep = self.episode_dir(ep_id)
-        ep_mod, _ = _import_tools(self.root)
+        ep_mod, _ = _import_tools(self.root, self.bundle_root)
         stem = str(body.get("stem") or "").strip()
         if not QUESTION_STEM.fullmatch(stem):
             raise JobError("Invalid question name.")
@@ -392,6 +472,7 @@ class StudioApp:
     def _load_retention_module(self):
         candidates = [
             self.root / ".claude/skills/yt-retention/retention.py",
+            self.bundle_root / ".claude/skills/yt-retention/retention.py",
             ROOT_DIR / ".claude/skills/yt-retention/retention.py",
         ]
         target = next((p for p in candidates if p.is_file()), None)
@@ -847,6 +928,9 @@ class StudioApp:
                         force = (qs.get("force") or [""])[0] == "1"
                         self._send_json(app.cloud.status(force=force))
                         return
+                    if path == "/api/settings":
+                        self._send_json(masked_settings(app.root, app.desktop_mode))
+                        return
                     if path == "/api/jobs/current":
                         self._send_json(app.jobs.current())
                         return
@@ -863,7 +947,7 @@ class StudioApp:
                         if not re.fullmatch(r"[A-Za-z0-9._-]+\.ogg", fname):
                             self._send_json({"error": "Invalid media filename"}, 403)
                             return
-                        lib_dir = (app.root / "library" / kind).resolve()
+                        lib_dir = app._lib_dir(kind)
                         raw = lib_dir / fname
                         if raw.is_symlink() or raw.resolve().parent != lib_dir:
                             self._send_json({"error": "Forbidden media path"}, 403)
@@ -904,6 +988,9 @@ class StudioApp:
                 path = urllib.parse.unquote(urllib.parse.urlsplit(self.path).path)
                 try:
                     body = self._read_json_body()
+                    if path == "/api/settings":
+                        self._send_json(app.save_settings_api(body))
+                        return
                     if path == "/api/episodes/new":
                         self._send_json(app.create_episode(body))
                         return

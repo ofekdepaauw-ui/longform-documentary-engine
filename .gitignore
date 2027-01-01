@@ -46,6 +46,10 @@ research/out/
 .ultron_sessions/
 brand/out/
 *.zip
+dist/
+build/
+desktop/icon.ico
+*.spec
 # the computer and the editor
 .DS_Store
 Thumbs.db

@@ -1,8 +1,23 @@
-# Running Documentary Studio Locally on Windows 11 (16 GB RAM)
+# Running Documentary Studio on Windows 11 (16 GB RAM)
 
-**Documentary Studio** turns this repository into a calm, desktop-style app that runs **only on your laptop** (`127.0.0.1`). It uses **zero GitHub Actions minutes** and sends nothing to the internet unless you deliberately switch Ultron to Gemini or run automated web research.
+**Documentary Studio** turns this repository into a calm, desktop-style app that runs **only on your laptop** (`127.0.0.1`). It sends nothing to the internet unless you use Gemini, run YouTube research scans, or click **Render in Cloud (GitHub Actions)**.
 
-## One-time setup
+## Option 1: Native Windows Desktop App (Recommended — Zero WSL2)
+
+A real standalone Windows installer (`DocumentaryStudio-Setup.exe`, ~25–40 MB) that uses **~80–120 MB RAM** and needs **no WSL2, no Ubuntu, no Git, and no `gh` CLI**.
+
+1. **Download `DocumentaryStudio-Setup.exe`** from this repository's **GitHub Releases** page (tag `desktop-v1.3.0` or newer).
+2. **Install it:** run `DocumentaryStudio-Setup.exe`. Because it's an unsigned personal build, Windows SmartScreen may show a warning on first launch — click **More info → Run anyway**. No administrator rights are required.
+3. **Configure your keys inside the app:** open **Documentary Studio** from the Start Menu or Desktop shortcut, go to **System & Setup → App Settings & Keys**, and enter:
+   - A fresh **Gemini API key** (free at `https://aistudio.google.com/apikey`) — stored privately in `%APPDATA%\DocumentaryStudio\settings.json`, outside Git.
+   - A **fine-grained GitHub token** (optional, for **Render in Cloud**) with **Contents: Read & Write** and **Actions: Read & Write** on this repository only.
+   - Click **Save & Test Connections**. *(Also add the same fresh `GEMINI_API_KEY` in GitHub → Settings → Secrets and variables → Actions if you want automated cloud scripting.)*
+
+Your episodes, scripts, notes, and downloaded `upload/film.mp4` kits live cleanly in **`Documents\Documentary Studio\episodes\`**.
+
+---
+
+## Option 2: WSL2 Local Mode (Optional — Local Voice & Video Rendering)
 
 1. **Install WSL2 with Ubuntu 24.04** (open PowerShell as Administrator):
    ```powershell

@@ -35,8 +35,9 @@ class PendingApproval:
 class UltronBridge:
     """Runs Ultron v0.3 turns off the HTTP thread and pauses for UI approval cards."""
 
-    def __init__(self, root: Path, config: AgentConfig | None = None) -> None:
+    def __init__(self, root: Path, config: AgentConfig | None = None, tools_root: Path | None = None) -> None:
         self.root = root.resolve()
+        self.tools_root = (tools_root or self.root).resolve()
         self._lock = threading.Lock()
         self._config = config or self._initial_config()
         self._busy = False
@@ -58,6 +59,26 @@ class UltronBridge:
         except AgentError:
             return AgentConfig.for_provider("ollama")
 
+    def reload_env(self) -> None:
+        """Refresh provider/API key from environment after Settings change."""
+        with self._lock:
+            if self._busy:
+                return
+            forced = os.getenv("ULTRON_PROVIDER", "").strip().lower()
+            gem_key = os.getenv("GEMINI_API_KEY", "").strip()
+            if forced == "ollama":
+                new_cfg = AgentConfig.for_provider("ollama")
+            elif gem_key and (not forced or forced == "gemini"):
+                model = self._config.model if self._config.provider == "gemini" else ""
+                new_cfg = AgentConfig.for_provider("gemini", model=model)
+            elif self._config.provider == "gemini" and not gem_key:
+                new_cfg = AgentConfig.for_provider("ollama")
+            else:
+                return
+            self._config = new_cfg
+            self._agent.config = new_cfg
+            self._last_error = ""
+
     def _make_agent(self, config: AgentConfig, session_id: str) -> Agent:
         return Agent(
             self.root,
@@ -66,6 +87,7 @@ class UltronBridge:
             output=lambda _: None,
             on_event=self._on_event,
             session_id=session_id,
+            tools_root=self.tools_root,
         )
 
     def _valid_session(self, session_id: str) -> str:

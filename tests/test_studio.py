@@ -392,12 +392,19 @@ class StudioServerTest(unittest.TestCase):
         })
         self.assertEqual(scope_cr, "001-demo")
         self.assertEqual(label_cr, "render in cloud (GitHub Actions)")
-        self.assertEqual(cmd_cr[1:7], ["-m", "studio.cloud", "render", "--mode", "ready-made", "--episode"])
-        self.assertEqual(cmd_cr[7], "001-demo")
+        self.assertEqual(cmd_cr[1:5], ["-m", "studio.cloud", "render", "--mode"])
+        self.assertEqual(cmd_cr[5], "ready-made")
+        ep_idx = cmd_cr.index("--episode")
+        self.assertEqual(cmd_cr[ep_idx + 1], "001-demo")
+        self.assertEqual(cmd_cr[cmd_cr.index("--root") + 1], str(self.root))
+        self.assertEqual(cmd_cr[cmd_cr.index("--tools-root") + 1], str(self.root))
 
         cmd_cd, scope_cd, _, _ = self.app.jobs.build_command({"action": "cloud_download", "episode": "009-cloud-new"})
         self.assertEqual(scope_cd, "009-cloud-new")
-        self.assertEqual(cmd_cd[1:], ["-m", "studio.cloud", "download", "--episode", "009-cloud-new"])
+        self.assertEqual(cmd_cd[1:5], ["-m", "studio.cloud", "download", "--episode"])
+        self.assertEqual(cmd_cd[5], "009-cloud-new")
+        self.assertEqual(cmd_cd[cmd_cd.index("--root") + 1], str(self.root))
+        self.assertEqual(cmd_cd[cmd_cd.index("--tools-root") + 1], str(self.root))
 
         with self.assertRaises(JobError):
             self.app.jobs.build_command({"action": "cloud_download", "episode": "../bad"})
@@ -450,6 +457,162 @@ class StudioServerTest(unittest.TestCase):
             st, data, _ = self._req("GET", "/api/cloud/status")
         self.assertEqual(st, 200)
         self.assertEqual(json.loads(data)["releases"][0]["tagName"], "001-demo")
+
+    def test_settings_and_workspace_bootstrap(self) -> None:
+        from studio import settings as st_mod
+
+        fake_gem = "AIza" + "A" * 35
+        fake_gh = "github_pat_" + "B" * 24
+        with tempfile.TemporaryDirectory() as cfg_dir, mock.patch.dict(
+            os.environ,
+            {"STUDIO_CONFIG_DIR": cfg_dir, "GEMINI_API_KEY": "", "STUDIO_GITHUB_TOKEN": "", "ULTRON_PROVIDER": ""},
+            clear=False,
+        ):
+            # Invalid repo rejected with HTTP 400
+            st, _, _ = self._req("POST", "/api/settings", {"github_repo": "not-valid-repo"})
+            self.assertEqual(st, 400)
+
+            # Save keys via API; verify raw secrets never come back and Ultron switches to Gemini
+            st, data, _ = self._req(
+                "POST",
+                "/api/settings",
+                {"gemini_api_key": f"  {fake_gem}\n", "github_token": fake_gh, "github_repo": "octo/demo"},
+            )
+            self.assertEqual(st, 200)
+            raw_text = data.decode("utf-8")
+            self.assertNotIn(fake_gem, raw_text)
+            self.assertNotIn(fake_gh, raw_text)
+            payload = json.loads(raw_text)
+            self.assertTrue(payload["settings"]["gemini_key_configured"])
+            self.assertTrue(payload["settings"]["github_token_configured"])
+            self.assertEqual(payload["settings"]["github_repo"], "octo/demo")
+            self.assertEqual(self.app.ultron.state()["provider"], "gemini")
+
+            # GET /api/settings never leaks raw secrets
+            st, get_data, _ = self._req("GET", "/api/settings")
+            self.assertEqual(st, 200)
+            self.assertNotIn(fake_gem, get_data.decode("utf-8"))
+            self.assertNotIn(fake_gh, get_data.decode("utf-8"))
+
+            # Clear keys and confirm reload_env falls back to Ollama
+            st, clr_data, _ = self._req(
+                "POST",
+                "/api/settings",
+                {"clear_gemini": True, "clear_github": True},
+            )
+            self.assertEqual(st, 200)
+            clr_settings = json.loads(clr_data)["settings"]
+            self.assertFalse(clr_settings["gemini_key_configured"])
+            self.assertFalse(clr_settings["github_token_configured"])
+            self.assertEqual(self.app.ultron.state()["provider"], "ollama")
+
+            # bootstrap_workspace copies starter docs & research without overwriting existing files
+            ws_dir = Path(cfg_dir) / "workspace"
+            (ws_dir / "docs").mkdir(parents=True)
+            (ws_dir / "docs" / "KEYWORDS.md").write_text("user custom keywords", encoding="utf-8")
+            st_mod.bootstrap_workspace(REAL, ws_dir)
+            self.assertEqual((ws_dir / "docs" / "KEYWORDS.md").read_text(encoding="utf-8"), "user custom keywords")
+            self.assertTrue((ws_dir / "research" / "channels.csv").is_file())
+            self.assertTrue((ws_dir / "episodes").is_dir())
+
+    def test_cloud_https_and_secret_scan(self) -> None:
+        import urllib.error
+        import urllib.request
+        from studio.cloud import GitHubApiClient, _SafeAssetRedirect, scan_episode_secrets
+
+        # 1. Secret scan catches fake Gemini key and accepts clean episode
+        bad_ep = self.root / "episodes/002-leak"
+        bad_ep.mkdir(parents=True)
+        (bad_ep / "script.md").write_text("# Leak\n\n## 1. Test\n" + ("AIza" + "9" * 35) + "\n", encoding="utf-8")
+        hits = scan_episode_secrets(bad_ep, REAL)
+        self.assertTrue(hits)
+        self.assertTrue(any("looks like a key or token" in h for h in hits))
+
+        clean_ep = self.root / "episodes/003-clean"
+        clean_ep.mkdir(parents=True)
+        (clean_ep / "script.md").write_text("# Clean\n\n## 1. Test\nA quiet harbor morning.\n", encoding="utf-8")
+        self.assertEqual(scan_episode_secrets(clean_ep, REAL), [])
+
+        # 2. _SafeAssetRedirect strips sensitive headers on allowed HTTPS hosts and rejects untrusted hosts
+        redir = _SafeAssetRedirect()
+        orig = urllib.request.Request(
+            "https://api.github.com/repos/a/b/releases/assets/1",
+            headers={"Authorization": "Bearer secret", "Cookie": "sid=1", "Proxy-Authorization": "Basic x", "Accept": "application/octet-stream"},
+        )
+        ok_req = redir.redirect_request(orig, None, 302, "Found", {}, "https://objects.githubusercontent.com/file.mp4")
+        lower_keys = {k.lower() for k, _ in ok_req.header_items()}
+        self.assertNotIn("authorization", lower_keys)
+        self.assertNotIn("cookie", lower_keys)
+        self.assertNotIn("proxy-authorization", lower_keys)
+        with self.assertRaises(urllib.error.HTTPError):
+            redir.redirect_request(orig, None, 302, "Found", {}, "https://evil.example.com/file.mp4")
+        with self.assertRaises(urllib.error.HTTPError):
+            redir.redirect_request(orig, None, 302, "Found", {}, "http://objects.githubusercontent.com/file.mp4")
+
+        # 3. GitHubApiClient sync + dispatch (mocked _api)
+        calls: list[tuple[str, str, object]] = []
+
+        def fake_api(method: str, path: str, payload=None, timeout=20):
+            calls.append((method, path, payload))
+            if method == "GET" and path.endswith("/ref/heads/films"):
+                return 200, {"object": {"sha": "abc111"}}
+            if method == "GET" and path.endswith("/commits/abc111"):
+                return 200, {"tree": {"sha": "tree000"}}
+            if method == "POST" and path.endswith("/git/trees"):
+                return 201, {"sha": "tree999"}
+            if method == "POST" and path.endswith("/git/commits"):
+                return 201, {"sha": "commit999"}
+            if method == "PATCH" and path.endswith("/refs/heads/films"):
+                return 200, {"object": {"sha": "commit999"}}
+            if method == "POST" and path.endswith("/dispatches"):
+                return 204, None
+            if method == "GET" and path.endswith("/repos/octo/demo"):
+                return 200, {"full_name": "octo/demo", "private": False, "html_url": "https://github.com/octo/demo"}
+            if method == "GET" and "runs?per_page=" in path:
+                return 200, {"workflow_runs": []}
+            if method == "GET" and "/releases?per_page=" in path:
+                return 200, [{"tag_name": "003-clean", "name": "003-clean", "published_at": "2026-12-31T00:00:00Z"}]
+            raise AssertionError(f"Unexpected API call: {method} {path}")
+
+        client = GitHubApiClient("ghp_" + "x" * 20, "octo/demo")
+        with mock.patch.object(client, "_api", side_effect=fake_api), mock.patch.object(
+            client, "_api_optional", side_effect=lambda m, p, timeout=20: (404, None) if "contents/" in p else fake_api(m, p, timeout=timeout)
+        ):
+            client.sync_episode_to_films(self.root, "003-clean", REAL)
+            client.dispatch_workflow(mode="ready-made", ep_id="003-clean", topic="", minutes=10, rounds=5, links="", accept=False)
+        self.assertTrue(any(m == "PATCH" and p.endswith("/git/refs/heads/films") for m, p, _ in calls))
+        self.assertTrue(any(m == "POST" and p.endswith("/dispatches") for m, p, _ in calls))
+
+        # 4. CloudService.status() uses token API even when gh CLI is absent
+        with tempfile.TemporaryDirectory() as cfg_dir, mock.patch.dict(
+            os.environ,
+            {"STUDIO_CONFIG_DIR": cfg_dir, "STUDIO_GITHUB_TOKEN": "ghp_" + "y" * 20, "STUDIO_GITHUB_REPO": "octo/demo"},
+            clear=False,
+        ), mock.patch("studio.cloud.shutil.which", return_value=None), mock.patch(
+            "studio.cloud.GitHubApiClient._api", side_effect=fake_api
+        ):
+            status = self.app.cloud.status(force=True)
+        self.assertTrue(status["gh_authenticated"])
+        self.assertEqual(status["repo"], "octo/demo")
+        self.assertEqual(status["releases"][0]["tagName"], "003-clean")
+
+    def test_desktop_icon_and_worker_smoke(self) -> None:
+        import contextlib
+        import io
+        from desktop import app as desktop_app
+        from desktop import make_icon
+
+        with tempfile.TemporaryDirectory() as tmp:
+            ico = make_icon.write_icon(Path(tmp) / "icon.ico")
+            self.assertTrue(ico.is_file())
+            self.assertTrue(ico.read_bytes().startswith(b"\x00\x00\x01\x00"))
+            self.assertGreater(ico.stat().st_size, 500)
+
+        buf = io.StringIO()
+        with mock.patch.dict(os.environ, {"STUDIO_WORKSPACE": str(self.root), "STUDIO_BUNDLE": str(REAL)}, clear=False), contextlib.redirect_stdout(buf):
+            rc = desktop_app.run_worker(["check"])
+        self.assertEqual(rc, 0)
+        self.assertIn("DESKTOP_SMOKE_OK", buf.getvalue())
 
 
 if __name__ == "__main__":

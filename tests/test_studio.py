@@ -389,6 +389,8 @@ class StudioServerTest(unittest.TestCase):
             "action": "cloud_render",
             "mode": "ready-made",
             "episode": "001-demo",
+            "voice": "fast",
+            "takes": "2",
         })
         self.assertEqual(scope_cr, "001-demo")
         self.assertEqual(label_cr, "render in cloud (GitHub Actions)")
@@ -396,6 +398,8 @@ class StudioServerTest(unittest.TestCase):
         self.assertEqual(cmd_cr[5], "ready-made")
         ep_idx = cmd_cr.index("--episode")
         self.assertEqual(cmd_cr[ep_idx + 1], "001-demo")
+        self.assertEqual(cmd_cr[cmd_cr.index("--voice") + 1], "fast")
+        self.assertEqual(cmd_cr[cmd_cr.index("--takes") + 1], "2")
         self.assertEqual(cmd_cr[cmd_cr.index("--root") + 1], str(self.root))
         self.assertEqual(cmd_cr[cmd_cr.index("--tools-root") + 1], str(self.root))
 
@@ -579,9 +583,12 @@ class StudioServerTest(unittest.TestCase):
             client, "_api_optional", side_effect=lambda m, p, timeout=20: (404, None) if "contents/" in p else fake_api(m, p, timeout=timeout)
         ):
             client.sync_episode_to_films(self.root, "003-clean", REAL)
-            client.dispatch_workflow(mode="ready-made", ep_id="003-clean", topic="", minutes=10, rounds=5, links="", accept=False)
+            client.dispatch_workflow(mode="ready-made", ep_id="003-clean", topic="", minutes=10, rounds=3, links="", accept=False, voice="fast", takes="4")
         self.assertTrue(any(m == "PATCH" and p.endswith("/git/refs/heads/films") for m, p, _ in calls))
-        self.assertTrue(any(m == "POST" and p.endswith("/dispatches") for m, p, _ in calls))
+        dispatch_calls = [pl for m, p, pl in calls if m == "POST" and p.endswith("/dispatches")]
+        self.assertTrue(dispatch_calls)
+        self.assertEqual(dispatch_calls[0]["inputs"]["voice"], "fast")
+        self.assertEqual(dispatch_calls[0]["inputs"]["takes"], "4")
 
         # 4. CloudService.status() uses token API even when gh CLI is absent
         with tempfile.TemporaryDirectory() as cfg_dir, mock.patch.dict(

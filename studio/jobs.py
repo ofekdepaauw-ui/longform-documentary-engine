@@ -91,10 +91,16 @@ class JobManager:
                 raise JobError("Ready-made cloud render needs an episode ID.")
             try:
                 minutes = max(1, min(int(spec.get("minutes") or 10), 60))
-                rounds = max(1, min(int(spec.get("rounds") or 5), 15))
+                rounds = max(1, min(int(spec.get("rounds") or 3), 15))
             except (TypeError, ValueError) as exc:
                 raise JobError("Minutes and rounds must be integers.") from exc
-            cmd += ["--minutes", str(minutes), "--rounds", str(rounds)]
+            voice = str(spec.get("voice") or "jett").strip().lower()
+            if voice not in ("jett", "fast"):
+                raise JobError("Voice must be 'jett' or 'fast'.")
+            takes = str(spec.get("takes") or "2").strip()
+            if takes not in ("2", "4"):
+                raise JobError("Takes must be '2' or '4'.")
+            cmd += ["--minutes", str(minutes), "--rounds", str(rounds), "--voice", voice, "--takes", takes]
             topic = str(spec.get("topic") or "").strip()
             if mode == "automated" and not ep_id and topic:
                 cmd += ["--topic", topic]

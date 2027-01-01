@@ -365,19 +365,25 @@ class GitHubApiClient:
         rounds: int,
         links: str,
         accept: bool,
+        voice: str = "jett",
+        takes: str = "2",
     ) -> None:
+        voice_val = "fast" if str(voice).strip().lower() == "fast" else "jett"
+        takes_val = "4" if str(takes).strip() == "4" else "2"
         inputs: dict[str, str] = {
             "mode": mode,
             "minutes": str(minutes),
             "rounds": str(rounds),
             "links": links,
             "accept": "true" if accept else "false",
+            "voice": voice_val,
+            "takes": takes_val,
         }
         if ep_id:
             inputs["film"] = ep_id
         if mode == "automated" and not ep_id and topic:
             inputs["topic"] = topic
-        print("Starting GitHub Actions workflow make-video.yml via HTTPS...", flush=True)
+        print(f"Starting GitHub Actions workflow make-video.yml via HTTPS (voice={voice_val}, takes={takes_val})...", flush=True)
         self._api(
             "POST",
             f"/repos/{self.repo}/actions/workflows/make-video.yml/dispatches",
@@ -786,7 +792,9 @@ def cli_render(root: Path, tools_root: Path, args: argparse.Namespace) -> None:
     if mode == "ready-made" and not ep_id:
         raise SystemExit("Ready-made cloud render requires --episode.")
     minutes = max(1, min(int(args.minutes or 10), 60))
-    rounds = max(1, min(int(args.rounds or 5), 15))
+    rounds = max(1, min(int(args.rounds or 3), 15))
+    voice = "fast" if str(getattr(args, "voice", "jett") or "jett").strip().lower() == "fast" else "jett"
+    takes = "4" if str(getattr(args, "takes", "2") or "2").strip() == "4" else "2"
     links = " ".join((args.links or "").split())
 
     token = os.getenv("STUDIO_GITHUB_TOKEN", "").strip()
@@ -803,6 +811,8 @@ def cli_render(root: Path, tools_root: Path, args: argparse.Namespace) -> None:
             rounds=rounds,
             links=links,
             accept=bool(args.accept),
+            voice=voice,
+            takes=takes,
         )
         return
 
@@ -824,6 +834,10 @@ def cli_render(root: Path, tools_root: Path, args: argparse.Namespace) -> None:
         f"links={links}",
         "-f",
         f"accept={'true' if args.accept else 'false'}",
+        "-f",
+        f"voice={voice}",
+        "-f",
+        f"takes={takes}",
     ]
     print("Starting GitHub Actions workflow make-video.yml...", flush=True)
     res = _run_cmd(cmd, cwd=root, timeout=30)
@@ -887,7 +901,9 @@ def main(argv: list[str] | None = None) -> None:
     p_render.add_argument("--episode", default="")
     p_render.add_argument("--topic", default="")
     p_render.add_argument("--minutes", type=int, default=10)
-    p_render.add_argument("--rounds", type=int, default=5)
+    p_render.add_argument("--rounds", type=int, default=3)
+    p_render.add_argument("--voice", default="jett", choices=["jett", "fast"])
+    p_render.add_argument("--takes", default="2", choices=["2", "4"])
     p_render.add_argument("--links", default="")
     p_render.add_argument("--accept", action="store_true")
     p_render.add_argument("--root", default="")

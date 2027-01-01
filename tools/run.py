@@ -72,11 +72,11 @@ def step(name, inputs, output, cmd, done, save, env=None):
 
 def tail(log): return "\n".join(log.read_text(encoding="utf-8", errors="replace").splitlines()[-8:])
 
-def main(ep, until):
+def main(ep, until, sync_voice_only=False):
     ep = folder_of(ep); print(f"[{ep.name} | {notes(ep).get('mode', 'made by hand')}]", flush=True)
-    with alone(ep): produce(ep, until)
+    with alone(ep): produce(ep, until, sync_voice_only=sync_voice_only)
 
-def produce(ep, until):
+def produce(ep, until, sync_voice_only=False):
     v = ep / "voice"; v.mkdir(exist_ok=True); state = ep / "run.json"; done = json.loads(state.read_text()) if whole(state) else {}
     save = lambda: write(state, json.dumps(done, indent=1)); py = sys.executable
     try:
@@ -84,6 +84,7 @@ def produce(ep, until):
             for c in (["tools/claims.py"] if (ep / "claims.json").exists() else []) + ["tools/lines.py"]:
                 if subprocess.run([py, ROOT / c, ep]).returncode: sys.exit(f"{c} found a problem in script.md")
         lines = json.loads((ep / "script.json").read_text(encoding="utf-8")); sync_voice(v, lines)
+        if sync_voice_only: return
         missing = lambda: [i for i in range(len(lines)) if not whole(v / f"{i:02}.json") or not (v / f"{i:02}.wav").exists()]
         vmark, vsha = sha(ep / "script.json"), v / "voice.sha"
         voice_done = done.get("voice") == vmark or (vsha.is_file() and vsha.read_text(encoding="utf-8").strip() == vmark)
@@ -95,7 +96,18 @@ def produce(ep, until):
                 pythons["SCORER_PY"] = os.environ["SCORER_PY"]
             if gone := [k for k, p in pythons.items() if not Path(p).exists()]: sys.exit(f"The narrator is not installed ({', '.join(gone)}). Run: bash setup.sh voice")
             done.pop("voice", None); vsha.unlink(missing_ok=True); save(); print(f"voice: {len(missing())} of {len(lines)} lines to record", flush=True); log = ep / "voice.log"
-            with open(log, "w") as f: code = subprocess.run([pythons["VOICE_PY"], "engine/voice.py", str(ep)], cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, env={"HF_HUB_DISABLE_TELEMETRY": "1", **os.environ, **pythons}).returncode
+            cmd = [pythons["VOICE_PY"], "engine/voice.py", str(ep)]
+            env = {"HF_HUB_DISABLE_TELEMETRY": "1", **os.environ, **pythons}
+            if os.environ.get("VOICE_STREAM") == "1":
+                with open(log, "w", encoding="utf-8") as f:
+                    proc = subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace", bufsize=1, env=env)
+                    assert proc.stdout is not None
+                    for line in proc.stdout:
+                        f.write(line); f.flush()
+                        sys.stdout.write(line); sys.stdout.flush()
+                    code = proc.wait()
+            else:
+                with open(log, "w") as f: code = subprocess.run(cmd, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, env=env).returncode
             if code or missing() or not (v / "voice.wav").exists() or not whole(v / "lines.json"): sys.exit(f"voice stopped, lines still missing: {missing()}. End of {log}:\n" + tail(log) + "\nRecorded lines are kept: run the same command again.")
             done["voice"] = vmark; write(vsha, vmark + "\n"); save()
         else: print("voice: up to date")
@@ -117,4 +129,4 @@ def produce(ep, until):
     finally: save()
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("film"); a.add_argument("--until", choices=["voice"]); o = a.parse_args(); main(o.film, o.until)
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("film"); a.add_argument("--until", choices=["voice"]); a.add_argument("--sync-voice-only", action="store_true"); o = a.parse_args(); main(o.film, o.until, sync_voice_only=o.sync_voice_only)

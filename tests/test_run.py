@@ -120,6 +120,27 @@ class Steps(Temp):
             run.step("mix", [self.ep / "picture.mp4", v / "voice.wav", v / "lines.json", self.ep / "sound.json", self.root / "engine/mix.py", self.ep / "cues.json"], self.ep / "sample.mp4", [sys.executable, "engine/mix.py", self.ep], done, lambda: None)
         self.assertTrue(any("mix.py" in " ".join(c) for c in ran))
 
+    def test_sync_voice_only_and_stream(self):
+        v = self.ep / "voice"; v.mkdir()
+        (self.ep / "script.json").write_text(json.dumps([{"text": "Hi.", "mood": "calm", "rate": 14, "gain": 0, "pause": 0.4, "pick": "flat"}]))
+        with mock.patch.dict(os.environ, {"VOICE_PY": "/nonexistent"}):
+            run.produce(self.ep, "voice", sync_voice_only=True)
+        self.assertTrue((v / "keys.json").is_file())
+        self.assertFalse((v / "voice.wav").exists())
+
+        fake_py = self.root / "fake_jett"; fake_py.write_text("#!/bin/sh\n")
+        class _FakeProc:
+            def __init__(self, *a, **kw):
+                self.stdout = io.StringIO("line 0 take 0: ok\n")
+            def wait(self):
+                (v / "00.wav").write_bytes(b"w"); (v / "00.json").write_text("{}"); (v / "voice.wav").write_bytes(b"v"); (v / "lines.json").write_text("[]")
+                return 0
+        with mock.patch.dict(os.environ, {"VOICE_PY": str(fake_py), "VOICE_STREAM": "1"}, clear=False), \
+             mock.patch.object(run.subprocess, "Popen", _FakeProc):
+            os.environ.pop("SCORER_PY", None)
+            run.produce(self.ep, "voice")
+        self.assertIn("line 0 take 0: ok", (self.ep / "voice.log").read_text(encoding="utf-8"))
+
 
 class Answers(Temp):
     def ask(self, *a, **k):
@@ -159,5 +180,18 @@ class Answers(Temp):
             self.assertIsNone(brain.gemini("q"))
         self.assertEqual(seen[:len(brain.MODELS)], brain.MODELS)
         self.assertEqual(seen.count(brain.MODELS[0]), 3)
+    def test_gemini_503_two_strike_skip(self):
+        seen = []
+        def opener(req, timeout=0):
+            seen.append(req.full_url.split("/models/")[1].split(":")[0])
+            raise brain.urllib.error.HTTPError(req.full_url, 503, "busy", {}, io.BytesIO(b"busy"))
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "secret-k", "GEMINI_MODEL": brain.MODELS[0]}), \
+             mock.patch.object(brain.web, "open", opener), \
+             mock.patch.object(brain.time, "sleep"), \
+             mock.patch.object(brain, "_out", set()), \
+             mock.patch.object(brain, "_slow", set()), \
+             mock.patch.object(brain, "_busy", set()):
+            self.assertIsNone(brain.gemini("q"))
+        self.assertEqual(seen.count(brain.MODELS[0]), 2)
 
 if __name__ == "__main__": unittest.main()

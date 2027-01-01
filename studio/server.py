@@ -328,8 +328,10 @@ class StudioApp:
                     "mode": "automated",
                     "topic": body.get("topic", ""),
                     "minutes": body.get("minutes", 10),
-                    "rounds": body.get("rounds", 5),
+                    "rounds": body.get("rounds", 3),
                     "links": body.get("links", ""),
+                    "voice": body.get("voice", "jett"),
+                    "takes": body.get("takes", "2"),
                 })
                 return {"ok": True, "job": job}
             job = self.jobs.start({
@@ -337,7 +339,7 @@ class StudioApp:
                 "mode": "automated",
                 "topic": body.get("topic", ""),
                 "minutes": body.get("minutes", 10),
-                "rounds": body.get("rounds", 5),
+                "rounds": body.get("rounds", 3),
                 "links": body.get("links", ""),
                 "until": "shots",
                 "no_ai": bool(body.get("no_ai", False)),

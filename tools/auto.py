@@ -194,7 +194,7 @@ Breakout videos: {json.dumps(story.REF)}
 
 Do the skip check: read it as a stranger with a thumb on the screen. Then compare every sentence about the real world with the facts. "unsupported" = sentences that say more than their fact proves, or are unfair to a living person (the invented "you" story is allowed). Then score each category 0 to 10, and give at most 10 concrete fixes, the most important first: which words, what is wrong, what to do.{JSON}""" + json.dumps({"scores": {c: 0 for c in CATS}, "unsupported": [{"words": "...", "why": "..."}], "fixes": [{"words": "...", "problem": "...", "do": "..."}]})
     check = lambda g: [f"scores: {c} must be a number from 0 to 10" for c in CATS if not isinstance(g["scores"].get(c), (int, float)) or isinstance(g["scores"].get(c), bool) or not math.isfinite(g["scores"].get(c)) or not 0 <= g["scores"][c] <= 10] + ([] if isinstance(g["fixes"], list) and isinstance(g["unsupported"], list) else ["fixes and unsupported must be lists"])
-    G = [ask(ep, f"5-grade-{n}{x}", p, check, start=1 + i) for i, x in enumerate("ab" if brain.has_key() or (ep / f"answers/5-grade-{n}b.txt").exists() else "a")]
+    G = [ask(ep, f"5-grade-{n}{x}", p, check, start=1 + i) for i, x in enumerate("ab" if (brain.has_key() and os.environ.get("AUTO_DUAL_GRADE") == "1") or (ep / f"answers/5-grade-{n}b.txt").exists() else "a")]
     s = {c: sum(g["scores"][c] for g in G) / len(G) for c in CATS}
     return {"total": round(sum(s.values()), 1), "scores": s, "low": [c for c in CATS if s[c] < LOW], "unsupported": [u for g in G for u in g["unsupported"]], "fixes": [f for g in G for f in g["fixes"]]}
 passed = lambda g: g["total"] >= PASS and not g["low"] and not g["unsupported"]

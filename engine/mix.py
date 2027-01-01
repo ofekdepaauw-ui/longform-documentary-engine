@@ -1,9 +1,12 @@
 """python engine/mix.py episodes/<id>: voice + music + effects from sound.json, laid under picture.mp4 -> sample.mp4, plus credits.txt.
 Music and beds dip while Jett talks. The result is set to YouTube's level (-14 LUFS)."""
-import json, os, re, subprocess, sys
-import numpy as np
+import json, math, os, re, subprocess, sys
+try: import numpy as np
+except ImportError: np = None
 SR, ROOT = 44100, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-def load(p, ch=2): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', str(ch), '-ar', str(SR), '-'], capture_output=True, check=True).stdout, '<f4').reshape(-1, ch)
+def load(p, ch=2):
+    if np is None: raise ImportError('numpy is required; run: bash setup.sh film')
+    return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', str(ch), '-ar', str(SR), '-'], capture_output=True, check=True).stdout, '<f4').reshape(-1, ch)
 db = lambda v: 10 ** (v / 20)
 
 def when(lines, spec):
@@ -15,7 +18,18 @@ def when(lines, spec):
     return max(0, hit[0] + off)
 assert when([{'start': 1, 'end': 3, 'words': [['Bank.', 2, 3]]}], [0, 'bank', -.5]) == 1.5
 
+def parse_loudnorm(stderr):
+    matches = re.findall(r'\{[^{}]*"input_i"[^{}]*\}', stderr, re.DOTALL)
+    if not matches:
+        tail = '\n'.join(stderr.splitlines()[-10:])
+        raise SystemExit(f'loudnorm did not report measurements\n{tail}')
+    m = json.loads(matches[-1])
+    if not math.isfinite(float(m['input_i'])):
+        raise SystemExit(f"loudnorm reported non-finite input_i: {m['input_i']!r}")
+    return m
+
 def main(ep):
+    if np is None: raise ImportError('numpy is required; run: bash setup.sh film')
     with open(f'{ep}/voice/lines.json', encoding='utf-8') as f: lines = json.load(f)
     with open(f'{ep}/sound.json', encoding='utf-8') as f: S = json.load(f)
     pic = f'{ep}/picture.mp4'; N = int(float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', pic], capture_output=True, text=True, check=True).stdout) * SR)
@@ -58,18 +72,21 @@ def main(ep):
     wav = f'{ep}/mix.f32'; mix.astype('<f4').tofile(wav); out = f'{ep}/sample.mp4'
     try:
         src = ['-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', wav]
-        probe = subprocess.run(['ffmpeg', '-hide_banner', *src, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True, check=True)
-        match = re.search(r'\{[^{}]*\}\s*$', probe.stderr)
-        if not match: raise SystemExit('loudnorm did not report measurements')
-        m = json.loads(match[0])
+        probe = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', *src, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True, check=True)
+        m = parse_loudnorm(probe.stderr)
         af = f"volume={-14 - float(m['input_i']):.2f}dB,alimiter=limit=0.8:level=false:attack=2:release=60"
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', pic, *src, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', af, '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-movflags', '+faststart', out], check=True)
     finally:
         if os.path.exists(wav): os.remove(wav)
     with open(f'{ROOT}/library/music/CREDITS.md', encoding='utf-8') as f: c = f.read()
     used = {n.replace('-', ' ') for n, *_ in S['music']}
+    report_path = f'{ep}/voice/report.txt'
+    narrator = 'ZONOS3-Mini preset "Jett"'
+    if os.path.exists(report_path):
+        with open(report_path, encoding='utf-8') as rf:
+            if 'Kokoro' in rf.read(): narrator = 'Kokoro-82M'
     with open(f'{ep}/credits.txt', 'w', encoding='utf-8') as f:
-        f.write('\n'.join(l[2:] for l in c.splitlines() if l.startswith('- ') and l.split('"')[1].lower() in used) + '\nThe narrator is an AI voice (ZONOS3-Mini preset "Jett"), not a real person.\n')
+        f.write('\n'.join(l[2:] for l in c.splitlines() if l.startswith('- ') and l.split('"')[1].lower() in used) + f'\nThe narrator is an AI voice ({narrator}), not a real person.\n')
     print(out)
 
 if __name__ == '__main__': main(sys.argv[1].rstrip('/'))

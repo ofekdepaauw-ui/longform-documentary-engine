@@ -76,6 +76,35 @@ class ToolGuards(unittest.TestCase):
             p.write_text("0:00   100%\n0:30  80%\n1:00\t70%\n", encoding="utf-8")
             self.assertEqual(retention.read_curve(p), [(0.0, 100.0), (30.0, 80.0), (60.0, 70.0)])
 
+    def test_mix_parse_loudnorm_with_trailing_ffmpeg6_output(self):
+        engine_dir = str(ROOT / "engine")
+        if engine_dir not in sys.path:
+            sys.path.insert(0, engine_dir)
+        import mix
+
+        stderr = (
+            "[Parsed_loudnorm_0 @ 0x1] \n"
+            "{\n"
+            '\t"input_i" : "-18.42",\n'
+            '\t"input_tp" : "-2.10",\n'
+            '\t"input_lra" : "6.50"\n'
+            "}\n"
+            "[out#0/null @ 0x2] video:0KiB audio:135475KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\n"
+            "size=N/A time=00:12:48.00 bitrate=N/A speed=123x\n"
+        )
+        m = mix.parse_loudnorm(stderr)
+        self.assertEqual(m["input_i"], "-18.42")
+        self.assertEqual(m["input_tp"], "-2.10")
+
+        with self.assertRaises(SystemExit) as missing:
+            mix.parse_loudnorm("[out#0/null @ 0x2] no json here\nlast stderr line")
+        self.assertIn("loudnorm did not report measurements", str(missing.exception))
+        self.assertIn("last stderr line", str(missing.exception))
+
+        with self.assertRaises(SystemExit) as nonfinite:
+            mix.parse_loudnorm('{\n  "input_i": "-inf",\n  "input_tp": "-inf"\n}\n')
+        self.assertIn("non-finite", str(nonfinite.exception))
+
 
 class Anchors(unittest.TestCase):
     def test_cues_js_anchors_in_pieces_js(self):

@@ -12,6 +12,7 @@ ONLY = None     # ready-made mode allows only questions whose name starts with o
 OFFLINE = False # --no-ai: every question waits for a pasted answer
 _out = set()    # models that can't be used any more in this run
 _slow = set()   # models that hung once; a second time puts them in _out
+_busy = set()   # models that returned 503 once; a second time puts them in _out
 
 has_key = lambda: bool(os.environ.get("GEMINI_API_KEY")) and not OFFLINE
 
@@ -54,13 +55,13 @@ def gemini(prompt, start=0):
     models = list(dict.fromkeys(([first] if first else []) + MODELS))
     start %= len(models) - 2   # another grader = another model, but never begin with the lite ones
     body = json.dumps({"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 32000}}).encode()
-    for wait in (0, 30, 90):
+    for wait in (0, 15, 45):
         time.sleep(wait)
         for m in models[start:] + models[:start]:
             if m in _out: continue
             req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key})
             try:
-                with web.open(req, timeout=240) as resp:
+                with web.open(req, timeout=120) as resp:
                     r = json.loads(resp.read(5_000_000))
                 text = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"] if not p.get("thought")); parse(text); print(f"  answered by {m}", flush=True); return text
             except urllib.error.HTTPError as e:
@@ -69,9 +70,10 @@ def gemini(prompt, start=0):
                 why = str(e.code)
                 if "API_KEY_INVALID" in msg or "API key not valid" in msg: sys.exit("The GEMINI_API_KEY is not valid. Make a new free one at aistudio.google.com")
                 if e.code in (400, 403, 404) or e.code == 429 and re.search("per ?day", msg, re.I): _out.add(m)
+                elif e.code == 503: (_out if m in _busy else _busy).add(m)
             except (OSError, http.client.HTTPException, ValueError, KeyError, IndexError, TypeError) as e:
                 why = repr(e).replace(key, "[REDACTED]")[:100] if key else repr(e)[:100]
-                if "timed out" in why: (_out if m in _slow else _slow).add(m)   # 11 hanging models would cost 44 minutes a question
+                if "timed out" in why: (_out if m in _slow else _slow).add(m)   # 11 hanging models would cost 22 minutes a question
             print(f"  {m}: {why}", file=sys.stderr, flush=True)
     return None
 

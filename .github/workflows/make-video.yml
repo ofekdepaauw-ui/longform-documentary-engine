@@ -1,5 +1,5 @@
 # A whole film without Claude: Actions -> "Make a video" -> Run workflow. How to use it: docs/RUN_WITHOUT_CLAUDE.md
-# Three jobs, because the voice alone can take hours: write (free AI model) -> voice (Jett) -> film (pictures, sound, checks, thumbnail) -> a release to download.
+# Four jobs: write (free AI model) -> voice (6x parallel Jett OR fast Kokoro CPU) -> voice_stitch (merges shards & saves cache) -> film (pictures, sound, checks, thumbnail) -> a release to download.
 # It never uploads to YouTube. Setup: repo secret GEMINI_API_KEY (free, aistudio.google.com). Without it, or when it is used up, the run shows a question to paste into ChatGPT;
 # committing the reply as episodes/<id>/answers/<name>.txt on the branch "films" starts this workflow again (commits made by the workflow itself don't).
 # Everything it writes goes to the branch "films" (tools/films.sh), never to main. The code always comes from main.
@@ -14,8 +14,10 @@ on:
       minutes: { description: "Length in minutes", required: false, default: "10" }
       film: { description: "LEAVE EMPTY for a new automated film. To continue one, or for a ready-made script: the folder name, like 003-name", required: false, default: "" }
       links: { description: "Web pages it must use, with spaces between them (may be empty)", required: false, default: "" }
-      rounds: { description: "How often the script may be graded and fixed", required: false, default: "5" }
+      rounds: { description: "How often the script may be graded and fixed", required: false, default: "3" }
       accept: { description: "Use the best script even if it did not pass", type: boolean, default: false }
+      voice: { description: "jett = Jett voice (6x parallel, ~30-45m). fast = Kokoro CPU voice (~2-3m)", type: choice, options: [jett, fast], default: jett }
+      takes: { description: "Jett takes per line (2 = fast & natural, 4 = max polish)", type: choice, options: ["2", "4"], default: "2" }
   push:
     branches: [films]
     paths: ["episodes/*/answers/*.txt"]
@@ -27,7 +29,14 @@ jobs:
     runs-on: ubuntu-latest
     permissions: { contents: write }   # commits what was written
     timeout-minutes: 120
-    outputs: { id: "${{ steps.write.outputs.id }}", go: "${{ steps.write.outputs.go }}" }
+    outputs:
+      id: "${{ steps.write.outputs.id }}"
+      go: "${{ steps.write.outputs.go }}"
+      voice: "${{ steps.plan_voice.outputs.voice }}"
+      takes: "${{ steps.plan_voice.outputs.takes }}"
+      shards: "${{ steps.plan_voice.outputs.shards }}"
+      shard_count: "${{ steps.plan_voice.outputs.shard_count }}"
+      cache_prefix: "${{ steps.plan_voice.outputs.cache_prefix }}"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: "${{ github.event_name == 'push' && github.event.repository.default_branch || github.ref_name }}", persist-credentials: false }
@@ -50,6 +59,7 @@ jobs:
           ACCEPT: ${{ inputs.accept }}
         run: |
           [ "$GITHUB_EVENT_NAME" = push ] && FILM=$(git show --name-only --format= FETCH_HEAD | sed -nE 's#^episodes/([a-z0-9-]+)/answers/.*#\1#p' | head -1)
+          FILM="${FILM//_/-}"
           if [ -n "$FILM" ] && ! [[ "$FILM" =~ ^[a-z0-9][a-z0-9-]{0,60}$ ]]; then
             if [ "$MODE" = ready-made ]; then
               { echo "## Your script is not there yet"; echo "1. [Open this page]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/new/films?filename=episodes/010-my-film/script.md), change \`010-my-film\` to a name you like, paste your script and press **Commit changes**."; echo "2. Run this workflow again with **ready-made** and that name under \"film\"."; } >> "$GITHUB_STEP_SUMMARY"
@@ -74,6 +84,37 @@ jobs:
           [ $code = 124 ] && echo "The free AI was too slow today. What it wrote is kept: run it again with \`$id\` under \"film\"." >> "$GITHUB_STEP_SUMMARY"
           [ $code = 3 ] && exit 0   # waiting for a pasted answer
           exit $code
+      - name: Plan parallel voice workers
+        id: plan_voice
+        if: steps.write.outputs.go == 'yes'
+        env:
+          ID: "${{ steps.write.outputs.id }}"
+          VOICE_IN: "${{ inputs.voice }}"
+          TAKES_IN: "${{ inputs.takes }}"
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          voice = "fast" if os.environ.get("VOICE_IN") == "fast" else "jett"
+          takes = "4" if os.environ.get("TAKES_IN") == "4" else "2"
+          prefix = "voicefast" if voice == "fast" else "voice"
+          ep_id = os.environ["ID"]
+          lines = json.loads((Path("episodes") / ep_id / "script.json").read_text(encoding="utf-8"))
+          if voice == "fast":
+              count = 1
+          elif len(lines) <= 25:
+              count = 2
+          else:
+              count = 6
+          shards = json.dumps(list(range(count)))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"voice={voice}\n")
+              fh.write(f"takes={takes}\n")
+              fh.write(f"cache_prefix={prefix}\n")
+              fh.write(f"shard_count={count}\n")
+              fh.write(f"shards={shards}\n")
+          print(f"Planned voice={voice}, takes={takes}, shards={shards} for {len(lines)} lines")
+          PY
       - name: Keep what was written
         if: always() && steps.write.outputs.id != ''
         env: { ID: "${{ steps.write.outputs.id }}", GH_TOKEN: "${{ github.token }}" }
@@ -83,8 +124,19 @@ jobs:
     needs: write
     if: needs.write.outputs.go == 'yes'
     runs-on: ubuntu-latest
-    timeout-minutes: 355
-    env: { ID: "${{ needs.write.outputs.id }}", HF_HUB_DISABLE_TELEMETRY: "1" }
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJson(needs.write.outputs.shards) }}
+    env:
+      ID: "${{ needs.write.outputs.id }}"
+      VOICE: "${{ needs.write.outputs.voice }}"
+      TAKES: "${{ needs.write.outputs.takes }}"
+      SHARD: "${{ matrix.shard }}"
+      SHARD_COUNT: "${{ needs.write.outputs.shard_count }}"
+      CACHE_PREFIX: "${{ needs.write.outputs.cache_prefix }}"
+      HF_HUB_DISABLE_TELEMETRY: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: "${{ github.event_name == 'push' && github.event.repository.default_branch || github.ref_name }}", persist-credentials: false }
@@ -95,29 +147,139 @@ jobs:
           rm -rf "episodes/$ID" && mv "films-branch/episodes/$ID" episodes/ && rm -rf films-branch   # exactly what the write job saved
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: { python-version: "3.13" }
-      - name: Room for the voice model
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0   # lines recorded by an earlier try
+        with: { path: "episodes/${{ env.ID }}/voice", key: "${{ env.CACHE_PREFIX }}-${{ env.ID }}-${{ github.run_id }}-${{ github.run_attempt }}", restore-keys: "${{ env.CACHE_PREFIX }}-${{ env.ID }}-" }
+      - name: Check lines needed in this shard
+        id: todo
+        run: |
+          python3 tools/run.py "episodes/$ID" --sync-voice-only
+          if [ "$VOICE" = fast ]; then
+            out=$(python3 engine/voice_fast.py "episodes/$ID" --check-shard)
+          else
+            out=$(python3 engine/voice.py "episodes/$ID" --check-shard --shard "$SHARD/$SHARD_COUNT")
+          fi
+          echo "$out"
+          miss=$(echo "$out" | sed -n 's/^missing=//p' | tail -1)
+          if [ "${miss:-0}" -gt 0 ]; then
+            echo "need=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "need=no" >> "$GITHUB_OUTPUT"
+            echo "All lines for shard $SHARD/$SHARD_COUNT are already cached — skipping model install."
+          fi
+      - name: Room for the Jett voice model
+        if: steps.todo.outputs.need == 'yes' && env.VOICE == 'jett'
         run: |
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet
           sudo fallocate -l 8G /mnt/more.swap && sudo chmod 600 /mnt/more.swap && sudo mkswap /mnt/more.swap && sudo swapon /mnt/more.swap || true
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: steps.todo.outputs.need == 'yes' && env.VOICE == 'jett'
         with: { path: "~/.cache/huggingface", key: narrator-3 }
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0   # lines recorded by an earlier try
-        with: { path: "episodes/${{ env.ID }}/voice", key: "voice-${{ env.ID }}-${{ github.run_id }}-${{ github.run_attempt }}", restore-keys: "voice-${{ env.ID }}-" }
-      - run: bash setup.sh voice
-      - name: Jett reads the script
-        run: VOICE_PY=~/jett/bin/python python3 tools/run.py "episodes/$ID" --until voice
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: steps.todo.outputs.need == 'yes' && env.VOICE == 'fast'
+        with: { path: "~/.cache/kokoro-onnx", key: kokoro-1 }
+      - name: Install narrator engine
+        if: steps.todo.outputs.need == 'yes'
+        run: |
+          if [ "$VOICE" = fast ]; then
+            bash setup.sh fast-voice
+          else
+            bash setup.sh voice
+          fi
+      - name: Record voice shard (live output)
+        if: steps.todo.outputs.need == 'yes'
+        run: |
+          mkdir -p shard-out
+          if [ "$VOICE" = fast ]; then
+            ~/fast-voice/bin/python engine/voice_fast.py "episodes/$ID" --no-stitch --shard-out shard-out
+          else
+            VOICE_TAKES="$TAKES" VOICE_BEAM=1 VOICE_MAX_MINUTES=300 ~/jett/bin/python engine/voice.py "episodes/$ID" --shard "$SHARD/$SHARD_COUNT" --no-stitch --shard-out shard-out
+          fi
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: always() && steps.todo.outputs.need == 'yes' && matrix.shard == 0 && env.VOICE == 'jett'
+        continue-on-error: true
+        with: { path: "~/.cache/huggingface", key: narrator-3 }
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: always() && steps.todo.outputs.need == 'yes' && matrix.shard == 0 && env.VOICE == 'fast'
+        continue-on-error: true
+        with: { path: "~/.cache/kokoro-onnx", key: kokoro-1 }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && steps.todo.outputs.need == 'yes'
+        with:
+          name: voice-shard-${{ matrix.shard }}
+          path: shard-out
+          if-no-files-found: ignore
+
+  voice_stitch:
+    needs: [write, voice]
+    if: always() && needs.write.outputs.go == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      complete: "${{ steps.stitch.outputs.complete }}"
+    env:
+      ID: "${{ needs.write.outputs.id }}"
+      VOICE: "${{ needs.write.outputs.voice }}"
+      CACHE_PREFIX: "${{ needs.write.outputs.cache_prefix }}"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: "${{ github.event_name == 'push' && github.event.repository.default_branch || github.ref_name }}", persist-credentials: false }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: films, path: films-branch, persist-credentials: false }
+      - run: |
+          [[ "$ID" =~ ^[a-z0-9][a-z0-9-]{0,60}$ ]] || { echo "Invalid film ID" >&2; exit 1; }
+          rm -rf "episodes/$ID" && mv "films-branch/episodes/$ID" episodes/ && rm -rf films-branch
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.13" }
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: { path: "episodes/${{ env.ID }}/voice", key: "${{ env.CACHE_PREFIX }}-${{ env.ID }}-${{ github.run_id }}-${{ github.run_attempt }}", restore-keys: "${{ env.CACHE_PREFIX }}-${{ env.ID }}-" }
+      - name: Align voice keys
+        run: python3 tools/run.py "episodes/$ID" --sync-voice-only
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          pattern: voice-shard-*
+          merge-multiple: true
+          path: "episodes/${{ env.ID }}/voice"
+      - name: Install stitch audio helpers
+        run: python3 -m pip install -q -r requirements/film.txt soundfile==0.14.0
+      - name: Check completeness & stitch voice track
+        id: stitch
+        run: |
+          out=$(python3 engine/voice.py --check-shard "episodes/$ID")
+          echo "$out"
+          miss=$(echo "$out" | sed -n 's/^missing=//p' | tail -1)
+          if [ "${miss:-0}" -eq 0 ]; then
+            python3 engine/voice.py --stitch-only "episodes/$ID"
+            echo "complete=yes" >> "$GITHUB_OUTPUT"
+          else
+            total=$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "episodes/$ID/script.json")
+            done=$((total - miss))
+            {
+              echo "## Voice checkpoint saved ($done of $total lines ready)"
+              echo "Run **Make a video** again with \`film: $ID\` and \`voice: $VOICE\` to finish the remaining $miss lines."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "complete=no" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: always()
-        with: { path: "episodes/${{ env.ID }}/voice", key: "voice-${{ env.ID }}-${{ github.run_id }}-${{ github.run_attempt }}" }
-      - if: failure()
-        run: tail -30 "episodes/$ID/voice.log"
+        with: { path: "episodes/${{ env.ID }}/voice", key: "${{ env.CACHE_PREFIX }}-${{ env.ID }}-${{ github.run_id }}-${{ github.run_attempt }}" }
+      - name: Stop cleanly if voice needs another resume pass
+        if: steps.stitch.outputs.complete != 'yes'
+        run: |
+          echo "Voice checkpoint saved; resume Make a video with film=$ID voice=$VOICE."
+          exit 1
 
   film:
-    needs: [write, voice]
+    needs: [write, voice_stitch]
+    if: needs.voice_stitch.outputs.complete == 'yes'
     runs-on: ubuntu-latest
     permissions: { contents: write }   # makes the release you download from
     timeout-minutes: 355
-    env: { ID: "${{ needs.write.outputs.id }}", HF_HUB_DISABLE_TELEMETRY: "1" }
+    env:
+      ID: "${{ needs.write.outputs.id }}"
+      CACHE_PREFIX: "${{ needs.write.outputs.cache_prefix }}"
+      HF_HUB_DISABLE_TELEMETRY: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: "${{ github.event_name == 'push' && github.event.repository.default_branch || github.ref_name }}", persist-credentials: false }
@@ -131,12 +293,12 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: "22.24.0", package-manager-cache: false }
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with: { path: "episodes/${{ env.ID }}/voice", key: "voice-${{ env.ID }}-${{ github.run_id }}-${{ github.run_attempt }}", restore-keys: "voice-${{ env.ID }}-", fail-on-cache-miss: true }
+        with: { path: "episodes/${{ env.ID }}/voice", key: "${{ env.CACHE_PREFIX }}-${{ env.ID }}-${{ github.run_id }}-${{ github.run_attempt }}", restore-keys: "${{ env.CACHE_PREFIX }}-${{ env.ID }}-", fail-on-cache-miss: true }
       - run: bash setup.sh film
       - name: Pictures, sound, checks, thumbnail
         run: python3 tools/auto.py --id "$ID"
       - if: failure()
-        run: tail -n 20 "episodes/$ID"/*.log
+        run: tail -n 20 "episodes/$ID"/*.log 2>/dev/null || true
       - name: Put it where you can download it
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |

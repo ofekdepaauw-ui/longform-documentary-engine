@@ -58,6 +58,7 @@ class Form(unittest.TestCase):
         self.assertIn("--id=003-mine", self.run_step(MODE="automated", FILM="003-mine")[1])
     def test_ready(self):
         _, args, _, _ = self.run_step(MODE="ready-made", FILM="003-mine", TOPIC="ignored", ACCEPT="true"); self.assertEqual(args, ["tools/auto.py", "--until", "shots", "--rounds=5", "--mode", "ready", "--id=003-mine", "--", ""])
+        _, args_u, _, _ = self.run_step(MODE="ready-made", FILM="003_mine"); self.assertIn("--id=003-mine", args_u)
         for film in ("", "not-there"): code, args, _, page = self.run_step(MODE="ready-made", FILM=film); self.assertEqual((code, args), (1, None)); self.assertIn("new/films?filename=episodes/", page)
     def test_hostile(self):
         for evil in ("$(touch HACKED)", "`touch HACKED`", "x; touch HACKED", '"; touch HACKED; "', "a\ntouch HACKED", "--id=../../etc", "-h"):

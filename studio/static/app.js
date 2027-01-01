@@ -26,6 +26,7 @@
     system: null,
     settingsTestResult: null,
     cloud: null,
+    cloudVoice: 'jett',
     lowRam: (() => {
       try {
         return localStorage.getItem('studio_low_ram') !== '0';
@@ -438,12 +439,22 @@
       el(
         'div',
         { class: 'action-row' },
+        el(
+          'select',
+          {
+            class: 'input',
+            style: 'width:auto;padding:5px 8px;font-size:12px;',
+            onChange: e => { state.cloudVoice = e.target.value; },
+          },
+          el('option', { value: 'jett', selected: state.cloudVoice === 'jett', text: 'Jett voice (6× parallel, ~30m)' }),
+          el('option', { value: 'fast', selected: state.cloudVoice === 'fast', text: 'Fast CPU voice (Kokoro, ~2–3m)' }),
+        ),
         el('button', {
           type: 'button',
           class: 'btn btn-primary btn-sm',
           disabled: isRunning || !cloudAuth,
           text: 'Render in Cloud (GitHub Actions)',
-          onClick: () => startJob({ action: 'cloud_render', mode: planMode, episode: ep.id }),
+          onClick: () => startJob({ action: 'cloud_render', mode: planMode, episode: ep.id, voice: state.cloudVoice }),
         }),
         hasRelease || cloudAuth
           ? el('button', {
@@ -2138,7 +2149,8 @@
               mode: 'automated',
               topic: document.getElementById('new-auto-topic').value.trim(),
               minutes: Number(document.getElementById('new-auto-minutes').value || 10),
-              rounds: Number(document.getElementById('new-auto-rounds').value || 5),
+              rounds: Number(document.getElementById('new-auto-rounds').value || 3),
+              voice: document.getElementById('new-auto-voice').value || 'jett',
               links: document.getElementById('new-auto-links').value.trim(),
               no_ai: document.getElementById('new-auto-offline').checked,
               cloud: document.getElementById('new-auto-cloud').checked,

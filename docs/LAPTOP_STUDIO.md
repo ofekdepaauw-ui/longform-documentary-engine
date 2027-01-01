@@ -6,12 +6,14 @@
 
 A real standalone Windows installer (`DocumentaryStudio-Setup.exe`, ~25–40 MB) that uses **~80–120 MB RAM** and needs **no WSL2, no Ubuntu, no Git, and no `gh` CLI**.
 
-1. **Download `DocumentaryStudio-Setup.exe`** from this repository's **GitHub Releases** page (tag `desktop-v1.3.0` or newer).
+1. **Download `DocumentaryStudio-Setup.exe`** from this repository's **GitHub Releases** page (tag `desktop-v1.3.1` or newer).
 2. **Install it:** run `DocumentaryStudio-Setup.exe`. Because it's an unsigned personal build, Windows SmartScreen may show a warning on first launch — click **More info → Run anyway**. No administrator rights are required.
 3. **Configure your keys inside the app:** open **Documentary Studio** from the Start Menu or Desktop shortcut, go to **System & Setup → App Settings & Keys**, and enter:
    - A fresh **Gemini API key** (free at `https://aistudio.google.com/apikey`) — stored privately in `%APPDATA%\DocumentaryStudio\settings.json`, outside Git.
    - A **fine-grained GitHub token** (optional, for **Render in Cloud**) with **Contents: Read & Write** and **Actions: Read & Write** on this repository only.
    - Click **Save & Test Connections**. *(Also add the same fresh `GEMINI_API_KEY` in GitHub → Settings → Secrets and variables → Actions if you want automated cloud scripting.)*
+
+When you click **Render in Cloud (GitHub Actions)**, pick **Jett** (6× parallel GitHub servers, ~30–45 min for a 10-minute film — zero 6-hour timeouts!) or **Fast CPU Voice (Kokoro-82M)** (~2–3 min for quick drafts). Progress streams live in GitHub Actions, and if a run ever pauses early, all finished lines stay cached so resuming picks up automatically.
 
 Your episodes, scripts, notes, and downloaded `upload/film.mp4` kits live cleanly in **`Documents\Documentary Studio\episodes\`**.
 

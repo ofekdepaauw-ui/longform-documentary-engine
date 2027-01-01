@@ -5,9 +5,17 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 what=${1:-all}; root=$([ "$(id -u)" = 0 ] || echo sudo)
-case $what in all|voice|film) ;; *) echo "Usage: bash setup.sh [voice|film]" >&2; exit 2 ;; esac
+case $what in all|voice|fast-voice|film) ;; *) echo "Usage: bash setup.sh [voice|fast-voice|film]" >&2; exit 2 ;; esac
 python3 -c 'import sys; sys.exit(sys.version_info < (3, 12))' || { echo "This needs Python 3.12 or newer; you have $(python3 -V)." >&2; exit 1; }
 $root apt-get update -q && $root apt-get install -yq ffmpeg python3-venv curl xz-utils libegl1 libegl-mesa0 libgl1-mesa-dri
+
+if [ "$what" = fast-voice ]; then
+  python3 -m venv ~/fast-voice
+  "$HOME/fast-voice/bin/pip" install -q kokoro-onnx==0.7.0 soundfile==0.14.0 scipy==1.18.1 faster-whisper==1.2.1
+  "$HOME/fast-voice/bin/pip" check
+  echo "Ready."
+  exit 0
+fi
 
 pips() {   # pips <folder> <requirements> <torch packages...>: torch from its own index and the rest from PyPI, so neither index can slip in a package of the other
   python3 -m venv ~/"$1"; "$HOME/$1/bin/pip" install -q --no-deps --index-url https://download.pytorch.org/whl/cpu "${@:3}"

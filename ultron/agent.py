@@ -305,8 +305,10 @@ class Agent:
         output: Callable[[str], None] = print,
         on_event: Callable[[dict[str, Any]], None] | None = None,
         session_id: str | None = None,
+        tools_root: Path | None = None,
     ) -> None:
         self.root = root.resolve()
+        self.tools_root = (tools_root or self.root).resolve()
         self.config = config or AgentConfig.from_env()
         self.approve = approve or (lambda summary: input(f"\nUltron requests approval: {summary}\nAllow? [y/N] ").strip().lower() == "y")
         self.output = output
@@ -589,7 +591,7 @@ class Agent:
         md_path = ep / "script.md"
         if md_path.is_file():
             md = md_path.read_text(encoding="utf-8-sig", errors="replace")
-            tools_dir = str(self.root / "tools")
+            tools_dir = str((self.root / "tools") if (self.root / "tools/story.py").is_file() else (self.tools_root / "tools"))
             added = tools_dir not in sys.path
             try:
                 if added:
@@ -646,25 +648,39 @@ class Agent:
             "retention_notes": retention_notes,
         }
 
+    def _tool_script(self, rel: str) -> Path:
+        local = self.root / rel
+        return local if local.is_file() else (self.tools_root / rel)
+
+    def _run_kwargs(self, timeout: int, env: dict[str, str] | None = None) -> dict[str, Any]:
+        kw: dict[str, Any] = {
+            "cwd": self.root,
+            "capture_output": True,
+            "text": True,
+            "timeout": timeout,
+        }
+        if env is not None:
+            kw["env"] = env
+        if os.name == "nt":
+            kw["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        return kw
+
     def check_episode(self, episode: str) -> dict[str, Any]:
         ep = self._episode_dir(episode)
+        frozen = bool(getattr(sys, "frozen", False))
         specs = [
-            ("claims", self.root / "tools/claims.py", (ep / "claims.json").is_file() and (ep / "script.md").is_file()),
-            ("scenes", self.root / "tools/check_scenes.py", (ep / "scenes.js").is_file() and (ep / "script.json").is_file()),
-            ("story", self.root / "tools/story.py", (ep / "script.md").is_file()),
+            ("claims", self._tool_script("tools/claims.py"), (ep / "claims.json").is_file() and (ep / "script.md").is_file()),
+            ("scenes", self._tool_script("tools/check_scenes.py"), (ep / "scenes.js").is_file() and (ep / "script.json").is_file()),
+            ("story", self._tool_script("tools/story.py"), (ep / "script.md").is_file()),
         ]
         results: dict[str, Any] = {}
+        env = {**os.environ, "STUDIO_WORKSPACE": str(self.root), "STUDIO_BUNDLE": str(self.tools_root)}
         for name, script, applicable in specs:
-            if not applicable or not script.is_file():
+            if not applicable or (not frozen and not script.is_file()):
                 continue
+            cmd = [sys.executable, "--worker", "check", name, str(ep)] if frozen else [sys.executable, str(script), str(ep)]
             try:
-                proc = subprocess.run(
-                    [sys.executable, str(script), str(ep)],
-                    cwd=self.root,
-                    capture_output=True,
-                    text=True,
-                    timeout=60,
-                )
+                proc = subprocess.run(cmd, **self._run_kwargs(60, env=env))
                 combined = (proc.stdout + ("\n" + proc.stderr if proc.stderr else "")).strip()[:8000]
                 results[name] = {"ok": proc.returncode == 0, "returncode": proc.returncode, "output": combined}
             except subprocess.TimeoutExpired:
@@ -753,20 +769,36 @@ class Agent:
 
     def run_episode_step(self, episode: str, step: str, stills: str = "") -> dict[str, Any]:
         ep = self._episode_dir(episode)
-        plan_cmd = [sys.executable, str(self.root / "tools/auto.py"), f"--id={episode}", "--until", "shots"]
+        frozen = bool(getattr(sys, "frozen", False))
+        if frozen and step in ("voice", "produce", "qc", "stills"):
+            raise AgentError(
+                "Local voice/video rendering isn't bundled in the lightweight Windows desktop app. "
+                "Use Cloud Render (GitHub Actions) instead."
+            )
+        plan_args = [f"--id={episode}", "--until", "shots"]
         if not (ep / "auto.json").is_file():
-            plan_cmd += ["--mode", "ready"]
+            plan_args += ["--mode", "ready"]
+        plan_cmd = (
+            [sys.executable, "--worker", "auto", *plan_args]
+            if frozen
+            else [sys.executable, str(self._tool_script("tools/auto.py")), *plan_args]
+        )
+        lines_cmd = (
+            [sys.executable, "--worker", "lines", str(ep)]
+            if frozen
+            else [sys.executable, str(self._tool_script("tools/lines.py")), str(ep)]
+        )
         cmds: dict[str, tuple[list[str], int]] = {
             "plan": (plan_cmd, 600),
-            "lines": ([sys.executable, str(self.root / "tools/lines.py"), str(ep)], 120),
-            "voice": ([sys.executable, str(self.root / "tools/run.py"), str(ep), "--until", "voice"], 900),
-            "produce": ([sys.executable, str(self.root / "tools/run.py"), str(ep)], 900),
-            "qc": ([sys.executable, str(self.root / "tools/qc.py"), str(ep)], 300),
+            "lines": (lines_cmd, 120),
+            "voice": ([sys.executable, str(self._tool_script("tools/run.py")), str(ep), "--until", "voice"], 900),
+            "produce": ([sys.executable, str(self._tool_script("tools/run.py")), str(ep)], 900),
+            "qc": ([sys.executable, str(self._tool_script("tools/qc.py")), str(ep)], 300),
         }
         if step == "stills":
             if not isinstance(stills, str) or not STILLS_SPEC.fullmatch(stills):
                 raise AgentError("stills must be 1 to 12 comma-separated shot numbers, e.g. 1,5,12")
-            cmd, timeout = (["node", str(self.root / "engine/render.js"), str(ep), "--stills", stills], 300)
+            cmd, timeout = (["node", str(self._tool_script("engine/render.js")), str(ep), "--stills", stills], 300)
         elif step in cmds:
             cmd, timeout = cmds[step]
         else:
@@ -774,8 +806,9 @@ class Agent:
         label = f"Run studio step '{step}' on episodes/{episode}" + (f" (stills {stills})" if step == "stills" else "")
         if not self.approve(label):
             return {"approved": False, "message": "Owner declined studio step"}
+        env = {**os.environ, "STUDIO_WORKSPACE": str(self.root), "STUDIO_BUNDLE": str(self.tools_root)}
         try:
-            proc = subprocess.run(cmd, cwd=self.root, capture_output=True, text=True, timeout=timeout)
+            proc = subprocess.run(cmd, **self._run_kwargs(timeout, env=env))
         except subprocess.TimeoutExpired:
             return {"approved": True, "step": step, "returncode": 124, "output": f"Studio step '{step}' timed out after {timeout} seconds"}
         combined = (proc.stdout + ("\n" + proc.stderr if proc.stderr else "")).strip()

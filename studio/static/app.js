@@ -24,6 +24,7 @@
     retentionResult: null,
     retentionEpisode: null,
     system: null,
+    settingsTestResult: null,
     cloud: null,
     lowRam: (() => {
       try {
@@ -393,17 +394,18 @@
     );
 
     const cloud = state.cloud;
+    const isDesktop = Boolean(state.system && state.system.desktop_mode);
     const cloudAuth = Boolean(cloud && cloud.gh_authenticated);
     const cloudBadgeText = !cloud
-      ? 'Checking GitHub CLI…'
+      ? 'Checking GitHub…'
       : cloudAuth
-        ? (cloud.is_private === false ? 'Public repo · Unlimited free minutes' : cloud.is_private === true ? 'Private repo · Uses monthly minutes' : 'GitHub CLI connected')
+        ? (cloud.is_private === false ? 'Public repo · Unlimited free minutes' : cloud.is_private === true ? 'Private repo · Uses monthly minutes' : 'GitHub connected')
         : '~80 MB laptop RAM · Setup needed';
     const cloudBadgeCls = cloudAuth
       ? (cloud.is_private === true ? 'badge-amber' : 'badge-sage')
       : 'badge-amber';
     const hasRelease = Boolean(cloud && Array.isArray(cloud.releases) && cloud.releases.some(r => r && r.tagName === ep.id));
-    const setupHint = (cloud && cloud.setup_hint) || 'sudo apt update && sudo apt install -y gh && gh auth login';
+    const setupHint = (cloud && cloud.setup_hint) || 'Add a GitHub token in System & Setup.';
     const cloudPanel = el(
       'div',
       { class: 'panel stack-sm' },
@@ -422,8 +424,15 @@
         ? el(
             'div',
             { class: 'ram-toggle-bar' },
-            el('span', { class: 'tiny mono soft', text: setupHint }),
-            el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Copy command', onClick: () => navigator.clipboard.writeText(setupHint).then(() => toast('Copied setup command', 'ok')) }),
+            el('span', { class: 'tiny soft', text: setupHint }),
+            el(
+              'div',
+              { class: 'action-row' },
+              el('button', { type: 'button', class: 'btn btn-primary btn-sm', text: 'Configure GitHub Token in Settings', onClick: () => switchView('system') }),
+              !isDesktop && setupHint.includes('gh')
+                ? el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Copy command', onClick: () => navigator.clipboard.writeText(setupHint).then(() => toast('Copied setup command', 'ok')) })
+                : null,
+            ),
           )
         : null,
       el(
@@ -477,7 +486,11 @@
         : null,
       el('p', { class: 'muted tiny', style: 'margin:0;', text: 'Note: Cloud render pushes safe script/storyboard text to the public films branch (never performance.json, secrets, backups, or media).' }),
     );
-    wrap.appendChild(cloudPanel);
+    if (isDesktop) {
+      wrap.insertBefore(cloudPanel, wrap.firstChild);
+    } else {
+      wrap.appendChild(cloudPanel);
+    }
 
     if (Array.isArray(d.checklist) && d.checklist.length) {
       const doneCount = d.checklist.filter(c => c.ok).length;
@@ -1517,34 +1530,179 @@
     clear(host);
     const s = state.system;
     if (!s) {
-      host.appendChild(el('div', { class: 'panel muted', text: 'Checking laptop setup…' }));
+      host.appendChild(el('div', { class: 'panel muted', text: 'Checking setup…' }));
       return;
     }
 
+    const isDesktop = Boolean(s.desktop_mode);
     const cloudAuth = Boolean(state.cloud && state.cloud.gh_authenticated);
-    const checks = [
-      ['Python', Boolean(s.python), s.python || 'Missing'],
-      ['Narrator (Jett + ONNX scorer)', s.jett_installed, s.jett_installed ? 'Installed in ~/jett' : 'Run: bash setup.sh voice'],
-      ['Node.js', Boolean(s.node), s.node || 'Run: bash setup.sh film'],
-      ['ffmpeg / ffprobe', Boolean(s.ffmpeg && s.ffprobe), s.ffmpeg || 'Run: bash setup.sh'],
-      ['Chromium renderer', s.chromium_installed, s.chromium_installed ? 'Ready' : 'Run: bash setup.sh film'],
-      ['Cloud Render (GitHub CLI)', Boolean(s.gh_installed && cloudAuth), cloudAuth ? `Connected${state.cloud && state.cloud.repo ? ` to ${state.cloud.repo}` : ''}` : s.gh_installed ? 'Installed — run: gh auth login' : 'Optional — sudo apt update && sudo apt install -y gh && gh auth login'],
-      ['YouTube Research (yt-dlp)', Boolean(s.yt_dlp_installed), s.yt_dlp_installed ? 'Ready for live topic & channel scans' : 'Optional — python3 -m pip install --break-system-packages yt-dlp'],
-      ['Ultron local AI (Ollama)', s.ollama_online, s.ollama_online ? `${s.ollama_models.length} model(s) ready (close Ollama when using Gemini to free ~5.5 GB)` : 'Optional — leave closed on 16 GB RAM when using Gemini'],
-      ['Gemini API key', s.gemini_key_configured, s.gemini_key_configured ? 'Configured (Ultron defaults to Gemini to save ~5.5 GB RAM)' : 'Optional — save in ~/.studio_secrets'],
-    ];
-
-    const wslCfg = '[wsl2]\nmemory=6GB\nswap=10GB\nprocessors=4\nnetworkingMode=mirrored\n';
     const mem = s.memory_gb || {};
 
     host.appendChild(
       el(
         'div',
         { class: 'page-head' },
-        el('div', {}, el('h1', { text: 'System & Windows 11 setup' }), el('p', { text: 'Crash-safe status check for running documentaries smoothly on a 16 GB RAM laptop.' })),
-        el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Refresh', onClick: () => { loadSystem(); loadCloud(true); } }),
+        el(
+          'div',
+          {},
+          el('h1', { text: isDesktop ? 'Settings & Desktop Status' : 'System & Windows 11 setup' }),
+          el('p', { text: isDesktop ? 'Native Windows app · keys stay privately in your Windows AppData folder.' : 'Crash-safe status check for running documentaries smoothly on a 16 GB RAM laptop.' }),
+        ),
+        el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Refresh', onClick: () => { state.settingsTestResult = null; loadSystem(); loadCloud(true); } }),
       ),
     );
+
+    const wrap = el('div', { class: 'stack-md' });
+
+    /* --- App Settings & Keys (Saved Privately on Your PC) --- */
+    const gemInput = el('input', {
+      type: 'password',
+      class: 'input mono',
+      autocomplete: 'off',
+      placeholder: s.gemini_key_configured ? 'Saved — paste a new key to replace' : 'Paste AIza... key from Google AI Studio',
+    });
+    const ghInput = el('input', {
+      type: 'password',
+      class: 'input mono',
+      autocomplete: 'off',
+      placeholder: s.github_token_configured ? 'Saved — paste a new token to replace' : 'Paste fine-grained github_pat_... token',
+    });
+    const repoInput = el('input', {
+      type: 'text',
+      class: 'input mono',
+      value: s.github_repo || 'ofekdepaauw-ui/longform-documentary-engine',
+      placeholder: 'owner/repo',
+    });
+    const testOut = el('div', { class: 'stack-sm hidden' });
+
+    function renderSettingsResult() {
+      clear(testOut);
+      const saved = state.settingsTestResult;
+      if (!saved) {
+        testOut.classList.add('hidden');
+        return;
+      }
+      const items = [];
+      if (saved.error) {
+        items.push(el('div', { class: 'alert alert-error', text: saved.error }));
+      } else {
+        if (saved.gemini) items.push(el('div', { class: `alert ${saved.gemini.ok ? 'alert-ok' : 'alert-warn'}`, text: `Gemini: ${saved.gemini.message}` }));
+        if (saved.github) items.push(el('div', { class: `alert ${saved.github.ok ? 'alert-ok' : 'alert-warn'}`, text: `GitHub: ${saved.github.message}` }));
+      }
+      if (items.length) {
+        testOut.classList.remove('hidden');
+        items.forEach(n => testOut.appendChild(n));
+      } else {
+        testOut.classList.add('hidden');
+      }
+    }
+    renderSettingsResult();
+
+    async function saveSettingsForm(extra = {}) {
+      state.settingsTestResult = null;
+      renderSettingsResult();
+      try {
+        const body = {
+          github_repo: repoInput.value.trim(),
+          test: true,
+          ...extra,
+        };
+        if (gemInput.value.trim()) body.gemini_api_key = gemInput.value.trim();
+        if (ghInput.value.trim()) body.github_token = ghInput.value.trim();
+        const res = await api('/api/settings', { method: 'POST', body: JSON.stringify(body) });
+        gemInput.value = '';
+        ghInput.value = '';
+        const t = res.tests || {};
+        state.settingsTestResult = (t.gemini || t.github) ? t : null;
+        renderSettingsResult();
+        toast('Settings saved privately', 'ok');
+        await Promise.all([loadSystem(), loadCloud(true), loadUltron()]);
+      } catch (err) {
+        state.settingsTestResult = { error: err.message };
+        renderSettingsResult();
+      }
+    }
+
+    wrap.appendChild(
+      el(
+        'div',
+        { class: 'panel stack-md' },
+        el(
+          'div',
+          { class: 'panel-head', style: 'margin-bottom:0;' },
+          el(
+            'div',
+            {},
+            el('h3', { text: 'App Settings & Keys (Saved Privately on Your PC)' }),
+            el('span', { class: 'tiny muted', text: 'Stored outside Git in your personal OS config folder. Raw keys are never sent back to the UI.' }),
+          ),
+          el('button', { type: 'button', class: 'btn btn-primary btn-sm', text: 'Save & Test Connections', onClick: () => saveSettingsForm() }),
+        ),
+        el(
+          'div',
+          { class: 'field' },
+          el(
+            'div',
+            { style: 'display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;' },
+            el('span', { text: 'Gemini API key' }),
+            el(
+              'div',
+              { class: 'action-row' },
+              el('span', { class: `badge ${s.gemini_key_configured ? 'badge-sage' : 'badge-amber'}`, text: s.gemini_key_configured ? 'Saved' : 'Not set' }),
+              el('a', { href: 'https://aistudio.google.com/apikey', target: '_blank', rel: 'noopener noreferrer', class: 'tiny', style: 'color:var(--accent);font-weight:600;', text: 'Get free key ↗' }),
+              s.gemini_key_configured ? el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Clear', onClick: () => saveSettingsForm({ clear_gemini: true, test: false }) }) : null,
+            ),
+          ),
+          gemInput,
+        ),
+        el(
+          'div',
+          { class: 'field' },
+          el(
+            'div',
+            { style: 'display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;' },
+            el('span', { text: 'GitHub Access Token (for Cloud Render & Downloads)' }),
+            el(
+              'div',
+              { class: 'action-row' },
+              el('span', { class: `badge ${s.github_token_configured ? 'badge-sage' : 'badge-amber'}`, text: s.github_token_configured ? 'Saved' : 'Not set' }),
+              el('a', { href: 'https://github.com/settings/personal-access-tokens/new', target: '_blank', rel: 'noopener noreferrer', class: 'tiny', style: 'color:var(--accent);font-weight:600;', text: 'Create token ↗' }),
+              s.github_token_configured ? el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Clear', onClick: () => saveSettingsForm({ clear_github: true, test: false }) }) : null,
+            ),
+          ),
+          ghInput,
+          el('span', { class: 'tiny muted', text: 'Fine-grained token scope: select your repository only → Permissions: Contents (Read & write), Actions (Read & write).' }),
+        ),
+        el(
+          'div',
+          { class: 'field-row' },
+          el('label', { class: 'field' }, el('span', { text: 'GitHub Repository (owner/repo)' }), repoInput),
+          el('div', { class: 'field' }, el('span', { text: 'Workspace folder' }), el('div', { class: 'check-item mono tiny', style: 'padding:8px 10px;', text: s.workspace_dir || s.repo_root || '' })),
+        ),
+        testOut,
+      ),
+    );
+
+    const checks = isDesktop
+      ? [
+          ['Documentary Studio Desktop', true, `v${s.studio_version || '1.3.0'} · native window (~80–120 MB RAM)`],
+          ['Workspace folder', Boolean(s.workspace_dir), s.workspace_dir || ''],
+          ['Gemini API key', s.gemini_key_configured, s.gemini_key_configured ? 'Configured (Ultron uses Gemini automatically — 0 MB local RAM)' : 'Paste your free key above'],
+          ['Cloud Render (GitHub)', Boolean(cloudAuth || s.github_token_configured), cloudAuth ? `Connected to ${(state.cloud && state.cloud.repo) || s.github_repo}` : 'Paste your GitHub token above for 1-click cloud renders'],
+          ['YouTube Research (yt-dlp)', Boolean(s.yt_dlp_installed), s.yt_dlp_installed ? 'Bundled & ready for live topic/channel scans' : 'Not available in this build'],
+          ['Ultron local AI (Ollama — optional)', s.ollama_online, s.ollama_online ? `${s.ollama_models.length} model(s) online` : 'Optional — leave closed on 16 GB RAM when using Gemini'],
+        ]
+      : [
+          ['Python', Boolean(s.python), s.python || 'Missing'],
+          ['Narrator (Jett + ONNX scorer)', s.jett_installed, s.jett_installed ? 'Installed in ~/jett' : 'Run: bash setup.sh voice'],
+          ['Node.js', Boolean(s.node), s.node || 'Run: bash setup.sh film'],
+          ['ffmpeg / ffprobe', Boolean(s.ffmpeg && s.ffprobe), s.ffmpeg || 'Run: bash setup.sh'],
+          ['Chromium renderer', s.chromium_installed, s.chromium_installed ? 'Ready' : 'Run: bash setup.sh film'],
+          ['Cloud Render (GitHub)', Boolean(cloudAuth || s.github_token_configured), cloudAuth ? `Connected${state.cloud && state.cloud.repo ? ` to ${state.cloud.repo}` : ''}` : s.gh_installed ? 'Add token above or run: gh auth login' : 'Add a GitHub token above (or install gh CLI)'],
+          ['YouTube Research (yt-dlp)', Boolean(s.yt_dlp_installed), s.yt_dlp_installed ? 'Ready for live topic & channel scans' : 'Optional — python3 -m pip install --break-system-packages yt-dlp'],
+          ['Ultron local AI (Ollama)', s.ollama_online, s.ollama_online ? `${s.ollama_models.length} model(s) ready (close Ollama when using Gemini to free ~5.5 GB)` : 'Optional — leave closed on 16 GB RAM when using Gemini'],
+          ['Gemini API key', s.gemini_key_configured, s.gemini_key_configured ? 'Configured (Ultron defaults to Gemini to save ~5.5 GB RAM)' : 'Paste your free key above or save in ~/.studio_secrets'],
+        ];
 
     const tb = el('tbody');
     for (const [name, ok, detail] of checks) {
@@ -1558,32 +1716,48 @@
         ),
       );
     }
-
-    const wrap = el('div', { class: 'stack-md' });
     wrap.appendChild(el('div', { class: 'panel table-wrap' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', { text: 'Component' }), el('th', { text: 'Status' }), el('th', { text: 'Details' }))), tb)));
 
-    wrap.appendChild(
-      el(
-        'div',
-        { class: 'panel stack-sm' },
+    if (!isDesktop) {
+      const wslCfg = '[wsl2]\nmemory=6GB\nswap=10GB\nprocessors=4\nnetworkingMode=mirrored\n';
+      wrap.appendChild(
         el(
           'div',
-          { class: 'panel-head', style: 'margin-bottom:0;' },
-          el('h3', { text: 'Recommended Windows 11 .wslconfig (16 GB RAM — Crash-Safe)' }),
-          el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Copy', onClick: () => navigator.clipboard.writeText(wslCfg).then(() => toast('Copied .wslconfig', 'ok')) }),
+          { class: 'panel stack-sm' },
+          el(
+            'div',
+            { class: 'panel-head', style: 'margin-bottom:0;' },
+            el('h3', { text: 'Recommended Windows 11 .wslconfig (16 GB RAM — Crash-Safe)' }),
+            el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Copy', onClick: () => navigator.clipboard.writeText(wslCfg).then(() => toast('Copied .wslconfig', 'ok')) }),
+          ),
+          el('p', { class: 'soft tiny', text: 'Save this file at C:\\Users\\<You>\\.wslconfig and run "wsl --shutdown" once. Hard-caps WSL2 at 6 GB so it cannot starve Windows 11 (~10 GB stays free for Windows and your browser).' }),
+          el('pre', { class: 'check-item mono', style: 'margin:0;', text: wslCfg }),
+          mem.MemTotal ? el('p', { class: 'muted tiny', text: `Detected here: ${mem.MemTotal} GB RAM (${mem.MemAvailable ?? '?'} GB free), ${mem.SwapTotal ?? 0} GB swap${s.wsl_detected ? ' · WSL2 detected' : ''}.` }) : null,
         ),
-        el('p', { class: 'soft tiny', text: 'Save this file at C:\\Users\\<You>\\.wslconfig and run "wsl --shutdown" once. Hard-caps WSL2 at 6 GB so it cannot starve Windows 11 (~10 GB stays free for Windows and your browser).' }),
-        el('pre', { class: 'check-item mono', style: 'margin:0;', text: wslCfg }),
-        mem.MemTotal ? el('p', { class: 'muted tiny', text: `Detected here: ${mem.MemTotal} GB RAM (${mem.MemAvailable ?? '?'} GB free), ${mem.SwapTotal ?? 0} GB swap${s.wsl_detected ? ' · WSL2 detected' : ''}.` }) : null,
-      ),
-    );
+      );
+    } else if (mem.MemTotal) {
+      wrap.appendChild(
+        el(
+          'div',
+          { class: 'panel stack-sm' },
+          el('h3', { text: 'PC memory' }),
+          el('p', { class: 'soft tiny', style: 'margin:0;', text: `Detected ${mem.MemTotal} GB total RAM (${mem.MemAvailable ?? '?'} GB free). Heavy voice & 1080p video rendering runs in GitHub Actions so this app stays around ~80–120 MB RAM.` }),
+        ),
+      );
+    }
 
     wrap.appendChild(
       el(
         'div',
         { class: 'panel stack-sm' },
-        el('h3', { text: '16 GB RAM crash-prevention tips' }),
-        el('p', { class: 'soft', style: 'margin:0;', text: 'Use Cloud Render (GitHub Actions) inside any episode to keep laptop usage around ~80 MB RAM (free on public repos, identical 1080p quality). For local renders, keep Low-RAM mode checked (1 Chromium worker + isolated voice scorer saves ~2–3 GB) and close Ollama so Gemini handles Ultron with 0 MB laptop RAM (~5.5 GB saved). Clicking "Stop cleanly" always keeps finished voice lines and shots.' }),
+        el('h3', { text: isDesktop ? 'How Cloud Render keeps your laptop fast' : '16 GB RAM crash-prevention tips' }),
+        el('p', {
+          class: 'soft',
+          style: 'margin:0;',
+          text: isDesktop
+            ? 'All script writing, SEO editing, Ultron coaching, and YouTube research run cleanly here on your PC. When you click Render in Cloud (GitHub Actions), GitHub records Jett and encodes the 1080p film on free public-repo servers while your laptop stays cool. Click Download Finished Film when it finishes.'
+            : 'Use Cloud Render (GitHub Actions) inside any episode to keep laptop usage around ~80 MB RAM (free on public repos, identical 1080p quality). For local renders, keep Low-RAM mode checked (1 Chromium worker + isolated voice scorer saves ~2–3 GB) and close Ollama so Gemini handles Ultron with 0 MB laptop RAM (~5.5 GB saved). Clicking "Stop cleanly" always keeps finished voice lines and shots.',
+        }),
       ),
     );
     host.appendChild(wrap);
